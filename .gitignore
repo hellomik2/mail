@@ -2,5 +2,6 @@
 data/
 __pycache__/
 *.pyc
+*.bak
 .venv/
 .solar-work/

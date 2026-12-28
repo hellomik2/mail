@@ -1,4 +1,7 @@
 account,sender,note,approved
 biz,client@example.com,스모크 테스트 발신자,false
 worua19,partner@example.com,스모크 테스트 발신자,false
+worua19,wfyjk0307@naver.com,대표 승인 허용 발신자(2026-12-28),true
+worua19,yejk28@daum.net,대표 승인 허용 발신자(2026-12-28),true
+worua19,inhwa2023@naver.com,대표 승인 허용 발신자(2026-12-28),true
 ollegim,,,

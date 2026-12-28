@@ -25,7 +25,8 @@ from .google_oauth import OAuthError, import_client_json, run_local_oauth_flow
 from .normalize import normalize_email_message
 from .scheduler import daemon
 from .secrets import SecretStore
-from .storage import connect, init_db
+from .shadow import build_shadow_report, format_shadow_report
+from .storage import connect, init_db, record_human_time
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -36,11 +37,13 @@ def _build_parser() -> argparse.ArgumentParser:
 
     run_once_parser = subparsers.add_parser("run-once", help="한 번 수집하고 분류해요(발송 없음)")
     run_once_parser.add_argument("--account", help="지정한 계정 1개만 파일럿 수집해요")
+    run_once_parser.add_argument("--shadow", action="store_true", help="그림자 모드로 수집·분류와 처리시간만 기록해요(초안 생성 없음)")
     run_once_parser.add_argument("--include-filtered", action="store_true", help="개인·광고성 결과도 표시해요")
     run_once_parser.add_argument("--draft-candidates", action="store_true", help="새로 분류한 메일의 초안 후보를 판정해 보여줘요(예약·생성 없음)")
     run_once_parser.add_argument("--allow-env-secrets", action="store_true", help="테스트용 환경변수 자격증명 허용")
 
     daemon_parser = subparsers.add_parser("daemon", help="10분 간격으로 계속 확인해요(발송 없음)")
+    daemon_parser.add_argument("--shadow", action="store_true", help="그림자 모드로 실행해요")
     daemon_parser.add_argument("--include-filtered", action="store_true")
     daemon_parser.add_argument("--allow-env-secrets", action="store_true")
 
@@ -80,7 +83,23 @@ def _build_parser() -> argparse.ArgumentParser:
     auth_gmail_parser.add_argument("--no-browser", action="store_true", help="브라우저 자동 열기 없이 인증 URL만 출력해요")
     auth_gmail_parser.add_argument("--timeout", type=int, default=300, help="브라우저 동의 대기 시간(초)")
 
-    for name in ("run-once", "daemon", "classify-file", "draft-file", "stats", "allowlist", "calibrate", "doctor", "auth-gmail"):
+    shadow_report_parser = subparsers.add_parser(
+        "shadow-report",
+        help="그림자 모드 실행 안정성과 처리시간·사람 시간 측정 결과를 요약해요",
+    )
+    shadow_report_parser.add_argument("--days", type=int, default=7, help="집계 기간(일)")
+    shadow_report_parser.add_argument("--format", choices=("text", "json"), default="text")
+
+    log_time_parser = subparsers.add_parser(
+        "log-time",
+        help="하루 메일 확인·답장에 쓴 사람 시간(분)을 기록해요(1주 기준선·평가 실측용)",
+    )
+    log_time_parser.add_argument("--minutes", type=float, required=True, help="소요 시간(분)")
+    log_time_parser.add_argument("--phase", choices=("baseline", "evaluation"), default="evaluation")
+    log_time_parser.add_argument("--date", default=None, help="날짜 YYYY-MM-DD (기본값: 오늘 KST)")
+    log_time_parser.add_argument("--note", default="", help="간단 메모(개인정보 제외)")
+
+    for name in ("run-once", "daemon", "classify-file", "draft-file", "stats", "allowlist", "calibrate", "doctor", "auth-gmail", "shadow-report", "log-time"):
         subparsers.choices[name].add_argument("--config", default=argparse.SUPPRESS)
         subparsers.choices[name].add_argument("--db", default=argparse.SUPPRESS)
 
@@ -126,6 +145,7 @@ def _cmd_run_once(args: argparse.Namespace) -> int:
             connection.close()
             raise ConfigError(f"설정에 없는 계정 ID예요: {args.account}") from exc
         account_ids = (args.account,)
+    mode = "shadow" if getattr(args, "shadow", False) else "normal"
     try:
         outcome = run_once(
             settings,
@@ -134,12 +154,14 @@ def _cmd_run_once(args: argparse.Namespace) -> int:
             include_filtered=args.include_filtered,
             draft_candidates=args.draft_candidates,
             account_ids=account_ids,
+            mode=mode,
         )
     finally:
         connection.close()
 
     print(
-        f"수집 실행: 새 처리 {len(outcome.processed)}건, 중복 {outcome.duplicates}건, 실패 {len(outcome.failures)}건"
+        f"수집 실행({outcome.mode}): 새 처리 {len(outcome.processed)}건, 중복 {outcome.duplicates}건, "
+        f"실패 {len(outcome.failures)}건, 소요 {outcome.duration_ms}ms"
     )
     for account, status in outcome.account_status.items():
         print(f"  계정 {account}: {status}")
@@ -167,7 +189,8 @@ def _cmd_run_once(args: argparse.Namespace) -> int:
 def _cmd_daemon(args: argparse.Namespace) -> int:
     settings = load_settings(args.config)
     secrets = SecretStore(allow_env=args.allow_env_secrets)
-    daemon(settings, _db_path(args, settings), secrets, include_filtered=args.include_filtered)
+    mode = "shadow" if getattr(args, "shadow", False) else "normal"
+    daemon(settings, _db_path(args, settings), secrets, include_filtered=args.include_filtered, mode=mode)
     return 0
 
 
@@ -329,6 +352,40 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return 0 if all_ok else 1
 
 
+def _cmd_shadow_report(args: argparse.Namespace) -> int:
+    settings, connection = _settings_and_db(args)
+    try:
+        report = build_shadow_report(connection, days=args.days)
+    finally:
+        connection.close()
+    if args.format == "json":
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+    else:
+        print(format_shadow_report(report))
+    return 0
+
+
+def _cmd_log_time(args: argparse.Namespace) -> int:
+    from .scheduler import daily_key
+
+    settings, connection = _settings_and_db(args)
+    log_date = args.date or daily_key()
+    try:
+        record_human_time(
+            connection,
+            log_date=log_date,
+            minutes=args.minutes,
+            phase=args.phase,
+            note=args.note,
+        )
+    except ValueError as exc:
+        raise ConfigError(str(exc)) from exc
+    finally:
+        connection.close()
+    print(f"사람 처리 시간 기록 완료: {log_date} ({args.phase}) {args.minutes}분")
+    return 0
+
+
 def _cmd_stats(args: argparse.Namespace) -> int:
     settings, connection = _settings_and_db(args)
     try:
@@ -378,6 +435,10 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_doctor(args)
         if args.command == "auth-gmail":
             return _cmd_auth_gmail(args)
+        if args.command == "shadow-report":
+            return _cmd_shadow_report(args)
+        if args.command == "log-time":
+            return _cmd_log_time(args)
         parser.error(f"unknown command: {args.command}")
         return 2
     except ConfigError as exc:

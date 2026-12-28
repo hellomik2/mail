@@ -23,10 +23,15 @@
 
 ```bash
 python -m mailbot run-once --config config/settings.json --db data/mailbot.db
-python -m mailbot daemon --config config/settings.json --db data/mailbot.db
+python -m mailbot run-once --shadow --config config/settings.json --db data/mailbot.db
+python -m mailbot daemon --shadow --config config/settings.json --db data/mailbot.db
+python -m mailbot shadow-report --config config/settings.json --days 7
+python -m mailbot log-time --minutes 25 --phase baseline --config config/settings.json
 python -m mailbot classify-file sample/smoke/work-request.eml --config sample/smoke_settings.json
 python -m mailbot stats --config config/settings.json --db data/mailbot.db
 ```
+
+Windows 작업 스케줄러 10분 주기 자동 수집(그림자 모드)은 `powershell -NoProfile -ExecutionPolicy Bypass -File packaging\register_task.ps1 -Mode shadow`로 등록하고, `-Unregister`로 해제해요.
 
 `run-once`와 `daemon`은 실제 계정에서 새 메일을 읽고 분류해요. 자동 발송은 없어요. PC가 꺼져 있으면 다음 실행에서 읽지 않은 메일부터 이어서 처리해요.
 
@@ -88,7 +93,7 @@ python -m mailbot stats --config config/settings.json --db data/mailbot.db
 python -m unittest discover -s tests -v
 ```
 
-현재 135개 테스트가 통과해요.
+현재 137개 테스트가 통과해요.
 
 포함한 검증: 분류 15개(개인·광고성·보통·작업·답장·정보·애매·첨부·고액·허용 목록·일정 확인·초안 후보·광고 문의/CTA)와 마스킹 첨부·매물 출회·사진 전달·비치명 공지·견적 오탐·행동+첨부 회귀, 정규화(HTML·Gmail·첨부 메타데이터·마스킹 첨부 카운트), 게이트웨이 인증/재시도/레이트리밋/네이버 IMAP 호출 순서, 수집 중복 방지·계정별 인증 중단·영구 실패 재시도 금지·복합 키 마이그레이션·계정별 실패 집계, 키링/`doctor` OK·MISSING·KEYRING_UNINSTALLED/ERROR, 후보 판정/계정·전체 상한/KST 자정/중복·취소·충돌/동시 예약/전날 예약 재사용, 초안 생성/보류/상한 롤백/상태 전이/CLI 취소·승인 충돌/일자별 상한, 설정 검증, 개인정보 마스킹(사업번호·유선·점 구분·긴 계좌/토큰).
 

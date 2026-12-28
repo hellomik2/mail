@@ -21,11 +21,23 @@ def daily_key(moment: datetime | None = None) -> str:
     return current.date().isoformat()
 
 
-def run_once(settings: Settings, db_path: str, secrets: SecretStore, include_filtered: bool = False):
+def run_once(
+    settings: Settings,
+    db_path: str,
+    secrets: SecretStore,
+    include_filtered: bool = False,
+    mode: str = "normal",
+):
     connection = connect(db_path)
     init_db(connection)
     try:
-        return run_collect(settings, connection, secrets, include_filtered=include_filtered)
+        return run_collect(
+            settings,
+            connection,
+            secrets,
+            include_filtered=include_filtered,
+            mode=mode,
+        )
     finally:
         connection.close()
 
@@ -35,14 +47,21 @@ def daemon(
     db_path: str,
     secrets: SecretStore,
     include_filtered: bool = False,
+    mode: str = "normal",
 ) -> None:
     interval = int(settings.app["poll_interval_seconds"])
-    print(f"{interval}초 간격으로 새 메일을 확인해요. 실행 위치: {db_path}")
+    print(f"{interval}초 간격으로 새 메일을 확인해요({mode}). 실행 위치: {db_path}")
     print("자동 발송은 하지 않아요. Ctrl+C로 멈춰요.")
     while True:
         started = time.monotonic()
         try:
-            outcome = run_once(settings, db_path, secrets, include_filtered=include_filtered)
+            outcome = run_once(
+                settings,
+                db_path,
+                secrets,
+                include_filtered=include_filtered,
+                mode=mode,
+            )
             print(
                 f"[{kst_now():%Y-%m-%d %H:%M:%S}] 처리 {len(outcome.processed)}건, "
                 f"중복 {outcome.duplicates}건, 실패 {len(outcome.failures)}건"

@@ -22,7 +22,11 @@
       "id": "worua19",
       "address": "worua19@naver.com",
       "provider": "naver",
-      "allowed_senders": [],
+      "allowed_senders": [
+        "inhwa2023@naver.com",
+        "wfyjk0307@naver.com",
+        "yejk28@daum.net"
+      ],
       "low_risk_types": [
         "정보 공유(확인만)",
         "일정 확인"

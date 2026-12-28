@@ -151,6 +151,33 @@ def init_db(connection: sqlite3.Connection) -> None:
 
         CREATE INDEX IF NOT EXISTS idx_message_bodies_expires
             ON message_bodies (expires_at);
+
+        CREATE TABLE IF NOT EXISTS run_metrics (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            started_at TEXT NOT NULL,
+            finished_at TEXT NOT NULL,
+            duration_ms INTEGER NOT NULL,
+            mode TEXT NOT NULL DEFAULT 'normal',
+            processed_count INTEGER NOT NULL DEFAULT 0,
+            duplicate_count INTEGER NOT NULL DEFAULT 0,
+            failure_count INTEGER NOT NULL DEFAULT 0,
+            account_status TEXT NOT NULL DEFAULT '{}'
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_run_metrics_started
+            ON run_metrics (started_at);
+
+        CREATE TABLE IF NOT EXISTS human_time_logs (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            log_date TEXT NOT NULL,
+            phase TEXT NOT NULL DEFAULT 'evaluation',
+            minutes REAL NOT NULL,
+            note TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_human_time_date
+            ON human_time_logs (log_date);
         """
     )
     connection.commit()
@@ -461,3 +488,62 @@ def purge_expired_bodies(
     )
     connection.commit()
     return cursor.rowcount
+
+
+def record_run_metric(
+    connection: sqlite3.Connection,
+    started_at: str,
+    finished_at: str,
+    duration_ms: int,
+    mode: str,
+    processed_count: int,
+    duplicate_count: int,
+    failure_count: int,
+    account_status: dict[str, str],
+) -> None:
+    connection.execute(
+        """
+        INSERT INTO run_metrics (
+            started_at, finished_at, duration_ms, mode,
+            processed_count, duplicate_count, failure_count, account_status
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        """,
+        (
+            started_at,
+            finished_at,
+            max(0, int(duration_ms)),
+            mode,
+            int(processed_count),
+            int(duplicate_count),
+            int(failure_count),
+            json.dumps(account_status, ensure_ascii=False),
+        ),
+    )
+    connection.commit()
+
+
+def record_human_time(
+    connection: sqlite3.Connection,
+    log_date: str,
+    minutes: float,
+    phase: str = "evaluation",
+    note: str = "",
+) -> None:
+    if phase not in ("baseline", "evaluation"):
+        raise ValueError("phase must be 'baseline' or 'evaluation'")
+    if minutes < 0:
+        raise ValueError("minutes must be non-negative")
+    connection.execute(
+        """
+        INSERT INTO human_time_logs (log_date, phase, minutes, note, created_at)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (
+            log_date,
+            phase,
+            float(minutes),
+            mask_text(note)[:300],
+            datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        ),
+    )
+    connection.commit()

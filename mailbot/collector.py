@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
+import time
 
 from .body_crypto import DPAPICrypto
 from .classify import classify
@@ -17,6 +18,7 @@ from .storage import (
     is_done,
     mark_failure,
     record_message,
+    record_run_metric,
     set_run_state,
     store_body,
     purge_expired_bodies,
@@ -33,6 +35,8 @@ class CollectOutcome:
     all_results: list[ClassificationResult] = field(default_factory=list)
     account_counts: dict[str, dict[str, int]] = field(default_factory=dict)
     draft_candidates: list[DraftCandidatePreview] = field(default_factory=list)
+    duration_ms: int = 0
+    mode: str = "normal"
 
 
 @dataclass(frozen=True)
@@ -54,13 +58,16 @@ def run_once(
     draft_candidates: bool = False,
     body_crypto=None,
     account_ids: tuple[str, ...] | None = None,
+    mode: str = "normal",
 ) -> CollectOutcome:
+    started_at = _now()
+    started_mono = time.monotonic()
     init_db(connection)
     if draft_candidates:
         ensure_schema(connection)
     cleanup_audit(connection, int(settings.retention["audit_days"]))
     crypto = body_crypto or DPAPICrypto()
-    outcome = CollectOutcome()
+    outcome = CollectOutcome(mode=mode)
     limits = QuotaLimits(
         per_account=int(settings.limits["drafts_per_account_per_day"]),
         total=int(settings.limits["drafts_total_per_day"]),
@@ -103,6 +110,7 @@ def run_once(
                 outcome.account_counts[account.id]["duplicates"] += 1
                 continue
             try:
+                msg_start = time.monotonic()
                 result = classify(message, account)
                 if message.body_text and message.body_text.strip():
                     try:
@@ -135,6 +143,7 @@ def run_once(
                         )
                         continue
                 record_message(connection, message, result, _now())
+                msg_ms = int((time.monotonic() - msg_start) * 1000)
                 audit(
                     connection,
                     account.id,
@@ -143,6 +152,7 @@ def run_once(
                     category=result.category,
                     subtype=result.subtype,
                     draft_eligible=result.draft_eligible,
+                    detail=f"mode={mode};duration_ms={msg_ms}",
                 )
                 outcome.processed.append(result)
                 outcome.all_results.append(result)
@@ -189,4 +199,16 @@ def run_once(
             outcome.account_status[account.id] = "no_new"
 
     purge_expired_bodies(connection)
+    outcome.duration_ms = int((time.monotonic() - started_mono) * 1000)
+    record_run_metric(
+        connection,
+        started_at=started_at,
+        finished_at=_now(),
+        duration_ms=outcome.duration_ms,
+        mode=mode,
+        processed_count=len(outcome.processed),
+        duplicate_count=outcome.duplicates,
+        failure_count=len(outcome.failures),
+        account_status=outcome.account_status,
+    )
     return outcome
