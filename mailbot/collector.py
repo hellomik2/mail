@@ -1,0 +1,192 @@
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+from .body_crypto import DPAPICrypto
+from .classify import classify
+from .config import Settings
+from .draft_candidate import preview_draft_candidate
+from .draft_quota import QuotaLimits, ensure_schema, usage_date
+from .gateway import AuthError, GatewayError, PermanentError, RateLimitError, TransientError, build_gateway
+from .model import ClassificationResult
+from .storage import (
+    audit,
+    cleanup_audit,
+    init_db,
+    is_done,
+    mark_failure,
+    record_message,
+    set_run_state,
+    store_body,
+    purge_expired_bodies,
+)
+from .secrets import CredentialError, SecretStore
+
+
+@dataclass
+class CollectOutcome:
+    processed: list[ClassificationResult] = field(default_factory=list)
+    duplicates: int = 0
+    failures: list[tuple[str, str]] = field(default_factory=list)
+    account_status: dict[str, str] = field(default_factory=dict)
+    all_results: list[ClassificationResult] = field(default_factory=list)
+    account_counts: dict[str, dict[str, int]] = field(default_factory=dict)
+    draft_candidates: list[DraftCandidatePreview] = field(default_factory=list)
+
+
+@dataclass(frozen=True)
+class DraftCandidatePreview:
+    result: ClassificationResult
+    allowed: bool
+    reasons: tuple[str, ...]
+
+
+def _now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def run_once(
+    settings: Settings,
+    connection,
+    secrets: SecretStore,
+    include_filtered: bool = False,
+    draft_candidates: bool = False,
+    body_crypto=None,
+    account_ids: tuple[str, ...] | None = None,
+) -> CollectOutcome:
+    init_db(connection)
+    if draft_candidates:
+        ensure_schema(connection)
+    cleanup_audit(connection, int(settings.retention["audit_days"]))
+    crypto = body_crypto or DPAPICrypto()
+    outcome = CollectOutcome()
+    limits = QuotaLimits(
+        per_account=int(settings.limits["drafts_per_account_per_day"]),
+        total=int(settings.limits["drafts_total_per_day"]),
+    )
+    usage_date_value = usage_date()
+    pending: list[tuple[str, str]] = []
+    limit = int(settings.app["max_messages_per_account_per_run"])
+    selected_accounts = (
+        [account for account in settings.accounts if account.id in account_ids]
+        if account_ids is not None
+        else list(settings.accounts)
+    )
+    for account in selected_accounts:
+        outcome.account_counts[account.id] = {"processed": 0, "duplicates": 0, "failures": 0}
+
+    for account in selected_accounts:
+        try:
+            gateway = build_gateway(account, secrets)
+            messages = gateway.fetch_new(limit=limit)
+        except (AuthError, CredentialError) as exc:
+            outcome.account_status[account.id] = "auth_stopped"
+            audit(connection, account.id, "-", "auth_stopped", detail=str(exc))
+            set_run_state(connection, account.id, "auth_stopped", success=False)
+            continue
+        except (RateLimitError, TransientError) as exc:
+            outcome.account_status[account.id] = "deferred"
+            audit(connection, account.id, "-", "deferred", error_type=type(exc).__name__, detail=str(exc))
+            set_run_state(connection, account.id, "deferred", success=False)
+            continue
+        except PermanentError as exc:
+            outcome.account_status[account.id] = "error"
+            audit(connection, account.id, "-", "permanent_error", error_type=type(exc).__name__, detail=str(exc))
+            set_run_state(connection, account.id, "error", success=False)
+            continue
+
+        account_had_success = False
+        for message in messages:
+            if is_done(connection, message.account, message.message_id):
+                outcome.duplicates += 1
+                outcome.account_counts[account.id]["duplicates"] += 1
+                continue
+            try:
+                result = classify(message, account)
+                if message.body_text and message.body_text.strip():
+                    try:
+                        store_body(
+                            connection,
+                            message.account,
+                            message.message_id,
+                            message.body_text,
+                            int(settings.retention["body_days"]),
+                            crypto=crypto,
+                        )
+                    except Exception as exc:
+                        mark_failure(
+                            connection,
+                            message,
+                            type(exc).__name__,
+                            str(exc),
+                            _now(),
+                            retryable=False,
+                        )
+                        outcome.failures.append((message.message_id, type(exc).__name__))
+                        outcome.account_counts[account.id]["failures"] += 1
+                        audit(
+                            connection,
+                            account.id,
+                            message.message_id,
+                            "failed",
+                            error_type=type(exc).__name__,
+                            detail=str(exc),
+                        )
+                        continue
+                record_message(connection, message, result, _now())
+                audit(
+                    connection,
+                    account.id,
+                    message.message_id,
+                    "classified",
+                    category=result.category,
+                    subtype=result.subtype,
+                    draft_eligible=result.draft_eligible,
+                )
+                outcome.processed.append(result)
+                outcome.all_results.append(result)
+                outcome.account_counts[account.id]["processed"] += 1
+                account_had_success = True
+                if draft_candidates:
+                    preview = preview_draft_candidate(
+                        connection,
+                        account,
+                        result,
+                        usage_date_value,
+                        limits,
+                        tuple(pending),
+                    )
+                    outcome.draft_candidates.append(
+                        DraftCandidatePreview(result, preview.allowed, preview.reasons)
+                    )
+                    pending.append((account.id, message.message_id))
+            except Exception as exc:
+                retryable = isinstance(exc, (RateLimitError, TransientError))
+                mark_failure(
+                    connection,
+                    message,
+                    type(exc).__name__,
+                    str(exc),
+                    _now(),
+                    retryable=retryable,
+                )
+                outcome.failures.append((message.message_id, type(exc).__name__))
+                outcome.account_counts[account.id]["failures"] += 1
+                audit(
+                    connection,
+                    account.id,
+                    message.message_id,
+                    "failed",
+                    error_type=type(exc).__name__,
+                    detail=str(exc),
+                )
+
+        if account_had_success or not messages:
+            outcome.account_status[account.id] = "ok"
+            set_run_state(connection, account.id, "ok", success=True)
+        else:
+            outcome.account_status[account.id] = "no_new"
+
+    purge_expired_bodies(connection)
+    return outcome

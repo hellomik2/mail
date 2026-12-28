@@ -1,0 +1,68 @@
+{
+  "app": {
+    "timezone": "Asia/Seoul",
+    "poll_interval_seconds": 600,
+    "max_messages_per_account_per_run": 25
+  },
+  "accounts": [
+    {
+      "id": "biz",
+      "address": "biz@publikgasan.com",
+      "provider": "gmail",
+      "allowed_senders": [
+        "client@example.com",
+        "partner@example.com",
+        "family@example.com",
+        "ads@example.com",
+        "user@naver.com",
+        "user@4dsolution.co.kr"
+      ],
+      "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
+      "draft_subtypes": ["답변 필요(초안 대상)"]
+    },
+    {
+      "id": "worua19",
+      "address": "worua19@naver.com",
+      "provider": "naver",
+      "allowed_senders": [
+        "client@example.com",
+        "partner@example.com",
+        "family@example.com",
+        "ads@example.com",
+        "user@naver.com",
+        "user@4dsolution.co.kr"
+      ],
+      "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
+      "draft_subtypes": ["답변 필요(초안 대상)"]
+    },
+    {
+      "id": "ollegim",
+      "address": "ollegim@gmail.com",
+      "provider": "gmail",
+      "allowed_senders": [
+        "client@example.com",
+        "partner@example.com",
+        "family@example.com",
+        "ads@example.com",
+        "user@naver.com",
+        "user@4dsolution.co.kr"
+      ],
+      "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
+      "draft_subtypes": ["답변 필요(초안 대상)"]
+    }
+  ],
+  "limits": {
+    "drafts_per_account_per_day": 5,
+    "drafts_total_per_day": 10
+  },
+  "retention": {
+    "body_days": 30,
+    "audit_days": 180
+  },
+  "llm": {
+    "enabled": false
+  },
+  "paths": {
+    "db": "data/smoke.db"
+  }
+}

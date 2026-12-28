@@ -1,0 +1,250 @@
+from __future__ import annotations
+
+import imaplib
+import json
+import time
+import urllib.error
+import urllib.request
+from email import message_from_bytes, policy
+from datetime import datetime
+from typing import Optional
+
+from .config import AccountSettings
+from .google_oauth import (
+    OAuthExpiredError,
+    OAuthTransientError,
+    has_refresh_credentials,
+    refresh_access_token,
+    token_is_expiring,
+)
+from .model import MailMessage
+from .normalize import normalize_email_message, normalize_gmail_message
+from .secrets import CredentialError, SecretStore
+
+
+class GatewayError(RuntimeError):
+    pass
+
+
+class AuthError(GatewayError):
+    pass
+
+
+class RateLimitError(GatewayError):
+    pass
+
+
+class TransientError(GatewayError):
+    pass
+
+
+class PermanentError(GatewayError):
+    pass
+
+
+class MailGateway:
+    account_id: str
+
+    def fetch_new(self, limit: int, since: Optional[datetime] = None) -> list[MailMessage]:
+        raise NotImplementedError
+
+
+class GmailGateway(MailGateway):
+    account_id = "gmail"
+
+    def __init__(self, account: AccountSettings, secrets: SecretStore) -> None:
+        self.account = account
+        self.secrets = secrets
+        self.base_url = "https://gmail.googleapis.com/gmail/v1/users/me"
+
+    def _refresh_token(self) -> str:
+        try:
+            return refresh_access_token(self.account.id, self.secrets)
+        except OAuthExpiredError as exc:
+            raise AuthError(str(exc)) from exc
+        except OAuthTransientError as exc:
+            raise TransientError(str(exc)) from exc
+
+    def _access_token(self) -> tuple[str, bool]:
+        """Return (access_token, was_refreshed)."""
+        expires_at = None
+        try:
+            expires_at = self.secrets.get(self.account.id, "gmail_token_expires_at")
+        except CredentialError:
+            expires_at = None
+
+        if expires_at and token_is_expiring(expires_at) and has_refresh_credentials(self.account.id, self.secrets):
+            return self._refresh_token(), True
+
+        try:
+            return self.secrets.get(self.account.id, "gmail_access_token"), False
+        except CredentialError as exc:
+            if has_refresh_credentials(self.account.id, self.secrets):
+                return self._refresh_token(), True
+            raise AuthError(f"Gmail credential missing: {exc}") from exc
+
+    def _get(self, url: str, attempts: int = 2) -> dict:
+        last_error: Exception | None = None
+        refreshed = False
+        attempt = 0
+        while attempt < attempts:
+            try:
+                token, did_refresh = self._access_token()
+                if did_refresh:
+                    refreshed = True
+                request = urllib.request.Request(
+                    url,
+                    headers={
+                        "Authorization": f"Bearer {token}",
+                        "Accept": "application/json",
+                    },
+                )
+                with urllib.request.urlopen(request, timeout=30) as response:
+                    return json.loads(response.read().decode("utf-8"))
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", "replace")[:800]
+                if exc.code == 401:
+                    if not refreshed and has_refresh_credentials(self.account.id, self.secrets):
+                        self._refresh_token()
+                        refreshed = True
+                        continue
+                    raise AuthError(
+                        f"Gmail 인증에 실패했어요(토큰 만료·재인증 필요): {detail}"
+                    ) from exc
+                if exc.code == 429 or (exc.code == 403 and "rate" in detail.lower()):
+                    last_error = RateLimitError(f"Gmail rate limit: {detail}")
+                    if attempt + 1 < attempts:
+                        time.sleep(2 * (attempt + 1))
+                        attempt += 1
+                        continue
+                    raise last_error from exc
+                if 500 <= exc.code < 600:
+                    last_error = TransientError(f"Gmail server error {exc.code}: {detail}")
+                    if attempt + 1 < attempts:
+                        time.sleep(2 * (attempt + 1))
+                        attempt += 1
+                        continue
+                    raise last_error from exc
+                raise PermanentError(f"Gmail request failed ({exc.code}): {detail}") from exc
+            except (urllib.error.URLError, TimeoutError, OSError) as exc:
+                last_error = TransientError(f"Gmail network error: {exc}")
+                if attempt + 1 < attempts:
+                    time.sleep(2 * (attempt + 1))
+                    attempt += 1
+                    continue
+                raise last_error from exc
+            except CredentialError as exc:
+                raise AuthError(f"Gmail credential missing: {exc}") from exc
+            attempt += 1
+        raise last_error or TransientError("Gmail request failed")
+
+    def fetch_new(self, limit: int, since: Optional[datetime] = None) -> list[MailMessage]:
+        url = f"{self.base_url}/messages?q=is:unread&maxResults={limit}"
+        data = self._get(url)
+        messages: list[MailMessage] = []
+        for reference in data.get("messages", [])[:limit]:
+            message_id = reference.get("id", "")
+            if not message_id:
+                continue
+            message = self._get(f"{self.base_url}/messages/{message_id}?format=full")
+            messages.append(normalize_gmail_message(message, self.account.id))
+        return messages
+
+
+class NaverGateway(MailGateway):
+    account_id = "naver"
+
+    def __init__(self, account: AccountSettings, secrets: SecretStore) -> None:
+        self.account = account
+        self.secrets = secrets
+
+    def _fetch_once(self, limit: int) -> list[MailMessage]:
+        imap = None
+        try:
+            try:
+                imap = imaplib.IMAP4_SSL("imap.naver.com", 993, timeout=30)
+            except (OSError, imaplib.IMAP4.error) as exc:
+                raise TransientError(f"Naver connection failed: {exc}") from exc
+
+            try:
+                password = self.secrets.get(self.account.id, "naver_app_password")
+            except CredentialError as exc:
+                raise AuthError(f"Naver credential missing: {exc}") from exc
+
+            try:
+                imap.login(self.account.address, password)
+            except imaplib.IMAP4.error as exc:
+                text = str(exc)
+                if "AUTH" in text.upper() or "LOGIN" in text.upper():
+                    raise AuthError(
+                        f"네이버 IMAP 인증 실패(앱 비밀번호 만료 또는 90일 미사용 IMAP 해제 확인 필요): {text}"
+                    ) from exc
+                raise TransientError(f"Naver login failed: {text}") from exc
+
+            try:
+                status, data = imap.select("INBOX", readonly=True)
+            except imaplib.IMAP4.error as exc:
+                raise TransientError(f"Naver mailbox selection failed: {exc}") from exc
+            if status != "OK":
+                raise TransientError(f"Naver mailbox selection failed: {data!r}")
+
+            try:
+                status, data = imap.uid("search", None, "UNSEEN")
+            except imaplib.IMAP4.error as exc:
+                raise TransientError(f"Naver UID search failed: {exc}") from exc
+            if status != "OK":
+                raise TransientError(f"Naver UID search failed: {data!r}")
+            uids = [uid for uid in (data[0] or b"").split() if uid]
+            if not uids:
+                return []
+            if len(uids) > limit:
+                uids = uids[-limit:]
+
+            messages: list[MailMessage] = []
+            for uid in uids:
+                status, data = imap.uid("fetch", uid, "(BODY.PEEK[])")
+                if status != "OK" or not data or data[0] is None:
+                    raise TransientError(f"Naver fetch failed for UID {uid!r}")
+                payload = data[0]
+                raw = payload[1] if isinstance(payload, tuple) else payload
+                if not raw:
+                    raise TransientError(f"Naver fetch returned an empty message for UID {uid!r}")
+                parsed = message_from_bytes(raw, policy=policy.default)
+                original_message_id = str(parsed.get("Message-ID") or "").strip()
+                fallback_id = f"<naver:{uid.decode()}>"
+                messages.append(
+                    normalize_email_message(
+                        raw,
+                        self.account.id,
+                        "naver",
+                        message_id_override=original_message_id or fallback_id,
+                    )
+                )
+            return messages
+        finally:
+            if imap is not None:
+                try:
+                    imap.logout()
+                except Exception:
+                    pass
+
+    def fetch_new(self, limit: int, since: Optional[datetime] = None) -> list[MailMessage]:
+        last_error: Exception | None = None
+        for attempt in range(2):
+            try:
+                return self._fetch_once(limit)
+            except (RateLimitError, TransientError) as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(2)
+                    continue
+                raise last_error from exc
+        raise last_error or TransientError("Naver fetch failed")
+
+
+def build_gateway(account: AccountSettings, secrets: SecretStore) -> MailGateway:
+    if account.provider == "gmail":
+        return GmailGateway(account, secrets)
+    if account.provider == "naver":
+        return NaverGateway(account, secrets)
+    raise PermanentError(f"unsupported provider: {account.provider}")

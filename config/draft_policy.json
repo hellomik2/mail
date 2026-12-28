@@ -1,0 +1,100 @@
+{
+  "version": "0.1.0",
+  "enabled": true,
+  "max_draft_chars": 1200,
+  "max_evidence_chars": 160,
+  "signature": "",
+  "forbidden_terms": [
+    "가격",
+    "견적",
+    "비용",
+    "금액",
+    "단가",
+    "예산",
+    "프로포절",
+    "제안서",
+    "계약",
+    "법률",
+    "소송",
+    "약관",
+    "해지",
+    "배상",
+    "법적",
+    "환불",
+    "확정",
+    "보장",
+    "무조건",
+    "최저가",
+    "반드시 가능"
+  ],
+  "templates": {
+    "답장 필요": [
+      {
+        "name": "reply-a",
+        "greeting": "안녕하세요.",
+        "request": "보내주신 {{subject}} 문의 확인했어요.",
+        "next_action": "요청 내용을 확인한 뒤 다음 단계를 안내드릴게요.",
+        "question": "요청 범위와 일정을 확인해 주세요.",
+        "closing": "감사합니다."
+      },
+      {
+        "name": "reply-b",
+        "greeting": "안녕하세요, 고객님.",
+        "request": "{{subject}} 관련 문의 확인했어요.",
+        "next_action": "내용을 확인했고 다음 단계로 진행할 준비를 하고 있어요.",
+        "question": "진행에 필요한 범위와 시점을 알려주시면 좋겠어요.",
+        "closing": "감사합니다."
+      },
+      {
+        "name": "reply-c",
+        "greeting": "안녕하세요.",
+        "request": "보내주신 {{subject}} 내용 확인했어요.",
+        "next_action": "구체 범위는 확인 후 안내드릴게요.",
+        "question": "우선 확인할 내용만 간단히 알려주시면 감사하겠습니다.",
+        "closing": "감사합니다."
+      },
+      {
+        "name": "reply-d",
+        "greeting": "안녕하세요.",
+        "request": "{{subject}} 건으로 연락드려요.",
+        "next_action": "요청 확인했고, 다음 단계를 정리해서 안내드릴게요.",
+        "question": "요청 사항과 희망 일정을 확인해 주세요.",
+        "closing": "감사합니다."
+      }
+    ],
+    "작업 필요": [
+      {
+        "name": "work-a",
+        "greeting": "안녕하세요.",
+        "request": "보내주신 {{subject}} 확인했어요.",
+        "next_action": "작업 범위를 확인한 뒤 다음 단계를 안내드릴게요.",
+        "question": "작업 범위와 희망 일정을 확인해 주세요.",
+        "closing": "감사합니다."
+      },
+      {
+        "name": "work-b",
+        "greeting": "안녕하세요, 고객님.",
+        "request": "{{subject}} 관련 작업 요청 확인했어요.",
+        "next_action": "내용을 확인했고 진행을 준비할게요.",
+        "question": "진행에 필요한 범위와 시점을 알려주시면 좋겠어요.",
+        "closing": "감사합니다."
+      },
+      {
+        "name": "work-c",
+        "greeting": "안녕하세요.",
+        "request": "보내주신 {{subject}} 내용 확인했어요.",
+        "next_action": "구체 범위는 확인 후 안내드릴게요.",
+        "question": "우선 확인할 내용만 간단히 알려주시면 감사하겠습니다.",
+        "closing": "감사합니다."
+      },
+      {
+        "name": "work-d",
+        "greeting": "안녕하세요.",
+        "request": "{{subject}} 작업 건으로 연락드려요.",
+        "next_action": "요청 확인했고, 다음 단계를 정리해서 안내드릴게요.",
+        "question": "요청 사항과 희망 일정을 확인해 주세요.",
+        "closing": "감사합니다."
+      }
+    ]
+  }
+}
