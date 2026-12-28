@@ -234,13 +234,258 @@
       font-size: 13px;
     }
     .footer a { color: var(--accent); font-weight: 700; }
+
+    /* 상단 프레젠테이션형 시각화 영역 */
+    .visual-deck {
+      display: grid;
+      gap: 24px;
+      margin: 0 0 36px;
+    }
+    .visual-slide {
+      padding: 32px 38px 30px;
+      border: 1px solid #dbe2eb;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 2px 14px rgba(15, 29, 48, 0.05);
+    }
+    .slide-tag {
+      display: inline-block;
+      padding: 3px 12px;
+      border: 1.5px solid #0f1d30;
+      color: #0f1d30;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+    }
+    .slide-headline {
+      margin: 18px 0 0;
+      text-align: center;
+      color: #0f1d30;
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.03em;
+    }
+    .slide-headline mark {
+      background: linear-gradient(180deg, transparent 52%, #d6f54d 52%, #d6f54d 94%, transparent 94%);
+      color: #0f1d30;
+      padding: 0 5px;
+    }
+    .slide-flow {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) 26px minmax(0, 1.45fr) 26px minmax(0, 1.45fr) 26px minmax(0, 0.78fr);
+      align-items: center;
+      row-gap: 12px;
+      margin: 28px 0 0;
+    }
+    .slide-graphic {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 152px;
+    }
+    .slide-graphic svg {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+    .slide-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f1d30;
+      font-size: 15px;
+      font-weight: 900;
+      user-select: none;
+    }
+    .slide-caption {
+      text-align: center;
+      color: #0f1d30;
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.35;
+      letter-spacing: -0.02em;
+    }
+    .slide-caption small {
+      display: block;
+      margin-top: 2px;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .mini-win {
+      width: 100%;
+      border: 2px solid #0f1d30;
+      border-radius: 6px;
+      background: #ffffff;
+      overflow: hidden;
+      text-align: left;
+    }
+    .mini-win-head {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 6px 10px;
+      background: #16233a;
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+    .mini-win-body {
+      padding: 8px 10px;
+      display: grid;
+      gap: 6px;
+    }
+    .mini-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #0f1d30;
+      background: #f4f7fa;
+      border: 1px solid #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .mini-row-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mini-row.hl-yellow {
+      background: #fef9c3;
+      border-color: #ca8a04;
+      color: #0f1d30;
+      font-weight: 800;
+    }
+    .mini-row.hl-green {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+      font-weight: 800;
+    }
+    .mini-row.hl-blue {
+      background: #eef3fd;
+      border-color: #2456a6;
+      color: #1e3a8a;
+      font-weight: 800;
+    }
+    .mini-row.hl-amber {
+      background: #ffedd5;
+      border-color: #ea580c;
+      color: #7c2d12;
+      font-weight: 800;
+    }
+    .mini-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 3px;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .mini-tag.navy { background: #0f1d30; }
+    .mini-tag.blue { background: #2456a6; }
+    .mini-tag.green { background: #15803d; }
+    .mini-pill {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .mini-pill.red { background: #dc2626; color: #ffffff; }
+    .mini-pill.slate { background: #e2e8f0; color: #0f1d30; }
+    .slide-bar {
+      padding: 9px 14px;
+      background: #0f1d30;
+      color: #ffffff;
+      text-align: center;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .slide-bar-human {
+      padding: 7.5px 10px;
+      border: 2px solid #0f1d30;
+      background: #f5f9d6;
+      color: #0f1d30;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .slide-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 0;
+    }
+    .slide-callout {
+      padding: 15px 18px;
+      border: 1px solid #d9e1eb;
+      background: #f4f7fa;
+    }
+    .slide-callout span {
+      display: block;
+      margin-bottom: 4px;
+      color: #475569;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .slide-callout strong {
+      display: block;
+      color: #0f1d30;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .col-1 { grid-column: 1; }
+    .col-a1 { grid-column: 2; }
+    .col-2 { grid-column: 3; }
+    .col-a2 { grid-column: 4; }
+    .col-3 { grid-column: 5; }
+    .col-a3 { grid-column: 6; }
+    .col-4 { grid-column: 7; }
+    .row-1 { grid-row: 1; }
+    .row-2 { grid-row: 2; }
+    .row-3 { grid-row: 3; }
+    .bar-problem { grid-column: 3 / 8; grid-row: 3; }
+    .bar-auto { grid-column: 1 / 6; grid-row: 3; }
+    .bar-human { grid-column: 7 / 8; grid-row: 3; }
+
     @media (max-width: 1000px) {
       header, main { padding-left: 22px; padding-right: 22px; }
-      .kpis, .laya-flow, .roadmap, .grid-3 { grid-template-columns: 1fr 1fr; }
+      .kpis, .laya-flow, .roadmap, .grid-3, .slide-summary { grid-template-columns: 1fr 1fr; }
       .laya-arrow, .arrow { display: none; }
+      .visual-slide { padding: 24px 20px; }
+      .slide-headline { font-size: 22px; }
+      .slide-flow {
+        grid-template-columns: 1fr;
+        row-gap: 10px;
+      }
+      .col-1, .col-2, .col-3, .col-4, .bar-problem, .bar-auto, .bar-human {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+      }
+      .slide-arrow { display: none; }
     }
     @media (max-width: 620px) {
-      .kpis, .laya-flow, .roadmap, .grid-3 { grid-template-columns: 1fr; }
+      .kpis, .laya-flow, .roadmap, .grid-3, .slide-summary { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -252,12 +497,200 @@
   </header>
 
   <main>
+    <section class="visual-deck" aria-label="지금 한계와 Laya 고도화 방식 요약 시각화">
+      <!-- 시각화 1: 지금 한계 -->
+      <article class="visual-slide">
+        <span class="slide-tag">지금 한계</span>
+        <h2 class="slide-headline">1차 규칙으로 9/10까지 높였지만, <mark>새 표현과 남은 메일함</mark> 확장에는 한계가 있습니다.</h2>
+
+        <div class="slide-flow" aria-label="1차 규칙과 최소 구현의 한계 4단계">
+          <div class="slide-graphic col-1 row-1">
+            <svg width="108" height="104" viewBox="0 0 108 104" fill="none" aria-hidden="true">
+              <rect x="14" y="28" width="66" height="48" rx="5" fill="#ffffff" stroke="#0f1d30" stroke-width="2.6"/>
+              <path d="M16 32L47 54L78 32" stroke="#0f1d30" stroke-width="2.4" stroke-linejoin="round"/>
+              <circle cx="80" cy="24" r="14" fill="#0f1d30"/>
+              <text x="80" y="30" text-anchor="middle" fill="#d6f54d" font-size="16" font-weight="800" font-family="Malgun Gothic, sans-serif">?</text>
+            </svg>
+          </div>
+          <div class="slide-arrow col-a1 row-1" aria-hidden="true">▶</div>
+
+          <div class="slide-graphic col-2 row-1">
+            <div class="mini-win">
+              <div class="mini-win-head">
+                <span>1차 규칙 엔진 (Day 4 · 9/10)</span>
+              </div>
+              <div class="mini-win-body">
+                <div class="mini-row hl-green">
+                  <span class="mini-row-left">(광고) · 고정 업무 패턴</span>
+                  <span>즉시 처리</span>
+                </div>
+                <div class="mini-row hl-yellow">
+                  <span class="mini-row-left">자동 보안 안내 · 문맥 혼동</span>
+                  <span class="mini-pill red">경계 발생</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-row-left">처음 보는 요청 표현</span>
+                  <span class="mini-pill slate">규칙 누락</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-arrow col-a2 row-1" aria-hidden="true">▶</div>
+
+          <div class="slide-graphic col-3 row-1">
+            <div class="mini-win">
+              <div class="mini-win-head">
+                <span>확장할 실제 업무 메일함</span>
+              </div>
+              <div class="mini-win-body">
+                <div class="mini-row hl-amber">
+                  <span class="mini-row-left"><span class="mini-tag navy">부동산</span>건물·호실별 추가 메일함</span>
+                  <span class="mini-pill red">확장 대기</span>
+                </div>
+                <div class="mini-row hl-blue">
+                  <span class="mini-row-left"><span class="mini-tag blue">최소 구현</span>3종류 대표 1개씩 (총 3개)</span>
+                  <span class="mini-pill slate">검증 완료</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-row-left">계정별 기준 · 허용 발신자</span>
+                  <span class="mini-pill slate">분리 필요</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-arrow col-a3 row-1" aria-hidden="true">▶</div>
+
+          <div class="slide-graphic col-4 row-1">
+            <svg width="108" height="104" viewBox="0 0 108 104" fill="none" aria-hidden="true">
+              <rect x="20" y="16" width="68" height="72" rx="5" fill="#ffffff" stroke="#0f1d30" stroke-width="2.6"/>
+              <line x1="34" y1="34" x2="74" y2="34" stroke="#0f1d30" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="34" y1="50" x2="68" y2="50" stroke="#0f1d30" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="34" y1="66" x2="62" y2="66" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
+              <circle cx="78" cy="72" r="14" fill="#fef9c3" stroke="#0f1d30" stroke-width="2.4"/>
+              <path d="M78 65V73M78 78V79" stroke="#0f1d30" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="slide-caption col-1 row-2">새 표현·경계 메일 도착</div>
+          <div class="slide-caption col-2 row-2">키워드 규칙의 문맥 한계</div>
+          <div class="slide-caption col-3 row-2">남은 부동산 메일함 확장 과제</div>
+          <div class="slide-caption col-4 row-2">규칙 수동 관리 누적</div>
+
+          <div class="slide-bar bar-problem">새 표현마다 규칙 수동 수정 · 남은 부동산 메일함 확장 대기</div>
+        </div>
+
+        <div class="slide-summary">
+          <div class="slide-callout">
+            <span>키워드 규칙의 한계</span>
+            <strong>문맥에 따라 뜻이 바뀌는 경계 메일은 규칙 나열만으로 가르기 어렵습니다</strong>
+          </div>
+          <div class="slide-callout">
+            <span>최소 구현 이후 과제</span>
+            <strong>종류별 대표 3계정 검증을 마쳤으니 남은 부동산 메일함까지 넓혀야 합니다</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- 시각화 2: 고도화 방식 -->
+      <article class="visual-slide">
+        <span class="slide-tag">고도화 방식</span>
+        <h2 class="slide-headline">경계 메일만 <mark>Laya 모델로 판정</mark>하고, 검증된 기준을 규칙으로 쌓습니다.</h2>
+
+        <div class="slide-flow" aria-label="1차 규칙과 Laya 판정, 규칙 환류와 다수 메일함 확장 4단계">
+          <div class="slide-graphic col-1 row-1">
+            <svg width="108" height="104" viewBox="0 0 108 104" fill="none" aria-hidden="true">
+              <path d="M16 20H92L64 54V82L44 74V54L16 20Z" fill="#ffffff" stroke="#0f1d30" stroke-width="2.6" stroke-linejoin="round"/>
+              <line x1="28" y1="32" x2="80" y2="32" stroke="#d6f54d" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="slide-arrow col-a1 row-1" aria-hidden="true">▶</div>
+
+          <div class="slide-graphic col-2 row-1">
+            <div class="mini-win">
+              <div class="mini-win-head">
+                <span>Laya 경량 모델 경계 판정</span>
+              </div>
+              <div class="mini-win-body">
+                <div class="mini-row hl-blue">
+                  <span class="mini-row-left">애매한 경계 메일만 선별</span>
+                  <span>모델 호출</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-row-left">문맥 · 의도 추론</span>
+                  <span class="mini-pill slate">분류 + 근거</span>
+                </div>
+                <div class="mini-row hl-green">
+                  <span class="mini-row-left">확실한 광고 · 고정 패턴</span>
+                  <span>호출 0원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-arrow col-a2 row-1" aria-hidden="true">▶</div>
+
+          <div class="slide-graphic col-3 row-1">
+            <div class="mini-win">
+              <div class="mini-win-head">
+                <span>검증 후 rules.json 규칙 환류</span>
+              </div>
+              <div class="mini-win-body">
+                <div class="mini-row hl-green">
+                  <span class="mini-row-left">반복 판정 → 규칙 후보 추출</span>
+                  <span>사람 검수</span>
+                </div>
+                <div class="mini-row hl-blue">
+                  <span class="mini-row-left">보정 20건 + 채점 회귀 통과</span>
+                  <span>규칙 승격</span>
+                </div>
+                <div class="mini-row">
+                  <span class="mini-row-left">다음 동일 패턴 도착 시</span>
+                  <span class="mini-pill slate">1차 즉시 처리</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slide-arrow col-a3 row-1" aria-hidden="true">▶</div>
+
+          <div class="slide-graphic col-4 row-1">
+            <svg width="108" height="104" viewBox="0 0 108 104" fill="none" aria-hidden="true">
+              <rect x="16" y="18" width="72" height="72" rx="3" fill="#ffffff" stroke="#0f1d30" stroke-width="2.6"/>
+              <line x1="40" y1="18" x2="40" y2="90" stroke="#0f1d30" stroke-width="2.2"/>
+              <line x1="64" y1="18" x2="64" y2="90" stroke="#0f1d30" stroke-width="2.2"/>
+              <line x1="16" y1="42" x2="88" y2="42" stroke="#0f1d30" stroke-width="2.2"/>
+              <line x1="16" y1="66" x2="88" y2="66" stroke="#0f1d30" stroke-width="2.2"/>
+              <circle cx="86" cy="22" r="14" fill="#0f1d30"/>
+              <path d="M79.5 22L84 26.5L92.5 17.5" stroke="#d6f54d" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="slide-caption col-1 row-2">1차 규칙 즉시 판정<small>확실한 건 0초·0원</small></div>
+          <div class="slide-caption col-2 row-2">경계 메일 Laya 판정</div>
+          <div class="slide-caption col-3 row-2">검증 후 규칙 환류</div>
+          <div class="slide-caption col-4 row-2">다수 메일함 확장<small>부동산·다도메인</small></div>
+
+          <div class="slide-bar bar-auto">1차 규칙(속도) + Laya 경계 판정(정확도) + 검증 환류 루프</div>
+          <div class="slide-bar-human bar-human">사람 검수 · 자동발송 0</div>
+        </div>
+
+        <div class="slide-summary">
+          <div class="slide-callout">
+            <span>속도와 비용 균형</span>
+            <strong>확실한 메일은 규칙으로 즉시 끝내고, 경계 메일만 Laya로 판정해 비용을 줄입니다</strong>
+          </div>
+          <div class="slide-callout">
+            <span>현장 확장 목표</span>
+            <strong>검증 통과 규칙만 승격해 남은 부동산·다도메인 메일함까지 안전하게 넓힙니다</strong>
+          </div>
+        </div>
+      </article>
+    </section>
+
     <section>
       <h2>한눈에 보는 검증 결과</h2>
       <div class="kpis">
         <div class="kpi"><strong>20/20</strong><span>기본 샘플 보정 통과(광고 오탐 0)</span></div>
         <div class="kpi highlight"><strong>7/10 → 9/10</strong><span>Day 4 10건 1차→2차 규칙 개선</span></div>
-        <div class="kpi"><strong>실계정 3개</strong><span>Gmail 2 + Naver 1 라이브 수집</span></div>
+        <div class="kpi"><strong>대표 3계정</strong><span>3종류 업무별 1개씩 최소 구현</span></div>
         <div class="kpi"><strong>본문 바로가기</strong><span>텔레그램 선별 알림·Gmail 직행</span></div>
       </div>
     </section>
@@ -346,7 +779,7 @@
         <div class="road">
           <span class="num">04 · 한 달 뒤</span>
           <strong>다건물 · 다도메인 확장</strong>
-          <p><code>biz@publikgasan.com</code>에서 여러 건물·사이트 비즈니스 메일로 확장하고 계정별 규칙·감사 로그를 통합 관리해요.</p>
+          <p>종류별 대표 3계정 최소 구현에서 남은 부동산 건물별 메일함과 다도메인 계정으로 확장하고 계정별 규칙·감사 로그를 통합 관리해요.</p>
         </div>
       </div>
     </section>
