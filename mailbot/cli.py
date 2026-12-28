@@ -24,9 +24,10 @@ from .doctor import run_doctor
 from .google_oauth import OAuthError, import_client_json, run_local_oauth_flow
 from .normalize import normalize_email_message
 from .scheduler import daemon
-from .secrets import SecretStore
+from .secrets import CredentialError, MissingCredential, SecretStore
 from .shadow import build_shadow_report, format_shadow_report
 from .storage import connect, init_db, record_human_time
+from .telegram_notify import send_telegram
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -99,7 +100,15 @@ def _build_parser() -> argparse.ArgumentParser:
     log_time_parser.add_argument("--date", default=None, help="날짜 YYYY-MM-DD (기본값: 오늘 KST)")
     log_time_parser.add_argument("--note", default="", help="간단 메모(개인정보 제외)")
 
-    for name in ("run-once", "daemon", "classify-file", "draft-file", "stats", "allowlist", "calibrate", "doctor", "auth-gmail", "shadow-report", "log-time"):
+    auth_telegram_parser = subparsers.add_parser(
+        "auth-telegram",
+        help="텔레그램 봇 토큰과 채팅 ID를 OS 키링에 저장하고 선택 테스트 알림을 발송해요",
+    )
+    auth_telegram_parser.add_argument("--bot-token", help="텔레그램 봇 토큰(보안상 콘솔 출력 안 됨)")
+    auth_telegram_parser.add_argument("--chat-id", help="알림 받을 채팅 ID")
+    auth_telegram_parser.add_argument("--test", action="store_true", help="저장 후 테스트 알림 1건 발송")
+
+    for name in ("run-once", "daemon", "classify-file", "draft-file", "stats", "allowlist", "calibrate", "doctor", "auth-gmail", "auth-telegram", "shadow-report", "log-time"):
         subparsers.choices[name].add_argument("--config", default=argparse.SUPPRESS)
         subparsers.choices[name].add_argument("--db", default=argparse.SUPPRESS)
 
@@ -348,7 +357,8 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     all_ok = True
     for account, status, key in results:
         print(f"{account}: {status} ({key})")
-        all_ok = all_ok and status == "OK"
+        if account != "telegram":
+            all_ok = all_ok and status == "OK"
     return 0 if all_ok else 1
 
 
@@ -383,6 +393,63 @@ def _cmd_log_time(args: argparse.Namespace) -> int:
     finally:
         connection.close()
     print(f"사람 처리 시간 기록 완료: {log_date} ({args.phase}) {args.minutes}분")
+    return 0
+
+
+def _cmd_auth_telegram(args: argparse.Namespace) -> int:
+    settings = load_settings(args.config)
+    secret_store = SecretStore()
+    bot_token = args.bot_token
+    chat_id = args.chat_id
+
+    if not bot_token:
+        try:
+            bot_token = input("텔레그램 봇 토큰: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("입력 취소됨", file=sys.stderr)
+            return 2
+    if not chat_id:
+        try:
+            chat_id = input("채팅 ID: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print("입력 취소됨", file=sys.stderr)
+            return 2
+
+    if not bot_token or not chat_id:
+        print("봇 토큰과 채팅 ID가 모두 필요해요.", file=sys.stderr)
+        return 2
+
+    try:
+        secret_store.set("telegram", "bot_token", bot_token)
+        secret_store.set("telegram", "chat_id", chat_id)
+    except CredentialError as exc:
+        print(f"키링 저장 실패: {exc}", file=sys.stderr)
+        return 1
+
+    print("텔레그램 봇 토큰과 채팅 ID를 OS 키링에 저장했어요.")
+    print("토큰 원문은 저장 중 출력되지 않았어요.")
+
+    if getattr(args, "test", False):
+        from .telegram_notify import _build_message_text, _replace_dashboard_link
+
+        dashboard_url = ""
+        if settings.raw:
+            dashboard_url = settings.raw.get("telegram", {}).get("dashboard_url", "")
+        text = _build_message_text(
+            "telegram_test",
+            "test@example.com",
+            "알림 테스트 제목",
+            "마스킹 테스트 본문입니다. 개인 정보는 표시되지 않아요.",
+            "테스트 알림",
+            dashboard_url,
+        )
+        text = _replace_dashboard_link(text, dashboard_url)
+        result = send_telegram(bot_token, chat_id, text, False)
+        if "ok" in result:
+            print("테스트 알림 발송 완료.")
+        else:
+            print(f"테스트 알림 발송 실패: {result.get('error')}", file=sys.stderr)
+            return 1
     return 0
 
 
@@ -435,6 +502,8 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_doctor(args)
         if args.command == "auth-gmail":
             return _cmd_auth_gmail(args)
+        if args.command == "auth-telegram":
+            return _cmd_auth_telegram(args)
         if args.command == "shadow-report":
             return _cmd_shadow_report(args)
         if args.command == "log-time":

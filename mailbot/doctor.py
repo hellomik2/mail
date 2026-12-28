@@ -42,4 +42,22 @@ def run_doctor(settings: Settings, secrets: SecretStore) -> list[tuple[str, str,
             results.append((account.id, "KEYRING_ERROR", str(exc)))
         except CredentialError:
             results.append((account.id, "MISSING", key))
+
+    telegram_keys = ("bot_token", "chat_id")
+    try:
+        bot_token = secrets.get("telegram", "bot_token")
+        chat_id = secrets.get("telegram", "chat_id")
+        if bot_token and chat_id:
+            results.append(("telegram", "OK", "bot_token + chat_id 설정됨"))
+        else:
+            results.append(("telegram", "MISSING", "bot_token 또는 chat_id 누락"))
+    except KeyringNotInstalled as exc:
+        results.append(("telegram", "KEYRING_UNINSTALLED", str(exc)))
+    except KeyringBackendError as exc:
+        results.append(("telegram", "KEYRING_ERROR", str(exc)))
+    except MissingCredential:
+        results.append(("telegram", "미설정-선택", "auth-telegram 명령으로 등록 가능"))
+    except CredentialError:
+        results.append(("telegram", "MISSING", "bot_token 또는 chat_id 누락"))
+
     return results

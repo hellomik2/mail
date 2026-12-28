@@ -17,13 +17,16 @@ from .storage import (
     init_db,
     is_done,
     mark_failure,
+    mark_seen_provider_id,
     record_message,
     record_run_metric,
     set_run_state,
     store_body,
     purge_expired_bodies,
+    was_seen_provider_id,
 )
 from .secrets import CredentialError, SecretStore
+from .telegram_notify import notify_run
 
 
 @dataclass
@@ -86,7 +89,36 @@ def run_once(
     for account in selected_accounts:
         try:
             gateway = build_gateway(account, secrets)
-            messages = gateway.fetch_new(limit=limit)
+            skip_set: set[str] = set()
+
+            # 게이트웨이가 set_seen_provider_ids를 지원하면 DB에서 조회한 provider_id 캐시를 주입
+            if hasattr(gateway, "set_seen_provider_ids"):
+                seen_rows = connection.execute(
+                    "SELECT provider_id FROM seen_provider_ids WHERE account = ?",
+                    (account.id,),
+                ).fetchall()
+                skip_set = {str(r["provider_id"]) for r in seen_rows if r["provider_id"]}
+                gateway.set_seen_provider_ids(skip_set)
+
+            duplicates_from_cache = 0
+
+            def on_skipped(provider_id: str) -> None:
+                nonlocal duplicates_from_cache
+                duplicates_from_cache += 1
+                outcome.duplicates += 1
+                outcome.account_counts[account.id]["duplicates"] += 1
+
+            # set_seen_provider_ids를 지원하는 게이트웨이에만 새 키워드 인자를 전달
+            # (기존 단위 테스트의 FakeGateway 호환 유지)
+            gateway_supports_cache = hasattr(gateway, "set_seen_provider_ids")
+            if gateway_supports_cache:
+                messages = gateway.fetch_new(
+                    limit=limit,
+                    skip_provider_ids=skip_set,
+                    on_skipped=on_skipped,
+                )
+            else:
+                messages = gateway.fetch_new(limit=limit)
         except (AuthError, CredentialError) as exc:
             outcome.account_status[account.id] = "auth_stopped"
             audit(connection, account.id, "-", "auth_stopped", detail=str(exc))
@@ -105,9 +137,14 @@ def run_once(
 
         account_had_success = False
         for message in messages:
+            if was_seen_provider_id(connection, account.id, message.message_id):
+                outcome.duplicates += 1
+                outcome.account_counts[account.id]["duplicates"] += 1
+                continue
             if is_done(connection, message.account, message.message_id):
                 outcome.duplicates += 1
                 outcome.account_counts[account.id]["duplicates"] += 1
+                mark_seen_provider_id(connection, account.id, message.message_id, message.message_id)
                 continue
             try:
                 msg_start = time.monotonic()
@@ -143,6 +180,7 @@ def run_once(
                         )
                         continue
                 record_message(connection, message, result, _now())
+                mark_seen_provider_id(connection, account.id, message.message_id, message.message_id)
                 msg_ms = int((time.monotonic() - msg_start) * 1000)
                 audit(
                     connection,
@@ -211,4 +249,56 @@ def run_once(
         failure_count=len(outcome.failures),
         account_status=outcome.account_status,
     )
+
+    _dispatch_telegram(
+        connection, settings, secrets, outcome
+    )
     return outcome
+
+
+def _dispatch_telegram(
+    connection,
+    settings,
+    secrets: SecretStore | None,
+    outcome: CollectOutcome,
+) -> None:
+    if secrets is None:
+        return
+    from .secrets import CredentialError
+    from .telegram_notify import notify_run
+
+    try:
+        bot_token = secrets.get("telegram", "bot_token")
+        chat_id = secrets.get("telegram", "chat_id")
+    except CredentialError:
+        return
+
+    if not bot_token or not chat_id:
+        return
+
+    dashboard_url = settings.raw.get("telegram", {}).get("dashboard_url", "") if settings.raw else ""
+
+    for account in settings.accounts:
+        account_results = [
+            r for r in outcome.all_results
+            if r.account == account.id and r.visibility != "none"
+        ]
+        if not account_results:
+            continue
+        body_preview_fn = None
+
+        def _preview(r: ClassificationResult) -> str:
+            return r.subject or ""
+
+        auth_stopped = outcome.account_status.get(account.id) == "auth_stopped"
+        notify_run(
+            connection,
+            settings,
+            account_results,
+            account.id,
+            _preview,
+            bot_token,
+            chat_id,
+            dashboard_url,
+            auth_stopped=auth_stopped,
+        )

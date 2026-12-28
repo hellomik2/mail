@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --fern-50: #f0faf5;
+  --fern-100: #dcf1e3;
+  --fern-200: #bde0c7;
+  --fern-300: #9dd0a9;
+  --fern-400: #6eb887;
+  --fern-500: #1d7347;
+  --fern-600: #18623c;
+  --fern-700: #145131;
+  --fern-800: #104027;
+  --fern-900: #0c301d;
+  --fern-950: #081f13;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #ffffff;
+  color: #1b2a23;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbar for clean look */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Number alignment */
+.font-mono-nums {
+  font-variant-numeric: tabular-nums;
+  font-family: "SF Mono", "Cascadia Code", "Consolas", "Courier New", monospace;
+}

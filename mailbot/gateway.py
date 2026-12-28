@@ -56,6 +56,34 @@ class GmailGateway(MailGateway):
         self.account = account
         self.secrets = secrets
         self.base_url = "https://gmail.googleapis.com/gmail/v1/users/me"
+        self._seen_provider_ids: set[str] | None = None
+        self.last_skipped_count: int = 0
+
+    def set_seen_provider_ids(self, seen_ids: set[str]) -> None:
+        self._seen_provider_ids = seen_ids
+
+    def fetch_new(
+        self,
+        limit: int,
+        since: Optional[datetime] = None,
+        skip_provider_ids: set[str] | None = None,
+        on_skipped=None,
+    ) -> list[MailMessage]:
+        url = f"{self.base_url}/messages?q=is:unread&maxResults={limit}"
+        data = self._get(url)
+        messages: list[MailMessage] = []
+        skip_set = skip_provider_ids or set()
+        for reference in data.get("messages", [])[:limit]:
+            provider_id = reference.get("id", "")
+            if not provider_id:
+                continue
+            if provider_id in skip_set:
+                if on_skipped is not None:
+                    on_skipped(provider_id)
+                continue
+            message = self._get(f"{self.base_url}/messages/{provider_id}?format=full")
+            messages.append(normalize_gmail_message(message, self.account.id))
+        return messages
 
     def _refresh_token(self) -> str:
         try:
@@ -138,15 +166,26 @@ class GmailGateway(MailGateway):
             attempt += 1
         raise last_error or TransientError("Gmail request failed")
 
-    def fetch_new(self, limit: int, since: Optional[datetime] = None) -> list[MailMessage]:
+    def fetch_new(
+        self,
+        limit: int,
+        since: Optional[datetime] = None,
+        skip_provider_ids: set[str] | None = None,
+        on_skipped=None,
+    ) -> list[MailMessage]:
         url = f"{self.base_url}/messages?q=is:unread&maxResults={limit}"
         data = self._get(url)
         messages: list[MailMessage] = []
+        skip_set = skip_provider_ids or set()
         for reference in data.get("messages", [])[:limit]:
-            message_id = reference.get("id", "")
-            if not message_id:
+            provider_id = reference.get("id", "")
+            if not provider_id:
                 continue
-            message = self._get(f"{self.base_url}/messages/{message_id}?format=full")
+            if provider_id in skip_set:
+                if on_skipped is not None:
+                    on_skipped(provider_id)
+                continue
+            message = self._get(f"{self.base_url}/messages/{provider_id}?format=full")
             messages.append(normalize_gmail_message(message, self.account.id))
         return messages
 
@@ -157,9 +196,39 @@ class NaverGateway(MailGateway):
     def __init__(self, account: AccountSettings, secrets: SecretStore) -> None:
         self.account = account
         self.secrets = secrets
+        self._seen_provider_ids: set[str] | None = None
+        self.last_skipped_count: int = 0
 
-    def _fetch_once(self, limit: int) -> list[MailMessage]:
+    def set_seen_provider_ids(self, seen_ids: set[str]) -> None:
+        self._seen_provider_ids = seen_ids
+
+    def fetch_new(
+        self,
+        limit: int,
+        since: Optional[datetime] = None,
+        skip_provider_ids: set[str] | None = None,
+        on_skipped=None,
+    ) -> list[MailMessage]:
+        last_error: Exception | None = None
+        for attempt in range(2):
+            try:
+                return self._fetch_once(limit, skip_provider_ids, on_skipped)
+            except (RateLimitError, TransientError) as exc:
+                last_error = exc
+                if attempt == 0:
+                    time.sleep(2)
+                    continue
+                raise last_error from exc
+        raise last_error or TransientError("Naver fetch failed")
+
+    def _fetch_once(
+        self,
+        limit: int,
+        skip_provider_ids: set[str] | None = None,
+        on_skipped=None,
+    ) -> list[MailMessage]:
         imap = None
+        skip_set = skip_provider_ids or set()
         try:
             try:
                 imap = imaplib.IMAP4_SSL("imap.naver.com", 993, timeout=30)
@@ -202,6 +271,11 @@ class NaverGateway(MailGateway):
 
             messages: list[MailMessage] = []
             for uid in uids:
+                uid_str = uid.decode()
+                if uid_str in skip_set:
+                    if on_skipped is not None:
+                        on_skipped(uid_str)
+                    continue
                 status, data = imap.uid("fetch", uid, "(BODY.PEEK[])")
                 if status != "OK" or not data or data[0] is None:
                     raise TransientError(f"Naver fetch failed for UID {uid!r}")
@@ -211,7 +285,7 @@ class NaverGateway(MailGateway):
                     raise TransientError(f"Naver fetch returned an empty message for UID {uid!r}")
                 parsed = message_from_bytes(raw, policy=policy.default)
                 original_message_id = str(parsed.get("Message-ID") or "").strip()
-                fallback_id = f"<naver:{uid.decode()}>"
+                fallback_id = f"<naver:{uid_str}>"
                 messages.append(
                     normalize_email_message(
                         raw,
@@ -228,11 +302,17 @@ class NaverGateway(MailGateway):
                 except Exception:
                     pass
 
-    def fetch_new(self, limit: int, since: Optional[datetime] = None) -> list[MailMessage]:
+    def fetch_new(
+        self,
+        limit: int,
+        since: Optional[datetime] = None,
+        skip_provider_ids: set[str] | None = None,
+        on_skipped=None,
+    ) -> list[MailMessage]:
         last_error: Exception | None = None
         for attempt in range(2):
             try:
-                return self._fetch_once(limit)
+                return self._fetch_once(limit, skip_provider_ids, on_skipped)
             except (RateLimitError, TransientError) as exc:
                 last_error = exc
                 if attempt == 0:

@@ -22,6 +22,9 @@ SECRET_KEY_NAMES = {
     "api_key",
     "private_key",
     "authorization",
+    "bot_token",
+    "telegram_token",
+    "token",
 }
 
 
