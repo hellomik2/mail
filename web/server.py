@@ -52,7 +52,7 @@ SAMPLE_ROOT = (ROOT / "sample").resolve()
 
 ALLOWED_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 DEMO_ALLOWED_ORIGINS = frozenset({"https://hellomik2.github.io"})
-DEMO_CORS_PATHS = frozenset({"/api/demo/send", "/api/demo/result"})
+DEMO_CORS_PATHS = frozenset({"/api/demo/send", "/api/demo/result", "/api/demo/digest"})
 
 
 class App:
@@ -730,6 +730,40 @@ class Handler(BaseHTTPRequestHandler):
                         "dashboard_url", ""
                     )
                 self._send_json(200, run_demo_send(bot_token, chat_id, dashboard_url))
+                return
+            if path == "/api/demo/digest":
+                from web.demo_send import send_demo_digest
+
+                slot = str(payload.get("slot") or "both").strip().lower()
+                if slot not in {"am7", "pm7", "both"}:
+                    self._send_json(400, {"error": "slot은 am7, pm7, both 중 하나여야 해요."})
+                    return
+                try:
+                    bot_token = self.server.app.secrets.get("telegram", "bot_token")
+                    chat_id = self.server.app.secrets.get("telegram", "chat_id")
+                except CredentialError:
+                    self._send_json(
+                        400,
+                        {"error": "텔레그램 토큰이 키링에 등록되지 않았어요."},
+                    )
+                    return
+                except Exception:
+                    self._send_json(500, {"error": "키링 접근 중 오류가 발생했어요."})
+                    return
+                dashboard_url = ""
+                if self.server.app.settings.raw:
+                    dashboard_url = self.server.app.settings.raw.get("telegram", {}).get(
+                        "dashboard_url", ""
+                    )
+                result = send_demo_digest(
+                    bot_token,
+                    chat_id,
+                    slot=slot,
+                    settings=self.server.app.settings,
+                    dashboard_url=dashboard_url,
+                )
+                status_code = 200 if result.get("ok") else 502
+                self._send_json(status_code, result)
                 return
             if path == "/api/telegram/test":
                 try:

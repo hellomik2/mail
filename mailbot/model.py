@@ -54,6 +54,7 @@ class MailMessage:
     labels: tuple[str, ...] = ()
     auto_sent: bool = False
     parse_failed: bool = False
+    provider_id: str = ""
 
 
 @dataclass(frozen=True)
@@ -75,3 +76,4 @@ class ClassificationResult:
     alert_schedule: str = ALERT_NONE
     draft_eligible: bool = False
     draft_block_reasons: tuple[str, ...] = ()
+    provider_id: str = ""

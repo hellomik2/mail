@@ -445,6 +445,33 @@ class TelegramNotifyTests(unittest.TestCase):
         self.assertIn("biz", text)
         self.assertIn("계정 인증 끊김", text)
 
+    def test_notify_run_uses_gmail_body_link_with_provider_id(self) -> None:
+        from dataclasses import replace
+
+        result = replace(
+            self._result(
+                "<bodylink@example.com>",
+                account="biz",
+                category="답장 필요",
+                alert_schedule="immediate",
+            ),
+            provider_id="1a2bcc78f9ed5252",
+        )
+        opener = FakeOpener([_FakeHttpResponse('{"ok": true, "result": {"message_id": "99"}}')])
+        notify_run(
+            self.conn, None, [result], "biz",
+            body_preview_fn=lambda r: r.subject,
+            bot_token="TOKEN", chat_id="CHAT",
+            dashboard_url="",
+            opener=opener,
+        )
+        payload = json.loads(opener.calls[0]["data"].decode("utf-8"))
+        row_btns = payload["reply_markup"]["inline_keyboard"][0]
+        self.assertEqual(row_btns[0]["text"], "📖 메일 본문 보기")
+        self.assertIn("#all/1a2bcc78f9ed5252", row_btns[0]["url"])
+        self.assertEqual(row_btns[1]["text"], "📧 답장하기")
+        self.assertIn("view=cm", row_btns[1]["url"])
+
 
 if __name__ == "__main__":
     unittest.main()

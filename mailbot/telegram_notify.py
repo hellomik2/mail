@@ -261,12 +261,49 @@ def notify_run(
             tier=tier,
         )
 
-        safe_sender = html.escape(result.sender or "")
-        safe_subject = html.escape((result.subject or "Re: 메일")[:200])
-        webmail_url = f"https://mail.google.com/mail/?extsrc=mailto&to={safe_sender}&su=Re: {safe_subject}"
+        account_address = ""
+        account_provider = "gmail"
+        if settings is not None:
+            try:
+                acc = settings.account(account_id)
+                account_address = acc.address
+                account_provider = acc.provider
+            except Exception:
+                account_address = ""
+
+        provider_id = (getattr(result, "provider_id", "") or "").strip()
+        clean_msgid = (result.message_id or "").strip().strip("<>")
+        raw_sender = (result.sender or "").strip()
+        raw_subject = (result.subject or "Re: 메일").strip()[:200]
+        if account_provider == "naver":
+            mail_body_url = "https://mail.naver.com/"
+            reply_url = "https://mail.naver.com/"
+        else:
+            auth_qs = f"?authuser={quote(account_address, safe='')}" if account_address else "/u/0/"
+            prefix = auth_qs.lstrip("/") if auth_qs.startswith("/") else auth_qs
+            if provider_id:
+                mail_body_url = f"https://mail.google.com/mail/{prefix}#all/{quote(provider_id, safe='')}"
+            elif clean_msgid:
+                search_q = quote(f"rfc822msgid:{clean_msgid}", safe="")
+                mail_body_url = f"https://mail.google.com/mail/{prefix}#search/{search_q}"
+            else:
+                mail_body_url = f"https://mail.google.com/mail/{prefix}#inbox"
+            gmail_reply_params = {
+                "view": "cm",
+                "fs": "1",
+                "to": raw_sender,
+                "su": f"Re: {raw_subject}",
+            }
+            if account_address:
+                gmail_reply_params["authuser"] = account_address
+            reply_url = "https://mail.google.com/mail/?" + urllib.parse.urlencode(gmail_reply_params)
+
         reply_markup = {
             "inline_keyboard": [
-                [{"text": "📧 답장하기 (Gmail)", "url": webmail_url}]
+                [
+                    {"text": "📖 메일 본문 보기", "url": mail_body_url},
+                    {"text": "📧 답장하기", "url": reply_url},
+                ]
             ]
         }
 
@@ -436,3 +473,79 @@ def send_pending_batch(
             failed.append(message_id)
 
     return {"sent": sent, "failed": failed, "skipped": skipped}
+
+
+def build_listup_digest_text(
+    slot_label: str,
+    subtitle: str,
+    timestamp_label: str,
+    items: list[dict[str, str]],
+    excluded_spam_count: int = 0,
+    dashboard_url: str = "http://127.0.0.1:8765",
+) -> str:
+    """오전 7시 · 오후 7시 리스트업 요약 텔레그램 HTML 메시지를 조립해요."""
+    icon = "🌅" if "오전" in slot_label else "🌇"
+    lines = [
+        f"{icon} <b>[{html.escape(slot_label)} · 테스트] {html.escape(subtitle)} {len(items)}건</b>",
+        f"📅 {html.escape(timestamp_label)} · 3개 계정 통합 요약",
+        "",
+    ]
+
+    counts = {"답장 필요": 0, "작업 필요": 0, "확인 필요": 0}
+    for idx, item in enumerate(items, start=1):
+        account = html.escape(item.get("account", ""))
+        category = item.get("category", "확인 필요")
+        if category in counts:
+            counts[category] += 1
+        cat_safe = html.escape(category)
+        subject_safe = _masked_html(item.get("subject", ""))
+        sender_safe = _masked_html(item.get("sender", ""))
+        time_safe = html.escape(item.get("received_time", ""))
+        lines.append(f"<b>{idx}.</b> <code>[{account}]</code> <b>{cat_safe}</b> · {subject_safe}")
+        lines.append(f"   └ <i>{sender_safe}</i> · {time_safe}")
+
+    lines.append("")
+    summary_parts = [
+        f"답장 {counts['답장 필요']}",
+        f"작업 {counts['작업 필요']}",
+        f"확인 {counts['확인 필요']}",
+    ]
+    spam_note = f" (광고·스팸 {excluded_spam_count}건 자동 제외)" if excluded_spam_count else ""
+    lines.append(f"📊 <b>요약</b>: {' · '.join(summary_parts)}{spam_note}")
+    lines.append(f"💡 상세 확인: 로컬 대시보드 (<code>{html.escape(dashboard_url or 'http://127.0.0.1:8765')}</code>)")
+    return "\n".join(lines)
+
+
+def build_listup_digest_markup(settings=None) -> dict[str, Any]:
+    """리스트업 하단 메일함 바로가기 버튼(유효한 HTTPS URL만 사용)."""
+    addresses = {
+        "biz": "biz@publikgasan.com",
+        "ollegim": "ollegim@gmail.com",
+    }
+    if settings is not None:
+        for acc_id in ("biz", "ollegim"):
+            try:
+                acc = settings.account(acc_id)
+                if acc.address:
+                    addresses[acc_id] = acc.address
+            except Exception:
+                pass
+    return {
+        "inline_keyboard": [
+            [
+                {
+                    "text": "📬 biz 메일함",
+                    "url": f"https://mail.google.com/mail/?authuser={quote(addresses['biz'], safe='')}#inbox",
+                },
+                {
+                    "text": "📬 ollegim 메일함",
+                    "url": f"https://mail.google.com/mail/?authuser={quote(addresses['ollegim'], safe='')}#inbox",
+                },
+                {
+                    "text": "📬 네이버 메일함",
+                    "url": "https://mail.naver.com/",
+                },
+            ]
+        ]
+    }
+

@@ -283,4 +283,5 @@ def normalize_gmail_message(gmail_message: dict, account: str) -> MailMessage:
         received_at=received_at,
         labels=tuple(str(x) for x in gmail_message.get("labelIds", [])),
         auto_sent=_is_auto_sent(headers, _sender(headers.get("from"))),
+        provider_id=str(gmail_message.get("id") or ""),
     )

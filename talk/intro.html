@@ -238,6 +238,23 @@
         </div>
       </div>
       <p class="muted">로컬 PC에서 <code>MailAssistant.exe</code>가 실행 중이면 이 페이지(<code>https://hellomik2.github.io/mail/talk/intro.html</code> 또는 <code>http://127.0.0.1:8765/talk/intro.html</code>)의 버튼이 로컬 서버(<code>http://127.0.0.1:8765</code>)를 호출해 <code>SendDemoMails.exe</code>로 실제 메일 3통을 발송해요. 대시보드는 개인 메일 보호를 위해 로컬에서만 열립니다.</p>
+
+      <div class="demo" style="margin-top:16px;background:#f7faff;border-color:#93c5fd">
+        <div class="demo-top">
+          <div>
+            <strong>정기 리스트업 텔레그램 테스트 (오전 7시 · 오후 7시 각 10건)</strong>
+            <p class="muted" style="margin:4px 0 0">즉시 알림 외에 오전 7시(출근 전)·오후 7시(퇴근 전)에 10건씩 묶어 보내는 요약 리스트를 텔레그램 테스트 메시지로 바로 확인해 볼 수 있어요.</p>
+          </div>
+          <div class="btn-row">
+            <button id="digest-am7" type="button" data-slot="am7">🌅 오전 7시 리스트업 (10건)</button>
+            <button id="digest-pm7" type="button" data-slot="pm7">🌇 오후 7시 리스트업 (10건)</button>
+            <button id="digest-both" type="button" data-slot="both">📬 오전·오후 둘 다 보내기</button>
+          </div>
+        </div>
+        <div id="digest-result" class="result" aria-live="polite">
+          <p class="muted">버튼을 누르면 텔레그램 <code>메일비서</code> 방으로 10건 요약 리스트 테스트 메시지가 바로 도착해요.</p>
+        </div>
+      </div>
     </section>
 
     <section>
@@ -390,6 +407,69 @@
           output.innerHTML = "<p class='muted'>로컬 <code>MailAssistant.exe</code>(<code>http://127.0.0.1:8765</code>)가 실행 중일 때 버튼을 누르면 실제 메일 3통이 발송돼요. 크롬에서 로컬 네트워크 허용 안내가 뜨면 허용해 주세요.</p>";
         }
       });
+
+    const digestOutput = document.getElementById("digest-result");
+    const digestButtons = [
+      document.getElementById("digest-am7"),
+      document.getElementById("digest-pm7"),
+      document.getElementById("digest-both"),
+    ].filter(Boolean);
+
+    function renderDigest(data) {
+      if (data.error) {
+        digestOutput.innerHTML = `<div class="item"><p class="warn">${escapeHtml(data.error)}</p></div>`;
+        return;
+      }
+      const sentList = Array.isArray(data.sent) ? data.sent : [];
+      if (!sentList.length) {
+        digestOutput.innerHTML = "<p class='muted'>발송된 요약 메시지가 없어요.</p>";
+        return;
+      }
+      digestOutput.innerHTML = sentList.map((entry) => {
+        const badge = entry.ok
+          ? `<span class="ok">텔레그램 발송 완료 (${escapeHtml(entry.count)}건)</span>`
+          : `<span class="warn">발송 실패</span>`;
+        const rows = (entry.items || []).map((item, idx) =>
+          `<li><code>[${escapeHtml(item.account)}]</code> <strong>${escapeHtml(item.category)}</strong> · ${escapeHtml(item.subject)} <span class="muted">(${escapeHtml(item.received_time)})</span></li>`
+        ).join("");
+        const errHtml = entry.error ? `<p class="warn">${escapeHtml(JSON.stringify(entry.error))}</p>` : "";
+        return `<div class="item">
+          <strong>${escapeHtml(entry.slot_label)} · ${badge}</strong>
+          <p class="muted">광고·스팸 ${escapeHtml(entry.excluded_spam_count ?? 0)}건 자동 제외 · 시각 ${escapeHtml(data.generated_at || "-")}</p>
+          <ol style="margin:8px 0 0;padding-left:20px;font-size:13px">${rows}</ol>
+          ${errHtml}
+        </div>`;
+      }).join("");
+    }
+
+    digestButtons.forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const slot = btn.getAttribute("data-slot") || "both";
+        const labels = digestButtons.map((b) => b.textContent);
+        digestButtons.forEach((b) => { b.disabled = true; });
+        btn.textContent = "텔레그램 발송 중...";
+        digestOutput.innerHTML = "<p class='muted'>텔레그램으로 10건 리스트업 테스트 메시지를 보내는 중이에요...</p>";
+        try {
+          const response = await fetch(`${API_BASE}/api/demo/digest`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ slot }),
+          });
+          const data = await response.json().catch(() => ({}));
+          if (!response.ok) {
+            throw new Error(data.error || `HTTP ${response.status}`);
+          }
+          renderDigest(data);
+        } catch (error) {
+          digestOutput.innerHTML = `<div class="item"><p class="warn">로컬 MailAssistant.exe(http://127.0.0.1:8765) 연결 실패: ${escapeHtml(error.message)}</p><p class="muted">MailAssistant.exe를 실행한 뒤 다시 눌러 주세요.</p></div>`;
+        } finally {
+          digestButtons.forEach((b, i) => {
+            b.disabled = false;
+            b.textContent = labels[i];
+          });
+        }
+      });
+    });
   </script>
 </body>
 </html>
