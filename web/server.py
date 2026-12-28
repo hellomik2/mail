@@ -51,6 +51,8 @@ TALK = ROOT / "talk"
 SAMPLE_ROOT = (ROOT / "sample").resolve()
 
 ALLOWED_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+DEMO_ALLOWED_ORIGINS = frozenset({"https://hellomik2.github.io"})
+DEMO_CORS_PATHS = frozenset({"/api/demo/send", "/api/demo/result"})
 
 
 class App:
@@ -59,15 +61,23 @@ class App:
         settings_path: str,
         policy_path: str | None = None,
         body_crypto=None,
+        poll_interval_seconds: int | None = None,
     ) -> None:
         self.settings = load_settings(settings_path)
         self.policy_path = policy_path
         self.body_crypto = body_crypto or DPAPICrypto()
+        self.poll_interval_seconds = (
+            int(poll_interval_seconds)
+            if poll_interval_seconds is not None
+            else int(self.settings.app.get("poll_interval_seconds", 600))
+        )
         self.db_path = self.settings.paths.get("db") or "data/mailbot.db"
         Path(self.db_path).parent.mkdir(parents=True, exist_ok=True)
         self.connection = sqlite3.connect(self.db_path, check_same_thread=False)
         self.connection.row_factory = sqlite3.Row
         self.connection.execute("PRAGMA foreign_keys = ON")
+        self.connection.execute("PRAGMA journal_mode = WAL")
+        self.connection.execute("PRAGMA busy_timeout = 5000")
         init_db(self.connection)
         self.connection.row_factory = sqlite3.Row
         self.lock = threading.Lock()
@@ -246,6 +256,7 @@ class App:
         active = 0
         return {
             "db": self.db_path,
+            "poll_interval_seconds": self.poll_interval_seconds,
             "accounts": [
                 {
                     "id": account.id,
@@ -267,10 +278,14 @@ class App:
     def try_collect(self) -> tuple[int, dict]:
         if not self.collect_lock.acquire(blocking=False):
             return 429, {"error": "수집이 이미 실행 중이에요."}
+        collect_conn = sqlite3.connect(self.db_path)
+        collect_conn.row_factory = sqlite3.Row
+        collect_conn.execute("PRAGMA foreign_keys = ON")
+        collect_conn.execute("PRAGMA busy_timeout = 5000")
         try:
             outcome = run_once(
                 self.settings,
-                self.connection,
+                collect_conn,
                 self.secrets,
                 body_crypto=self.body_crypto,
             )
@@ -283,6 +298,7 @@ class App:
                 "failures": outcome.failures,
             }
         finally:
+            collect_conn.close()
             self.collect_lock.release()
 
     def samples(self) -> list[dict]:
@@ -325,9 +341,26 @@ class Handler(BaseHTTPRequestHandler):
     def log_message(self, fmt: str, *args) -> None:
         print(f"{self.address_string()} {self.command} {urlparse(self.path).path}")
 
+    def _allowed_demo_cors_origin(self, path: str | None = None) -> str | None:
+        target_path = path if path is not None else urlparse(self.path).path
+        if target_path not in DEMO_CORS_PATHS:
+            return None
+        origin = self.headers.get("Origin")
+        if origin in DEMO_ALLOWED_ORIGINS:
+            return origin
+        return None
+
+    def _write_demo_cors_headers(self, origin: str | None) -> None:
+        if not origin:
+            return
+        self.send_header("Access-Control-Allow-Origin", origin)
+        self.send_header("Access-Control-Allow-Private-Network", "true")
+        self.send_header("Vary", "Origin")
+
     def _send_json(self, status: int, payload: dict) -> None:
         body = json.dumps(payload, ensure_ascii=False).encode("utf-8")
         self.send_response(status)
+        self._write_demo_cors_headers(self._allowed_demo_cors_origin())
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
@@ -380,7 +413,8 @@ class Handler(BaseHTTPRequestHandler):
             raise ConfigError("요청이 너무 커요.")
         origin = self.headers.get("Origin")
         if origin and urlparse(origin).netloc != self.headers.get("Host", ""):
-            raise ConfigError("허용되지 않은 출처예요.")
+            if not self._allowed_demo_cors_origin():
+                raise ConfigError("허용되지 않은 출처예요.")
         raw = self.rfile.read(length)
         try:
             payload = json.loads(raw.decode("utf-8"))
@@ -398,7 +432,33 @@ class Handler(BaseHTTPRequestHandler):
             raise ConfigError("허용되지 않은 호스트예요.")
         origin = self.headers.get("Origin")
         if origin and urlparse(origin).netloc not in allowed:
-            raise ConfigError("허용되지 않은 출처예요.")
+            if not self._allowed_demo_cors_origin():
+                raise ConfigError("허용되지 않은 출처예요.")
+
+    def do_OPTIONS(self) -> None:
+        path = urlparse(self.path).path
+        host = self.headers.get("Host", "")
+        port = self.server.server_address[1]
+        allowed = {f"127.0.0.1:{port}", f"localhost:{port}", f"[::1]:{port}"}
+        if host not in allowed:
+            self._send_json(400, {"error": "허용되지 않은 호스트예요."})
+            return
+        origin = self.headers.get("Origin")
+        is_local_origin = bool(origin and urlparse(origin).netloc in allowed)
+        is_demo_origin = bool(self._allowed_demo_cors_origin(path))
+        if not (is_local_origin or is_demo_origin):
+            self._send_json(403, {"error": "허용되지 않은 출처예요."})
+            return
+        self.send_response(204)
+        if origin:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.send_header("Access-Control-Allow-Private-Network", "true")
+            self.send_header("Access-Control-Max-Age", "600")
+            self.send_header("Vary", "Origin")
+        self.send_header("Content-Length", "0")
+        self.end_headers()
 
     def do_GET(self) -> None:
         if not self.server.concurrency.acquire():
@@ -475,7 +535,7 @@ class Handler(BaseHTTPRequestHandler):
                     TALK / "intro.html",
                     "text/html; charset=utf-8",
                     csp=(
-                        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
                         "img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'"
                     ),
                 )
@@ -485,13 +545,13 @@ class Handler(BaseHTTPRequestHandler):
                     TALK / "roadmap.html",
                     "text/html; charset=utf-8",
                     csp=(
-                        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                        "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
                         "img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'"
                     ),
                 )
                 return
             elif path == "/api/demo/result":
-                from demo_send import read_demo_result
+                from web.demo_send import read_demo_result
 
                 self._send_json(200, read_demo_result())
                 return
@@ -540,16 +600,16 @@ class Handler(BaseHTTPRequestHandler):
 
     def _send_mail_view(self, account_id: str, message_id: str) -> None:
         """메일 보기 페이지를 HTML로 반환해요."""
-        row = self.server.app.connection.execute(
-            "SELECT * FROM messages WHERE account = ? AND message_id = ?",
-            (account_id, message_id),
-        ).fetchone()
-        if row is None:
-            self._send_json(404, {"error": "메일을 찾을 수 없어요."})
-            return
+        with self.server.app.lock:
+            row = self.server.app.connection.execute(
+                "SELECT * FROM messages WHERE account = ? AND message_id = ?",
+                (account_id, message_id),
+            ).fetchone()
+            if row is None:
+                self._send_json(404, {"error": "메일을 찾을 수 없어요."})
+                return
 
-        body = row["body_text"] if row["body_text"] else ""
-        if not body:
+            body = ""
             body_status_val = body_status(
                 self.server.app.connection,
                 account_id,
@@ -564,12 +624,12 @@ class Handler(BaseHTTPRequestHandler):
                     crypto=self.server.app.body_crypto,
                 ) or ""
 
-        html = f"""<!doctype html>
+        page_html = f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>메일 보기 · {html_escape(row['subject'] or '메일')}</title>
+<title>메일 보기 · {html.escape(row['subject'] or '메일')}</title>
 <style>
   body {{ margin: 0; padding: 0; color: #1b1f27; background: #fff;
          font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.6; }}
@@ -594,22 +654,22 @@ class Handler(BaseHTTPRequestHandler):
   <strong>메일 보기</strong>
 </header>
 <main>
-  <p class="meta">계정: {html_escape(account_id)}</p>
-  <p class="meta">발신: {html_escape(row['sender'] or '')}</p>
-  <p class="meta">수신일: {html_escape(row['received_at'] or '')}</p>
-  <p class="subject">{html_escape(row['subject'] or '제목 없음')}</p>
-  <div class="body">{html_escape(body)}</div>
+  <p class="meta">계정: {html.escape(account_id)}</p>
+  <p class="meta">발신: {html.escape(row['sender'] or '')}</p>
+  <p class="meta">수신일: {html.escape(row['received_at'] or '')}</p>
+  <p class="subject">{html.escape(row['subject'] or '제목 없음')}</p>
+  <div class="body">{html.escape(body)}</div>
   <p class="footer">
-    분류: {html_escape(row['category'] or '-')} / {html_escape(row['subtype'] or '-')}
+    분류: {html.escape(row['category'] or '-')} / {html.escape(row['subtype'] or '-')}
     <br>
-    <a class="mailto" href="mailto:{html_escape(row['sender'] or '')}?subject=Re: {html_escape(row['subject'] or '')}">
+    <a class="mailto" href="mailto:{html.escape(row['sender'] or '')}?subject=Re: {html.escape(row['subject'] or '')}">
       답장하기
     </a>
   </p>
 </main>
 </body>
 </html>"""
-        self._send_html(200, html)
+        self._send_html(200, page_html)
 
     def do_POST(self) -> None:
         if not self.server.concurrency.acquire():
@@ -625,7 +685,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             self._check_source()
             if path == "/demo/send":
-                from demo_send import render_demo_html, run_demo_send
+                from web.demo_send import render_demo_html, run_demo_send
 
                 try:
                     bot_token = self.server.app.secrets.get("telegram", "bot_token")
@@ -656,7 +716,7 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(status, payload)
                 return
             if path == "/api/demo/send":
-                from demo_send import run_demo_send
+                from web.demo_send import run_demo_send
 
                 try:
                     bot_token = self.server.app.secrets.get("telegram", "bot_token")

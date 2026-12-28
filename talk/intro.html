@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>메일 분류·자동 답변 · 과제 소개</title>
+  <title>메일 분류·알림 비서 · 과제 소개</title>
   <style>
     :root {
       --ink: #1b1f27;
@@ -88,9 +88,9 @@
     .demo {
       margin-top: 18px;
       padding: 22px;
-      border: 1px solid var(--line);
+      border: 1.5px solid var(--accent);
       border-radius: 16px;
-      background: var(--soft);
+      background: #eef3fd;
     }
     .demo-top {
       display: flex;
@@ -99,17 +99,35 @@
       align-items: center;
       justify-content: space-between;
     }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
     button {
       border: 1px solid var(--ink);
       background: var(--ink);
       color: #fff;
-      padding: 12px 20px;
+      padding: 12px 22px;
       border-radius: 999px;
       font: inherit;
       font-weight: 700;
       cursor: pointer;
     }
+    button:hover { background: var(--accent); border-color: var(--accent); }
     button:disabled { opacity: 0.55; cursor: wait; }
+    .btn-link {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .btn-link:hover { background: var(--accent); color: #fff; }
     .result {
       margin-top: 16px;
       display: grid;
@@ -123,8 +141,8 @@
     }
     .item strong { display: block; margin-bottom: 4px; }
     .item p { margin: 3px 0; font-size: 14px; }
-    .ok { color: var(--ok); }
-    .warn { color: var(--warn); }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
     .muted { color: var(--muted); font-size: 14px; }
     table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
@@ -155,6 +173,7 @@
       color: var(--muted);
       font-size: 13px;
     }
+    .footer a { color: var(--accent); font-weight: 700; }
     @media (max-width: 1000px) {
       header, main { padding-left: 22px; padding-right: 22px; }
       .flow, .grid-3 { grid-template-columns: 1fr; }
@@ -165,170 +184,212 @@
 <body>
   <header>
     <p class="eyebrow">과제 소개 보고서 · 2026-12-28</p>
-    <h1>메일 분류·자동 답변</h1>
-    <p class="lead">여러 계정에 흩어진 업무 메일을 한 대시보드에 모으고, 답할 메일만 텔레그램으로 알려줘요.</p>
+    <h1>메일 분류·알림 비서</h1>
+    <p class="lead">여러 계정에 흩어진 업무 메일을 <code>MailAssistant.exe</code> 한 화면에 모으고, 꼭 봐야 할 업무 메일만 텔레그램으로 골라 알려줘요. 텔레그램에서 바로 메일 본문으로 이어집니다.</p>
   </header>
 
   <main>
     <section>
       <h2>한눈에 보는 흐름</h2>
-      <div class="flow" aria-label="문제에서 실제 발송까지">
+      <div class="flow" aria-label="수신에서 본문 확인까지">
         <div class="flow-step">
           <span class="num">01 · 문제</span>
-          <strong>여러 업무·계정, 일부만 응대</strong>
-          <p>여러 업무 메일이 세 계정에 나뉘어 와서 일부 주소만 답해요. 외부에선 확인이 어렵고 수시로 열어 봐요.</p>
+          <strong>세 메일함, 수시 확인 부담</strong>
+          <p>부동산·웹사이트·행정사 업무 메일이 세 계정에 나뉘어 와서 외부에서도 수시로 메일함을 열어 봐야 해요.</p>
           <span class="arrow">→</span>
         </div>
         <div class="flow-step">
-          <span class="num">02 · 해결</span>
-          <strong>한 대시보드 + 자동 구분</strong>
-          <p>세 계정을 한 대시보드에 모으고, 답할 메일과 광고성·단순 문의를 자동으로 나눠요.</p>
+          <span class="num">02 · 수집·분류</span>
+          <strong>MailAssistant.exe 통합 실행</strong>
+          <p>exe 하나로 로컬 대시보드와 자동 수집이 함께 돌며 업무(답장·작업·확인)와 광고·스팸을 자동으로 나눠요.</p>
           <span class="arrow">→</span>
         </div>
         <div class="flow-step">
-          <span class="num">03 · 실제</span>
-          <strong>초안 → 검사 → 발송</strong>
-          <p>답장이 필요한 건만 초안을 쓰고, 사람이 확인한 뒤 원래 계정에서 보내요.</p>
+          <span class="num">03 · 선별 알림</span>
+          <strong>텔레그램에 중요한 건만 전달</strong>
+          <p>광고성·스팸은 대시보드와 알림에서 차단하고, 즉각 대응할 업무 메일만 텔레그램으로 보내요.</p>
           <span class="arrow">→</span>
         </div>
         <div class="flow-step">
-          <span class="num">04 · 기록</span>
-          <strong>대시보드 + 텔레그램</strong>
-          <p>외부에서도 텔레그램 알림으로 바로 받아, 답이 늦을까 봐 수시로 확인하는 수고를 덜어요.</p>
+          <span class="num">04 · 바로 이동</span>
+          <strong>메일 본문 보기 · 답장하기</strong>
+          <p>텔레그램 버튼 한 번으로 해당 계정의 Gmail 메일 본문으로 바로 들어가 확인하고 답장해요.</p>
         </div>
       </div>
     </section>
 
     <section>
-      <h2>소개 · 실제 보이는 것 · 개발 과정</h2>
-      <div class="grid-3">
-        <div class="card">
-          <strong>소개</strong>
-          <p>부동산·웹사이트·행정사 등 여러 메일을 한 대시보드에 모아요. 답할 메일과 광고성 문의를 나누고, 첨부·가격·계약 건은 확인만 해요.</p>
-        </div>
-        <div class="card">
-          <strong>실제 보이는 것</strong>
-          <p>데모 3건을 넣으면 분류, 초안, 발송·보류 결과와 Gmail ID가 보여요. 정전 문의만 발송하고 핀허브와 Vercel은 답장 없음이에요.</p>
-        </div>
-        <div class="card">
-          <strong>개발 과정</strong>
-          <p>수집·정규화 → 분류·보류 → 초안·검사 → 발송·알림 순서로 만들었어요. Gmail 실제 발송에는 <code>gmail.send</code> 재인증이 필요해요.</p>
-        </div>
-      </div>
-
+      <h2>실제 시연 메일 발송</h2>
       <div class="demo">
         <div class="demo-top">
           <div>
-            <strong>데모 발송</strong>
-            <p class="muted" style="margin:4px 0 0">테스트 3건을 분류하고, 확인 뒤 답장이 필요한 정전 문의 1건만 원래 계정으로 보내요.</p>
+            <strong>실제 메일 기반 3통 발송 (<code>SendDemoMails.exe</code>)</strong>
+            <p class="muted" style="margin:4px 0 0">버튼을 누르면 실제 메일 원본을 바탕으로 세 계정에 테스트 메일 3통을 실제로 발송해요. 이어서 대시보드가 자동 수집해 텔레그램까지 전달합니다.</p>
           </div>
-          <form id="demo-form" action="/demo/send" method="post">
-            <button id="demo-send" type="submit">데모 메일 보내기</button>
-          </form>
+          <div class="btn-row">
+            <form id="demo-form" action="/demo/send" method="post">
+              <button id="demo-send" type="submit">실제 테스트 메일 3통 발송</button>
+            </form>
+            <a class="btn-link dashboard-link" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">로컬 대시보드 열기 →</a>
+          </div>
         </div>
         <div id="demo-result" class="result" aria-live="polite">
-          <p class="muted">아직 실행하지 않았어요. 버튼을 눌러 세 메일을 처리해 보세요.</p>
+          <p class="muted">아직 발송하지 않았어요. 버튼을 눌러 실제 메일 3통을 세 계정에 보내 보세요.</p>
         </div>
       </div>
-      <p class="muted">웹 서버(<code>http://127.0.0.1:8765/talk/intro.html</code>)에서 열어야 버튼과 결과를 볼 수 있어요.</p>
+      <p class="muted">로컬 PC에서 <code>MailAssistant.exe</code>가 실행 중이면 이 페이지(<code>https://hellomik2.github.io/mail/talk/intro.html</code> 또는 <code>http://127.0.0.1:8765/talk/intro.html</code>)의 버튼이 로컬 서버(<code>http://127.0.0.1:8765</code>)를 호출해 <code>SendDemoMails.exe</code>로 실제 메일 3통을 발송해요. 대시보드는 개인 메일 보호를 위해 로컬에서만 열립니다.</p>
     </section>
 
     <section>
-      <h2>세 테스트 메일</h2>
+      <h2>발송되는 실제 기반 테스트 메일 3통</h2>
       <table>
         <thead>
-          <tr><th>계정</th><th>메일</th><th>분류</th><th>데모 동작</th></tr>
+          <tr><th>수신 계정</th><th>메일 제목(원본 기반)</th><th>분류</th><th>대시보드 · 텔레그램 동작</th></tr>
         </thead>
         <tbody>
-          <tr><td>worua19</td><td>핀허브 물권 자료 전달</td><td>확인 필요 / 정보 공유(확인만)</td><td>답장 없음, 확인만</td></tr>
-          <tr><td>biz</td><td>퍼블릭 가산 정전 문의</td><td>답장 필요 / 답변 필요(초안 대상)</td><td>초안 검사 뒤 실제 발송</td></tr>
-          <tr><td>ollegim</td><td>Vercel 배포 실패</td><td>확인 필요 / 정보 공유(확인만)</td><td>답장 없음, 확인만</td></tr>
+          <tr>
+            <td><code>biz@publikgasan.com</code></td>
+            <td>퍼블릭 가산 정전 시간 문의 (<code>biz_outage.eml</code>)</td>
+            <td>답장 필요 · 즉시 알림</td>
+            <td>대시보드 표시 · 텔레그램 도착(메일 본문 보기 · 답장하기)</td>
+          </tr>
+          <tr>
+            <td><code>ollegim@gmail.com</code></td>
+            <td>사이트 관리자 페이지 리뉴얼 요청 (<code>worua19_01.eml</code>)</td>
+            <td>작업 필요 · 즉시 알림</td>
+            <td>대시보드 표시 · 텔레그램 도착(메일 본문 보기 · 답장하기)</td>
+          </tr>
+          <tr>
+            <td><code>worua19@naver.com</code></td>
+            <td>(광고) 호실별 매물 관리 솔루션 제안 (<code>biz_08.eml</code>)</td>
+            <td>광고성·스팸</td>
+            <td>대시보드 기본 목록 자동 숨김 · 텔레그램 미발송</td>
+          </tr>
         </tbody>
       </table>
-      <p class="muted">Vercel 배포 실패는 정보 공유로 분류돼 초안이 나오지 않아요.</p>
     </section>
 
     <section>
-      <h2>개발 과정</h2>
+      <h2>개발 구성</h2>
       <div class="devline" aria-label="개발 단계">
-        <span>수집/정규화</span>
-        <span>분류/보류</span>
-        <span>초안/검사</span>
-        <span>실제 발송</span>
-        <span>대시보드/텔레그램</span>
+        <span>MailAssistant.exe (서버+자동수집)</span>
+        <span>SendDemoMails.exe (실제 시연 발송)</span>
+        <span>규칙 엔진 + Day 4 채점(9/10)</span>
+        <span>텔레그램 본문 바로가기</span>
+        <span>Laya 모델 규칙 고도화</span>
       </div>
-      <p class="muted" style="margin-top:10px">1차 PoC는 자동 발송 없이 사람 확인이 기본이에요. 데모 버튼은 실제 발송까지 이어진 예시예요.</p>
     </section>
 
     <div class="note">
-      <strong>발표 순서:</strong> 소개 → 실제 대시보드 → 텔레그램 앱 → 검증·로드맵. 결과는 대시보드와 텔레그램에 함께 남겨요.
+      <strong>발표 순서:</strong> 소개 페이지에서 <code>실제 테스트 메일 3통 발송</code> 클릭 → 대시보드 실시간 수집·광고 차단 확인 → 텔레그램 2건 수신 및 <code>메일 본문 보기</code>로 Gmail 이동 → 로드맵(Laya 모델 기반 규칙 판정 고도화).
     </div>
 
     <div class="footer">
-      <a href="http://127.0.0.1:8765/">대시보드 열기</a> ·
+      <a class="dashboard-link" href="http://127.0.0.1:8765/" target="_blank" rel="noopener">로컬 대시보드 열기</a> ·
       <a href="roadmap.html">검증 결과와 로드맵</a>
     </div>
   </main>
 
   <script>
+    const IS_LOCAL = ["127.0.0.1", "localhost", "::1"].includes(window.location.hostname);
+    const API_BASE = IS_LOCAL ? "" : "http://127.0.0.1:8765";
+
+    document.querySelectorAll(".dashboard-link").forEach((link) => {
+      if (IS_LOCAL) {
+        link.setAttribute("href", "/");
+        link.removeAttribute("target");
+        link.removeAttribute("rel");
+      } else {
+        link.setAttribute("href", "http://127.0.0.1:8765/");
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener");
+      }
+    });
+
     const form = document.getElementById("demo-form");
     const button = document.getElementById("demo-send");
     const output = document.getElementById("demo-result");
+    if (form) form.action = `${API_BASE}/demo/send`;
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
 
     function render(data) {
+      if (data.error) {
+        output.innerHTML = `<div class="item"><p class="warn">${escapeHtml(data.error)}</p></div>`;
+        return;
+      }
       const results = data.results || [];
       if (!results.length) {
-        output.innerHTML = "<p class='warn'>데모 결과가 비어 있어요.</p>";
+        output.innerHTML = "<p class='muted'>아직 발송 기록이 없어요. 버튼을 눌러 실제 메일 3통을 발송해 보세요.</p>";
         return;
       }
       const telegram = data.telegram || {};
-      output.innerHTML = results.map((item) => {
-        const classification = item.classification || {};
+      const header = `<div class="item">
+        <strong>실행기: ${escapeHtml(data.executor || "SendDemoMails.exe")} · 발송 시각: ${escapeHtml(data.generated_at || "-")}</strong>
+        <p class="ok">발송 완료: ${escapeHtml(data.sent_count ?? 0)} / ${escapeHtml(data.total_count ?? results.length)}통</p>
+      </div>`;
+      const cards = results.map((item) => {
+        const cls = item.classification || {};
         const status = item.send_status === "sent"
-          ? "<span class='ok'>발송 완료</span>"
-          : item.send_status === "failed"
-            ? "<span class='warn'>발송 실패</span>"
-            : item.draft
-              ? "<span class='warn'>초안 생성, 보류</span>"
-              : "<span class='muted'>답장 없음</span>";
-        const sentFile = item.sent_file
-          ? `<p class="muted">로컬 저장: ${item.sent_file}</p>`
-          : "";
-        const sentRef = item.sent_ref
-          ? `<p class="muted">발송: ${item.sent_channel} / ${item.sent_ref}</p>`
-          : "";
-        const error = item.send_error
-          ? `<p class="warn">${item.send_error}</p>`
-          : "";
+          ? "<span class='ok'>실제 발송 완료</span>"
+          : item.send_status === "dry_run"
+            ? "<span class='muted'>점검 완료</span>"
+            : "<span class='warn'>발송 실패</span>";
+        const err = item.send_error ? `<p class="warn">${escapeHtml(item.send_error)}</p>` : "";
         return `<div class="item">
-          <strong>${item.account} · ${item.label}</strong>
-          <p>분류: ${classification.category || "-"} / ${classification.subtype || "-"}</p>
-          <p>상태: ${status}</p>
-          ${sentFile}
-          ${sentRef}
-          ${error}
+          <strong>${escapeHtml(item.recipient || item.account)} · ${escapeHtml(item.subject || item.label)}</strong>
+          <p>상태: ${status} · 예상 분류: ${escapeHtml(cls.category || "-")} / ${escapeHtml(cls.subtype || "-")}</p>
+          <p class="muted">기대 흐름: ${escapeHtml(item.expected_flow || "-")}</p>
+          ${err}
         </div>`;
-      }).join("") + `<div class="item"><strong>텔레그램</strong><p>${telegram.configured ? telegram.status : "텔레그램 미설정"}</p></div>`;
+      }).join("");
+      const tg = `<div class="item"><strong>수집 · 텔레그램 안내</strong><p>${escapeHtml(telegram.status || "자동 수집 대기 중")}</p></div>`;
+      output.innerHTML = header + cards + tg;
     }
 
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
       button.disabled = true;
-      output.innerHTML = "<p class='muted'>데모 메일을 분류하는 중이에요...</p>";
+      button.textContent = "실제 메일 발송 중...";
+      output.innerHTML = "<p class='muted'>SendDemoMails.exe로 세 계정에 실제 테스트 메일을 발송하고 있어요...</p>";
       try {
-        const response = await fetch("/api/demo/send", {
+        const response = await fetch(`${API_BASE}/api/demo/send`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: "{}",
         });
-        const data = await response.json();
+        const data = await response.json().catch(() => ({}));
+        if (!response.ok) {
+          throw new Error(data.error || `HTTP ${response.status}`);
+        }
         render(data);
       } catch (error) {
-        form.submit();
+        output.innerHTML = `<div class="item"><p class="warn">로컬 MailAssistant.exe(http://127.0.0.1:8765)에 연결하지 못했어요: ${escapeHtml(error.message)}</p><p class="muted">PC에서 MailAssistant.exe를 먼저 실행해 주세요. 크롬에서 로컬 네트워크 연결 허용 팝업이 뜨면 허용을 선택해야 버튼이 동작해요.</p></div>`;
       } finally {
         button.disabled = false;
+        button.textContent = "실제 테스트 메일 3통 발송";
       }
     });
+
+    fetch(`${API_BASE}/api/demo/result`, { method: "GET" })
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
+      .then((data) => {
+        if (data && data.results && data.results.length) render(data);
+      })
+      .catch(() => {
+        if (!IS_LOCAL) {
+          output.innerHTML = "<p class='muted'>로컬 <code>MailAssistant.exe</code>(<code>http://127.0.0.1:8765</code>)가 실행 중일 때 버튼을 누르면 실제 메일 3통이 발송돼요. 크롬에서 로컬 네트워크 허용 안내가 뜨면 허용해 주세요.</p>";
+        }
+      });
   </script>
 </body>
 </html>
