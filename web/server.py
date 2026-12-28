@@ -32,7 +32,7 @@ from mailbot.model import (
     MailMessage,
 )
 from mailbot.normalize import normalize_email_message
-from mailbot.secrets import SecretStore
+from mailbot.secrets import CredentialError, MissingCredential, SecretStore
 from mailbot.storage import (
     body_status,
     get_body,
@@ -603,7 +603,7 @@ class Handler(BaseHTTPRequestHandler):
     분류: {html_escape(row['category'] or '-')} / {html_escape(row['subtype'] or '-')}
     <br>
     <a class="mailto" href="mailto:{html_escape(row['sender'] or '')}?subject=Re: {html_escape(row['subject'] or '')}">
-      이 메일에 답장(메일 앱 실행)
+      답장하기
     </a>
   </p>
 </main>
@@ -675,7 +675,7 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     bot_token = self.server.app.secrets.get("telegram", "bot_token")
                     chat_id = self.server.app.secrets.get("telegram", "chat_id")
-                except mailbot.secrets.MissingCredential:
+                except CredentialError:
                     self._send_json(
                         400,
                         {

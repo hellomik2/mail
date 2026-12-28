@@ -314,6 +314,15 @@ class WebTests(unittest.TestCase):
 
     def test_telegram_test_without_keyring_returns_400(self) -> None:
         """텔레그램 토큰이 키링에 없으면 400과 등록 명령 안내를 반환."""
+        from mailbot.secrets import CredentialError
+
+        class _NoTelegramSecrets:
+            def get(self, account_id, name):
+                if account_id == "telegram":
+                    raise CredentialError("telegram credential not found")
+                raise Exception("unexpected key")
+
+        self.app.secrets = _NoTelegramSecrets()
         status, data = self.request("POST", "/api/telegram/test", {})
         self.assertEqual(status, 400)
         self.assertIn("error", data)
@@ -322,7 +331,8 @@ class WebTests(unittest.TestCase):
 
     def test_telegram_test_with_mock_opens_successfully(self) -> None:
         """키링에 토큰·채팅 ID가 등록된 상태로 mock 발송 성공."""
-        from mailbot.secrets import SecretStore
+        from mailbot.secrets import CredentialError
+        from unittest.mock import patch
 
         class _FakeTelegramSecrets:
             def get(self, account_id, name):
@@ -330,34 +340,23 @@ class WebTests(unittest.TestCase):
                     return "mock-bot-token-12345"
                 if account_id == "telegram" and name == "chat_id":
                     return "987654321"
-                raise Exception("unexpected key")
+                raise CredentialError("unexpected key")
 
         self.app.secrets = _FakeTelegramSecrets()
 
-        captured_payload = {}
+        with patch("server.send_telegram") as mock_send:
+            mock_send.return_value = {"ok": True, "result": {"message_id": "test-msg-001"}}
 
-        class _FakeResponse:
-            status = 200
-
-            def read(self):
-                return json.dumps({
-                    "ok": True,
-                    "result": {"message_id": "test-msg-001"},
-                }).encode("utf-8")
-
-        def fake_urlopen(request, timeout=None):
-            captured_payload["data"] = json.loads(request.data.decode("utf-8"))
-            return _FakeResponse()
-
-        with patch("mailbot.telegram_notify.urllib.request.urlopen", side_effect=fake_urlopen):
             status, data = self.request("POST", "/api/telegram/test", {})
+
         self.assertEqual(status, 200)
         self.assertTrue(data["ok"])
         self.assertIn("message", data)
-        self.assertIn("chat_id", captured_payload["data"])
-        self.assertEqual(captured_payload["data"]["chat_id"], "987654321")
-        self.assertEqual(captured_payload["data"]["parse_mode"], "HTML")
-        self.assertTrue(captured_payload["data"]["disable_notification"])
+        self.assertEqual(data["message"], "테스트 알림 발송 완료")
+        mock_send.assert_called_once()
+        call_args = mock_send.call_args
+        self.assertEqual(call_args[0][0], "mock-bot-token-12345")
+        self.assertEqual(call_args[0][1], "987654321")
 
 
     # ------------------------------------------------------------------

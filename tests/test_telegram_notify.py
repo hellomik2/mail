@@ -247,6 +247,22 @@ class TelegramNotifyTests(unittest.TestCase):
         self.assertEqual(payload["parse_mode"], "HTML")
         self.assertTrue(payload["disable_notification"])
         self.assertEqual(payload["link_preview_options"], {"is_disabled": True})
+        self.assertNotIn("reply_markup", payload)
+
+    def test_send_telegram_with_reply_markup(self) -> None:
+        reply_markup = {
+            "inline_keyboard": [
+                [{"text": "📧 답장하기 (메일 앱)", "url": "mailto:test@example.com?subject=Re: Test"}]
+            ]
+        }
+        opener = FakeOpener([{"body": '{"ok": true}'}])
+        result = send_telegram(
+            "TOKEN", "CHAT", "text",
+            reply_markup=reply_markup, opener=opener,
+        )
+        self.assertTrue(result["ok"])
+        payload = json.loads(opener.calls[0]["data"].decode("utf-8"))
+        self.assertEqual(payload["reply_markup"], reply_markup)
 
     def test_send_telegram_disable_notification_true(self) -> None:
         opener = FakeOpener([{"body": '{"ok": true}'}])

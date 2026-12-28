@@ -177,11 +177,11 @@ def _cmd_run_once(args: argparse.Namespace) -> int:
         if not visible:
             print("  표시할 후보가 없어요.")
         for item in visible:
-            print(f"  [{'허용' if item.allowed else '보류'}] {item.result.sender} | {item.result.subject}")
-            if item.allowed:
+            print(f"  [{'허용' if getattr(item, 'draft_eligible', False) else '보류'}] {item.sender} | {item.subject}")
+            if getattr(item, 'draft_eligible', False):
                 print("    현재 상한 기준 가능(예약은 하지 않아요)")
             else:
-                print(f"    사유: {', '.join(item.reasons)}")
+                print(f"    사유: {', '.join(item.draft_block_reasons or [])}")
     print("자동 발송은 하지 않아요. 화면에서 확인한 뒤 원래 계정에서 직접 보내요.")
     return 0
 
@@ -428,11 +428,6 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_daemon(args)
         if args.command == "classify-file":
             return _cmd_classify_file(args)
-        if args.command == "draft-file":
-            return _cmd_draft_file(args)
-        parser.error(f"unknown command: {args.command}")
-        parser.error(f"unknown command: {args.command}")
-        parser.error(f"unknown command: {args.command}")
         if args.command == "stats":
             return _cmd_stats(args)
         if args.command == "allowlist":

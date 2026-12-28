@@ -38,21 +38,24 @@ def _build_message_text(
     subject: str,
     body_preview: str,
     event_type: str,
+    tier: int = 2,
 ) -> str:
     safe_sender = html.escape(sender or "")
     safe_subject = html.escape((subject or "Re: 메일")[:200])
     reply_link = f"mailto:{safe_sender}?subject=Re: {safe_subject}"
+    if tier == 1:
+        sender_display = f"<code>{safe_sender}</code>"
+    else:
+        sender_display = f"<code>{_masked_html(sender)}</code>"
     lines = [
         f"📮 <b>[{account}] 새 메일 알림</b>",
         "",
-        f"👤 발신자: <code>{_masked_html(sender)}</code>",
+        f"👤 발신자: {sender_display}",
         f"📌 제목: <code>{_masked_html(subject)}</code>",
         "",
         f"📝 미리보기: {_masked_html(body_preview)}",
         "",
         f"🏷 분류: {_masked_html(event_type)}",
-        "",
-        f"<a href='{reply_link}'>답장하기 (메일 앱)</a>",
     ]
     return "\n".join(lines)
 
@@ -74,6 +77,7 @@ def _send_request(
     chat_id: str,
     text: str,
     disable_notification: bool,
+    reply_markup: dict | None = None,
     opener=None,
 ) -> dict[str, Any] | None:
     url = f"{TELEGRAM_BASE}{bot_token}/sendMessage"
@@ -84,6 +88,8 @@ def _send_request(
         "disable_notification": disable_notification,
         "link_preview_options": {"is_disabled": True},
     }
+    if reply_markup is not None:
+        payload["reply_markup"] = reply_markup
     data = json.dumps(payload, ensure_ascii=False).encode("utf-8")
     req = urllib.request.Request(
         url,
@@ -109,9 +115,10 @@ def send_telegram(
     chat_id: str,
     text: str,
     disable_notification: bool = False,
+    reply_markup: dict | None = None,
     opener=None,
 ) -> dict[str, Any]:
-    result = _send_request(bot_token, chat_id, text, disable_notification, opener=opener)
+    result = _send_request(bot_token, chat_id, text, disable_notification, reply_markup=reply_markup, opener=opener)
     if result is None:
         result = {"error": {"code": 0, "body": "응답을 받지 못했어요"}}
     if "error" in result:
@@ -251,9 +258,22 @@ def notify_run(
             result.subject,
             preview,
             result.category,
+            tier=tier,
         )
 
-        result_payload = send_telegram(bot_token, chat_id, text, disable_notification, opener=opener)
+        safe_sender = html.escape(result.sender or "")
+        safe_subject = html.escape((result.subject or "Re: 메일")[:200])
+        mailto_url = f"mailto:{safe_sender}?subject=Re: {safe_subject}"
+        reply_markup = {
+            "inline_keyboard": [
+                [{"text": "📧 답장하기 (메일 앱)", "url": mailto_url}]
+            ]
+        }
+
+        result_payload = send_telegram(
+            bot_token, chat_id, text, disable_notification,
+            reply_markup=reply_markup, opener=opener,
+        )
         if "ok" in result_payload:
             record_telegram_notification(
                 connection,
@@ -322,22 +342,34 @@ def pending_for_schedule(
     connection,
     account_id: str,
     event_type: str,
-) -> list[tuple[int, str, str, str]]:
+) -> list[tuple[int, str, str, str, int, str, str]]:
     """지정한 이벤트 유형으로 아직 발송 안 된 대기 건 목록.
 
-    반환: (row_id, message_id, event_type, preview_text) 목록.
+    반환: (row_id, message_id, event_type, preview_text, tier, sender, subject) 목록.
+    sender/subject는 messages 테이블 LEFT JOIN으로 가져오며, 없으면 빈 문자열.
     """
     rows = connection.execute(
         """
-        SELECT id, message_id, event_type, preview_text
-        FROM telegram_notifications
-        WHERE account = ? AND event_type = ? AND status = 'pending'
-        ORDER BY id
+        SELECT tn.id, tn.message_id, tn.event_type, tn.preview_text, tn.tier,
+               m.sender, m.subject
+        FROM telegram_notifications AS tn
+        LEFT JOIN messages AS m
+            ON m.account = tn.account AND m.message_id = tn.message_id
+        WHERE tn.account = ? AND tn.event_type = ? AND tn.status = 'pending'
+        ORDER BY tn.id
         """,
         (account_id, event_type),
     ).fetchall()
     return [
-        (row["id"], row["message_id"], row["event_type"], row["preview_text"] or "")
+        (
+            row["id"],
+            row["message_id"],
+            row["event_type"],
+            row["preview_text"] or "",
+            row["tier"],
+            row["sender"] or "",
+            row["subject"] or "",
+        )
         for row in rows
     ]
 
@@ -349,29 +381,47 @@ def send_pending_batch(
     account_id: str,
     event_type: str,
     message_builder,
+    max_per_batch: int = 20,
     opener=None,
 ) -> dict[str, Any]:
     """대기 중인 배치 알림을 한 번에 발송해요.
 
-    message_builder: (message_id, subject, sender, preview, account_id) -> str
-    반환: {"sent": [...], "failed": [...]}
+    message_builder: (message_id, subject, sender, preview, account_id) -> dict
+        {"text": str, "reply_markup": dict | None}
+    반환: {"sent": [...], "failed": [...], "skipped": [...]}
     """
     pending = pending_for_schedule(connection, account_id, event_type)
     if not pending:
-        return {"sent": [], "failed": []}
+        return {"sent": [], "failed": [], "skipped": []}
 
     sent: list[str] = []
     failed: list[str] = []
+    skipped: list[str] = []
 
-    for row_id, message_id, _et, preview_text in pending:
-        text = message_builder(
+    for row_id, message_id, _et, preview_text, tier, sender, subject in pending:
+        if len(sent) + len(failed) >= max_per_batch:
+            skipped.append(message_id)
+            continue
+
+        mb_result = message_builder(
             message_id=message_id,
-            subject="",
-            sender="",
+            subject=subject,
+            sender=sender,
             preview=preview_text,
             account_id=account_id,
+            tier=tier,
         )
-        result = send_telegram(bot_token, chat_id, text, False, opener=opener)
+        if isinstance(mb_result, dict):
+            text = mb_result["text"]
+            reply_markup = mb_result.get("reply_markup")
+        else:
+            text = mb_result
+            reply_markup = None
+
+        result = send_telegram(
+            bot_token, chat_id, text, False,
+            reply_markup=reply_markup, opener=opener,
+        )
         if "ok" in result:
             connection.execute(
                 "UPDATE telegram_notifications SET status = 'sent', sent_at = ? WHERE id = ?",
@@ -385,4 +435,4 @@ def send_pending_batch(
             )
             failed.append(message_id)
 
-    return {"sent": sent, "failed": failed}
+    return {"sent": sent, "failed": failed, "skipped": skipped}

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import html
 import time
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
@@ -52,7 +53,7 @@ def send_scheduled_notifications(
 ) -> dict[str, Any]:
     """지정한 이벤트 유형의 대기 중인 알림을 한 번에 발송해요.
 
-    반환: {"sent": [...], "failed": [...]}
+    반환: {"sent": [...], "failed": [...], "skipped": [...]}
     """
     from typing import Any
 
@@ -71,6 +72,9 @@ def send_scheduled_notifications(
 
     results: dict[str, Any] = {"sent": [], "failed": []}
 
+    limits = settings.raw.get("telegram", {}).get("batch_limits", {}) if settings.raw else {}
+    default_limit = limits.get("default", 20)
+
     for account in settings.accounts:
         def build_message(
             message_id: str,
@@ -78,17 +82,32 @@ def send_scheduled_notifications(
             sender: str,
             preview: str,
             account_id: str,
-        ) -> str:
+            tier: int = 2,
+        ) -> dict:
             from .telegram_notify import _build_message_text
 
-            return _build_message_text(
+            text = _build_message_text(
                 account_id,
                 sender,
                 subject,
                 preview,
                 event_type,
+                tier=tier,
             )
+            reply_markup = None
+            if sender and subject:
+                from urllib.parse import quote
+                safe_sender = html.escape(sender or "")
+                safe_subject = html.escape((subject or "Re: 메일")[:200])
+                mailto_url = f"mailto:{safe_sender}?subject=Re: {safe_subject}"
+                reply_markup = {
+                    "inline_keyboard": [
+                        [{"text": "📧 답장하기 (메일 앱)", "url": mailto_url}]
+                    ]
+                }
+            return {"text": text, "reply_markup": reply_markup}
 
+        max_per_batch = limits.get(event_type, default_limit)
         batch_result = send_pending_batch(
             connection,
             bot_token,
@@ -96,9 +115,12 @@ def send_scheduled_notifications(
             account.id,
             event_type,
             build_message,
+            max_per_batch=max_per_batch,
         )
         results["sent"].extend(batch_result.get("sent", []))
         results["failed"].extend(batch_result.get("failed", []))
+        results.setdefault("skipped", [])
+        results["skipped"].extend(batch_result.get("skipped", []))
 
     connection.close()
     return results
