@@ -40,9 +40,20 @@ from mailbot.model import (
 )
 from mailbot.normalize import normalize_email_message
 from mailbot.secrets import SecretStore
-from mailbot.storage import body_status, get_body, init_db
+from mailbot.storage import (
+    body_status,
+    get_body,
+    init_db,
+    count_telegram_by_account,
+    record_run_metric,
+    telegram_notifications_for_account,
+)
+from mailbot.shadow import build_shadow_report
+from mailbot.telegram_notify import send_telegram
 
 WEB = Path(__file__).resolve().parent
+DIST = WEB / "dist"
+TALK = ROOT / "talk"
 SAMPLE_ROOT = (ROOT / "sample").resolve()
 
 
@@ -153,6 +164,112 @@ class App:
             (usage_date(),),
         ).fetchone()[0]
         total = self.connection.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
+
+        # 요약 집계
+        category_counts: dict[str, int] = {}
+        high_risk_total = 0
+        spam_count = 0
+        for row in self.connection.execute(
+            "SELECT category, high_risk_reasons, visibility, attachment_flag FROM messages WHERE status = 'processed'"
+        ).fetchall():
+            cat = str(row["category"])
+            category_counts[cat] = category_counts.get(cat, 0) + 1
+            if cat == "광고성·스팸":
+                spam_count += 1
+            try:
+                risks = json.loads(row["high_risk_reasons"] or "[]")
+            except json.JSONDecodeError:
+                risks = []
+            if risks or bool(row["attachment_flag"]):
+                high_risk_total += 1
+
+        notify_count = category_counts.get("확인 필요", 0)
+        reply_count = category_counts.get("답장 필요", 0)
+        work_count = category_counts.get("작업 필요", 0)
+        check_total = notify_count + reply_count + work_count
+        spam_rate = round(spam_count / max(total, 1) * 100, 1)
+
+        summary = {
+            "category_counts": category_counts,
+            "spam_count": spam_count,
+            "spam_rate": spam_rate,
+            "high_risk_count": high_risk_total,
+            "check_needed_total": check_total,
+            "reply_count": reply_count,
+            "work_count": work_count,
+            "notify_count": notify_count,
+        }
+
+        # 그림자 보고서
+        try:
+            shadow = build_shadow_report(self.connection, days=7)
+        except Exception:
+            shadow = {}
+
+        # 최근 실행
+        recent_runs = [
+            {
+                "started_at": r["started_at"],
+                "finished_at": r["finished_at"],
+                "duration_ms": r["duration_ms"],
+                "processed_count": r["processed_count"],
+                "duplicate_count": r["duplicate_count"],
+                "failure_count": r["failure_count"],
+                "account_status": json.loads(r["account_status"] or "{}"),
+            }
+            for r in self.connection.execute(
+                "SELECT * FROM run_metrics ORDER BY id DESC LIMIT 10"
+            ).fetchall()
+        ]
+
+        # 계정 헬스
+        account_health = {}
+        for account in self.settings.accounts:
+            rs = self.connection.execute(
+                "SELECT last_status, last_success_at FROM run_state WHERE account = ?",
+                (account.id,),
+            ).fetchone()
+            account_health[account.id] = {
+                "last_status": rs["last_status"] if rs else "unknown",
+                "last_success_at": rs["last_success_at"] if rs else None,
+            }
+
+        # 텔레그램
+        telegram_info = {"configured": False, "enabled": False, "logs": [], "counts_by_account": {}}
+        try:
+            bot_token = self.secrets.get("telegram", "bot_token")
+            chat_id = self.secrets.get("telegram", "chat_id")
+            if bot_token and chat_id:
+                telegram_info["configured"] = True
+        except Exception:
+            pass
+        if self.settings.raw:
+            telegram_info["enabled"] = bool(
+                self.settings.raw.get("telegram", {}).get("enabled", False)
+            )
+            telegram_info["dashboard_url"] = self.settings.raw.get("telegram", {}).get(
+                "dashboard_url", ""
+            )
+        for account in self.settings.accounts:
+            logs = telegram_notifications_for_account(self.connection, account.id, 30)
+            telegram_info["logs"].extend(
+                {
+                    "id": l["id"],
+                    "account": l["account"],
+                    "message_id": l["message_id"],
+                    "event_type": l["event_type"],
+                    "tier": l["tier"],
+                    "status": l["status"],
+                    "preview_masked": l["preview_masked"],
+                    "error_type": l["error_type"],
+                    "sent_at": l["sent_at"],
+                }
+                for l in logs
+            )
+            telegram_info["counts_by_account"][account.id] = count_telegram_by_account(
+                self.connection, account.id
+            )
+
         return {
             "db": self.db_path,
             "accounts": [
@@ -166,6 +283,11 @@ class App:
             ],
             "counts": {"messages": total, "active_reservations": active},
             "messages": messages,
+            "summary": summary,
+            "shadow": shadow,
+            "recent_runs": recent_runs,
+            "account_health": account_health,
+            "telegram": telegram_info,
         }
 
     def try_collect(self) -> tuple[int, dict]:
@@ -325,15 +447,26 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _send_file(self, path: Path, content_type: str) -> None:
+    def _send_html(self, status: int, body: str) -> None:
+        data = body.encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def _send_file(self, path: Path, content_type: str, csp: str | None = None) -> None:
         body = path.read_bytes()
         self.send_response(200)
         self.send_header("Content-Type", content_type)
-        if content_type.startswith("text/html"):
-            self.send_header(
-                "Content-Security-Policy",
-                "default-src 'self'; script-src 'self'; style-src 'self'; object-src 'none'; base-uri 'none'",
-            )
+        if csp is None:
+            if content_type.startswith("text/html"):
+                csp = (
+                    "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                    "img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'"
+                )
+        if csp:
+            self.send_header("Content-Security-Policy", csp)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
@@ -394,12 +527,42 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         try:
             self._check_source()
-            if path == "/":
-                self._send_file(WEB / "index.html", "text/html; charset=utf-8")
-            elif path == "/app.js":
-                self._send_file(WEB / "app.js", "text/javascript; charset=utf-8")
-            elif path == "/style.css":
-                self._send_file(WEB / "style.css", "text/css; charset=utf-8")
+            # SPA 라우팅: /로 시작하면 dist 먼저, 없으면 폴백
+            if path == "/" or path.startswith("/app") or path.startswith("/style") or path.startswith("/assets"):
+                # /assets/* 경로는 dist/assets에서 서빙 (경로 탈출 방지)
+                if path.startswith("/assets/"):
+                    safe_name = path[len("/assets/"):]
+                    if not safe_name or "/" in safe_name or safe_name.startswith("."):
+                        self._send_json(404, {"error": "없는 경로예요."})
+                        return
+                    asset_path = DIST / "assets" / safe_name
+                    if asset_path.is_file():
+                        content_type = _guess_content_type(safe_name)
+                        self._send_file(asset_path, content_type)
+                        return
+                    self._send_json(404, {"error": "없는 경로예요."})
+                    return
+                # index.html / app.js / style.css: dist 우선, 없으면 기존 폴백
+                if path == "/":
+                    fname = "index.html"
+                elif path == "/app.js" or path.startswith("/app."):
+                    fname = path[1:]
+                elif path == "/style.css" or path.startswith("/style."):
+                    fname = path[1:]
+                else:
+                    self._send_json(404, {"error": "없는 경로예요."})
+                    return
+                dist_file = DIST / fname
+                if dist_file.is_file():
+                    self._serve_spa_file(dist_file, fname)
+                    return
+                web_file = WEB / fname
+                if web_file.is_file():
+                    content_type = _guess_content_type(fname)
+                    self._send_file(web_file, content_type)
+                    return
+                self._send_json(404, {"error": "없는 경로예요."})
+                return
             elif path == "/api/state":
                 with self.server.app.lock:
                     payload = self.server.app.state()
@@ -413,6 +576,17 @@ class Handler(BaseHTTPRequestHandler):
                 self._send_json(
                     200, {"raw_base64": base64.b64encode(raw).decode("ascii")}
                 )
+            elif path == "/talk/intro.html":
+                self._send_file(TALK / "intro.html", "text/html; charset=utf-8", csp="")
+                return
+            elif path == "/talk/roadmap.html":
+                self._send_file(TALK / "roadmap.html", "text/html; charset=utf-8", csp="")
+                return
+            elif path == "/api/demo/result":
+                from demo_send import read_demo_result
+
+                self._send_json(200, read_demo_result())
+                return
             else:
                 self._send_json(404, {"error": "없는 경로예요."})
         except ConfigError as exc:
@@ -420,6 +594,25 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             traceback.print_exc()
             self._send_json(500, {"error": "요청을 처리하지 못했어요."})
+
+    def _serve_spa_file(self, path: Path, fname: str) -> None:
+        content_type = _guess_content_type(fname)
+        csp = None
+        if fname == "index.html":
+            csp = (
+                "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                "img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'"
+            )
+        self._send_file(path, content_type, csp=csp)
+
+    def _send_index_html(self) -> None:
+        """SPA 진입점 HTML 서빙 (dist 우선, 폴백 기존)."""
+        if (DIST / "index.html").is_file():
+            self._serve_spa_file(DIST / "index.html", "index.html")
+        elif (WEB / "index.html").is_file():
+            self._send_file(WEB / "index.html", "text/html; charset=utf-8")
+        else:
+            self._send_json(404, {"error": "없는 경로예요."})
 
     def do_POST(self) -> None:
         if not self.server.concurrency.acquire():
@@ -434,6 +627,22 @@ class Handler(BaseHTTPRequestHandler):
         path = urlparse(self.path).path
         try:
             self._check_source()
+            if path == "/demo/send":
+                from demo_send import render_demo_html, run_demo_send
+
+                try:
+                    bot_token = self.server.app.secrets.get("telegram", "bot_token")
+                    chat_id = self.server.app.secrets.get("telegram", "chat_id")
+                except Exception:
+                    bot_token = ""
+                    chat_id = ""
+                dashboard_url = ""
+                if self.server.app.settings.raw:
+                    dashboard_url = self.server.app.settings.raw.get("telegram", {}).get(
+                        "dashboard_url", ""
+                    )
+                self._send_html(200, render_demo_html(run_demo_send(bot_token, chat_id, dashboard_url)))
+                return
             payload = self._read_json()
             if path == "/api/classify":
                 raw = self._decode_base64(payload.get("raw_base64", ""))
@@ -547,6 +756,66 @@ class Handler(BaseHTTPRequestHandler):
                     },
                 )
                 return
+            if path == "/api/demo/send":
+                from demo_send import run_demo_send
+
+                try:
+                    bot_token = self.server.app.secrets.get("telegram", "bot_token")
+                    chat_id = self.server.app.secrets.get("telegram", "chat_id")
+                except Exception:
+                    bot_token = ""
+                    chat_id = ""
+                dashboard_url = ""
+                if self.server.app.settings.raw:
+                    dashboard_url = self.server.app.settings.raw.get("telegram", {}).get(
+                        "dashboard_url", ""
+                    )
+                self._send_json(200, run_demo_send(bot_token, chat_id, dashboard_url))
+                return
+            if path == "/api/telegram/test":
+                try:
+                    bot_token = self.server.app.secrets.get("telegram", "bot_token")
+                    chat_id = self.server.app.secrets.get("telegram", "chat_id")
+                except Exception:
+                    self._send_json(
+                        400,
+                        {
+                            "error": "텔레그램 토큰이 키링에 등록되지 않았어요.",
+                            "setup": "python -B -m mailbot auth-telegram --bot-token <TOKEN> --chat-id <CHAT_ID> [--test]",
+                        },
+                    )
+                    return
+                if not bot_token or not chat_id:
+                    self._send_json(
+                        400,
+                        {
+                            "error": "텔레그램 토큰을 키링에 등록해 주세요.",
+                            "setup": "python -B -m mailbot auth-telegram --bot-token <TOKEN> --chat-id <CHAT_ID> [--test]",
+                        },
+                    )
+                    return
+                from .telegram_notify import _build_message_text, _replace_dashboard_link
+
+                dashboard_url = ""
+                if self.server.app.settings.raw:
+                    dashboard_url = self.server.app.settings.raw.get("telegram", {}).get(
+                        "dashboard_url", ""
+                    )
+                text = _build_message_text(
+                    "test",
+                    "test@example.com",
+                    "텔레그램 알림 테스트",
+                    "이 메시지는 테스트 알림이에요. 마스킹이 정상 적용되었어요.",
+                    "테스트 알림",
+                    dashboard_url,
+                )
+                text = _replace_dashboard_link(text, dashboard_url)
+                result = send_telegram(bot_token, chat_id, text, False)
+                if "ok" in result:
+                    self._send_json(200, {"ok": True, "message": "테스트 알림 발송 완료"})
+                else:
+                    self._send_json(200, {"ok": False, "error": result.get("error")})
+                return
             if path in ("/api/approve", "/api/cancel"):
                 account_id = payload.get("account", "")
                 message_id = payload.get("message_id", "")
@@ -625,6 +894,21 @@ def main() -> int:
         server.server_close()
         app.close()
     return 0
+
+
+def _guess_content_type(fname: str) -> str:
+    ext = Path(fname).suffix.lower()
+    return {
+        ".html": "text/html; charset=utf-8",
+        ".js": "text/javascript; charset=utf-8",
+        ".css": "text/css; charset=utf-8",
+        ".json": "application/json; charset=utf-8",
+        ".png": "image/png",
+        ".svg": "image/svg+xml",
+        ".woff2": "font/woff2",
+        ".woff": "font/woff",
+        ".ttf": "font/ttf",
+    }.get(ext, "application/octet-stream")
 
 
 if __name__ == "__main__":

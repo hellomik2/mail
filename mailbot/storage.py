@@ -91,6 +91,8 @@ def _migrate_messages_table(connection: sqlite3.Connection) -> None:
 
 def init_db(connection: sqlite3.Connection) -> None:
     _migrate_messages_table(connection)
+    init_telegram_tables(connection)
+    init_seen_provider_ids(connection)
     connection.executescript(
         """
         CREATE TABLE IF NOT EXISTS messages (
@@ -547,3 +549,150 @@ def record_human_time(
         ),
     )
     connection.commit()
+
+
+def init_telegram_tables(connection: sqlite3.Connection) -> None:
+    connection.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS telegram_notifications (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            account TEXT NOT NULL,
+            message_id TEXT NOT NULL,
+            event_type TEXT NOT NULL,
+            tier INTEGER NOT NULL,
+            status TEXT NOT NULL DEFAULT 'pending',
+            preview_masked TEXT NOT NULL,
+            error_type TEXT,
+            sent_at TEXT,
+            UNIQUE(account, message_id, event_type)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_telegram_account_message
+            ON telegram_notifications (account, message_id);
+        """
+    )
+    connection.commit()
+
+
+def init_seen_provider_ids(connection: sqlite3.Connection) -> None:
+    connection.executescript(
+        """
+        CREATE TABLE IF NOT EXISTS seen_provider_ids (
+            account TEXT NOT NULL,
+            provider_id TEXT NOT NULL,
+            message_id TEXT NOT NULL,
+            seen_at TEXT NOT NULL,
+            PRIMARY KEY (account, provider_id)
+        );
+
+        CREATE INDEX IF NOT EXISTS idx_seen_provider_ids_message
+            ON seen_provider_ids (account, message_id);
+        """
+    )
+    connection.commit()
+
+
+def mark_seen_provider_id(
+    connection: sqlite3.Connection,
+    account: str,
+    provider_id: str,
+    message_id: str,
+    seen_at: str | None = None,
+) -> None:
+    if not provider_id:
+        return
+    now = seen_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    connection.execute(
+        """
+        INSERT INTO seen_provider_ids (account, provider_id, message_id, seen_at)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(account, provider_id) DO UPDATE SET
+            message_id = excluded.message_id,
+            seen_at = excluded.seen_at
+        """,
+        (account, provider_id, message_id, now),
+    )
+    connection.commit()
+
+
+def was_seen_provider_id(
+    connection: sqlite3.Connection, account: str, provider_id: str
+) -> bool:
+    if not provider_id:
+        return False
+    row = connection.execute(
+        "SELECT 1 FROM seen_provider_ids WHERE account = ? AND provider_id = ?",
+        (account, provider_id),
+    ).fetchone()
+    return row is not None
+
+
+def record_telegram_notification(
+    connection: sqlite3.Connection,
+    account: str,
+    message_id: str,
+    event_type: str,
+    tier: int,
+    status: str,
+    preview_masked: str,
+    error_type: str | None = None,
+    sent_at: str | None = None,
+) -> None:
+    now = sent_at or datetime.now(timezone.utc).isoformat(timespec="seconds")
+    connection.execute(
+        """
+        INSERT INTO telegram_notifications
+            (account, message_id, event_type, tier, status, preview_masked, error_type, sent_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(account, message_id, event_type) DO UPDATE SET
+            status = excluded.status,
+            preview_masked = excluded.preview_masked,
+            error_type = excluded.error_type,
+            sent_at = excluded.sent_at
+        """,
+        (account, message_id, event_type, tier, status, preview_masked, error_type, now),
+    )
+    connection.commit()
+
+
+def telegram_notified(
+    connection: sqlite3.Connection, account: str, message_id: str, event_type: str
+) -> bool:
+    row = connection.execute(
+        """
+        SELECT status FROM telegram_notifications
+        WHERE account = ? AND message_id = ? AND event_type = ?
+        """,
+        (account, message_id, event_type),
+    ).fetchone()
+    return row is not None and row["status"] == "sent"
+
+
+def telegram_notifications_for_account(
+    connection: sqlite3.Connection,
+    account: str,
+    limit: int = 30,
+) -> list[sqlite3.Row]:
+    return connection.execute(
+        """
+        SELECT * FROM telegram_notifications
+        WHERE account = ?
+        ORDER BY sent_at DESC, id DESC
+        LIMIT ?
+        """,
+        (account, limit),
+    ).fetchall()
+
+
+def count_telegram_by_account(
+    connection: sqlite3.Connection, account: str
+) -> dict[str, int]:
+    rows = connection.execute(
+        """
+        SELECT status, COUNT(*) AS cnt FROM telegram_notifications
+        WHERE account = ?
+        GROUP BY status
+        """,
+        (account,),
+    ).fetchall()
+    return {str(r["status"]): int(r["cnt"]) for r in rows}

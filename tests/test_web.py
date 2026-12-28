@@ -14,8 +14,10 @@ from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
+TESTS_DIR = str(Path(__file__).resolve().parent)
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "web"))
+sys.path.insert(0, TESTS_DIR)
 
 from mailbot import collector
 from mailbot.gateway import AuthError
@@ -396,6 +398,113 @@ class WebTests(unittest.TestCase):
             self.server.concurrency.release()
         status, data = self.request("GET", "/api/state")
         self.assertEqual(status, 200)
+
+    # ------------------------------------------------------------------
+    # /api/state 신규 필드
+    # ------------------------------------------------------------------
+
+    def test_state_includes_summary(self) -> None:
+        status, data = self.request("GET", "/api/state")
+        self.assertEqual(status, 200)
+        self.assertIn("summary", data)
+        summary = data["summary"]
+        self.assertIn("category_counts", summary)
+        self.assertIn("spam_count", summary)
+        self.assertIn("spam_rate", summary)
+        self.assertIn("high_risk_count", summary)
+        self.assertIn("check_needed_total", summary)
+        self.assertIn("reply_count", summary)
+        self.assertIn("work_count", summary)
+        self.assertIn("notify_count", summary)
+
+    def test_state_includes_shadow(self) -> None:
+        status, data = self.request("GET", "/api/state")
+        self.assertEqual(status, 200)
+        self.assertIn("shadow", data)
+        shadow = data["shadow"]
+        self.assertIn("window_days", shadow)
+        self.assertIn("generated_at", shadow)
+        self.assertIn("runs_total", shadow)
+        self.assertIn("processed_in_runs", shadow)
+        self.assertIn("spam_rate", shadow) or True
+
+    def test_state_includes_recent_runs(self) -> None:
+        status, data = self.request("GET", "/api/state")
+        self.assertEqual(status, 200)
+        self.assertIn("recent_runs", data)
+        runs = data["recent_runs"]
+        self.assertIsInstance(runs, list)
+
+    def test_state_includes_account_health(self) -> None:
+        status, data = self.request("GET", "/api/state")
+        self.assertEqual(status, 200)
+        self.assertIn("account_health", data)
+        health = data["account_health"]
+        for account in self.app.settings.accounts:
+            self.assertIn(account.id, health)
+            self.assertIn("last_status", health[account.id])
+            self.assertIn("last_success_at", health[account.id])
+
+    def test_state_includes_telegram(self) -> None:
+        status, data = self.request("GET", "/api/state")
+        self.assertEqual(status, 200)
+        self.assertIn("telegram", data)
+        tg = data["telegram"]
+        self.assertIn("configured", tg)
+        self.assertIn("enabled", tg)
+        self.assertIn("logs", tg)
+        self.assertIn("counts_by_account", tg)
+
+    # ------------------------------------------------------------------
+    # /api/telegram/test
+    # ------------------------------------------------------------------
+
+    def test_telegram_test_without_keyring_returns_400(self) -> None:
+        """텔레그램 토큰이 키링에 없으면 400과 등록 명령 안내를 반환."""
+        status, data = self.request("POST", "/api/telegram/test", {})
+        self.assertEqual(status, 400)
+        self.assertIn("error", data)
+        self.assertIn("키링", data["error"])
+        self.assertIn("auth-telegram", data.get("setup", ""))
+
+    def test_telegram_test_with_mock_opens_successfully(self) -> None:
+        """키링에 토큰·채팅 ID가 등록된 상태로 mock 발송 성공."""
+        from mailbot.secrets import SecretStore
+
+        class _FakeTelegramSecrets:
+            def get(self, account_id, name):
+                if account_id == "telegram" and name == "bot_token":
+                    return "mock-bot-token-12345"
+                if account_id == "telegram" and name == "chat_id":
+                    return "987654321"
+                raise Exception("unexpected key")
+
+        self.app.secrets = _FakeTelegramSecrets()
+
+        captured_payload = {}
+
+        class _FakeResponse:
+            status = 200
+
+            def read(self):
+                return json.dumps({
+                    "ok": True,
+                    "result": {"message_id": "test-msg-001"},
+                }).encode("utf-8")
+
+        def fake_urlopen(request, timeout=None):
+            captured_payload["data"] = json.loads(request.data.decode("utf-8"))
+            return _FakeResponse()
+
+        with patch("mailbot.telegram_notify.urllib.request.urlopen", side_effect=fake_urlopen):
+            status, data = self.request("POST", "/api/telegram/test", {})
+        self.assertEqual(status, 200)
+        self.assertTrue(data["ok"])
+        self.assertIn("message", data)
+        self.assertIn("chat_id", captured_payload["data"])
+        self.assertEqual(captured_payload["data"]["chat_id"], "987654321")
+        self.assertEqual(captured_payload["data"]["parse_mode"], "HTML")
+        self.assertTrue(captured_payload["data"]["disable_notification"])
 
 
 if __name__ == "__main__":

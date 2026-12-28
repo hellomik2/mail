@@ -117,9 +117,10 @@ class GatewayTests(unittest.TestCase):
         gateway = self._gateway()
         error = urllib_error_http(401)
         with patch.dict(os.environ, {"MAILBOT_BIZ_GMAIL_ACCESS_TOKEN": "token"}):
-            with patch("mailbot.gateway.urllib.request.urlopen", side_effect=error) as urlopen:
-                with self.assertRaises(AuthError):
-                    gateway._get("https://example.test/test")
+            with patch.object(gateway, "_refresh_token", side_effect=AuthError("refresh")):
+                with patch("mailbot.gateway.urllib.request.urlopen", side_effect=error) as urlopen:
+                    with self.assertRaises(AuthError):
+                        gateway._get("https://example.test/test")
         self.assertEqual(urlopen.call_count, 1)
 
     def test_gmail_500_retries_once(self) -> None:

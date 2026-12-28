@@ -493,11 +493,67 @@ async function collectNow() {
   }
 }
 
+function renderDemoResult(data) {
+  const output = $("demo-result");
+  const results = data.results || [];
+  if (!results.length) {
+    output.innerHTML = "<p class='muted'>아직 실행하지 않았어요. 데모 발송을 눌러 보세요.</p>";
+    return;
+  }
+  output.innerHTML = results.map((item) => {
+    const classification = item.classification || {};
+    const status = item.send_status === "sent"
+      ? "<span class='ok'>발송 완료</span>"
+      : item.send_status === "failed"
+        ? "<span class='warn'>발송 실패</span>"
+        : item.draft
+          ? "<span class='warn'>초안 생성, 보류</span>"
+          : "<span class='muted'>답장 없음</span>";
+    const sentFile = item.sent_file
+      ? `<div class="muted">로컬 저장: ${escapeHtml(item.sent_file)}</div>`
+      : "";
+    const error = item.send_error
+      ? `<div class="warn">${escapeHtml(item.send_error)}</div>`
+      : "";
+    return `<div class="demo-item">
+      <strong>${escapeHtml(item.account)} · ${escapeHtml(item.label)}</strong>
+      <div>분류: ${escapeHtml(classification.category || "-")} / ${escapeHtml(classification.subtype || "-")}</div>
+      <div>상태: ${status}</div>
+      ${sentFile}
+      ${error}
+    </div>`;
+  }).join("") + `<div class="demo-item"><strong>텔레그램</strong><p>${(data.telegram && data.telegram.configured) ? escapeHtml(data.telegram.status) : "텔레그램 미설정"}</p></div>`;
+}
+
+async function loadDemoResult() {
+  try {
+    renderDemoResult(await api("/api/demo/result"));
+  } catch (error) {
+    $("demo-result").innerHTML = `<p class="warn">${escapeHtml(error.message)}</p>`;
+  }
+}
+
+async function sendDemo() {
+  const button = $("btn-demo-send");
+  button.disabled = true;
+  button.textContent = "발송 중...";
+  try {
+    const data = await api("/api/demo/send", jsonBody({}));
+    renderDemoResult(data);
+  } catch (error) {
+    $("demo-result").innerHTML = `<p class="warn">${escapeHtml(error.message)}</p>`;
+  } finally {
+    button.disabled = false;
+    button.textContent = "데모 발송";
+  }
+}
+
 async function init() {
   $("refresh").addEventListener("click", () => loadState().catch((error) => setStatus(error.message, true)));
   $("collect").addEventListener("click", collectNow);
   $("classify").addEventListener("click", classifyCurrent);
   $("draft").addEventListener("click", makeDraft);
+  $("btn-demo-send").addEventListener("click", sendDemo);
   $("file").addEventListener("change", async (event) => {
     const file = event.target.files?.[0];
     if (!file) return;
@@ -529,6 +585,7 @@ async function init() {
   try {
     await loadState();
     await loadSamples();
+    await loadDemoResult();
   } catch (error) {
     setStatus(error.message, true);
   }

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>메일 관제 대시보드 · 로컬 전용</title>
+  <style>
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+    }
+  </style>
+  <script type="module" crossorigin src="/assets/index-CcgNDRfJ.js"></script>
+  <link rel="stylesheet" href="/assets/demo-overlay.css">
+  <link rel="stylesheet" crossorigin href="/assets/index-BEjsPwDt.css">
+</head>
+<body>
+  <div id="root"></div>
+
+  <button id="mail-demo-overlay-toggle" type="button">발표 데모</button>
+  <div id="mail-demo-overlay" hidden>
+    <div class="md-head">
+      <strong>발표 데모</strong>
+      <button id="md-close" type="button" aria-label="닫기">×</button>
+    </div>
+    <div class="md-body">
+      <p class="md-desc">테스트 3건을 분류하고, 답장이 필요한 한 건만 로컬 수신함으로 보내요. 나머지는 보류로 남겨요.</p>
+      <button id="md-send" type="button">데모 발송</button>
+      <div id="md-result" class="md-result"><p class="md-muted">아직 실행하지 않았어요.</p></div>
+    </div>
+  </div>
+
+  <script src="/assets/demo-overlay.js"></script>
+</body>
+</html>

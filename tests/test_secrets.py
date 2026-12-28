@@ -32,7 +32,7 @@ class _FakeStore:
 
     def get(self, account_id: str, name: str) -> str:
         if account_id not in self.values:
-            raise CredentialError(f"missing credential '{name}' for account '{account_id}'")
+            raise MissingCredential(f"missing credential '{name}' for account '{account_id}'")
         return self.values[account_id]
 
 
@@ -94,13 +94,13 @@ class SecretStoreTests(unittest.TestCase):
         )
         self.assertEqual(
             [status for _account, status, _key in run_doctor(settings, full)],
-            ["OK", "OK", "OK"],
+            ["OK", "OK", "OK", "미설정-선택"],
         )
 
         partial = _FakeStore({"biz": "token", "worua19": "app-password"})
         self.assertEqual(
             [status for _account, status, _key in run_doctor(settings, partial)],
-            ["OK", "OK", "MISSING"],
+            ["OK", "OK", "MISSING", "미설정-선택"],
         )
 
     def test_doctor_reports_keyring_states_without_leaking_secrets(self) -> None:
