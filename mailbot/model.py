@@ -23,6 +23,13 @@ ACTION_INFO = "정보 확인"
 ACTION_REPLY = "답장"
 ACTION_WORK = "작업"
 
+# 알림 시점: "immediate"(즉시), "listup_7am"(오전 7시 리스트업),
+# "notify_6am"(오전 6시 알림), "none"(알림 없음)
+ALERT_IMMEDIATE = "immediate"
+ALERT_LISTUP_7AM = "listup_7am"
+ALERT_NOTIFY_6AM = "notify_6am"
+ALERT_NONE = "none"
+
 
 @dataclass(frozen=True)
 class AttachmentInfo:
@@ -45,6 +52,8 @@ class MailMessage:
     recipients: tuple[str, ...] = ()
     received_at: Optional[datetime] = None
     labels: tuple[str, ...] = ()
+    auto_sent: bool = False
+    parse_failed: bool = False
 
 
 @dataclass(frozen=True)
@@ -59,9 +68,10 @@ class ClassificationResult:
     subtype: str = ""
     action: str = ACTION_NONE
     high_risk_reasons: tuple[str, ...] = ()
-    draft_eligible: bool = False
-    draft_block_reasons: tuple[str, ...] = ()
     attachment_required: bool = False
     attachment_flag: str = ""
     visibility: str = "notify"
     ambiguity: bool = False
+    alert_schedule: str = ALERT_NONE
+    draft_eligible: bool = False
+    draft_block_reasons: tuple[str, ...] = ()

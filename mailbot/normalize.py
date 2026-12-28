@@ -55,7 +55,12 @@ class _HTMLTextExtractor(HTMLParser):
         return re.sub(r"\n{3,}", "\n\n", "".join(self._parts))
 
 
+_MAX_HTML_LENGTH = 16666  # "<a " * 16666 ≈ 2초 이내 처리 기준선
+
+
 def html_to_text(html: str) -> str:
+    if len(html) > _MAX_HTML_LENGTH:
+        return ""
     parser = _HTMLTextExtractor()
     parser.feed(html or "")
     parser.close()
@@ -80,6 +85,21 @@ def _addresses(value: Optional[str]) -> tuple[str, ...]:
 def _sender(value: Optional[str]) -> str:
     addresses = _addresses(value)
     return addresses[0] if addresses else ""
+
+
+_AUTO_SENDER_TOKENS = ("noreply", "donotreply", "notification", "notify", "mailer")
+
+
+def _is_auto_sent(headers, sender: str) -> bool:
+    """수신거부·목록·대량·자동 발송 꼬리표나 noreply류 주소로 사람이 쓰지 않은 메일을 가린다."""
+    if headers.get("list-unsubscribe") or headers.get("list-id"):
+        return True
+    if str(headers.get("precedence") or "").strip().lower() in {"bulk", "list", "junk"}:
+        return True
+    if str(headers.get("auto-submitted") or "no").strip().lower() != "no":
+        return True
+    local = re.sub(r"[-_.]", "", sender.split("@", 1)[0].lower())
+    return any(token in local for token in _AUTO_SENDER_TOKENS)
 
 
 def _timestamp(value: Optional[str], fallback: Optional[datetime] = None) -> Optional[datetime]:
@@ -172,13 +192,14 @@ def normalize_email_message(
         account=account,
         account_type=account_type,
         sender=_sender(str(message.get("From") or "")),
-        subject=_clean(str(message.get("Subject") or "")),
+        subject=_clean(str(message.get("Subject") or ""))[:500],
         body_text=plain,
         html_text=html,
         attachments=tuple(attachments),
         recipients=recipients,
         received_at=received_at,
         labels=(),
+        auto_sent=_is_auto_sent(message, _sender(str(message.get("From") or ""))),
     )
 
 
@@ -254,11 +275,12 @@ def normalize_gmail_message(gmail_message: dict, account: str) -> MailMessage:
         account=account,
         account_type="gmail",
         sender=_sender(headers.get("from")),
-        subject=_clean(headers.get("subject")),
+        subject=_clean(headers.get("subject"))[:500],
         body_text=plain,
         html_text=html,
         attachments=tuple(attachments),
         recipients=_addresses(headers.get("to")) + _addresses(headers.get("cc")),
         received_at=received_at,
         labels=tuple(str(x) for x in gmail_message.get("labelIds", [])),
+        auto_sent=_is_auto_sent(headers, _sender(headers.get("from"))),
     )

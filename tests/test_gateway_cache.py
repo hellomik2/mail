@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import io
+import json
 import os
 import unittest
 from unittest.mock import MagicMock, patch
@@ -20,7 +21,6 @@ def gmail_account() -> AccountSettings:
         provider="gmail",
         allowed_senders=(),
         low_risk_types=(),
-        draft_subtypes=(),
     )
 
 
@@ -31,7 +31,6 @@ def naver_account() -> AccountSettings:
         provider="naver",
         allowed_senders=(),
         low_risk_types=(),
-        draft_subtypes=(),
     )
 
 
@@ -72,10 +71,10 @@ class _FakeImap:
     def uid(self, command, *args):
         self.calls.append(("uid", command, args))
         if command == "search":
-            return ("OK", [b"1 2 3"])
+            return ("OK", [b" ".join(self.messages.keys())])
         if command == "fetch":
             uid = args[0]
-            return ("OK", [(b"1", self.messages[uid])])
+            return ("OK", [(uid, self.messages[uid])])
         raise AssertionError(f"unexpected uid command: {command}")
 
     def logout(self):
@@ -121,12 +120,19 @@ class FakeFullResponse:
             f'{{"name": "To", "value": "biz@publikgasan.com"}}, '
             f'{{"name": "Subject", "value": "test"}}, '
             f'{{"name": "Message-ID", "value": "<{message_id}>"}}], '
-            f'"body": {{"partId": "", "data": "{body.encode().hex()}"}}'            f"}}"
+            f'"body": {{"partId": "", "data": "{body.encode().hex()}"}}'
+            f"}}}}"
         )
         self._data = raw.encode("utf-8")
 
     def read(self) -> bytes:
         return self._data
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *args):
+        pass
 
 
 def json_dumps(value) -> str:
@@ -155,12 +161,14 @@ class GatewayCacheTests(unittest.TestCase):
             fetch_call_count["count"] += 1
             url = request.full_url
             if "?format=full" in url:
-                body = request.data.decode("utf-8")
-                data = json.loads(body)
-                mid = data.get("id", "")
-                if mid == msg2_id:
-                    return full_resp_2
-                raise AssertionError(f"예상치 못한 format=full 요청: {mid}")
+                # URL에서 message id 추출: /messages/{id}?format=full
+                prefix = "/messages/"
+                if prefix in url:
+                    mid = url.split(prefix)[1].split("?")[0]
+                    if mid == msg2_id:
+                        return full_resp_2
+                    raise AssertionError(f"예상치 못한 format=full 요청: {mid}")
+                raise AssertionError(f"예상치 못한 format=full 요청: {url}")
             if "messages?q=is:unread" in url:
                 return list_resp
             raise AssertionError(f"예상치 못한 urlopen 요청: {url}")
@@ -195,7 +203,7 @@ class GatewayCacheTests(unittest.TestCase):
             fetch_call_count["count"] += 1
             url = request.full_url
             if "?format=full" in url:
-                body = request.data.decode("utf-8")
+                body = (request.data or b"{}").decode("utf-8")
                 data = json.loads(body)
                 mid = data.get("id", "")
                 return full_resp_a if mid == msg1_id else full_resp_b
@@ -300,10 +308,11 @@ class GatewayCacheTests(unittest.TestCase):
             fetch_call_count["count"] += 1
             url = request.full_url
             if "?format=full" in url:
-                body = request.data.decode("utf-8")
-                data = json.loads(body)
-                mid = data.get("id", "")
-                return FakeFullResponse(mid)
+                prefix = "/messages/"
+                if prefix in url:
+                    mid = url.split(prefix)[1].split("?")[0]
+                    return FakeFullResponse(mid)
+                raise AssertionError(f"예상치 못한 format=full 요청: {url}")
             if "messages?q=is:unread" in url:
                 return list_resp
             raise AssertionError(f"예상치 못한 urlopen 요청: {url}")

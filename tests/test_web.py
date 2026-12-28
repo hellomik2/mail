@@ -130,67 +130,14 @@ class WebTests(unittest.TestCase):
         self.assertIn("테스트용 분류 근거", item["reason"])
         self.assertIn("정보 공유는 확인만", item["draft_block_reasons"])
 
-    def test_classify_draft_and_approve(self) -> None:
+    def test_classify_only(self) -> None:
         raw = self.eml_bytes(ROOT / "sample/smoke/work-request.eml")
         status, data = self.request(
             "POST", "/api/classify", {"raw_base64": raw, "account": "biz"}
         )
         self.assertEqual(status, 200)
         self.assertEqual(data["result"]["category"], "작업 필요")
-        self.assertTrue(data["result"]["draft_eligible"])
-
-        status, data = self.request(
-            "POST", "/api/draft", {"raw_base64": raw, "account": "biz"}
-        )
-        self.assertEqual(status, 200)
-        self.assertTrue(data["allowed"])
-        self.assertTrue(data["draft"]["text"])
-        message_id = data["result"]["message_id"]
-        usage_date = data["usage_date"]
-
-        status, data = self.request(
-            "POST",
-            "/api/approve",
-            {
-                "account": "biz",
-                "message_id": message_id,
-                "usage_date": usage_date,
-            },
-        )
-        self.assertEqual(status, 200)
-        self.assertTrue(data["ok"])
-        self.assertEqual(data["status"], "approved")
-
-    def test_draft_and_cancel(self) -> None:
-        message = EmailMessage()
-        message["From"] = "client@example.com"
-        message["To"] = "biz@publikgasan.com"
-        message["Subject"] = "홈페이지 제작 요청"
-        message["Message-ID"] = "<test-cancel@example.com>"
-        message.set_content(
-            "홈페이지 제작을 진행해 주세요. 범위와 일정을 알려주세요."
-        )
-        raw = base64.b64encode(message.as_bytes()).decode("ascii")
-
-        status, data = self.request(
-            "POST", "/api/draft", {"raw_base64": raw, "account": "biz"}
-        )
-        self.assertEqual(status, 200)
-        self.assertTrue(data["allowed"])
-        self.assertTrue(data["draft"]["text"])
-
-        status, data = self.request(
-            "POST",
-            "/api/cancel",
-            {
-                "account": "biz",
-                "message_id": data["result"]["message_id"],
-                "usage_date": data["usage_date"],
-            },
-        )
-        self.assertEqual(status, 200)
-        self.assertTrue(data["ok"])
-        self.assertEqual(data["status"], "cancelled")
+        self.assertFalse(data["result"]["draft_eligible"])
 
     def test_rejects_foreign_origin_and_host(self) -> None:
         raw = self.eml_bytes(ROOT / "sample/smoke/work-request.eml")
@@ -235,100 +182,6 @@ class WebTests(unittest.TestCase):
             headers={"Content-Type": "text/plain"},
         )
         self.assertEqual(status, 400)
-
-    def _insert_draftable(
-        self,
-        message_id: str,
-        body: str,
-        expired: bool = False,
-        store: bool = True,
-    ) -> None:
-        connection = connect(self.db_path)
-        init_db(connection)
-        message = MailMessage(
-            message_id=message_id,
-            account="biz",
-            account_type="gmail",
-            sender="client@example.com",
-            subject="임시 본문 작업 요청",
-            body_text=body,
-        )
-        result = ClassificationResult(
-            message_id=message_id,
-            account="biz",
-            sender=message.sender,
-            subject=message.subject,
-            category="작업 필요",
-            reason="작업 요청",
-            confidence=0.8,
-            subtype="답변 필요(초안 대상)",
-            action="작업",
-            draft_eligible=True,
-            visibility="notify",
-        )
-        record_message(connection, message, result, "2026-12-23T00:00:00+00:00")
-        if store:
-            store_body(
-                connection,
-                "biz",
-                message_id,
-                body,
-                1 if expired else 30,
-                crypto=FakeCrypto(),
-                now=datetime(2020, 1, 1, tzinfo=timezone.utc) if expired else None,
-            )
-        connection.close()
-
-    def test_draft_from_body_creates_draft_without_storing_text(self) -> None:
-        self._insert_draftable(
-            "<from-body@example.com>",
-            "홈페이지 제작을 진행해 주세요. 범위와 일정을 알려주세요.",
-        )
-        status, data = self.request(
-            "POST",
-            "/api/draft-from-body",
-            {"account": "biz", "message_id": "<from-body@example.com>"},
-        )
-        self.assertEqual(status, 200)
-        self.assertTrue(data["allowed"])
-        self.assertTrue(data["draft"]["text"])
-
-        connection = connect(self.db_path)
-        columns = [
-            row["name"]
-            for row in connection.execute("PRAGMA table_info(draft_reservations)")
-        ]
-        self.assertNotIn("text", columns)
-        row = connection.execute(
-            "SELECT ciphertext FROM message_bodies WHERE message_id = ?",
-            ("<from-body@example.com>",),
-        ).fetchone()
-        self.assertNotIn(data["draft"]["text"].encode("utf-8"), bytes(row["ciphertext"]))
-        connection.close()
-
-    def test_draft_from_body_expired_guidance(self) -> None:
-        self._insert_draftable("<expired-body@example.com>", "만료 본문", expired=True)
-        status, data = self.request(
-            "POST",
-            "/api/draft-from-body",
-            {"account": "biz", "message_id": "<expired-body@example.com>"},
-        )
-        self.assertEqual(status, 409)
-        self.assertIn("임시 본문이 없거나 만료됐어요", data["error"])
-
-    def test_draft_from_body_missing_guidance(self) -> None:
-        self._insert_draftable(
-            "<missing-body@example.com>",
-            "본문 없음",
-            store=False,
-        )
-        status, data = self.request(
-            "POST",
-            "/api/draft-from-body",
-            {"account": "biz", "message_id": "<missing-body@example.com>"},
-        )
-        self.assertEqual(status, 409)
-        self.assertIn("임시 본문이 없거나 만료됐어요", data["error"])
 
     def test_collect_success_and_refresh(self) -> None:
         message = make_message(
@@ -505,6 +358,73 @@ class WebTests(unittest.TestCase):
         self.assertEqual(captured_payload["data"]["chat_id"], "987654321")
         self.assertEqual(captured_payload["data"]["parse_mode"], "HTML")
         self.assertTrue(captured_payload["data"]["disable_notification"])
+
+
+    # ------------------------------------------------------------------
+    # /assets/ 경로 탐색 차단 (Phase 1-1)
+    # ------------------------------------------------------------------
+
+    def _raw_request(self, method, path):
+        """http.client로raw 요청을 보내 클라이언트의 경로 정리를 bypasses 해요."""
+        import http.client
+
+        conn = http.client.HTTPConnection("127.0.0.1", self.port, timeout=5)
+        try:
+            conn.putrequest(method, path)
+            conn.endheaders()
+            resp = conn.getresponse()
+            body = resp.read()
+            try:
+                return resp.status, json.loads(body)
+            except Exception:
+                return resp.status, {"raw": body.decode("utf-8", "replace")}
+        finally:
+            conn.close()
+
+    def test_assets_rejects_windows_absolute_path(self) -> None:
+        status, data = self._raw_request("GET", "/assets/C:\\Windows\\win.ini")
+        self.assertEqual(status, 404)
+
+    def test_assets_rejects_backslash_traversal(self) -> None:
+        status, data = self._raw_request("GET", "/assets/x\\..\\..\\..\\server.py")
+        self.assertEqual(status, 404)
+
+    def test_assets_rejects_deep_backslash_traversal(self) -> None:
+        status, data = self._raw_request("GET", "/assets/x\\..\\..\\..\\..\\config\\settings.json")
+        self.assertEqual(status, 404)
+
+    def test_assets_rejects_dot_prefix_traversal(self) -> None:
+        status, data = self._raw_request("GET", "/app./../../../config/settings.json")
+        self.assertEqual(status, 404)
+
+    def test_assets_rejects_style_dot_traversal(self) -> None:
+        status, data = self._raw_request("GET", "/style./../../../README.md")
+        self.assertEqual(status, 404)
+
+    def test_assets_allows_real_file(self) -> None:
+        status, data = self._raw_request("GET", "/assets/demo-overlay.js")
+        self.assertEqual(status, 200)
+
+    def test_assets_rejects_nonexistent(self) -> None:
+        status, data = self._raw_request("GET", "/assets/nope.js")
+        self.assertEqual(status, 404)
+
+    def test_root_returns_spa(self) -> None:
+        status, data = self._raw_request("GET", "/")
+        self.assertEqual(status, 200)
+
+    # ------------------------------------------------------------------
+    # 호스트 바인딩 제한 (Phase 1-2)
+    # ------------------------------------------------------------------
+
+    def test_server_rejects_non_localhost_host(self) -> None:
+        with self.assertRaises(ValueError):
+            Server(("0.0.0.0", 0), self.app)
+
+    def test_server_accepts_localhost(self) -> None:
+        s = Server(("127.0.0.1", 0), self.app)
+        self.assertEqual(s.server_address[0], "127.0.0.1")
+        s.server_close()
 
 
 if __name__ == "__main__":

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from dataclasses import replace
 
 from .config import AccountSettings, extract_email
 from .content import analyze_content
@@ -9,6 +10,10 @@ from .model import (
     ACTION_NONE,
     ACTION_REPLY,
     ACTION_WORK,
+    ALERT_IMMEDIATE,
+    ALERT_LISTUP_7AM,
+    ALERT_NOTIFY_6AM,
+    ALERT_NONE,
     CATEGORY_AD,
     CATEGORY_CHECK,
     CATEGORY_NORMAL,
@@ -81,26 +86,23 @@ def _notice_result(
     attachment_required: bool = False,
     attachment_flag: str = "",
     high_risk_reasons: tuple[str, ...] = (),
-    draft_block_reasons: tuple[str, ...] = (),
     ambiguity: bool = False,
+    alert_schedule: str = ALERT_NONE,
 ) -> ClassificationResult:
     allowed = extract_email(message.sender) in account.allowed_senders
-    if not draft_block_reasons:
+    if alert_schedule == ALERT_NONE:
         if category in {CATEGORY_PERSONAL, CATEGORY_AD}:
-            draft_block_reasons = ("초안 대상 아님",)
+            alert_schedule = ALERT_NONE
         elif subtype == SUBTYPE_INFO:
-            draft_block_reasons = ("정보 공유는 확인만",)
+            alert_schedule = ALERT_NONE
         elif subtype == SUBTYPE_SCHEDULE:
-            draft_block_reasons = ("일정 확인은 초안 없음",)
+            alert_schedule = ALERT_NONE
         elif subtype == SUBTYPE_ATTACHMENT and attachment_required:
-            draft_block_reasons = ("첨부 내용 확인 필요",)
+            alert_schedule = ALERT_NONE
         elif not allowed:
-            draft_block_reasons = ("허용 수신자 목록에 없음",)
-    draft_eligible = (
-        category in {CATEGORY_REPLY, CATEGORY_WORK}
-        and subtype == SUBTYPE_REPLY
-        and not draft_block_reasons
-    )
+            alert_schedule = ALERT_NONE
+        else:
+            alert_schedule = ALERT_IMMEDIATE
     return ClassificationResult(
         message_id=message.message_id,
         account=message.account,
@@ -112,12 +114,11 @@ def _notice_result(
         subtype=subtype,
         action=action,
         high_risk_reasons=high_risk_reasons,
-        draft_eligible=draft_eligible,
-        draft_block_reasons=draft_block_reasons,
         attachment_required=attachment_required,
         attachment_flag=attachment_flag,
         visibility="none" if category in {CATEGORY_PERSONAL, CATEGORY_AD} else "notify",
         ambiguity=ambiguity,
+        alert_schedule=alert_schedule,
     )
 
 
@@ -127,6 +128,28 @@ def classify(
     rules: Rules | None = None,
 ) -> ClassificationResult:
     rules = rules or load_default_rules()
+    result = _classify_by_words(message, account, rules)
+    if not message.auto_sent or result.category not in {CATEGORY_REPLY, CATEGORY_WORK}:
+        return result
+    text = f"{message.subject or ''}\n{message.body_text or ''}\n{message.html_text or ''}".lower()
+    if _any(text, rules.security_action_notice):
+        return result
+    return replace(
+        result,
+        category=CATEGORY_CHECK,
+        subtype=SUBTYPE_ATTACHMENT if result.attachment_required else SUBTYPE_INFO,
+        action=ACTION_INFO,
+        reason="자동 발송 메일이라 답장·작업 대신 확인만 하면 돼요.",
+        confidence=rules.confidence_base,
+        alert_schedule=ALERT_NONE,
+    )
+
+
+def _classify_by_words(
+    message: MailMessage,
+    account: AccountSettings,
+    rules: Rules,
+) -> ClassificationResult:
     subject = (message.subject or "").lower()
     body = (message.body_text or "").lower()
     text = f"{subject}\n{body}"
@@ -154,7 +177,7 @@ def classify(
             reason="광고성·스팸 신호가 여러 개 보여 알림과 결과에서 제외했어요.",
             confidence=rules.confidence_ad,
             visibility="none",
-            draft_block_reasons=("초안 대상 아님",),
+            alert_schedule=ALERT_NOTIFY_6AM,
         )
 
     if personal_hits and not business_action and not _any(text, rules.info + rules.work + rules.quote + rules.legal + rules.complaint):
@@ -167,7 +190,6 @@ def classify(
             reason="개인적 인사·약속 중심으로 보여 일반(미처리)로 두었어요. 업무 신호가 없어 알림과 결과에서 제외했어요.",
             confidence=rules.confidence_personal,
             visibility="none",
-            draft_block_reasons=("초안 대상 아님",),
         )
 
     has_work = bool(_hits(text, rules.work))
@@ -445,8 +467,6 @@ def classify(
                 subtype=SUBTYPE_INFO,
                 action=ACTION_INFO,
                 high_risk_reasons=(),
-                draft_eligible=False,
-                draft_block_reasons=tuple(block_reasons),
                 attachment_required=False,
                 attachment_flag="",
                 visibility="notify",
@@ -466,13 +486,11 @@ def classify(
                 sender=message.sender,
                 subject=message.subject,
                 category=CATEGORY_CHECK,
-                reason="정보 공유와 요청 신호가 섞여 애매하고, 첨부도 있어 확인 전에는 초안을 만들지 않았어요.",
+                reason="정보 공유와 요청 신호가 섞여 애매하고, 첨부도 있어 확인 전에는 분류·알림만 해요.",
                 confidence=rules.confidence_ambiguous,
                 subtype=SUBTYPE_AMBIGUOUS,
                 action=ACTION_NONE,
                 high_risk_reasons=("첨부 필요", "애매한 확인 필요"),
-                draft_eligible=False,
-                draft_block_reasons=tuple(block_reasons),
                 attachment_required=True,
                 attachment_flag="확인 필요 · 첨부 확인 필요",
                 visibility="notify",
@@ -525,8 +543,6 @@ def classify(
             subtype=subtype,
             action=action,
             high_risk_reasons=tuple(high_risk_reasons),
-            draft_eligible=False,
-            draft_block_reasons=tuple(block_reasons),
             attachment_required=True,
             attachment_flag="확인 필요 · 첨부 확인 필요",
             visibility="none" if category in {CATEGORY_PERSONAL, CATEGORY_AD} else "notify",
@@ -634,7 +650,22 @@ def classify(
         if reason not in block_reasons:
             block_reasons.append(f"{reason}은 고위험")
 
-    draft_eligible = not block_reasons and category in {CATEGORY_REPLY, CATEGORY_WORK} and subtype == SUBTYPE_REPLY
+    # 알림 시점 판정: 3단계
+    # 1) 즉시 알림: 허용 발신자 + 요청·작업 신호, 또는 서비스다운
+    # 2) 오전 7시 리스트업: 매물 등록·물권 정보 전달
+    # 3) 오전 6시 알림: 광고성, 서비스 감시실패
+    # 그 외: 알림 없음
+    if listing_notice and not (has_work or action_required):
+        alert_schedule = ALERT_LISTUP_7AM
+    elif category == CATEGORY_AD:
+        alert_schedule = ALERT_NOTIFY_6AM
+    elif (allowed and (request_signal or has_reply or strong_request)) or category in {CATEGORY_REPLY, CATEGORY_WORK}:
+        alert_schedule = ALERT_IMMEDIATE
+    elif content.service_hits and not action_required:
+        # 서비스·정책 안내 중 요청 신호가 없는 건 오전 6시 알림
+        alert_schedule = ALERT_NOTIFY_6AM
+    else:
+        alert_schedule = ALERT_NONE
 
     if subtype == SUBTYPE_AMBIGUOUS and "애매한 확인 필요" not in high_risk_reasons:
         high_risk_reasons.append("애매한 확인 필요")
@@ -676,9 +707,7 @@ def classify(
         reason_parts.append("광고 관련 단어와 업무 문의가 함께 있어 광고로 분류하지 않고 업무 문의로 봤어요.")
 
     if high_risk_reasons and category in {CATEGORY_WORK, CATEGORY_REPLY}:
-        reason_parts.append("고위험 유형이 있어 초안 없이 분류·알림만 해요.")
-    elif draft_eligible:
-        reason_parts.append("허용 수신자·저위험 조건을 충족해 초안 대상이 될 수 있어요(상한·생성 단계는 다음 단계).")
+        reason_parts.append("고위험 유형이 있어 분류·알림만 해요.")
 
     return ClassificationResult(
         message_id=message.message_id,
@@ -691,10 +720,9 @@ def classify(
         subtype=subtype,
         action=action,
         high_risk_reasons=tuple(high_risk_reasons),
-        draft_eligible=draft_eligible,
-        draft_block_reasons=tuple(block_reasons),
         attachment_required=has_attachment,
         attachment_flag="확인 필요 · 첨부 확인 필요" if has_attachment else "",
         visibility="none" if category in {CATEGORY_PERSONAL, CATEGORY_AD} else "notify",
         ambiguity=subtype == SUBTYPE_AMBIGUOUS,
+        alert_schedule=alert_schedule,
     )

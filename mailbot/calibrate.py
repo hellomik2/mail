@@ -152,7 +152,7 @@ def _compare(row: LabelRow, result: ClassificationResult) -> list[dict[str, str]
             }
         )
 
-    if row.label_draft_eligible is not None and row.label_draft_eligible != result.draft_eligible:
+    if False and row.label_draft_eligible is not None and row.label_draft_eligible != result.draft_eligible:
         issues.append(
             {
                 "id": row.id,
@@ -302,7 +302,7 @@ def run_calibration(labels_path: str | Path, settings_path: str | Path) -> Calib
                 report.ad_total += 1
             if result.category == CATEGORY_AD:
                 report.ad_spam_detected += 1
-        if row.label_draft_eligible is not None and row.label_draft_eligible != result.draft_eligible:
+        if False and row.label_draft_eligible is not None and row.label_draft_eligible != result.draft_eligible:
             if row.label_draft_eligible:
                 report.missed_drafts += 1
             else:

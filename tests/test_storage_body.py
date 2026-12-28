@@ -215,7 +215,6 @@ class CollectorBodyTests(unittest.TestCase):
                         "provider": "gmail",
                         "allowed_senders": ["client@example.com"],
                         "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
-                        "draft_subtypes": ["답변 필요(초안 대상)"],
                     }
                 ],
             )
@@ -267,7 +266,6 @@ class CollectorBodyTests(unittest.TestCase):
                         "provider": "gmail",
                         "allowed_senders": ["client@example.com"],
                         "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
-                        "draft_subtypes": ["답변 필요(초안 대상)"],
                     }
                 ],
             )

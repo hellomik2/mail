@@ -35,7 +35,6 @@ class AccountSettings:
     provider: str
     allowed_senders: tuple[str, ...]
     low_risk_types: tuple[str, ...]
-    draft_subtypes: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -115,8 +114,6 @@ def load_settings(path: str | Path) -> Settings:
         raise ConfigError("paths must be an object")
 
     _require_positive_number(app.get("poll_interval_seconds"), "app.poll_interval_seconds")
-    _require_positive_number(limits.get("drafts_per_account_per_day"), "limits.drafts_per_account_per_day")
-    _require_positive_number(limits.get("drafts_total_per_day"), "limits.drafts_total_per_day")
     _require_positive_number(retention.get("body_days"), "retention.body_days")
     _require_positive_number(retention.get("audit_days"), "retention.audit_days")
 
@@ -126,7 +123,7 @@ def load_settings(path: str | Path) -> Settings:
     for index, item in enumerate(accounts_raw):
         if not isinstance(item, dict):
             raise ConfigError(f"accounts[{index}] must be an object")
-        required = ("id", "address", "provider", "allowed_senders", "low_risk_types", "draft_subtypes")
+        required = ("id", "address", "provider", "allowed_senders", "low_risk_types")
         missing = [key for key in required if key not in item]
         if missing:
             raise ConfigError(f"accounts[{index}] missing keys: {', '.join(missing)}")
@@ -146,13 +143,10 @@ def load_settings(path: str | Path) -> Settings:
 
         allowed = item["allowed_senders"]
         low_risk = item["low_risk_types"]
-        draft_subtypes = item["draft_subtypes"]
         if not isinstance(allowed, list) or not all(isinstance(x, str) for x in allowed):
             raise ConfigError(f"accounts[{index}].allowed_senders must be an array of strings")
         if not isinstance(low_risk, list) or not all(isinstance(x, str) for x in low_risk):
             raise ConfigError(f"accounts[{index}].low_risk_types must be an array of strings")
-        if not isinstance(draft_subtypes, list) or not all(isinstance(x, str) for x in draft_subtypes):
-            raise ConfigError(f"accounts[{index}].draft_subtypes must be an array of strings")
 
         accounts.append(
             AccountSettings(
@@ -161,7 +155,6 @@ def load_settings(path: str | Path) -> Settings:
                 provider=provider,
                 allowed_senders=tuple(sender.strip().lower() for sender in allowed),
                 low_risk_types=tuple(low_risk),
-                draft_subtypes=tuple(draft_subtypes),
             )
         )
 

@@ -40,7 +40,6 @@ class ShadowModeTests(unittest.TestCase):
                     "provider": "gmail",
                     "allowed_senders": [],
                     "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
-                    "draft_subtypes": ["답변 필요(초안 대상)"],
                 },
                 {
                     "id": "worua19",
@@ -48,7 +47,6 @@ class ShadowModeTests(unittest.TestCase):
                     "provider": "naver",
                     "allowed_senders": ["wfyjk0307@naver.com"],
                     "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
-                    "draft_subtypes": ["답변 필요(초안 대상)"],
                 },
             ],
         )
@@ -97,7 +95,7 @@ class ShadowModeTests(unittest.TestCase):
             self.assertEqual(report["duplicates_in_runs"], 1)
             self.assertEqual(report["failures_in_runs"], 0)
             self.assertTrue(report["within_auto_target"])
-            self.assertEqual(report["draft_candidates"], 1)
+            self.assertEqual(report["draft_candidates"], 0)
 
             rendered = format_shadow_report(report)
             self.assertIn("그림자 모드·실측 보고", rendered)

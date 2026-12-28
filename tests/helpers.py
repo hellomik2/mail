@@ -40,7 +40,6 @@ def make_account(
         provider="gmail",
         allowed_senders=allowed,
         low_risk_types=("정보 공유(확인만)", "일정 확인"),
-        draft_subtypes=("답변 필요(초안 대상)",),
     )
 
 
@@ -50,7 +49,7 @@ def write_config(path: Path, accounts: list[dict]) -> Path:
     settings = {
         "app": {"timezone": "Asia/Seoul", "poll_interval_seconds": 600, "max_messages_per_account_per_run": 25},
         "accounts": accounts,
-        "limits": {"drafts_per_account_per_day": 5, "drafts_total_per_day": 10},
+        "limits": {},
         "retention": {"body_days": 30, "audit_days": 180},
         "llm": {"enabled": False},
         "paths": {"db": str(path.with_suffix(".db"))},

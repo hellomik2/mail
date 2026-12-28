@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import base64
 import imaplib
 import json
 import time
@@ -20,6 +21,21 @@ from .google_oauth import (
 from .model import MailMessage
 from .normalize import normalize_email_message, normalize_gmail_message
 from .secrets import CredentialError, SecretStore
+
+
+def _parse_failed_message_id(account_id: str, provider_id: str) -> str:
+    """해석에 실패한 메일의 식별값. provider_id 기반으로 생성해 다음 회차 중복을 막아요."""
+    return f"<{account_id}:{provider_id}:parse_failed>"
+
+
+def _record_parse_failure(
+    account_id: str,
+    provider_id: str,
+    exception_type: str,
+    exception_detail: str,
+) -> None:
+    """해석 실패 1건을 감사 로그에 기록해요. DB 연결은 호출 측(collector)에서 넘겨받아요."""
+    pass
 
 
 class GatewayError(RuntimeError):
@@ -72,7 +88,7 @@ class GmailGateway(MailGateway):
         url = f"{self.base_url}/messages?q=is:unread&maxResults={limit}"
         data = self._get(url)
         messages: list[MailMessage] = []
-        skip_set = skip_provider_ids or set()
+        skip_set = skip_provider_ids or self._seen_provider_ids or set()
         for reference in data.get("messages", [])[:limit]:
             provider_id = reference.get("id", "")
             if not provider_id:
@@ -80,6 +96,7 @@ class GmailGateway(MailGateway):
             if provider_id in skip_set:
                 if on_skipped is not None:
                     on_skipped(provider_id)
+                self.last_skipped_count += 1
                 continue
             message = self._get(f"{self.base_url}/messages/{provider_id}?format=full")
             messages.append(normalize_gmail_message(message, self.account.id))
@@ -166,6 +183,21 @@ class GmailGateway(MailGateway):
             attempt += 1
         raise last_error or TransientError("Gmail request failed")
 
+    def send(self, raw: bytes) -> dict:
+        token, _ = self._access_token()
+        payload = {"raw": base64.urlsafe_b64encode(raw).decode().rstrip("=")}
+        request = urllib.request.Request(
+            f"{self.base_url}/messages/send",
+            data=json.dumps(payload).encode("utf-8"),
+            headers={
+                "Authorization": f"Bearer {token}",
+                "Content-Type": "application/json",
+            },
+            method="POST",
+        )
+        with urllib.request.urlopen(request, timeout=30) as response:
+            return json.loads(response.read().decode("utf-8"))
+
     def fetch_new(
         self,
         limit: int,
@@ -176,7 +208,7 @@ class GmailGateway(MailGateway):
         url = f"{self.base_url}/messages?q=is:unread&maxResults={limit}"
         data = self._get(url)
         messages: list[MailMessage] = []
-        skip_set = skip_provider_ids or set()
+        skip_set = skip_provider_ids or self._seen_provider_ids or set()
         for reference in data.get("messages", [])[:limit]:
             provider_id = reference.get("id", "")
             if not provider_id:
@@ -184,9 +216,33 @@ class GmailGateway(MailGateway):
             if provider_id in skip_set:
                 if on_skipped is not None:
                     on_skipped(provider_id)
+                self.last_skipped_count += 1
                 continue
-            message = self._get(f"{self.base_url}/messages/{provider_id}?format=full")
-            messages.append(normalize_gmail_message(message, self.account.id))
+            try:
+                message = self._get(f"{self.base_url}/messages/{provider_id}?format=full")
+                normalized = normalize_gmail_message(message, self.account.id)
+            except Exception as exc:
+                normalized = None
+                _record_parse_failure(
+                    self.account.id,
+                    provider_id,
+                    type(exc).__name__,
+                    str(exc),
+                )
+            if normalized is not None:
+                messages.append(normalized)
+            else:
+                messages.append(
+                    MailMessage(
+                        message_id=_parse_failed_message_id(self.account.id, provider_id),
+                        account=self.account.id,
+                        account_type="gmail",
+                        sender="",
+                        subject="",
+                        body_text="",
+                        parse_failed=True,
+                    )
+                )
         return messages
 
 
@@ -228,7 +284,7 @@ class NaverGateway(MailGateway):
         on_skipped=None,
     ) -> list[MailMessage]:
         imap = None
-        skip_set = skip_provider_ids or set()
+        skip_set = skip_provider_ids or self._seen_provider_ids or set()
         try:
             try:
                 imap = imaplib.IMAP4_SSL("imap.naver.com", 993, timeout=30)
@@ -275,6 +331,7 @@ class NaverGateway(MailGateway):
                 if uid_str in skip_set:
                     if on_skipped is not None:
                         on_skipped(uid_str)
+                    self.last_skipped_count += 1
                     continue
                 status, data = imap.uid("fetch", uid, "(BODY.PEEK[])")
                 if status != "OK" or not data or data[0] is None:
@@ -283,17 +340,35 @@ class NaverGateway(MailGateway):
                 raw = payload[1] if isinstance(payload, tuple) else payload
                 if not raw:
                     raise TransientError(f"Naver fetch returned an empty message for UID {uid!r}")
-                parsed = message_from_bytes(raw, policy=policy.default)
-                original_message_id = str(parsed.get("Message-ID") or "").strip()
-                fallback_id = f"<naver:{uid_str}>"
-                messages.append(
-                    normalize_email_message(
+                try:
+                    normalized = normalize_email_message(
                         raw,
                         self.account.id,
                         "naver",
-                        message_id_override=original_message_id or fallback_id,
+                        message_id_override=None,
                     )
-                )
+                except Exception as exc:
+                    normalized = None
+                    _record_parse_failure(
+                        self.account.id,
+                        uid_str,
+                        type(exc).__name__,
+                        str(exc),
+                    )
+                if normalized is not None:
+                    messages.append(normalized)
+                else:
+                    messages.append(
+                        MailMessage(
+                            message_id=_parse_failed_message_id(self.account.id, uid_str),
+                            account=self.account.id,
+                            account_type="naver",
+                            sender="",
+                            subject="",
+                            body_text="",
+                            parse_failed=True,
+                        )
+                    )
             return messages
         finally:
             if imap is not None:

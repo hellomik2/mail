@@ -118,6 +118,9 @@ def build_shadow_report(
         ) if days_logged else 0.0
         bucket["total_minutes"] = round(bucket["total_minutes"], 1)
 
+    spam_count = categories.get("광고성·스팸", 0)
+    spam_rate = round(spam_count / max(processed_total, 1) * 100, 1)
+
     return {
         "window_days": max(1, int(days)),
         "generated_at": current.isoformat(timespec="seconds"),
@@ -141,6 +144,8 @@ def build_shadow_report(
         "draft_candidates": draft_candidates,
         "high_risk_blocked": high_risk_blocked,
         "categories": categories,
+        "spam_count": spam_count,
+        "spam_rate": spam_rate,
         "human_time": human_time,
         "target_human_minutes_per_day": TARGET_HUMAN_MINUTES_PER_DAY,
     }

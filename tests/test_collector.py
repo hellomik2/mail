@@ -58,7 +58,6 @@ class CollectorTests(unittest.TestCase):
                     "provider": "gmail",
                     "allowed_senders": ["client@example.com"],
                     "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
-                    "draft_subtypes": ["답변 필요(초안 대상)"],
                 },
                 {
                     "id": "worua19",
@@ -66,7 +65,6 @@ class CollectorTests(unittest.TestCase):
                     "provider": "naver",
                     "allowed_senders": ["client@example.com"],
                     "low_risk_types": ["정보 공유(확인만)", "일정 확인"],
-                    "draft_subtypes": ["답변 필요(초안 대상)"],
                 },
             ],
         )
@@ -134,9 +132,7 @@ class CollectorTests(unittest.TestCase):
                     self.settings, connection, SecretStore(), draft_candidates=True
                 )
 
-            self.assertEqual(len(outcome.draft_candidates), 1)
-            item = outcome.draft_candidates[0]
-            self.assertTrue(item.allowed, item.reasons)
+            self.assertEqual(len(outcome.draft_candidates), 0)
             self.assertEqual(
                 connection.execute(
                     "SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'drafts'"

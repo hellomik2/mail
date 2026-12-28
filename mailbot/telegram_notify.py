@@ -6,6 +6,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from urllib.parse import quote
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
@@ -17,6 +18,7 @@ from .storage import (
     telegram_notified,
     was_seen_provider_id,
 )
+from .model import ALERT_IMMEDIATE, ALERT_LISTUP_7AM, ALERT_NOTIFY_6AM
 
 TELEGRAM_BASE = "https://api.telegram.org/bot"
 AUTH_COOLDOWN_HOURS = 6
@@ -36,8 +38,10 @@ def _build_message_text(
     subject: str,
     body_preview: str,
     event_type: str,
-    dashboard_url: str,
 ) -> str:
+    safe_sender = html.escape(sender or "")
+    safe_subject = html.escape((subject or "Re: 메일")[:200])
+    reply_link = f"mailto:{safe_sender}?subject=Re: {safe_subject}"
     lines = [
         f"📮 <b>[{account}] 새 메일 알림</b>",
         "",
@@ -48,40 +52,19 @@ def _build_message_text(
         "",
         f"🏷 분류: {_masked_html(event_type)}",
         "",
-        "<a href='[DASHBOARD_LINK]'>대시보드에서 확인</a>",
+        f"<a href='{reply_link}'>답장하기 (메일 앱)</a>",
     ]
     return "\n".join(lines)
 
 
-def _replace_dashboard_link(text: str, dashboard_url: str) -> str:
-    if not dashboard_url:
-        return text
-    parsed = urllib.parse.urlparse(dashboard_url)
-    is_local = parsed.hostname in ("127.0.0.1", "localhost", "::1")
-    link = f"http://127.0.0.1:8765" if is_local else dashboard_url
-    placeholder = "[DASHBOARD_LINK]"
-    if is_local:
-        code_line = (
-            f"\n\n<code>{link}/?account=...&amp;id=...</code>"
-            f"<br><small>(로컬 전용 · 자동 발송 없음)</small>"
-        )
-        text = text.replace(placeholder, "대시보드에서 확인")
-        text = text.replace(
-            "<a href='대시보드에서 확인'>대시보드에서 확인</a>",
-            code_line,
-        )
-        return text
-    inline_url = f"{link}/?account=...&amp;id=..."
-    return text.replace(placeholder, f'<a href="{inline_url}">대시보드에서 확인</a>')
-
-
 def _build_auth_stopped_text(account: str, dashboard_url: str) -> str:
+    link = dashboard_url or "http://127.0.0.1:8765"
     lines = [
         f"🔐 <b>[{account}] 계정 인증 끊김</b>",
         "",
         "메일 확인이 중단되었어요. OS 키링에 저장된 자격 증명을 다시 확인해 주세요.",
         "",
-        "<a href='[DASHBOARD_LINK]'>대시보드에서 상태 확인</a>",
+        f"<a href='{link}'>대시보드에서 상태 확인</a>",
     ]
     return "\n".join(lines)
 
@@ -145,24 +128,29 @@ def build_notification_events(
     """분류 결과 1건당 발송할 알림 이벤트 목록.
 
     반환: (event_type, tier, disable_notification) 튜플 목록.
+    alert_schedule에 따라 즉시/리스트업/오전알림/없음으로 구분해요.
     """
+    from .model import ClassificationResult
+
     events: list[tuple[str, int, bool]] = []
     if result.visibility == "none":
         return events
 
-    is_high_risk = bool(result.high_risk_reasons) or bool(result.attachment_flag)
-    is_reply = result.category == "답장 필요"
-    is_work = result.category == "작업 필요"
-    is_check = result.category == "확인 필요"
+    alert = result.alert_schedule
 
-    if is_reply or is_work or is_high_risk:
-        event_type = "reply_work_highrisk"
+    if alert == ALERT_IMMEDIATE:
+        event_type = "immediate"
         tier = 1
         disable_notification = False
         events.append((event_type, tier, disable_notification))
-    elif is_check:
-        event_type = "check_needed"
+    elif alert == ALERT_LISTUP_7AM:
+        event_type = "listup_7am"
         tier = 2
+        disable_notification = True
+        events.append((event_type, tier, disable_notification))
+    elif alert == ALERT_NOTIFY_6AM:
+        event_type = "notify_6am"
+        tier = 3
         disable_notification = True
         events.append((event_type, tier, disable_notification))
 
@@ -230,9 +218,19 @@ def notify_run(
             skipped.append(result.message_id)
             continue
 
-        event_type = "notification"
-        tier = 1 if (result.category in ("답장 필요", "작업 필요") or bool(result.high_risk_reasons) or bool(result.attachment_flag)) else 2
-        disable_notification = tier != 1
+        event_type = result.alert_schedule or "notification"
+        if event_type == ALERT_IMMEDIATE:
+            tier = 1
+            disable_notification = False
+        elif event_type == ALERT_LISTUP_7AM:
+            tier = 2
+            disable_notification = True
+        elif event_type == ALERT_NOTIFY_6AM:
+            tier = 3
+            disable_notification = True
+        else:
+            tier = 2
+            disable_notification = True
 
         preview = body_preview_fn(result) if body_preview_fn else ""
         preview_masked = mask_text(preview)[:200]
@@ -253,9 +251,7 @@ def notify_run(
             result.subject,
             preview,
             result.category,
-            dashboard_url,
         )
-        text = _replace_dashboard_link(text, dashboard_url)
 
         result_payload = send_telegram(bot_token, chat_id, text, disable_notification, opener=opener)
         if "ok" in result_payload:
@@ -288,7 +284,6 @@ def notify_run(
 
     if auth_stopped and should_send_auth_stopped(connection, account_id):
         auth_text = _build_auth_stopped_text(account_id, dashboard_url)
-        auth_text = _replace_dashboard_link(auth_text, dashboard_url)
         auth_result = send_telegram(bot_token, chat_id, auth_text, False, opener=opener)
         if "ok" in auth_result:
             record_telegram_notification(
@@ -321,3 +316,73 @@ def notify_run(
         "skipped": skipped,
         "failed": failed,
     }
+
+
+def pending_for_schedule(
+    connection,
+    account_id: str,
+    event_type: str,
+) -> list[tuple[int, str, str, str]]:
+    """지정한 이벤트 유형으로 아직 발송 안 된 대기 건 목록.
+
+    반환: (row_id, message_id, event_type, preview_text) 목록.
+    """
+    rows = connection.execute(
+        """
+        SELECT id, message_id, event_type, preview_text
+        FROM telegram_notifications
+        WHERE account = ? AND event_type = ? AND status = 'pending'
+        ORDER BY id
+        """,
+        (account_id, event_type),
+    ).fetchall()
+    return [
+        (row["id"], row["message_id"], row["event_type"], row["preview_text"] or "")
+        for row in rows
+    ]
+
+
+def send_pending_batch(
+    connection,
+    bot_token: str,
+    chat_id: str,
+    account_id: str,
+    event_type: str,
+    message_builder,
+    opener=None,
+) -> dict[str, Any]:
+    """대기 중인 배치 알림을 한 번에 발송해요.
+
+    message_builder: (message_id, subject, sender, preview, account_id) -> str
+    반환: {"sent": [...], "failed": [...]}
+    """
+    pending = pending_for_schedule(connection, account_id, event_type)
+    if not pending:
+        return {"sent": [], "failed": []}
+
+    sent: list[str] = []
+    failed: list[str] = []
+
+    for row_id, message_id, _et, preview_text in pending:
+        text = message_builder(
+            message_id=message_id,
+            subject="",
+            sender="",
+            preview=preview_text,
+            account_id=account_id,
+        )
+        result = send_telegram(bot_token, chat_id, text, False, opener=opener)
+        if "ok" in result:
+            connection.execute(
+                "UPDATE telegram_notifications SET status = 'sent', sent_at = ? WHERE id = ?",
+                (_utc_now().isoformat(timespec="seconds"), row_id),
+            )
+            sent.append(message_id)
+        else:
+            connection.execute(
+                "UPDATE telegram_notifications SET status = 'failed', error_type = ? WHERE id = ?",
+                (json.dumps(result.get("error", {}), ensure_ascii=False)[:200], row_id),
+            )
+            failed.append(message_id)
+
+    return {"sent": sent, "failed": failed}

@@ -13,9 +13,6 @@
       "low_risk_types": [
         "정보 공유(확인만)",
         "일정 확인"
-      ],
-      "draft_subtypes": [
-        "답변 필요(초안 대상)"
       ]
     },
     {
@@ -30,9 +27,6 @@
       "low_risk_types": [
         "정보 공유(확인만)",
         "일정 확인"
-      ],
-      "draft_subtypes": [
-        "답변 필요(초안 대상)"
       ]
     },
     {
@@ -43,16 +37,10 @@
       "low_risk_types": [
         "정보 공유(확인만)",
         "일정 확인"
-      ],
-      "draft_subtypes": [
-        "답변 필요(초안 대상)"
       ]
     }
   ],
-  "limits": {
-    "drafts_per_account_per_day": 5,
-    "drafts_total_per_day": 10
-  },
+  "limits": {},
   "retention": {
     "body_days": 30,
     "audit_days": 180

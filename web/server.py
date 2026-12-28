@@ -12,7 +12,8 @@ from dataclasses import asdict
 from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlparse, unquote, quote
+import html
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -22,14 +23,6 @@ from mailbot.body_crypto import DPAPICrypto
 from mailbot.classify import classify
 from mailbot.collector import run_once
 from mailbot.config import ConfigError, load_settings
-from mailbot.draft import create_draft, load_draft_policy
-from mailbot.draft_quota import (
-    QuotaLimits,
-    approve_draft as approve_reservation,
-    cancel_draft as cancel_reservation,
-    ensure_schema,
-    usage_date,
-)
 from mailbot.model import (
     ACTION_INFO,
     ACTION_NONE,
@@ -53,15 +46,18 @@ from mailbot.telegram_notify import send_telegram
 
 WEB = Path(__file__).resolve().parent
 DIST = WEB / "dist"
+DIST_ASSETS = DIST / "assets"
 TALK = ROOT / "talk"
 SAMPLE_ROOT = (ROOT / "sample").resolve()
+
+ALLOWED_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
 
 
 class App:
     def __init__(
         self,
         settings_path: str,
-        policy_path: str,
+        policy_path: str | None = None,
         body_crypto=None,
     ) -> None:
         self.settings = load_settings(settings_path)
@@ -73,7 +69,6 @@ class App:
         self.connection.row_factory = sqlite3.Row
         self.connection.execute("PRAGMA foreign_keys = ON")
         init_db(self.connection)
-        ensure_schema(self.connection)
         self.connection.row_factory = sqlite3.Row
         self.lock = threading.Lock()
         self.secrets = SecretStore()
@@ -114,15 +109,8 @@ class App:
             LIMIT 200
             """
         ).fetchall()
-        reservations = {
-            (row["account"], row["message_id"]): row
-            for row in self.connection.execute(
-                "SELECT * FROM draft_reservations WHERE status != 'cancelled'"
-            )
-        }
         messages = []
         for row in rows:
-            reservation = reservations.get((row["account"], row["message_id"]))
             messages.append(
                 {
                     "account": row["account"],
@@ -135,10 +123,7 @@ class App:
                     "reason": row["reason"],
                     "confidence": row["confidence"],
                     "high_risk_reasons": json.loads(row["high_risk_reasons"] or "[]"),
-                    "draft_eligible": bool(row["draft_eligible"]),
-                    "draft_block_reasons": json.loads(
-                        row["draft_block_reasons"] or "[]"
-                    ),
+                    "draft_block_reasons": json.loads(row["draft_block_reasons"] or "[]"),
                     "attachment_flag": row["attachment_flag"],
                     "visibility": row["visibility"],
                     "body_status": body_status(
@@ -148,21 +133,9 @@ class App:
                         crypto=self.body_crypto,
                     ),
                     "status": row["status"],
-                    "reservation": (
-                        None
-                        if reservation is None
-                        else {
-                            "id": reservation["id"],
-                            "status": reservation["status"],
-                            "usage_date": reservation["usage_date"],
-                        }
-                    ),
+                    "reservation": None,
                 }
             )
-        active = self.connection.execute(
-            "SELECT COUNT(*) FROM draft_reservations WHERE status != 'cancelled' AND usage_date = ?",
-            (usage_date(),),
-        ).fetchone()[0]
         total = self.connection.execute("SELECT COUNT(*) FROM messages").fetchone()[0]
 
         # 요약 집계
@@ -270,6 +243,7 @@ class App:
                 self.connection, account.id
             )
 
+        active = 0
         return {
             "db": self.db_path,
             "accounts": [
@@ -332,94 +306,6 @@ class App:
         ):
             raise ConfigError("sample 폴더의 .eml만 열 수 있어요.")
         return candidate.read_bytes()
-
-    def draft_from_body(
-        self,
-        account_id: str,
-        message_id: str,
-        usage_date_value: str | None = None,
-    ):
-        row = self.connection.execute(
-            "SELECT * FROM messages WHERE account = ? AND message_id = ?",
-            (account_id, message_id),
-        ).fetchone()
-        if row is None:
-            raise ConfigError("메일을 찾을 수 없어요.")
-        status = body_status(
-            self.connection, account_id, message_id, crypto=self.body_crypto
-        )
-        if status != "ready":
-            raise ConfigError(
-                "임시 본문이 없거나 만료됐어요. 원본 .eml을 올려 확인해 주세요."
-            )
-        plaintext = get_body(
-            self.connection, account_id, message_id, crypto=self.body_crypto
-        )
-        if plaintext is None:
-            raise ConfigError(
-                "임시 본문이 없거나 만료됐어요. 원본 .eml을 올려 확인해 주세요."
-            )
-        account = self.settings.account(account_id)
-        block_reasons = json.loads(row["draft_block_reasons"] or "[]")
-        high_risk = json.loads(row["high_risk_reasons"] or "[]")
-        attachment_required = bool(row["attachment_flag"]) or (
-            "첨부 내용 확인 필요" in block_reasons
-        )
-        try:
-            received_at = datetime.fromisoformat(row["received_at"])
-        except ValueError:
-            received_at = None
-        category = row["category"]
-        action = {
-            "작업 필요": ACTION_WORK,
-            "답장 필요": ACTION_REPLY,
-            "확인 필요": ACTION_INFO,
-        }.get(category, ACTION_NONE)
-        message = MailMessage(
-            message_id=message_id,
-            account=account_id,
-            account_type=account.provider,
-            sender=row["sender"],
-            subject=row["subject"],
-            body_text=plaintext,
-            attachments=(),
-            recipients=(),
-            received_at=received_at,
-        )
-        result = ClassificationResult(
-            message_id=message_id,
-            account=account_id,
-            sender=row["sender"],
-            subject=row["subject"],
-            category=category,
-            reason=row["reason"],
-            confidence=float(row["confidence"]),
-            subtype=row["subtype"],
-            action=action,
-            high_risk_reasons=tuple(high_risk),
-            draft_eligible=bool(row["draft_eligible"]),
-            draft_block_reasons=tuple(block_reasons),
-            attachment_required=attachment_required,
-            attachment_flag=row["attachment_flag"],
-            visibility=row["visibility"],
-            ambiguity=row["subtype"] == "애매한 확인 필요",
-        )
-        policy = load_draft_policy(self.policy_path)
-        limits = QuotaLimits(
-            per_account=int(self.settings.limits["drafts_per_account_per_day"]),
-            total=int(self.settings.limits["drafts_total_per_day"]),
-        )
-        with self.lock:
-            outcome = create_draft(
-                self.connection,
-                account,
-                message,
-                result,
-                policy,
-                limits=limits,
-                usage_date_value=usage_date_value,
-            )
-        return account, result, outcome, usage_date_value or usage_date()
 
 
 class ConcurrencyLimiter:
@@ -529,18 +415,24 @@ class Handler(BaseHTTPRequestHandler):
             self._check_source()
             # SPA 라우팅: /로 시작하면 dist 먼저, 없으면 폴백
             if path == "/" or path.startswith("/app") or path.startswith("/style") or path.startswith("/assets"):
-                # /assets/* 경로는 dist/assets에서 서빙 (경로 탈출 방지)
+                # /assets/* 경로는 허용 목록에 있는 파일만 서빙
                 if path.startswith("/assets/"):
                     safe_name = path[len("/assets/"):]
                     if not safe_name or "/" in safe_name or safe_name.startswith("."):
                         self._send_json(404, {"error": "없는 경로예요."})
                         return
-                    asset_path = DIST / "assets" / safe_name
-                    if asset_path.is_file():
-                        content_type = _guess_content_type(safe_name)
-                        self._send_file(asset_path, content_type)
+                    if safe_name not in self.server._asset_names:
+                        self._send_json(404, {"error": "없는 경로예요."})
                         return
-                    self._send_json(404, {"error": "없는 경로예요."})
+                    asset_path = (DIST_ASSETS / safe_name).resolve()
+                    if DIST_ASSETS not in asset_path.parents and asset_path.parent != DIST_ASSETS:
+                        self._send_json(404, {"error": "없는 경로예요."})
+                        return
+                    if not asset_path.is_file():
+                        self._send_json(404, {"error": "없는 경로예요."})
+                        return
+                    content_type = _guess_content_type(safe_name)
+                    self._send_file(asset_path, content_type)
                     return
                 # index.html / app.js / style.css: dist 우선, 없으면 기존 폴백
                 if path == "/":
@@ -552,15 +444,17 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self._send_json(404, {"error": "없는 경로예요."})
                     return
-                dist_file = DIST / fname
-                if dist_file.is_file():
-                    self._serve_spa_file(dist_file, fname)
-                    return
-                web_file = WEB / fname
-                if web_file.is_file():
-                    content_type = _guess_content_type(fname)
-                    self._send_file(web_file, content_type)
-                    return
+                dist_file = (DIST / fname).resolve()
+                if DIST in dist_file.parents or dist_file.parent == DIST:
+                    if (DIST / fname).is_file():
+                        self._serve_spa_file(DIST / fname, fname)
+                        return
+                web_file = (WEB / fname).resolve()
+                if WEB in web_file.parents or web_file.parent == WEB:
+                    if (WEB / fname).is_file():
+                        content_type = _guess_content_type(fname)
+                        self._send_file(WEB / fname, content_type)
+                        return
                 self._send_json(404, {"error": "없는 경로예요."})
                 return
             elif path == "/api/state":
@@ -577,15 +471,45 @@ class Handler(BaseHTTPRequestHandler):
                     200, {"raw_base64": base64.b64encode(raw).decode("ascii")}
                 )
             elif path == "/talk/intro.html":
-                self._send_file(TALK / "intro.html", "text/html; charset=utf-8", csp="")
+                self._send_file(
+                    TALK / "intro.html",
+                    "text/html; charset=utf-8",
+                    csp=(
+                        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                        "img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'"
+                    ),
+                )
                 return
             elif path == "/talk/roadmap.html":
-                self._send_file(TALK / "roadmap.html", "text/html; charset=utf-8", csp="")
+                self._send_file(
+                    TALK / "roadmap.html",
+                    "text/html; charset=utf-8",
+                    csp=(
+                        "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+                        "img-src 'self' data:; font-src 'self' data:; object-src 'none'; base-uri 'none'"
+                    ),
+                )
                 return
             elif path == "/api/demo/result":
                 from demo_send import read_demo_result
 
                 self._send_json(200, read_demo_result())
+                return
+            elif path.startswith("/mail/"):
+                parts = path[len("/mail/"):].split("/", 1)
+                if len(parts) != 2:
+                    self._send_json(404, {"error": "메일 주소가 올바르지 않아요."})
+                    return
+                account_id = unquote(parts[0])
+                message_id = unquote(parts[1])
+                try:
+                    self._send_mail_view(account_id, message_id)
+                except ConfigError as exc:
+                    self._send_json(400, {"error": str(exc)})
+                    return
+                except Exception:
+                    traceback.print_exc()
+                    self._send_json(500, {"error": "메일을 불러오지 못했어요."})
                 return
             else:
                 self._send_json(404, {"error": "없는 경로예요."})
@@ -613,6 +537,79 @@ class Handler(BaseHTTPRequestHandler):
             self._send_file(WEB / "index.html", "text/html; charset=utf-8")
         else:
             self._send_json(404, {"error": "없는 경로예요."})
+
+    def _send_mail_view(self, account_id: str, message_id: str) -> None:
+        """메일 보기 페이지를 HTML로 반환해요."""
+        row = self.server.app.connection.execute(
+            "SELECT * FROM messages WHERE account = ? AND message_id = ?",
+            (account_id, message_id),
+        ).fetchone()
+        if row is None:
+            self._send_json(404, {"error": "메일을 찾을 수 없어요."})
+            return
+
+        body = row["body_text"] if row["body_text"] else ""
+        if not body:
+            body_status_val = body_status(
+                self.server.app.connection,
+                account_id,
+                message_id,
+                crypto=self.server.app.body_crypto,
+            )
+            if body_status_val == "ready":
+                body = get_body(
+                    self.server.app.connection,
+                    account_id,
+                    message_id,
+                    crypto=self.server.app.body_crypto,
+                ) or ""
+
+        html = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메일 보기 · {html_escape(row['subject'] or '메일')}</title>
+<style>
+  body {{ margin: 0; padding: 0; color: #1b1f27; background: #fff;
+         font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.6; }}
+  header {{ background: #f1f3f6; padding: 14px 20px; border-bottom: 1px solid #d7dbe2;
+            display: flex; justify-content: space-between; align-items: center; }}
+  .back {{ color: #2456a6; text-decoration: none; font-size: 14px; }}
+  main {{ max-width: 900px; margin: 0 auto; padding: 20px; }}
+  .meta {{ color: #5b6472; font-size: 14px; margin: 4px 0; padding-left: 8px; }}
+  .subject {{ font-size: 20px; font-weight: 600; margin: 12px 0 4px; }}
+  .body {{ margin-top: 16px; padding: 16px; background: #fafafa;
+           border: 1px solid #e5e7eb; border-radius: 8px; white-space: pre-wrap; }}
+  .footer {{ margin-top: 24px; padding-top: 12px; border-top: 1px solid #d7dbe2;
+             color: #5b6472; font-size: 13px; }}
+  .mailto {{ display: inline-block; margin-top: 8px; color: #fff; background: #2456a6;
+            padding: 8px 16px; border-radius: 999px; text-decoration: none; font-size: 14px; }}
+  .mailto:hover {{ background: #1a4485; }}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="/">← 대시보드로 돌아가기</a>
+  <strong>메일 보기</strong>
+</header>
+<main>
+  <p class="meta">계정: {html_escape(account_id)}</p>
+  <p class="meta">발신: {html_escape(row['sender'] or '')}</p>
+  <p class="meta">수신일: {html_escape(row['received_at'] or '')}</p>
+  <p class="subject">{html_escape(row['subject'] or '제목 없음')}</p>
+  <div class="body">{html_escape(body)}</div>
+  <p class="footer">
+    분류: {html_escape(row['category'] or '-')} / {html_escape(row['subtype'] or '-')}
+    <br>
+    <a class="mailto" href="mailto:{html_escape(row['sender'] or '')}?subject=Re: {html_escape(row['subject'] or '')}">
+      이 메일에 답장(메일 앱 실행)
+    </a>
+  </p>
+</main>
+</body>
+</html>"""
+        self._send_html(200, html)
 
     def do_POST(self) -> None:
         if not self.server.concurrency.acquire():
@@ -654,107 +651,9 @@ class Handler(BaseHTTPRequestHandler):
                     200, {"account": account.id, "result": asdict(result)}
                 )
                 return
-            if path == "/api/draft":
-                raw = self._decode_base64(payload.get("raw_base64", ""))
-                account_id = payload.get("account") or None
-                account, _message, result = self.server.app.classify_raw(
-                    raw, account_id
-                )
-                policy = load_draft_policy(self.server.app.policy_path)
-                limits = QuotaLimits(
-                    per_account=int(
-                        self.server.app.settings.limits["drafts_per_account_per_day"]
-                    ),
-                    total=int(self.server.app.settings.limits["drafts_total_per_day"]),
-                )
-                with self.server.app.lock:
-                    outcome = create_draft(
-                        self.server.app.connection,
-                        account,
-                        _message,
-                        result,
-                        policy,
-                        limits=limits,
-                    )
-                draft = outcome.draft
-                self._send_json(
-                    200,
-                    {
-                        "account": account.id,
-                        "usage_date": usage_date(),
-                        "result": asdict(result),
-                        "allowed": outcome.allowed,
-                        "reasons": list(outcome.reasons),
-                        "draft": (
-                            None
-                            if draft is None
-                            else {
-                                "status": draft.status,
-                                "text": draft.text,
-                                "evidence": list(draft.evidence),
-                                "checks": [
-                                    {
-                                        "name": check.name,
-                                        "passed": check.passed,
-                                        "reason": check.reason,
-                                    }
-                                    for check in draft.checks
-                                ],
-                                "reservation_id": draft.reservation_id,
-                                "template_name": draft.template_name,
-                            }
-                        ),
-                    },
-                )
-                return
             if path == "/api/collect":
                 status, payload = self.server.app.try_collect()
                 self._send_json(status, payload)
-                return
-            if path == "/api/draft-from-body":
-                account_id = payload.get("account", "")
-                message_id = payload.get("message_id", "")
-                usage_date_value = payload.get("usage_date") or None
-                try:
-                    account, result, outcome, used_date = (
-                        self.server.app.draft_from_body(
-                            account_id, message_id, usage_date_value
-                        )
-                    )
-                except ConfigError as exc:
-                    status = 409 if "임시 본문" in str(exc) else 400
-                    self._send_json(status, {"error": str(exc)})
-                    return
-                draft = outcome.draft
-                self._send_json(
-                    200,
-                    {
-                        "account": account.id,
-                        "usage_date": used_date,
-                        "result": asdict(result),
-                        "allowed": outcome.allowed,
-                        "reasons": list(outcome.reasons),
-                        "draft": (
-                            None
-                            if draft is None
-                            else {
-                                "status": draft.status,
-                                "text": draft.text,
-                                "evidence": list(draft.evidence),
-                                "checks": [
-                                    {
-                                        "name": check.name,
-                                        "passed": check.passed,
-                                        "reason": check.reason,
-                                    }
-                                    for check in draft.checks
-                                ],
-                                "reservation_id": draft.reservation_id,
-                                "template_name": draft.template_name,
-                            }
-                        ),
-                    },
-                )
                 return
             if path == "/api/demo/send":
                 from demo_send import run_demo_send
@@ -776,13 +675,19 @@ class Handler(BaseHTTPRequestHandler):
                 try:
                     bot_token = self.server.app.secrets.get("telegram", "bot_token")
                     chat_id = self.server.app.secrets.get("telegram", "chat_id")
-                except Exception:
+                except mailbot.secrets.MissingCredential:
                     self._send_json(
                         400,
                         {
                             "error": "텔레그램 토큰이 키링에 등록되지 않았어요.",
                             "setup": "python -B -m mailbot auth-telegram --bot-token <TOKEN> --chat-id <CHAT_ID> [--test]",
                         },
+                    )
+                    return
+                except Exception:
+                    self._send_json(
+                        500,
+                        {"error": "키링 접근 중 오류가 발생했어요."},
                     )
                     return
                 if not bot_token or not chat_id:
@@ -794,62 +699,20 @@ class Handler(BaseHTTPRequestHandler):
                         },
                     )
                     return
-                from .telegram_notify import _build_message_text, _replace_dashboard_link
+                from mailbot.telegram_notify import _build_message_text
 
-                dashboard_url = ""
-                if self.server.app.settings.raw:
-                    dashboard_url = self.server.app.settings.raw.get("telegram", {}).get(
-                        "dashboard_url", ""
-                    )
                 text = _build_message_text(
                     "test",
                     "test@example.com",
                     "텔레그램 알림 테스트",
                     "이 메시지는 테스트 알림이에요. 마스킹이 정상 적용되었어요.",
                     "테스트 알림",
-                    dashboard_url,
                 )
-                text = _replace_dashboard_link(text, dashboard_url)
                 result = send_telegram(bot_token, chat_id, text, False)
                 if "ok" in result:
                     self._send_json(200, {"ok": True, "message": "테스트 알림 발송 완료"})
                 else:
                     self._send_json(200, {"ok": False, "error": result.get("error")})
-                return
-            if path in ("/api/approve", "/api/cancel"):
-                account_id = payload.get("account", "")
-                message_id = payload.get("message_id", "")
-                date_value = payload.get("usage_date", "")
-                with self.server.app.lock:
-                    ok = (
-                        approve_reservation(
-                            self.server.app.connection,
-                            account_id,
-                            message_id,
-                            date_value,
-                        )
-                        if path == "/api/approve"
-                        else cancel_reservation(
-                            self.server.app.connection,
-                            account_id,
-                            message_id,
-                            date_value,
-                        )
-                    )
-                    row = self.server.app.connection.execute(
-                        """
-                        SELECT status FROM draft_reservations
-                        WHERE account = ? AND message_id = ? AND usage_date = ?
-                        """,
-                        (account_id, message_id, date_value),
-                    ).fetchone()
-                self._send_json(
-                    200,
-                    {
-                        "ok": bool(ok),
-                        "status": None if row is None else row["status"],
-                    },
-                )
                 return
             self._send_json(404, {"error": "없는 경로예요."})
         except ConfigError as exc:
@@ -868,24 +731,39 @@ class Server(ThreadingHTTPServer):
         app: App,
         max_concurrency: int = 8,
     ) -> None:
+        host = address[0]
+        if host not in ALLOWED_HOSTS:
+            raise ValueError(
+                f"서버는 127.0.0.1, localhost, ::1에서만 실행할 수 있어요. "
+                f"현재 주소: {host}"
+            )
         self.app = app
         self.concurrency = ConcurrencyLimiter(max_concurrency)
+        self._asset_names = self._read_asset_names()
         super().__init__(address, Handler)
+
+    @staticmethod
+    def _read_asset_names() -> frozenset[str]:
+        names: set[str] = set()
+        if DIST_ASSETS.is_dir():
+            for entry in DIST_ASSETS.iterdir():
+                if entry.is_file():
+                    names.add(entry.name)
+        return frozenset(names)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="메일 확인 화면(로컬 전용, 자동 발송 없음)")
     parser.add_argument("--config", default="config/settings.json")
-    parser.add_argument("--policy", default="config/draft_policy.json")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--max-concurrency", type=int, default=8)
     args = parser.parse_args()
 
-    app = App(args.config, args.policy)
+    app = App(args.config)
     server = Server((args.host, args.port), app, max_concurrency=args.max_concurrency)
     print(f"메일 확인 화면: http://{args.host}:{args.port}")
-    print("자동 발송은 없어요. Ctrl+C로 종료해요.")
+    print("자동 발송은 없어요. 사람이 화면에서 확인한 한 통씩만 원래 계정으로 보내요. Ctrl+C로 종료해요.")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

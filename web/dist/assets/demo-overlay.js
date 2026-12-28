@@ -33,6 +33,9 @@
         const sentFile = item.sent_file
           ? `<div class="md-muted">로컬 저장: ${escapeHtml(item.sent_file)}</div>`
           : "";
+        const sentRef = item.sent_ref
+          ? `<div class="md-muted">발송: ${escapeHtml(item.sent_channel)} / ${escapeHtml(item.sent_ref)}</div>`
+          : "";
         const error = item.send_error
           ? `<div class="md-warn">${escapeHtml(item.send_error)}</div>`
           : "";
@@ -41,6 +44,7 @@
           <div>분류: ${escapeHtml(classification.category || "-")} / ${escapeHtml(classification.subtype || "-")}</div>
           <div>상태: ${status}</div>
           ${sentFile}
+          ${sentRef}
           ${error}
         </div>`;
       })

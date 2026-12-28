@@ -12,16 +12,14 @@ from .calibrate import format_report, run_calibration
 from .classify import classify
 from .collector import run_once
 from .config import ConfigError, load_settings
-from .draft import (
-    STATUS_CANCELLED,
-    approve_draft as approve_draft_record,
-    cancel_draft as cancel_draft_record,
-    create_draft,
-    load_draft_policy,
-)
-from .draft_quota import QuotaLimits
 from .doctor import run_doctor
-from .google_oauth import OAuthError, import_client_json, run_local_oauth_flow
+from .google_oauth import (
+    GMAIL_READONLY_SCOPE,
+    GMAIL_SEND_SCOPE,
+    OAuthError,
+    import_client_json,
+    run_local_oauth_flow,
+)
 from .normalize import normalize_email_message
 from .scheduler import daemon
 from .secrets import CredentialError, MissingCredential, SecretStore
@@ -31,7 +29,7 @@ from .telegram_notify import send_telegram
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="mailbot", description="메일 분류·답변 준비 도우미(자동 발송 없음)")
+    parser = argparse.ArgumentParser(prog="mailbot", description="메일 분류·답변 준비 도우미(사람 확인 후 원래 계정으로 개별 발송)")
     parser.add_argument("--config", default="config/settings.json", help="설정 JSON 경로")
     parser.add_argument("--db", default=None, help="SQLite 경로(없으면 설정의 paths.db)")
     subparsers = parser.add_subparsers(dest="command", required=True)
@@ -52,14 +50,6 @@ def _build_parser() -> argparse.ArgumentParser:
     file_parser.add_argument("path")
     file_parser.add_argument("--account", help="계정 ID. 없으면 수신 주소로 찾아요")
     file_parser.add_argument("--format", choices=("text", "json"), default="text")
-
-    draft_parser = subparsers.add_parser("draft-file", help=".eml 한 통으로 초안을 만들어요(발송 없음)")
-    draft_parser.add_argument("path")
-    draft_parser.add_argument("--account", help="계정 ID. 없으면 수신 주소로 찾아요")
-    draft_parser.add_argument("--policy", default="config/draft_policy.json", help="초안 정책 JSON 경로")
-    draft_parser.add_argument("--format", choices=("text", "json"), default="text")
-    draft_parser.add_argument("--approve", action="store_true", help="생성 후 예약을 승인 상태로 바꿔요(자동 발송 아님)")
-    draft_parser.add_argument("--cancel", action="store_true", help="생성 후 예약을 취소해요")
 
     stats_parser = subparsers.add_parser("stats", help="저장된 최소 메타데이터와 감사 로그 수를 보여줘요")
 
@@ -82,6 +72,7 @@ def _build_parser() -> argparse.ArgumentParser:
     auth_gmail_parser.add_argument("--account", required=True, help="인증할 Gmail 계정 ID(예: biz, ollegim)")
     auth_gmail_parser.add_argument("--client-json", help="Google Cloud 데스크톱 OAuth 클라이언트 JSON 경로(최초 1회 키링 등록)")
     auth_gmail_parser.add_argument("--no-browser", action="store_true", help="브라우저 자동 열기 없이 인증 URL만 출력해요")
+    auth_gmail_parser.add_argument("--send", action="store_true", help="Gmail 발송 권한(gmail.send)을 함께 요청해요")
     auth_gmail_parser.add_argument("--timeout", type=int, default=300, help="브라우저 동의 대기 시간(초)")
 
     shadow_report_parser = subparsers.add_parser(
@@ -108,7 +99,7 @@ def _build_parser() -> argparse.ArgumentParser:
     auth_telegram_parser.add_argument("--chat-id", help="알림 받을 채팅 ID")
     auth_telegram_parser.add_argument("--test", action="store_true", help="저장 후 테스트 알림 1건 발송")
 
-    for name in ("run-once", "daemon", "classify-file", "draft-file", "stats", "allowlist", "calibrate", "doctor", "auth-gmail", "auth-telegram", "shadow-report", "log-time"):
+    for name in ("run-once", "daemon", "classify-file", "stats", "allowlist", "calibrate", "doctor", "auth-gmail", "auth-telegram", "shadow-report", "log-time"):
         subparsers.choices[name].add_argument("--config", default=argparse.SUPPRESS)
         subparsers.choices[name].add_argument("--db", default=argparse.SUPPRESS)
 
@@ -232,61 +223,6 @@ def _cmd_classify_file(args: argparse.Namespace) -> int:
     return 0
 
 
-def _cmd_draft_file(args: argparse.Namespace) -> int:
-    if args.approve and args.cancel:
-        print("설정 오류: --approve와 --cancel은 함께 쓸 수 없어요.", file=sys.stderr)
-        return 2
-    settings = load_settings(args.config)
-    policy = load_draft_policy(args.policy)
-    connection = connect(_db_path(args, settings))
-    init_db(connection)
-    try:
-        raw = Path(args.path).read_bytes()
-        account_id = args.account
-        if not account_id:
-            probe = normalize_email_message(raw, "probe", "file")
-            account_id = _resolve_account(settings, probe)
-        message = normalize_email_message(raw, account_id, "file")
-        account = settings.account(account_id)
-        result = classify(message, account)
-        limits = QuotaLimits(
-            per_account=int(settings.limits["drafts_per_account_per_day"]),
-            total=int(settings.limits["drafts_total_per_day"]),
-        )
-        outcome = create_draft(connection, account, message, result, policy, limits=limits)
-        if args.cancel and outcome.allowed and outcome.draft is not None:
-            cancelled = cancel_draft_record(connection, outcome.draft)
-            outcome = replace(outcome, allowed=False, draft=replace(cancelled, text=""))
-        elif args.approve and outcome.allowed and outcome.draft is not None:
-            outcome = replace(outcome, draft=approve_draft_record(connection, outcome.draft))
-
-        if args.format == "json":
-            print(json.dumps(asdict(outcome), ensure_ascii=False, indent=2, default=str))
-            cancelled = outcome.draft is not None and outcome.draft.status == STATUS_CANCELLED
-            return 0 if outcome.allowed or cancelled else 3
-
-        if not outcome.allowed or outcome.draft is None:
-            if outcome.draft is not None and outcome.draft.status == STATUS_CANCELLED:
-                print(f"[{STATUS_CANCELLED}] {result.category} | {result.subject}")
-                print("예약을 취소해 슬롯을 비웠어요. 자동 발송은 하지 않아요.")
-                return 0
-            print("초안 보류: " + ", ".join(outcome.reasons))
-            return 3
-
-        draft = outcome.draft
-        print(f"[{draft.status}] {result.category} | {result.subject}")
-        print(draft.text)
-        print("원문 근거:")
-        for item in draft.evidence:
-            print(f"  - {item}")
-        print("검사: " + ", ".join(f"{check.name}={'통과' if check.passed else '실패'}" for check in draft.checks))
-        print(f"상한 예약: {draft.reservation_id}, 상태: {draft.status}, 템플릿: {draft.template_name or '없음'}")
-        print("자동 발송은 하지 않아요. 화면에서 확인한 뒤 원래 계정에서 직접 보내요.")
-        return 0
-    finally:
-        connection.close()
-
-
 def _cmd_allowlist(args: argparse.Namespace) -> int:
     settings = load_settings(args.config)
     entries = read_address_book(args.address_book)
@@ -333,6 +269,9 @@ def _cmd_auth_gmail(args: argparse.Namespace) -> int:
     if args.client_json:
         masked = import_client_json(args.client_json, secret_store)
         print(f"OAuth 클라이언트를 키링에 저장했어요({masked}).")
+    scope = GMAIL_READONLY_SCOPE
+    if args.send:
+        scope = f"{GMAIL_READONLY_SCOPE} {GMAIL_SEND_SCOPE}"
     try:
         meta = run_local_oauth_flow(
             account_id=account.id,
@@ -340,12 +279,14 @@ def _cmd_auth_gmail(args: argparse.Namespace) -> int:
             secret_store=secret_store,
             open_browser=not args.no_browser,
             timeout_seconds=args.timeout,
+            scope=scope,
         )
     except OAuthError as exc:
         print(f"OAuth 인증 실패: {exc}", file=sys.stderr)
         return 1
     print(
-        f"계정 '{account.id}' ({account.address}) Gmail 읽기 전용 토큰 저장 완료 "
+        f"계정 '{account.id}' ({account.address}) Gmail "
+        f"{'읽기/발송' if args.send else '읽기 전용'} 토큰 저장 완료 "
         f"(만료: {meta['expires_at']}, refresh_token={meta['has_refresh_token']})."
     )
     return 0
@@ -430,20 +371,17 @@ def _cmd_auth_telegram(args: argparse.Namespace) -> int:
     print("토큰 원문은 저장 중 출력되지 않았어요.")
 
     if getattr(args, "test", False):
-        from .telegram_notify import _build_message_text, _replace_dashboard_link
+        from .telegram_notify import _build_message_text
 
-        dashboard_url = ""
-        if settings.raw:
-            dashboard_url = settings.raw.get("telegram", {}).get("dashboard_url", "")
+        mail_view_url = "/mail/telegram_test/<test-message-id>"
         text = _build_message_text(
             "telegram_test",
             "test@example.com",
             "알림 테스트 제목",
             "마스킹 테스트 본문입니다. 개인 정보는 표시되지 않아요.",
             "테스트 알림",
-            dashboard_url,
+            mail_view_url,
         )
-        text = _replace_dashboard_link(text, dashboard_url)
         result = send_telegram(bot_token, chat_id, text, False)
         if "ok" in result:
             print("테스트 알림 발송 완료.")
@@ -492,6 +430,9 @@ def main(argv: list[str] | None = None) -> int:
             return _cmd_classify_file(args)
         if args.command == "draft-file":
             return _cmd_draft_file(args)
+        parser.error(f"unknown command: {args.command}")
+        parser.error(f"unknown command: {args.command}")
+        parser.error(f"unknown command: {args.command}")
         if args.command == "stats":
             return _cmd_stats(args)
         if args.command == "allowlist":

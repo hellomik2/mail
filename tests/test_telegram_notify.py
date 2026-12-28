@@ -23,7 +23,6 @@ from mailbot.telegram_notify import (
     _build_auth_stopped_text,
     _build_message_text,
     _masked_html,
-    _replace_dashboard_link,
     build_notification_events,
     notify_run,
     send_telegram,
@@ -115,40 +114,6 @@ class TelegramNotifyTests(unittest.TestCase):
         self.assertEqual(_masked_html(""), "")
 
     # ------------------------------------------------------------------
-    # _replace_dashboard_link
-    # ------------------------------------------------------------------
-
-    def test_local_url_no_inline_button(self) -> None:
-        text = _build_message_text("biz", "sender@example.com", "Test", "preview", "작업 필요", "http://127.0.0.1:8765")
-        replaced = _replace_dashboard_link(text, "http://127.0.0.1:8765")
-        # localhost URL는 인라인 버튼(a href)을 만들지 않아요.
-        self.assertNotIn('href="http://127.0.0.1', replaced)
-        # localhost URL는 본문 하단에 <code>로 기재돼요.
-        self.assertIn("<code>http://127.0.0.1:8765/?account=...&amp;id=...</code>", replaced)
-
-    def test_localhost_url_no_inline_button(self) -> None:
-        text = _build_message_text("biz", "sender@example.com", "Test", "preview", "작업 필요", "http://localhost:8765")
-        replaced = _replace_dashboard_link(text, "http://localhost:8765")
-        self.assertNotIn('href="http://localhost', replaced)
-        self.assertIn("<code>http://127.0.0.1:8765", replaced)
-
-    def test_ipv6_localhost_no_inline_button(self) -> None:
-        text = _build_message_text("biz", "sender@example.com", "Test", "preview", "작업 필요", "http://[::1]:8765")
-        replaced = _replace_dashboard_link(text, "http://[::1]:8765")
-        self.assertNotIn('href="http://', replaced)
-        self.assertIn("<code>http://127.0.0.1:8765", replaced)
-
-    def test_external_url_inline_button(self) -> None:
-        text = _build_message_text("biz", "sender@example.com", "Test", "preview", "작업 필요", "https://example.com/dash")
-        replaced = _replace_dashboard_link(text, "https://example.com/dash")
-        self.assertIn('href="https://example.com/dash/?account=...&amp;id=..."', replaced)
-        self.assertIn("대시보드에서 확인", replaced)
-
-    def test_empty_dashboard_url_returns_original_text(self) -> None:
-        text = "abc[DASHBOARD_LINK]xyz"
-        self.assertEqual(_replace_dashboard_link(text, ""), "abc[DASHBOARD_LINK]xyz")
-
-    # ------------------------------------------------------------------
     # build_notification_events — 3등급 분류
     # ------------------------------------------------------------------
 
@@ -167,6 +132,7 @@ class TelegramNotifyTests(unittest.TestCase):
         sender: str = "sender@example.com",
         subject: str = "Test",
         action: str = "정보 확인",
+        alert_schedule: str = "none",
     ) -> ClassificationResult:
         return ClassificationResult(
             message_id=message_id,
@@ -185,6 +151,7 @@ class TelegramNotifyTests(unittest.TestCase):
             attachment_flag=attachment_flag,
             visibility=visibility,
             ambiguity=False,
+            alert_schedule=alert_schedule,
         )
 
     def test_spam_visibility_none_returns_no_events(self) -> None:
@@ -193,47 +160,72 @@ class TelegramNotifyTests(unittest.TestCase):
         self.assertEqual(events, [])
 
     def test_work_tier1_reply(self) -> None:
-        result = self._result("<work@example.com>", category="작업 필요", subtype="답변 필요(초안 대상)", action="작업")
+        result = self._result(
+            "<work@example.com>",
+            category="작업 필요",
+            subtype="답변 필요(초안 대상)",
+            action="작업",
+            alert_schedule="immediate",
+        )
         events = build_notification_events(result, "biz")
         self.assertEqual(len(events), 1)
         event_type, tier, disable_notification = events[0]
-        self.assertEqual(event_type, "reply_work_highrisk")
+        self.assertEqual(event_type, "immediate")
         self.assertEqual(tier, 1)
         self.assertFalse(disable_notification)
 
     def test_reply_tier1(self) -> None:
-        result = self._result("<reply@example.com>", category="답장 필요", subtype="답변 필요(초안 대상)", action="답장")
+        result = self._result(
+            "<reply@example.com>",
+            category="답장 필요",
+            subtype="답변 필요(초안 대상)",
+            action="답장",
+            alert_schedule="immediate",
+        )
         events = build_notification_events(result, "biz")
         self.assertEqual(len(events), 1)
         event_type, tier, disable_notification = events[0]
-        self.assertEqual(event_type, "reply_work_highrisk")
+        self.assertEqual(event_type, "immediate")
         self.assertEqual(tier, 1)
         self.assertFalse(disable_notification)
 
     def test_high_risk_tier1(self) -> None:
-        result = self._result("<risk@example.com>", category="확인 필요", high_risk_reasons=("의심스러운 첨부",))
+        result = self._result(
+            "<risk@example.com>",
+            category="확인 필요",
+            high_risk_reasons=("의심스러운 첨부",),
+            alert_schedule="immediate",
+        )
         events = build_notification_events(result, "biz")
         self.assertEqual(len(events), 1)
         event_type, tier, disable_notification = events[0]
+        self.assertEqual(event_type, "immediate")
         self.assertEqual(tier, 1)
         self.assertFalse(disable_notification)
 
     def test_attachment_flag_tier1(self) -> None:
-        result = self._result("<attach@example.com>", category="확인 필요", attachment_flag="1")
+        result = self._result(
+            "<attach@example.com>",
+            category="확인 필요",
+            attachment_flag="1",
+            alert_schedule="immediate",
+        )
         events = build_notification_events(result, "biz")
         self.assertEqual(len(events), 1)
         event_type, tier, disable_notification = events[0]
+        self.assertEqual(event_type, "immediate")
         self.assertEqual(tier, 1)
         self.assertFalse(disable_notification)
 
-    def test_check_tier2_silent(self) -> None:
-        result = self._result("<check@example.com>", category="확인 필요", subtype="정보 공유(확인만)")
+    def test_check_no_event(self) -> None:
+        result = self._result(
+            "<check@example.com>",
+            category="확인 필요",
+            subtype="정보 공유(확인만)",
+            alert_schedule="none",
+        )
         events = build_notification_events(result, "biz")
-        self.assertEqual(len(events), 1)
-        event_type, tier, disable_notification = events[0]
-        self.assertEqual(event_type, "check_needed")
-        self.assertEqual(tier, 2)
-        self.assertTrue(disable_notification)
+        self.assertEqual(events, [])
 
     def test_normal_category_no_event(self) -> None:
         result = self._result("<normal@example.com>", category="보통")
@@ -280,7 +272,10 @@ class TelegramNotifyTests(unittest.TestCase):
         opener = FakeOpener([""])
         result = send_telegram("TOKEN", "CHAT", "text", opener=opener)
         self.assertIn("error", result)
-        self.assertIn(result["error"]["body"], ["응답을 받지 못했어요", "JSON 파싱 실패"])
+        self.assertTrue(
+            result["error"]["body"].startswith("응답을 받지 못했어요")
+            or result["error"]["body"].startswith("JSON 파싱 실패")
+        )
 
     # ------------------------------------------------------------------
     # should_send_auth_stopped — 쿨다운
@@ -321,7 +316,12 @@ class TelegramNotifyTests(unittest.TestCase):
     # ------------------------------------------------------------------
 
     def test_notify_run_sends_tier1_immediate(self) -> None:
-        result = self._result("<tier1@example.com>", category="작업 필요", subtype="답변 필요(초안 대상)")
+        result = self._result(
+            "<tier1@example.com>",
+            category="작업 필요",
+            subtype="답변 필요(초안 대상)",
+            alert_schedule="immediate",
+        )
         opener = FakeOpener([_FakeHttpResponse('{"ok": true, "result": {"message_id": "1"}}')])
         outcome = notify_run(
             self.conn, None, [result], "biz",
@@ -333,10 +333,11 @@ class TelegramNotifyTests(unittest.TestCase):
         self.assertEqual(outcome["sent"], ["<tier1@example.com>"])
         self.assertEqual(outcome["bundled"], [])
         self.assertEqual(outcome["failed"], [])
-        rows = self.conn.execute("SELECT status, tier FROM telegram_notifications WHERE message_id = ?", ("<tier1@example.com>",)).fetchall()
+        rows = self.conn.execute("SELECT status, tier, event_type FROM telegram_notifications WHERE message_id = ?", ("<tier1@example.com>",)).fetchall()
         self.assertEqual(len(rows), 1)
         self.assertEqual(rows[0]["status"], "sent")
         self.assertEqual(rows[0]["tier"], 1)
+        self.assertEqual(rows[0]["event_type"], "immediate")
 
     def test_notify_run_sends_tier2_silent(self) -> None:
         result = self._result("<tier2@example.com>", category="확인 필요", subtype="정보 공유(확인만)")
@@ -419,37 +420,6 @@ class TelegramNotifyTests(unittest.TestCase):
         self.assertNotIn("auth_stopped:biz", outcome["sent"])
         self.assertNotIn("auth_stopped:biz", outcome["failed"])
 
-    def test_notify_run_local_url_no_inline_button_in_body(self) -> None:
-        result = self._result("<local@example.com>", category="작업 필요")
-        opener = FakeOpener([_FakeHttpResponse('{"ok": true}')])
-        notify_run(
-            self.conn, None, [result], "biz",
-            body_preview_fn=lambda r: r.subject,
-            bot_token="TOKEN", chat_id="CHAT",
-            dashboard_url="http://127.0.0.1:8765",
-            opener=opener,
-        )
-        call = opener.calls[0]
-        payload = json.loads(call["data"].decode("utf-8"))
-        text = payload["text"]
-        self.assertNotIn('href="http://127.0.0.1', text)
-        self.assertIn("<code>http://127.0.0.1:8765/?account=...&amp;id=...</code>", text)
-
-    def test_notify_run_external_url_inline_button_in_body(self) -> None:
-        result = self._result("<ext@example.com>", category="작업 필요")
-        opener = FakeOpener([_FakeHttpResponse('{"ok": true}')])
-        notify_run(
-            self.conn, None, [result], "biz",
-            body_preview_fn=lambda r: r.subject,
-            bot_token="TOKEN", chat_id="CHAT",
-            dashboard_url="https://example.com/dash",
-            opener=opener,
-        )
-        call = opener.calls[0]
-        payload = json.loads(call["data"].decode("utf-8"))
-        text = payload["text"]
-        self.assertIn('href="https://example.com/dash/?account=...&amp;id=..."', text)
-
     # ------------------------------------------------------------------
     # _build_auth_stopped_text
     # ------------------------------------------------------------------
@@ -458,12 +428,6 @@ class TelegramNotifyTests(unittest.TestCase):
         text = _build_auth_stopped_text("biz", "")
         self.assertIn("biz", text)
         self.assertIn("계정 인증 끊김", text)
-
-    def test_auth_stopped_text_local_url(self) -> None:
-        text = _build_auth_stopped_text("biz", "http://127.0.0.1:8765")
-        replaced = _replace_dashboard_link(text, "http://127.0.0.1:8765")
-        self.assertNotIn('href="http://127.0.0.1', replaced)
-        self.assertIn("<code>http://127.0.0.1:8765/?account=...&amp;id=...</code>", replaced)
 
 
 if __name__ == "__main__":

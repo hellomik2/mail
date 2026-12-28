@@ -8,6 +8,8 @@ from .collector import run_once as run_collect
 from .config import Settings
 from .secrets import SecretStore
 from .storage import connect, init_db
+from .telegram_notify import send_pending_batch, build_notification_events
+from .model import ClassificationResult, ALERT_LISTUP_7AM, ALERT_NOTIFY_6AM
 
 KST = ZoneInfo("Asia/Seoul")
 
@@ -40,6 +42,84 @@ def run_once(
         )
     finally:
         connection.close()
+
+
+def send_scheduled_notifications(
+    settings: Settings,
+    db_path: str,
+    secrets: SecretStore,
+    event_type: str,
+) -> dict[str, Any]:
+    """지정한 이벤트 유형의 대기 중인 알림을 한 번에 발송해요.
+
+    반환: {"sent": [...], "failed": [...]}
+    """
+    from typing import Any
+
+    connection = connect(db_path)
+    init_db(connection)
+    try:
+        bot_token = secrets.get("telegram", "bot_token")
+        chat_id = secrets.get("telegram", "chat_id")
+    except Exception:
+        connection.close()
+        return {"sent": [], "failed": [], "error": "텔레그램 설정 없음"}
+
+    if not bot_token or not chat_id:
+        connection.close()
+        return {"sent": [], "failed": [], "error": "텔레그램 토큰 또는 채팅 ID 없음"}
+
+    results: dict[str, Any] = {"sent": [], "failed": []}
+
+    for account in settings.accounts:
+        def build_message(
+            message_id: str,
+            subject: str,
+            sender: str,
+            preview: str,
+            account_id: str,
+        ) -> str:
+            from .telegram_notify import _build_message_text
+
+            return _build_message_text(
+                account_id,
+                sender,
+                subject,
+                preview,
+                event_type,
+            )
+
+        batch_result = send_pending_batch(
+            connection,
+            bot_token,
+            chat_id,
+            account.id,
+            event_type,
+            build_message,
+        )
+        results["sent"].extend(batch_result.get("sent", []))
+        results["failed"].extend(batch_result.get("failed", []))
+
+    connection.close()
+    return results
+
+
+def send_7am_listup(
+    settings: Settings,
+    db_path: str,
+    secrets: SecretStore,
+) -> dict[str, Any]:
+    """오전 7시 리스트업: 매물 등록 등 7AM 알림 대상 건을 한 번에 발송해요."""
+    return send_scheduled_notifications(settings, db_path, secrets, ALERT_LISTUP_7AM)
+
+
+def send_6am_notification(
+    settings: Settings,
+    db_path: str,
+    secrets: SecretStore,
+) -> dict[str, Any]:
+    """오전 6시 알림: 광고성·서비스 감시실패 등 6AM 알림 대상 건을 한 번에 발송해요."""
+    return send_scheduled_notifications(settings, db_path, secrets, ALERT_NOTIFY_6AM)
 
 
 def daemon(

@@ -6,3 +6,4 @@ __pycache__/
 .venv/
 .solar-work/
 github-publish/
+web/frontend/node_modules/

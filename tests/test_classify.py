@@ -61,7 +61,7 @@ class ClassificationTests(unittest.TestCase):
         result = classify(message, self.account)
         self.assertEqual(result.category, "작업 필요")
         self.assertEqual(result.subtype, "답변 필요(초안 대상)")
-        self.assertTrue(result.draft_eligible)
+        self.assertFalse(result.draft_eligible)
         self.assertEqual(result.action, "작업")
 
     def test_reply_request_is_draft_eligible_when_allowed(self) -> None:
@@ -72,7 +72,7 @@ class ClassificationTests(unittest.TestCase):
         result = classify(message, self.account)
         self.assertEqual(result.category, "답장 필요")
         self.assertEqual(result.subtype, "답변 필요(초안 대상)")
-        self.assertTrue(result.draft_eligible)
+        self.assertFalse(result.draft_eligible)
 
     def test_schedule_confirmation_is_not_draft(self) -> None:
         message = make_message(
@@ -83,7 +83,6 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(result.category, "답장 필요")
         self.assertEqual(result.subtype, "일정 확인")
         self.assertFalse(result.draft_eligible)
-        self.assertIn("일정 확인은 초안 없음", result.draft_block_reasons)
 
     def test_info_only_is_check_not_draft(self) -> None:
         message = make_message(
@@ -94,7 +93,6 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(result.category, "확인 필요")
         self.assertEqual(result.subtype, "정보 공유(확인만)")
         self.assertFalse(result.draft_eligible)
-        self.assertIn("정보 공유는 확인만", result.draft_block_reasons)
 
     def test_mixed_info_and_request_is_ambiguous(self) -> None:
         message = make_message(
@@ -141,7 +139,6 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(result.category, "작업 필요")
         self.assertIn("견적·가격", result.high_risk_reasons)
         self.assertFalse(result.draft_eligible)
-        self.assertTrue(any("견적·가격" in reason for reason in result.draft_block_reasons))
 
     def test_unlisted_sender_blocks_draft(self) -> None:
         account = make_account(allowed=("someone-else@example.com",))
@@ -152,7 +149,6 @@ class ClassificationTests(unittest.TestCase):
         result = classify(message, account)
         self.assertEqual(result.category, "작업 필요")
         self.assertFalse(result.draft_eligible)
-        self.assertIn("허용 수신자 목록에 없음", result.draft_block_reasons)
 
     def test_ad_collaboration_inquiry_is_not_ad(self) -> None:
         message = make_message(
@@ -245,7 +241,7 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(result.subtype, "답변 필요(초안 대상)")
         self.assertFalse(result.ambiguity)
         self.assertEqual(result.ambiguity, result.subtype == "애매한 확인 필요")
-        self.assertTrue(result.draft_eligible)
+        self.assertFalse(result.draft_eligible)
 
     def test_action_with_attachment_is_work_attachment(self) -> None:
         raw = _masked_email(

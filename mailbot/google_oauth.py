@@ -18,6 +18,7 @@ from typing import Callable
 from .secrets import CredentialError, SecretStore
 
 GMAIL_READONLY_SCOPE = "https://www.googleapis.com/auth/gmail.readonly"
+GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send"
 GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth"
 GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token"
 OAUTH_CLIENT_SERVICE = "google_oauth"
@@ -200,12 +201,13 @@ def build_auth_url(
     state: str,
     code_challenge: str,
     login_hint: str = "",
+    scope: str = GMAIL_READONLY_SCOPE,
 ) -> str:
     params = {
         "client_id": client_id,
         "redirect_uri": redirect_uri,
         "response_type": "code",
-        "scope": GMAIL_READONLY_SCOPE,
+        "scope": scope,
         "access_type": "offline",
         "prompt": "consent",
         "state": state,
@@ -246,6 +248,7 @@ def run_local_oauth_flow(
     timeout_seconds: int = 300,
     port: int = 0,
     url_sink: Callable[[str], None] | None = None,
+    scope: str = GMAIL_READONLY_SCOPE,
 ) -> dict[str, str]:
     client_id, client_secret = load_oauth_client(secret_store)
     verifier, challenge = _pkce_pair()
@@ -307,6 +310,7 @@ def run_local_oauth_flow(
         state=expected_state,
         code_challenge=challenge,
         login_hint=account_address,
+        scope=scope,
     )
 
     thread = threading.Thread(target=server.serve_forever, daemon=True)

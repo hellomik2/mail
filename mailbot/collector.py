@@ -7,8 +7,6 @@ import time
 from .body_crypto import DPAPICrypto
 from .classify import classify
 from .config import Settings
-from .draft_candidate import preview_draft_candidate
-from .draft_quota import QuotaLimits, ensure_schema, usage_date
 from .gateway import AuthError, GatewayError, PermanentError, RateLimitError, TransientError, build_gateway
 from .model import ClassificationResult
 from .storage import (
@@ -37,16 +35,9 @@ class CollectOutcome:
     account_status: dict[str, str] = field(default_factory=dict)
     all_results: list[ClassificationResult] = field(default_factory=list)
     account_counts: dict[str, dict[str, int]] = field(default_factory=dict)
-    draft_candidates: list[DraftCandidatePreview] = field(default_factory=list)
     duration_ms: int = 0
     mode: str = "normal"
-
-
-@dataclass(frozen=True)
-class DraftCandidatePreview:
-    result: ClassificationResult
-    allowed: bool
-    reasons: tuple[str, ...]
+    draft_candidates: list[ClassificationResult] = field(default_factory=list)
 
 
 def _now() -> str:
@@ -58,24 +49,17 @@ def run_once(
     connection,
     secrets: SecretStore,
     include_filtered: bool = False,
-    draft_candidates: bool = False,
     body_crypto=None,
     account_ids: tuple[str, ...] | None = None,
     mode: str = "normal",
+    draft_candidates: bool = False,
 ) -> CollectOutcome:
     started_at = _now()
     started_mono = time.monotonic()
     init_db(connection)
-    if draft_candidates:
-        ensure_schema(connection)
     cleanup_audit(connection, int(settings.retention["audit_days"]))
     crypto = body_crypto or DPAPICrypto()
     outcome = CollectOutcome(mode=mode)
-    limits = QuotaLimits(
-        per_account=int(settings.limits["drafts_per_account_per_day"]),
-        total=int(settings.limits["drafts_total_per_day"]),
-    )
-    usage_date_value = usage_date()
     pending: list[tuple[str, str]] = []
     limit = int(settings.app["max_messages_per_account_per_run"])
     selected_accounts = (
@@ -146,6 +130,19 @@ def run_once(
                 outcome.account_counts[account.id]["duplicates"] += 1
                 mark_seen_provider_id(connection, account.id, message.message_id, message.message_id)
                 continue
+            if getattr(message, "parse_failed", False):
+                outcome.failures.append((message.message_id, "parse_failed"))
+                outcome.account_counts[account.id]["failures"] += 1
+                audit(
+                    connection,
+                    account.id,
+                    message.message_id,
+                    "failed",
+                    error_type="parse_failed",
+                    detail="메일 해석 중 예외가 발생했어요.",
+                )
+                continue
+
             try:
                 msg_start = time.monotonic()
                 result = classify(message, account)
@@ -189,26 +186,12 @@ def run_once(
                     "classified",
                     category=result.category,
                     subtype=result.subtype,
-                    draft_eligible=result.draft_eligible,
                     detail=f"mode={mode};duration_ms={msg_ms}",
                 )
                 outcome.processed.append(result)
                 outcome.all_results.append(result)
                 outcome.account_counts[account.id]["processed"] += 1
                 account_had_success = True
-                if draft_candidates:
-                    preview = preview_draft_candidate(
-                        connection,
-                        account,
-                        result,
-                        usage_date_value,
-                        limits,
-                        tuple(pending),
-                    )
-                    outcome.draft_candidates.append(
-                        DraftCandidatePreview(result, preview.allowed, preview.reasons)
-                    )
-                    pending.append((account.id, message.message_id))
             except Exception as exc:
                 retryable = isinstance(exc, (RateLimitError, TransientError))
                 mark_failure(
@@ -253,6 +236,13 @@ def run_once(
     _dispatch_telegram(
         connection, settings, secrets, outcome
     )
+
+    if draft_candidates:
+        outcome.draft_candidates = [
+            r for r in outcome.all_results
+            if getattr(r, "draft_eligible", False)
+        ]
+
     return outcome
 
 

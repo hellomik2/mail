@@ -24,7 +24,6 @@ def gmail_account() -> AccountSettings:
         provider="gmail",
         allowed_senders=(),
         low_risk_types=(),
-        draft_subtypes=(),
     )
 
 
@@ -35,7 +34,6 @@ def naver_account() -> AccountSettings:
         provider="naver",
         allowed_senders=(),
         low_risk_types=(),
-        draft_subtypes=(),
     )
 
 
