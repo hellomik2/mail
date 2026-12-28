@@ -263,10 +263,10 @@ def notify_run(
 
         safe_sender = html.escape(result.sender or "")
         safe_subject = html.escape((result.subject or "Re: 메일")[:200])
-        mailto_url = f"mailto:{safe_sender}?subject=Re: {safe_subject}"
+        webmail_url = f"https://mail.google.com/mail/?extsrc=mailto&to={safe_sender}&su=Re: {safe_subject}"
         reply_markup = {
             "inline_keyboard": [
-                [{"text": "📧 답장하기 (메일 앱)", "url": mailto_url}]
+                [{"text": "📧 답장하기 (Gmail)", "url": webmail_url}]
             ]
         }
 
