@@ -1,0 +1,232 @@
+.............FFusage: mailbot [-h] [--config CONFIG] [--db DB]
+               {run-once,daemon,classify-file,stats,allowlist,calibrate,doctor,auth-gmail,shadow-report,log-time,auth-telegram}
+               ...
+mailbot: error: unknown command: calibrate
+EF......................F..............FEE..F...............................usage: mailbot [-h] [--config CONFIG] [--db DB]
+               {run-once,daemon,classify-file,stats,allowlist,calibrate,doctor,auth-gmail,shadow-report,log-time,auth-telegram}
+               ...
+mailbot: error: unknown command: log-time
+E..........................................................DEBUG: status=200, data={'ok': False, 'error': {'code': 404, 'body': '{"ok":false,"error_code":404,"description":"Not Found"}'}}, sent_payload={}
+F.
+======================================================================
+ERROR: test_incomplete_labels_fail_gate (test_calibrate.CalibrateGateTests.test_incomplete_labels_fail_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_calibrate.py", line 80, in test_incomplete_labels_fail_gate
+    code = main(
+           ^^^^^
+  File "D:\바탕화면\my-agent\mailbot\cli.py", line 433, in main
+    parser.error(f"unknown command: {args.command}")
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2628, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2615, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+ERROR: test_gmail_429_exhausts_retries (test_gateway.GatewayTests.test_gmail_429_exhausts_retries)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\mailbot\google_oauth.py", line 121, in _post_token
+    with actual_opener(request, timeout=30) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1177, in _execute_mock_call
+    raise effect
+urllib.error.HTTPError: HTTP Error 429: error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 107, in _refresh_token
+    return refresh_access_token(self.account.id, self.secrets)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\google_oauth.py", line 185, in refresh_access_token
+    payload = _post_token(
+              ^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\google_oauth.py", line 138, in _post_token
+    raise OAuthTransientError(
+mailbot.google_oauth.OAuthTransientError: Google OAuth 서버 일시 오류(429)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_gateway.py", line 147, in test_gmail_429_exhausts_retries
+    gateway._get("https://example.test/test")
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 137, in _get
+    token, did_refresh = self._access_token()
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 122, in _access_token
+    return self._refresh_token(), True
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 111, in _refresh_token
+    raise TransientError(str(exc)) from exc
+mailbot.gateway.TransientError: Google OAuth 서버 일시 오류(429)
+
+======================================================================
+ERROR: test_gmail_500_retries_once (test_gateway.GatewayTests.test_gmail_500_retries_once)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\mailbot\google_oauth.py", line 121, in _post_token
+    with actual_opener(request, timeout=30) as response:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1118, in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1122, in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\unittest\mock.py", line 1183, in _execute_mock_call
+    result = effect(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\tests\test_gateway.py", line 131, in fake_urlopen
+    raise urllib_error_http(500)
+urllib.error.HTTPError: HTTP Error 500: error
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 107, in _refresh_token
+    return refresh_access_token(self.account.id, self.secrets)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\google_oauth.py", line 185, in refresh_access_token
+    payload = _post_token(
+              ^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\google_oauth.py", line 138, in _post_token
+    raise OAuthTransientError(
+mailbot.google_oauth.OAuthTransientError: Google OAuth 서버 일시 오류(500)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_gateway.py", line 137, in test_gmail_500_retries_once
+    result = gateway._get("https://example.test/test")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 137, in _get
+    token, did_refresh = self._access_token()
+                         ^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 122, in _access_token
+    return self._refresh_token(), True
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "D:\바탕화면\my-agent\mailbot\gateway.py", line 111, in _refresh_token
+    raise TransientError(str(exc)) from exc
+mailbot.gateway.TransientError: Google OAuth 서버 일시 오류(500)
+
+======================================================================
+ERROR: test_cli_log_time_and_shadow_report_json (test_shadow.ShadowModeTests.test_cli_log_time_and_shadow_report_json)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_shadow.py", line 110, in test_cli_log_time_and_shadow_report_json
+    code1 = main(
+            ^^^^^
+  File "D:\바탕화면\my-agent\mailbot\cli.py", line 433, in main
+    parser.error(f"unknown command: {args.command}")
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2628, in error
+    self.exit(2, _('%(prog)s: error: %(message)s\n') % args)
+  File "C:\Users\USER\AppData\Local\Programs\Python\Python311\Lib\argparse.py", line 2615, in exit
+    _sys.exit(status)
+SystemExit: 2
+
+======================================================================
+FAIL: test_counts_ad_spam_and_draft_errors (test_calibrate.CalibrateGateTests.test_counts_ad_spam_and_draft_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_calibrate.py", line 222, in test_counts_ad_spam_and_draft_errors
+    self.assertGreater(report.mismatch_count, 0)
+AssertionError: 0 not greater than 0
+
+======================================================================
+FAIL: test_empty_allowed_senders_is_reported_as_safety_block (test_calibrate.CalibrateGateTests.test_empty_allowed_senders_is_reported_as_safety_block)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_calibrate.py", line 105, in test_empty_allowed_senders_is_reported_as_safety_block
+    self.assertGreaterEqual(report.allowlist_blocked_drafts, 1)
+AssertionError: 0 not greater than or equal to 1
+
+======================================================================
+FAIL: test_sample_twenty_rows_are_fully_aligned (test_calibrate.CalibrateGateTests.test_sample_twenty_rows_are_fully_aligned)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_calibrate.py", line 98, in test_sample_twenty_rows_are_fully_aligned
+    self.assertEqual(report.draft_matches, 20)
+AssertionError: 17 != 20
+
+======================================================================
+FAIL: test_run_once_draft_candidates_does_not_reserve (test_cli.CliDraftCandidateTests.test_run_once_draft_candidates_does_not_reserve)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_cli.py", line 89, in test_run_once_draft_candidates_does_not_reserve
+    self.assertIn("[허용]", text)
+AssertionError: '[허용]' not found in '수집 실행(normal): 새 처리 1건, 중복 0건, 실패 0건, 소요 46ms\n  계정 biz: ok\n  계정 worua19: ok\n[작업 필요] client@example.com | 홈페이지 리뉴얼 제작 요청\n  근거: 홈페이지·제작·리뉴얼 같은 작업 시작 신호가 보여 작업 필요로 분류했어요.\n  구분: 답변 필요(초안 대상)\n  다음 행동: 작업\n  초안 보류: 없음\n초안 후보(예약·생성 없음):\n  표시할 후보가 없어요.\n자동 발송은 하지 않아요. 화면에서 확인한 뒤 원래 계정에서 직접 보내요.\n'
+
+======================================================================
+FAIL: test_gmail_401_is_auth_error_without_retry (test_gateway.GatewayTests.test_gmail_401_is_auth_error_without_retry)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_gateway.py", line 122, in test_gmail_401_is_auth_error_without_retry
+    self.assertEqual(urlopen.call_count, 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_naver_fetch_order_uses_select_uid_search_and_body_peek (test_gateway.GatewayTests.test_naver_fetch_order_uses_select_uid_search_and_body_peek)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_gateway.py", line 165, in test_naver_fetch_order_uses_select_uid_search_and_body_peek
+    self.assertEqual(
+AssertionError: Lists differ: ['<or[21 chars]', '<worua19:e5d1c9b61bf5a884869a1302>', '<ori[17 chars]om>'] != ['<or[21 chars]', '<naver:2>', '<original-3@example.com>']
+
+First differing element 1:
+'<worua19:e5d1c9b61bf5a884869a1302>'
+'<naver:2>'
+
++ ['<original-1@example.com>', '<naver:2>', '<original-3@example.com>']
+- ['<original-1@example.com>',
+-  '<worua19:e5d1c9b61bf5a884869a1302>',
+-  '<original-3@example.com>']
+
+======================================================================
+FAIL: test_telegram_test_with_mock_opens_successfully (test_web.WebTests.test_telegram_test_with_mock_opens_successfully)
+키링에 토큰·채팅 ID가 등록된 상태로 mock 발송 성공.
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\바탕화면\my-agent\tests\test_web.py", line 373, in test_telegram_test_with_mock_opens_successfully
+    self.assertTrue(data["ok"])
+AssertionError: False is not true
+
+----------------------------------------------------------------------
+Ran 152 tests in 25.112s
+
+FAILED (failures=7, errors=4)
+127.0.0.1 GET /assets/demo-overlay.js
+127.0.0.1 GET /assets/x\..\..\..\server.py
+127.0.0.1 GET /assets/x\..\..\..\..\config\settings.json
+127.0.0.1 GET /app./../../../config/settings.json
+127.0.0.1 GET /assets/nope.js
+127.0.0.1 GET /style./../../../README.md
+127.0.0.1 GET /assets/C:\Windows\win.ini
+127.0.0.1 POST /api/classify
+127.0.0.1 POST /api/collect
+127.0.0.1 POST /api/collect
+127.0.0.1 POST /api/collect
+127.0.0.1 GET /api/state
+127.0.0.1 GET /api/state
+127.0.0.1 GET /api/state
+127.0.0.1 POST /api/classify
+127.0.0.1 POST /api/classify
+127.0.0.1 POST /api/classify
+127.0.0.1 POST /api/classify
+127.0.0.1 POST /api/classify
+127.0.0.1 GET /
+127.0.0.1 GET /api/state
+127.0.0.1 GET /api/state
+127.0.0.1 GET /api/state
+127.0.0.1 GET /api/state
+127.0.0.1 GET /api/state
+127.0.0.1 GET /api/state
+127.0.0.1 POST /api/telegram/test
+127.0.0.1 POST /api/telegram/test

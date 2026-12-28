@@ -1,0 +1,26 @@
+From: Vercel <notifications@vercel.com>
+To: ollegim@gmail.com
+Subject: [Vercel] Deployment failed: my-site (Production)
+Date: Mon, 28 Dec 2026 15:28:50 +0900
+Message-ID: <vercel-demo-failure-20261228@vercel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+안녕하세요,
+
+배포 "my-site" (Production)가 실패했습니다.
+
+프로젝트: my-site
+커밋: 1a2b3c4
+브랜치: main
+빌드 로그: https://vercel.com/team/my-site/deployments/failure-20261228
+
+오류:
+Module not found: Can't resolve '@vercel/analytics-next'
+  ./src/app/page.tsx:1:1
+
+빌드 로그를 확인한 뒤 다시 배포해 주세요.
+
+감사합니다.
+Vercel

@@ -1,0 +1,33 @@
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:9: DeprecationWarning: The asyncore module is deprecated and will be removed in Python 3.12. The recommended replacement is asyncio
+  import asyncore
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:10: DeprecationWarning: The smtpd module is deprecated and unmaintained and will be removed in Python 3.12.  Please see aiosmtpd (https://aiosmtpd.readthedocs.io/) for the recommended replacement.
+  import smtpd
+demo SMTP sink: 127.0.0.1:1025 -> demo/sent/
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:9: DeprecationWarning: The asyncore module is deprecated and will be removed in Python 3.12. The recommended replacement is asyncio
+  import asyncore
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:10: DeprecationWarning: The smtpd module is deprecated and unmaintained and will be removed in Python 3.12.  Please see aiosmtpd (https://aiosmtpd.readthedocs.io/) for the recommended replacement.
+  import smtpd
+demo SMTP sink: 127.0.0.1:1025 -> demo/sent/
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-155130-850662.eml
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:9: DeprecationWarning: The asyncore module is deprecated and will be removed in Python 3.12. The recommended replacement is asyncio
+  import asyncore
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:10: DeprecationWarning: The smtpd module is deprecated and unmaintained and will be removed in Python 3.12.  Please see aiosmtpd (https://aiosmtpd.readthedocs.io/) for the recommended replacement.
+  import smtpd
+demo SMTP sink: 127.0.0.1:1025 -> demo/sent/
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-155203-427438.eml
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:9: DeprecationWarning: The asyncore module is deprecated and will be removed in Python 3.12. The recommended replacement is asyncio
+  import asyncore
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:10: DeprecationWarning: The smtpd module is deprecated and unmaintained and will be removed in Python 3.12.  Please see aiosmtpd (https://aiosmtpd.readthedocs.io/) for the recommended replacement.
+  import smtpd
+demo SMTP sink: 127.0.0.1:1025 -> demo/sent/
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-155652-074207.eml
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-155707-738989.eml
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-155736-968498.eml
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:9: DeprecationWarning: The asyncore module is deprecated and will be removed in Python 3.12. The recommended replacement is asyncio
+  import asyncore
+D:\πŸ≈¡»≠∏È\my-agent\demo\smtp_sink.py:10: DeprecationWarning: The smtpd module is deprecated and unmaintained and will be removed in Python 3.12.  Please see aiosmtpd (https://aiosmtpd.readthedocs.io/) for the recommended replacement.
+  import smtpd
+demo SMTP sink: 127.0.0.1:1025 -> demo/sent/
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-155856-079275.eml
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-160039-932098.eml
+saved D:\πŸ≈¡»≠∏È\my-agent\demo\sent\20261228-161423-811757.eml

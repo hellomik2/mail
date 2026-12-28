@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메일 분류·자동 답변 · 검증 결과와 로드맵</title>
+  <style>
+    :root {
+      --ink: #1b1f27;
+      --muted: #5b6472;
+      --line: #d7dbe2;
+      --soft: #f1f3f6;
+      --accent: #2456a6;
+      --ok: #14532d;
+      --ok-bg: #dcfce7;
+      --warn: #7c2d12;
+      --warn-bg: #ffedd5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fff;
+      font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      padding: 36px 48px 26px;
+      border-bottom: 4px solid var(--ink);
+    }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    h1 { margin: 0; font-size: 34px; line-height: 1.25; }
+    .lead { max-width: 1100px; color: var(--muted); margin: 10px 0 0; }
+    main { max-width: 1440px; margin: 0 auto; padding: 28px 48px 64px; }
+    h2 { margin: 34px 0 12px; font-size: 22px; }
+    p { margin: 8px 0; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+    .kpi {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .kpi strong { display: block; font-size: 28px; line-height: 1.2; }
+    .kpi span { color: var(--muted); font-size: 14px; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 8px;
+    }
+    .flow-step {
+      position: relative;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .flow-step .num {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .flow-step strong { display: block; margin-bottom: 4px; font-size: 15px; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 13px; }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      right: -16px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 20px;
+    }
+    .flow-step:last-child .arrow { display: none; }
+    .chart {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 180px minmax(0, 1fr) 70px;
+      gap: 12px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .bar-track {
+      height: 14px;
+      border-radius: 999px;
+      background: var(--soft);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+    .bar-fill.low { background: #b45309; }
+    .bar-value { text-align: right; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+    th { background: var(--soft); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .muted { color: var(--muted); font-size: 14px; }
+    .demo {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .demo-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    button {
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.55; cursor: wait; }
+    #demo-result { margin-top: 14px; font-size: 14px; }
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 8px;
+    }
+    .road {
+      position: relative;
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .road .num {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .road strong { display: block; margin-bottom: 4px; }
+    .road p { margin: 0; color: var(--muted); font-size: 13px; }
+    .road.next { border-color: var(--accent); background: #eef3fd; }
+    .arrow {
+      position: absolute;
+      top: 50%;
+      right: -16px;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 20px;
+    }
+    .road:last-child .arrow { display: none; }
+    .upgrade {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 16px 0 8px;
+    }
+    .upgrade .step {
+      position: relative;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .upgrade .step .num {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .upgrade .step strong { display: block; margin-bottom: 4px; }
+    .upgrade .step p { margin: 0; color: var(--muted); font-size: 13px; }
+    .upgrade .step.next { border-color: var(--accent); background: #eef3fd; }
+    .upgrade .arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 24px;
+    }
+    .note {
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: #eef3fd;
+      margin: 16px 0;
+    }
+    .footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    @media (max-width: 1000px) {
+      header, main { padding-left: 22px; padding-right: 22px; }
+      .kpis, .flow, .roadmap { grid-template-columns: 1fr 1fr; }
+      .upgrade { grid-template-columns: 1fr; }
+      .upgrade .arrow { display: none; }
+      .arrow { display: none; }
+      .bar-row { grid-template-columns: 130px minmax(0, 1fr) 60px; }
+    }
+    @media (max-width: 620px) {
+      .kpis, .flow, .roadmap { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">검증 결과와 로드맵 보고서 · 2026-12-28</p>
+    <h1>검증 결과와 로드맵</h1>
+    <p class="lead">보정 결과와 오늘 메일·데모 실행 결과를 바탕으로, 지금 되는 것과 다음 단계를 가로 흐름으로 정리했어요.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>한눈에 보는 결과</h2>
+      <div class="kpis">
+        <div class="kpi"><strong>20/20</strong><span>스모크 보정 통과</span></div>
+        <div class="kpi"><strong>17/20</strong><span>실제 보정, 3건은 설정 보류</span></div>
+        <div class="kpi"><strong>1/4</strong><span>오늘 메일 분류 일치</span></div>
+        <div class="kpi"><strong>7.3/10</strong><span>PoC 평가 73/100</span></div>
+      </div>
+      <div class="flow" aria-label="검증에서 데모까지">
+        <div class="flow-step"><span class="num">01</span><strong>보정</strong><p>스모크 20/20, 실제 17/20(3건 보류)</p><span class="arrow">→</span></div>
+        <div class="flow-step"><span class="num">02</span><strong>오늘 메일</strong><p>4/4 처리, 광고 1건 분리, 분류 1/4</p><span class="arrow">→</span></div>
+        <div class="flow-step"><span class="num">03</span><strong>데모 발송</strong><p>3건 중 1건 발송, 2건 보류</p><span class="arrow">→</span></div>
+        <div class="flow-step"><span class="num">04</span><strong>기록</strong><p>대시보드/데모 로그와 텔레그램 상태</p><span class="arrow">→</span></div>
+        <div class="flow-step"><span class="num">05</span><strong>다음 단계</strong><p>규칙 보강 → 실제 발송/확인 흐름</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>PoC 점수와 검증 지표</h2>
+      <div class="chart" aria-label="PoC 평가 항목별 점수">
+        <div class="bar-row"><span>동작 여부</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-value">15/15</span></div>
+        <div class="bar-row"><span>유의미 여부</span><div class="bar-track"><div class="bar-fill low" style="width:53%"></div></div><span class="bar-value">8/15</span></div>
+        <div class="bar-row"><span>PoC 증거</span><div class="bar-track"><div class="bar-fill" style="width:73%"></div></div><span class="bar-value">22/30</span></div>
+        <div class="bar-row"><span>사용자 경험</span><div class="bar-track"><div class="bar-fill" style="width:63%"></div></div><span class="bar-value">19/30</span></div>
+        <div class="bar-row"><span>서비스 디자인</span><div class="bar-track"><div class="bar-fill" style="width:90%"></div></div><span class="bar-value">9/10</span></div>
+      </div>
+      <table>
+        <thead><tr><th>항목</th><th>결과</th><th>읽는 법</th></tr></thead>
+        <tbody>
+          <tr><td>스모크 보정</td><td class="ok">20/20</td><td>테스트 설정에서 분류·초안 가능이 모두 일치해요.</td></tr>
+          <tr><td>실제 보정</td><td>17/20</td><td>3건 불일치는 분류 오류가 아니라 허용 수신자 안전 보류예요.</td></tr>
+          <tr><td>오늘 메일 4건</td><td>4/4 처리, 1/4 분류 일치</td><td>광고 1건은 정확히 분리, 자동 안내 3건은 과분류예요.</td></tr>
+          <tr><td>데모 메일 3건</td><td>1건 발송, 2건 보류</td><td>정전 문의만 답장 대상, 나머지는 정보 공유예요.</td></tr>
+          <tr><td>데모 초안 검사</td><td>7/7 통과</td><td>정전 문의 초안의 원문 근거·금지 표현 등을 확인했어요.</td></tr>
+          <tr><td>PoC 평가</td><td>73/100 → 7.3/10</td><td>동작 15, 유의미 8, 증거 22, UX 19, 디자인 9예요.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>데모 발송 결과</h2>
+      <div class="demo">
+        <div class="demo-top">
+          <div>
+            <strong>최신 데모 로그</strong>
+            <p class="muted" style="margin:4px 0 0">버튼을 누르면 <code>demo/demo-log.json</code>의 최신 결과를 불러와요.</p>
+          </div>
+          <button id="refresh-demo" type="button">데모 결과 새로고침</button>
+        </div>
+        <div id="demo-result"><p class="muted">아직 실행하지 않았어요. 소개 페이지의 데모 버튼을 먼저 눌러 보세요.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>고도화 흐름</h2>
+      <div class="upgrade" aria-label="고도화 단계">
+        <div class="step"><span class="num">01 · 지금</span><strong>사람이 확인/초안</strong><p>자동 발송 없음. 사람이 확인하고 원래 계정에서 보내요.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><span class="num">02 · 다음</span><strong>초안 자동발송</strong><p>안전 규칙 통과 시 초안 자동 발송. 애매/고위험은 보류하고 알림. Gmail 재인증과 발송 정책 확인.</p></div>
+        <div class="arrow">→</div>
+        <div class="step next"><span class="num">03 · 그 후</span><strong>다건물/다도메인</strong><p>biz@publikgasan.com은 publikgasan.com의 한 메일함. 여러 건물 사이트 비즈니스 메일로 확장하고 도메인/계정/허가/감사 로그를 관리해요.</p></div>
+      </div>
+      <p class="muted">자동발송은 계획 단계예요. 지금은 실제 발송/보류 확인 흐름이고, 안전 규칙을 통과할 때만 자동 발송으로 넘어가요.</p>
+    </section>
+
+    <section>
+      <h2>다음 단계</h2>
+      <div class="roadmap" aria-label="다음 단계">
+        <div class="road"><span class="num">01</span><strong>규칙 보강</strong><p>자동 안내/통지 패턴을 보강해 오늘 3건 과분류를 줄이고 4건을 재분류해요.</p><span class="arrow">→</span></div>
+        <div class="road"><span class="num">02</span><strong>실제 발송/재인증</strong><p>Gmail <code>gmail.send</code> 재인증과 Naver SMTP 발송 범위를 확인해요.</p><span class="arrow">→</span></div>
+        <div class="road"><span class="num">03</span><strong>초안 자동발송</strong><p>안전 규칙을 통과한 초안만 자동 발송하고, 애매/고위험은 보류·알림해요.</p><span class="arrow">→</span></div>
+        <div class="road"><span class="num">04</span><strong>다건물/다도메인</strong><p>biz@publikgasan.com에서 여러 건물 사이트 비즈니스 메일로 확장해요.</p><span class="arrow">→</span></div>
+        <div class="road next"><span class="num">05</span><strong>1차 PoC/텔레그램</strong><p>수집, 20/20 보정, 실제 발송/알림과 텔레그램 확인을 다시 점검해요.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>한계와 확인 필요</h2>
+      <ul>
+        <li>Gmail 자격증명은 읽기 전용(<code>gmail.readonly</code>)이라 실제 발송에는 <code>gmail.send</code> 재인증이 필요해요.</li>
+        <li>텔레그램은 아직 키링에 설정되지 않아 데모 로그에서도 미설정으로 나와요.</li>
+        <li>실제 발송은 Gmail API/Naver SMTP를 사용해요. 현재 Gmail 토큰은 읽기 전용이라 재인증 전에는 실패할 수 있어요.</li>
+        <li>오늘 메일 4건은 제목/본문 기준으로 확인했고, 전체 메일함에서의 일반화 수치는 아니에요.</li>
+      </ul>
+    </section>
+
+    <div class="note">
+      <strong>발표에서는:</strong> “오늘 4건 처리, 광고 1건 분리, 자동 안내 3건 과분류, 데모 1건 발송/2건 보류”를 보여주고, 다음 단계로 규칙 보강과 실제 발송/텔레그램 확인 흐름을 제시하면 좋아요.
+    </div>
+
+    <div class="footer">
+      <a href="talk/intro.html">과제 소개로 돌아가기</a> ·
+      <a href="http://127.0.0.1:8765/">대시보드 열기</a>
+    </div>
+  </main>
+
+  <script>
+    const button = document.getElementById("refresh-demo");
+    const output = document.getElementById("demo-result");
+
+    function render(data) {
+      const results = data.results || [];
+      if (!results.length) {
+        output.innerHTML = "<p class='muted'>아직 실행하지 않았어요. 소개 페이지의 데모 버튼을 먼저 눌러 보세요.</p>";
+        return;
+      }
+      output.innerHTML = results.map((item) => {
+        const classification = item.classification || {};
+        const status = item.send_status === "sent"
+          ? "<span class='ok'>발송 완료</span>"
+          : item.send_status === "failed"
+            ? "<span class='warn'>발송 실패</span>"
+            : item.draft
+              ? "<span class='warn'>초안 생성, 보류</span>"
+              : "<span class='muted'>답장 없음</span>";
+        return `<p style="margin:6px 0"><strong>${item.account} · ${item.label}</strong><br>
+          분류: ${classification.category || "-"} / ${classification.subtype || "-"}<br>
+          상태: ${status}</p>
+          ${item.sent_file ? `<p class="muted" style="margin:2px 0">로컬 저장: ${item.sent_file}</p>` : ""}
+          ${item.sent_ref ? `<p class="muted" style="margin:2px 0">발송: ${item.sent_channel} / ${item.sent_ref}</p>` : ""}
+          ${item.send_error ? `<p class="warn" style="margin:2px 0">${item.send_error}</p>` : ""}`;
+      }).join("") + `<p class="muted" style="margin-top:10px">텔레그램: ${(data.telegram && data.telegram.configured) ? data.telegram.status : "텔레그램 미설정"}</p>`;
+    }
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      output.innerHTML = "<p class='muted'>데모 결과를 불러오는 중이에요...</p>";
+      try {
+        const response = await fetch("/api/demo/result", { method: "GET" });
+        render(await response.json());
+      } catch (error) {
+        output.innerHTML = "<p class='warn'>데모 결과를 불러오지 못했어요. 웹 서버가 8765에서 실행 중인지 확인해 주세요.</p>";
+      } finally {
+        button.disabled = false;
+      }
+    });
+
+    fetch("/api/demo/result", { method: "GET" })
+      .then((response) => response.json())
+      .then(render)
+      .catch(() => {});
+  </script>
+</body>
+</html>
