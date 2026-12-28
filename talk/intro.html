@@ -490,9 +490,9 @@
 </head>
 <body>
   <header>
-    <p class="eyebrow">과제 소개 보고서 · 2026-12-28</p>
+    <p class="eyebrow">과제 소개 · 2026-12-28</p>
     <h1>메일 분류·알림 비서</h1>
-    <p class="lead">여러 계정에 흩어진 업무 메일을 <code>MailAssistant.exe</code> 한 화면에 모으고, 꼭 봐야 할 업무 메일만 텔레그램으로 골라 알려줘요. 텔레그램에서 바로 메일 본문으로 이어집니다.</p>
+    <p class="lead">여러 계정에 나뉘어 오는 업무 메일을 <code>MailAssistant.exe</code> 한 화면에 모으고, 꼭 봐야 할 메일만 텔레그램으로 골라 알려줍니다. 텔레그램 버튼을 누르면 해당 메일 본문이 바로 열립니다.</p>
   </header>
 
   <main>
@@ -519,7 +519,7 @@
             <div class="mini-win">
               <div class="mini-win-head">
                 <span class="mini-dots"><i></i><i></i><i></i></span>
-                <span>3종류 업무 메일함 번갈아 확인</span>
+                <span>3종류 메일함 번갈아 확인</span>
               </div>
               <div class="mini-win-body">
                 <div class="mini-row">
@@ -542,18 +542,18 @@
           <div class="slide-graphic col-3 row-1">
             <div class="mini-win">
               <div class="mini-win-head">
-                <span>받은편지함 (광고·잡음 60%+ 혼재)</span>
+                <span>받은편지함 (광고·안내 60%+ 혼재)</span>
               </div>
               <div class="mini-win-body">
                 <div class="mini-row muted-row">
-                  <span class="mini-row-left">(광고) 매물 관리 솔루션 특가 프로모션</span>
+                  <span class="mini-row-left">(광고) 매물 관리 솔루션 특가 안내</span>
                 </div>
                 <div class="mini-row hl-yellow">
                   <span class="mini-row-left">★ 정전 시간 문의 · 리뉴얼 요청</span>
                   <span class="mini-pill red">묻힘</span>
                 </div>
                 <div class="mini-row muted-row">
-                  <span class="mini-row-left">자동발송 · 보안 안내 · 뉴스레터 다수</span>
+                  <span class="mini-row-left">자동 발송 · 보안 알림 · 뉴스레터 다수</span>
                 </div>
               </div>
             </div>
@@ -579,17 +579,17 @@
           <div class="slide-caption col-3 row-2">광고 속에서 업무 메일 추리기</div>
           <div class="slide-caption col-4 row-2">외부에서도 수시 확인</div>
 
-          <div class="slide-bar bar-problem">계정마다 반복 확인 · 광고 잡음 60%+ · 누락 불안</div>
+          <div class="slide-bar bar-problem">계정마다 반복 확인 · 광고 60%+ · 급한 메일 놓칠 불안</div>
         </div>
 
         <div class="slide-summary">
           <div class="slide-callout">
             <span>업무 중</span>
-            <strong>부동산 다수 계정과 웹·행정 메일함을 번갈아 보느라 흐름이 끊깁니다</strong>
+            <strong>부동산 여러 계정과 웹·행정 메일함을 번갈아 보느라 흐름이 끊깁니다</strong>
           </div>
           <div class="slide-callout">
             <span>외부 이동 시</span>
-            <strong>광고·잡음에 묻혀 급한 답장·작업 시점을 놓치기 쉽습니다</strong>
+            <strong>광고에 묻혀 급한 답장과 작업 시점을 놓치기 쉽습니다</strong>
           </div>
         </div>
       </article>
@@ -597,9 +597,9 @@
       <!-- 시각화 2: 작동 방식 -->
       <article class="visual-slide">
         <span class="slide-tag">작동 방식</span>
-        <h2 class="slide-headline">종류별 대표 3계정으로 최소 구현해, <mark>꼭 볼 메일만</mark> 텔레그램으로 보냅니다.</h2>
+        <h2 class="slide-headline">종류별 대표 3계정으로 먼저 만들어, <mark>꼭 볼 메일만</mark> 텔레그램으로 보냅니다.</h2>
 
-        <div class="slide-flow" aria-label="로컬 자동 수집에서 텔레그램 본문 확인까지 4단계">
+        <div class="slide-flow" aria-label="내 PC 자동 수집에서 텔레그램 본문 확인까지 4단계">
           <div class="slide-graphic col-1 row-1">
             <svg width="112" height="104" viewBox="0 0 112 104" fill="none" aria-hidden="true">
               <rect x="16" y="18" width="80" height="54" rx="5" fill="#ffffff" stroke="#0f1d30" stroke-width="2.6"/>
@@ -614,19 +614,19 @@
           <div class="slide-graphic col-2 row-1">
             <div class="mini-win">
               <div class="mini-win-head">
-                <span>로컬 규칙 엔진 자동 분류</span>
+                <span>문자 기반 자동 분류</span>
               </div>
               <div class="mini-win-body">
                 <div class="mini-row hl-green">
                   <span class="mini-row-left">답장 · 작업 필요</span>
-                  <span>즉시 텔레그램</span>
+                  <span>바로 알림</span>
                 </div>
                 <div class="mini-row hl-blue">
-                  <span class="mini-row-left">확인 필요 (정보 공유)</span>
+                  <span class="mini-row-left">확인만 필요한 메일</span>
                   <span>07시·19시 요약</span>
                 </div>
                 <div class="mini-row hl-amber">
-                  <span class="mini-row-left">광고성 · 스팸</span>
+                  <span class="mini-row-left">광고 · 스팸</span>
                   <span>숨김 · 차단</span>
                 </div>
               </div>
@@ -637,11 +637,11 @@
           <div class="slide-graphic col-3 row-1">
             <div class="mini-win">
               <div class="mini-win-head">
-                <span>텔레그램 메일비서 (선별 전달)</span>
+                <span>텔레그램 메일비서 (골라 전달)</span>
               </div>
               <div class="mini-win-body">
                 <div class="mini-tg-card urgent">
-                  <div class="mini-tg-title">[즉시 알림] 정전 문의 · 리뉴얼 요청</div>
+                  <div class="mini-tg-title">[바로 알림] 정전 문의 · 리뉴얼 요청</div>
                   <div class="mini-tg-btns">
                     <span class="mini-tg-btn dark">메일 본문 보기</span>
                     <span class="mini-tg-btn">답장하기</span>
@@ -649,7 +649,7 @@
                 </div>
                 <div class="mini-tg-card">
                   <div class="mini-tg-title">[오전 7시 · 오후 7시] 정기 리스트업</div>
-                  <div class="mini-tg-sub">출근·퇴근 전 확인할 메일 각 10건 통합 요약</div>
+                  <div class="mini-tg-sub">출근·퇴근 전 확인할 메일 10건씩 요약</div>
                 </div>
               </div>
             </div>
@@ -668,23 +668,23 @@
             </svg>
           </div>
 
-          <div class="slide-caption col-1 row-2">로컬 대표 3계정 수집<small>종류별 1개씩 최소 구현</small></div>
+          <div class="slide-caption col-1 row-2">내 PC에서 3계정 모으기<small>종류별 1개씩 먼저 구현</small></div>
           <div class="slide-caption col-2 row-2">업무·확인·광고 분류</div>
-          <div class="slide-caption col-3 row-2">즉시 + 07시·19시 전달</div>
-          <div class="slide-caption col-4 row-2">본문 직행 · 직접 답장<small>자동 발송 없음</small></div>
+          <div class="slide-caption col-3 row-2">바로 알림 + 07시·19시 요약</div>
+          <div class="slide-caption col-4 row-2">본문 바로 열기 · 직접 답장<small>자동 발송 없음</small></div>
 
-          <div class="slide-bar bar-auto">MailAssistant.exe 로컬 자동 처리 (개인 메일 외부 전송 0)</div>
-          <div class="slide-bar-human bar-human">사람이 최종 확인</div>
+          <div class="slide-bar bar-auto">MailAssistant.exe 내 PC 자동 처리 (개인 메일 외부 전송 0)</div>
+          <div class="slide-bar-human bar-human">사람이 직접 확인</div>
         </div>
 
         <div class="slide-summary">
           <div class="slide-callout">
-            <span>최소 구현 범위</span>
-            <strong>3종류 업무별 대표 계정 1개씩(총 3개)으로 먼저 전체 흐름을 검증했습니다</strong>
+            <span>먼저 만든 범위</span>
+            <strong>부동산·웹·행정사 대표 계정 1개씩(총 3개)으로 흐름을 검증했습니다</strong>
           </div>
           <div class="slide-callout">
-            <span>안전·운영 원칙</span>
-            <strong>07시·19시 10건 요약으로 정리하고, 답장은 사람이 직접 확인해 보냅니다</strong>
+            <span>안전 원칙</span>
+            <strong>07시·19시 10건 요약으로 정리하고, 답장은 사람이 직접 보냅니다</strong>
           </div>
         </div>
       </article>
@@ -696,25 +696,25 @@
         <div class="flow-step">
           <span class="num">01 · 문제</span>
           <strong>3종류 업무 메일함, 수시 확인 부담</strong>
-          <p>부동산(다수 계정)·웹사이트·행정사 업무 메일이 여러 계정에 나뉘어 와서 외부에서도 수시로 확인해야 해요. 이번 최소 구현에서는 종류별 대표 계정 3개로 먼저 검증했어요.</p>
+          <p>부동산(여러 계정)·웹사이트·행정사 업무 메일이 나뉘어 와서 외부에서도 수시로 확인해야 합니다. 우선 종류별 대표 계정 3개로 먼저 만들어 검증했습니다.</p>
           <span class="arrow">→</span>
         </div>
         <div class="flow-step">
           <span class="num">02 · 수집·분류</span>
-          <strong>MailAssistant.exe 통합 실행</strong>
-          <p>exe 하나로 로컬 대시보드와 자동 수집이 함께 돌며 업무(답장·작업·확인)와 광고·스팸을 자동으로 나눠요.</p>
+          <strong>MailAssistant.exe 한 번 실행</strong>
+          <p>실행 파일 하나로 내 PC 대시보드와 자동 수집이 함께 돕니다. 들어온 메일은 답장·작업·확인·광고로 자동 분류합니다.</p>
           <span class="arrow">→</span>
         </div>
         <div class="flow-step">
-          <span class="num">03 · 선별 알림</span>
-          <strong>텔레그램에 중요한 건만 전달</strong>
-          <p>광고성·스팸은 대시보드와 알림에서 차단하고, 즉각 대응할 업무 메일만 텔레그램으로 보내요.</p>
+          <span class="num">03 · 골라 알리기</span>
+          <strong>텔레그램에 꼭 볼 건만 전달</strong>
+          <p>광고와 스팸은 대시보드와 알림에서 가리고, 바로 대응할 업무 메일만 텔레그램으로 보냅니다.</p>
           <span class="arrow">→</span>
         </div>
         <div class="flow-step">
           <span class="num">04 · 바로 이동</span>
           <strong>메일 본문 보기 · 답장하기</strong>
-          <p>텔레그램 버튼 한 번으로 해당 계정의 Gmail 메일 본문으로 바로 들어가 확인하고 답장해요.</p>
+          <p>텔레그램 버튼 한 번으로 해당 계정의 Gmail 메일 본문을 바로 열어 확인하고 답장합니다.</p>
         </div>
       </div>
     </section>
@@ -725,7 +725,7 @@
         <div class="demo-top">
           <div>
             <strong>실제 메일 기반 3통 발송 (<code>SendDemoMails.exe</code>)</strong>
-            <p class="muted" style="margin:4px 0 0">버튼을 누르면 실제 메일 원본을 바탕으로 세 계정에 테스트 메일 3통을 실제로 발송해요. 이어서 대시보드가 자동 수집해 텔레그램까지 전달합니다.</p>
+            <p class="muted" style="margin:4px 0 0">버튼을 누르면 실제 메일 원본을 바탕으로 세 계정에 테스트 메일 3통을 실제로 보냅니다. 이어서 대시보드가 자동 수집해 텔레그램까지 전달합니다.</p>
           </div>
           <div class="btn-row">
             <form id="demo-form" action="/demo/send" method="post">
@@ -735,16 +735,16 @@
           </div>
         </div>
         <div id="demo-result" class="result" aria-live="polite">
-          <p class="muted">아직 발송하지 않았어요. 버튼을 눌러 실제 메일 3통을 세 계정에 보내 보세요.</p>
+          <p class="muted">아직 발송하지 않았습니다. 버튼을 눌러 실제 메일 3통을 세 계정에 보내 보세요.</p>
         </div>
       </div>
-      <p class="muted">로컬 PC에서 <code>MailAssistant.exe</code>가 실행 중이면 이 페이지(<code>https://hellomik2.github.io/mail/talk/intro.html</code> 또는 <code>http://127.0.0.1:8765/talk/intro.html</code>)의 버튼이 로컬 서버(<code>http://127.0.0.1:8765</code>)를 호출해 <code>SendDemoMails.exe</code>로 실제 메일 3통을 발송해요. 대시보드는 개인 메일 보호를 위해 로컬에서만 열립니다.</p>
+      <p class="muted">내 PC에서 <code>MailAssistant.exe</code>가 실행 중이면 이 페이지(<code>https://hellomik2.github.io/mail/talk/intro.html</code> 또는 <code>http://127.0.0.1:8765/talk/intro.html</code>)의 버튼이 내 PC(<code>http://127.0.0.1:8765</code>)를 호출해 <code>SendDemoMails.exe</code>로 실제 메일 3통을 보냅니다. 대시보드는 개인 메일 보호를 위해 내 PC에서만 열립니다.</p>
 
       <div class="demo" style="margin-top:16px;background:#f7faff;border-color:#93c5fd">
         <div class="demo-top">
           <div>
             <strong>정기 리스트업 텔레그램 테스트 (오전 7시 · 오후 7시 각 10건)</strong>
-            <p class="muted" style="margin:4px 0 0">즉시 알림 외에 오전 7시(출근 전)·오후 7시(퇴근 전)에 10건씩 묶어 보내는 요약 리스트를 텔레그램 테스트 메시지로 바로 확인해 볼 수 있어요.</p>
+            <p class="muted" style="margin:4px 0 0">바로 오는 알림 외에 오전 7시(출근 전)·오후 7시(퇴근 전)에 10건씩 묶어 보내는 요약 리스트를 텔레그램 테스트 메시지로 미리 확인할 수 있습니다.</p>
           </div>
           <div class="btn-row">
             <button id="digest-am7" type="button" data-slot="am7">🌅 오전 7시 리스트업 (10건)</button>
@@ -753,7 +753,7 @@
           </div>
         </div>
         <div id="digest-result" class="result" aria-live="polite">
-          <p class="muted">버튼을 누르면 텔레그램 <code>메일비서</code> 방으로 10건 요약 리스트 테스트 메시지가 바로 도착해요.</p>
+          <p class="muted">버튼을 누르면 텔레그램 <code>메일비서</code> 방으로 10건 리스트업 테스트 메시지가 바로 도착합니다.</p>
         </div>
       </div>
     </section>
@@ -768,13 +768,13 @@
           <tr>
             <td><code>biz@publikgasan.com</code></td>
             <td>퍼블릭 가산 정전 시간 문의 (<code>biz_outage.eml</code>)</td>
-            <td>답장 필요 · 즉시 알림</td>
+            <td>답장 필요 · 바로 알림</td>
             <td>대시보드 표시 · 텔레그램 도착(메일 본문 보기 · 답장하기)</td>
           </tr>
           <tr>
             <td><code>ollegim@gmail.com</code></td>
             <td>사이트 관리자 페이지 리뉴얼 요청 (<code>worua19_01.eml</code>)</td>
-            <td>작업 필요 · 즉시 알림</td>
+            <td>작업 필요 · 바로 알림</td>
             <td>대시보드 표시 · 텔레그램 도착(메일 본문 보기 · 답장하기)</td>
           </tr>
           <tr>
@@ -788,18 +788,18 @@
     </section>
 
     <section>
-      <h2>개발 구성</h2>
-      <div class="devline" aria-label="개발 단계">
-        <span>MailAssistant.exe (서버+자동수집)</span>
-        <span>SendDemoMails.exe (실제 시연 발송)</span>
-        <span>규칙 엔진 + Day 4 채점(9/10)</span>
+      <h2>구성 요소</h2>
+      <div class="devline" aria-label="구성 요소">
+        <span>MailAssistant.exe (내 PC 대시보드·자동 수집)</span>
+        <span>SendDemoMails.exe (시연 메일 3통 발송)</span>
+        <span>문자 기반 분류 + 실전 10건 점검(9/10)</span>
         <span>텔레그램 본문 바로가기</span>
-        <span>Laya 모델 규칙 고도화</span>
+        <span>Laya 모델로 애매한 메일 보완</span>
       </div>
     </section>
 
     <div class="note">
-      <strong>발표 순서:</strong> 소개 페이지에서 <code>실제 테스트 메일 3통 발송</code> 클릭 → 대시보드 실시간 수집·광고 차단 확인 → 텔레그램 2건 수신 및 <code>메일 본문 보기</code>로 Gmail 이동 → 로드맵(Laya 모델 기반 규칙 판정 고도화).
+      <strong>발표 순서</strong> 소개 페이지에서 <code>실제 테스트 메일 3통 발송</code> 클릭 → 대시보드 자동 수집·광고 숨김 확인 → 텔레그램 2건 도착 및 <code>메일 본문 보기</code>로 Gmail 이동 → 로드맵(Laya 모델로 애매한 메일 판단 고도화).
     </div>
 
     <div class="footer">
