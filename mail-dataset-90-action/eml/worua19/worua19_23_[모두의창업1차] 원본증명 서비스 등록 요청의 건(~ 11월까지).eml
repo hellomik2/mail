@@ -1,0 +1,120 @@
+ARC-Seal: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1792657206;
+	cv=none; b=CS2vME1RIgnHowVgAEzc4Scm+3q+p/4EPB+/jzvnSOIpT5aX5V4sgXOG0hzu
+	 1GwgpF5wO0G6vfwiv/9MmBthhvM9iD43gLQeotkag5fZ1SjgZk8NFEF3mQkEG4WnxI9OEu
+	 8wTixOPFhgtLb1E1W9EtDLoWooReXHXxySNycRsmpip9J6FB373H2sAnbqd8HomtXsGNR4
+	 8iP0q739tIMz8jKl2WTljYpXrqeDFX+gT29t4G0Au+xIL1ifeWCIIKpB2gGBmsUbWw7MGN
+	 G4IryTRswWZtxfZjwb2Gr9PST1UHnv8URY8XeZM4XW6SuI6to7NO9dCPDDxTKjh6tVQbmN
+	 Qw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1792657206; c=relaxed/relaxed;
+	bh=5h/7M1U9AxTpOzR7QYhdAXieVs2q03tmPTC3eX20T7A=;
+	h=dkim-signature:message-id:date:subject:to:from; b=HLCrDRfJTv5Lk83r7QH
+	 0k3dli2mA4eMtfUYlWzQtQOcQB2MwhA+stYkp1oEpvkMXfX11vR/+rCnHRikkzlRkgwUMz
+	 Pf8BxJ/tRCRBpB1zSTejMlDqokRYV+UQWonAHbsYrgYFhl/l0DTJy7DiRmL0xSSEG8yxB+
+	 o8dwD5ctL3wpk/elD4sp+Cn9T0NtraGH0amX93fXbXcpiXbPVt6isZCEy5WMG3sW1npO0H
+	 kuK4a58PDn8rgO2upVfDpUo+r4TlvBZu4cVEo7H2vhOoytEMQz9NmDJSgj+/+b7MXmUMKV
+	 Qxw3D+i1qSQDaSQIO3kCfYs/CPNJl2IB8qw5eVEscPA==
+ARC-Authentication-Results: i=1; mx.naver.com; 
+  spf=pass (mx.naver.com: domain of seoul_modoo@ccei.kr designates 175.123.17.189 as permitted sender) smtp.mailfrom=seoul_modoo@ccei.kr;
+  dkim=pass header.i=@ccei.kr;
+  dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=ccei.kr
+Return-Path: <seoul_modoo@ccei.kr>
+Received-SPF: pass (mx.naver.com: domain of seoul_modoo@ccei.kr designates 175.123.17.189 as permitted sender)
+  client-ip=175.123.17.189; x-iptype=default;
+Authentication-Results: mx.naver.com;
+  spf=pass (mx.naver.com: domain of seoul_modoo@ccei.kr designates 175.123.17.189 as permitted sender) smtp.mailfrom=seoul_modoo@ccei.kr;
+  dkim=pass header.i=@ccei.kr;
+  dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=ccei.kr
+X-Naver-ESV: wY+n+6J4p63CbHmrKBwdbXFYKA2ZKAgrjJ+YKHm=
+X-Session-IP: 175.123.17.189
+Received: from wblock.ccei.kr (wblock.ccei.kr [175.123.17.189])
+  by crcvmail13.nm.naver.com with ESMTP id z2HUS6YATcqH4FkQDZnpZw
+  for <worua19@naver.com>;
+  Thu, 22 Oct 2026 08:20:06 -0000
+Received: from ccei.kr ( [175.123.17.188])
+	by wblock.ccei.kr (DEEPSoft WBlock 5.04.901)
+	with ESMTP id <18cd9bfe4-03b5-4394-9418-317af4a596af@ccei.kr>
+	for <worua19@naver.com>; Thu, 22 Oct 2026 17:20:05 +0900
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ccei.kr;
+	 s=20260102; bh=5h/7M1U9AxTpOzR7QYhdAXieVs2q03tmPTC3eX20T7A=;
+	 h=x-receipt-notification:x-eachtrans:MIME-Version:Message-ID:x-senddiv-key:Date:Subject:To:From:X-WB-RES:Content-Type;
+	 b=1VPeXFc9G30MbKBnHx6BQfi91uOX2btkzBYPtm15PN3S4Ic+Tgz9vk6sFGlO/zBCAffy
+	5rLHfeDjBohUvlLTJFIQjawER0NbapS1bWqyD5S+LJsOH/CSK+JNhL6vlrJIJlGDCmWW
+	Gt0pPke8PGZJA7Fd8ShuPrKYxqE2eHYernY=
+x-receipt-notification: http://mail.ccei.kr:9091/mail2
+x-eachtrans: true
+MIME-Version: 1.0
+Message-ID: <18cd9bfe4-03b5-4394-9418-317af4a596af@ccei.kr>
+x-senddiv-key: web
+Date: Thu, 22 Oct 2026 17:20:05 +0900
+Subject: 
+ =?utf-8?B?W+uqqOuRkOydmOywveyXhTHssKhdIOybkOuzuOymneuqhSDshJzruYTsiqQg65Ox66GdIOyalOyyreydmCDqsbQofiAxMeyblOq5jOyngCk=?=
+To: worua19@naver.com
+From: =?UTF-8?B?66qo65GQ7J2Y7LC97JeFKOydvOuwmC/quLDsiKAp?=
+ <seoul_modoo@ccei.kr>
+X-WB-RES: 3:AFM_379,WTULETC_028,FUB_001 ATTACH_SIZE_EXCEPT
+Content-Type: multipart/mixed;
+ boundary="-=Part.944ab.eae380ed85cc893b.1a162b22912.faee605a6f6a86c5=-"
+
+This is a multi-part message in MIME format.
+---=Part.944ab.eae380ed85cc893b.1a162b22912.faee605a6f6a86c5=-
+Content-Type: multipart/alternative;
+	boundary="-=Part.944aa.83601ae90a90a523.1a162b22912.fea288dbf7d68be0=-"
+
+---=Part.944aa.83601ae90a90a523.1a162b22912.fea288dbf7d68be0=-
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+7JWI64WV7ZWY7IS47JqULCDshJzsmrjssL3sobDqsr3soJztmIHsi6DshLzthLAg66qo65GQ7J2Y
+IOywveyXhSDri7Tri7nsnpDsnoXri4jri6QuDQoKDQrquLDsobTsl5Ag7Iug7LKt7ZWY7IugIOyb
+kOuzuOymneuqhSDshJzruYTsiqTsmYAg6rSA66Co7ZWY7JesIOyVhOuemOydmCDslYjrgrQg65Oc
+66a964uI64ukLg0KCg0KMSkg7JuQ67O47Kad66qFIOyEnOu5hOyKpOulvCDsi6Dssq3tlZwg7KeA
+7JuQ7J6QIOyghOybkOyXkOqyjCDtj6zsnbjtirgg7KeA6riJ7J20IOyZhOujjOuQmOyXiOyKteuL
+iOuLpC4NCjIpIOybkOuzuOymneuqhSDrk7HroZ3snYQgMTHsm5Qg64K066GcIOynhO2WiSDrtoDt
+g4Hrk5zrpr3ri4jri6QuDQoKDQrqsJDsgqztlanri4jri6QuDQrrqqjrkZDsnZgg7LC97JeFIOuL
+tOuLueyekCDrk5zrprwNCg==
+
+---=Part.944aa.83601ae90a90a523.1a162b22912.fea288dbf7d68be0=-
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+PHRhYmxlIHN0eWxlPSdkaXNwbGF5Om5vbmUnPjx0cj48dGQ+PGltZyB3aWR0aD0iMCIgaGVpZ2h0
+PSIwIiBib3JkZXI9JzAnIHN0eWxlPSd2aXNpYmlsaXR5OmhpZGRlbjsnIHNyYz0iaHR0cDovL21h
+aWwuY2NlaS5rcjo5MDkxL21haWwyL2FwaS9yZWNlaXB0Tm90aWZpYy91cGRhdGVSZWNlaXB0Tm90
+aWZpYy5qc3A/bWFpbGZyb209c2VvdWxfbW9kb29AY2NlaS5rciZtYWlsa2V5PSUzQzE4Y2Q5YmZl
+NC0wM2I1LTQzOTQtOTQxOC0zMTdhZjRhNTk2YWZAY2NlaS5rciUzRSZlbWFpbD13b3J1YTE5QG5h
+dmVyLmNvbSIgLz48L3RkPjwvdHI+PC90YWJsZT4NCjxodG1sPjxoZWFkPjwvaGVhZD48Ym9keT48
+cCBzdHlsZT0iZm9udC1mYW1pbHk66rW066a87LK0O2ZvbnQtc2l6ZTo5cHQ7Y29sb3I6cmdiKDAs
+IDAsIDApO21hcmdpbi10b3A6MHB4O21hcmdpbi1ib3R0b206MHB4O2xpbmUtaGVpZ2h0OjEuMjsi
+PuyViOuFle2VmOyEuOyalCwg7ISc7Jq47LC97KGw6rK97KCc7ZiB7Iug7IS87YSwIOuqqOuRkOyd
+mCDssL3sl4Ug64u064u57J6Q7J6F64uI64ukLjwvcD4NCjxwIHN0eWxlPSJmb250LWZhbWlseTrq
+tbTrprzssrQ7Zm9udC1zaXplOjlwdDtjb2xvcjpyZ2IoMCwgMCwgMCk7bWFyZ2luLXRvcDowcHg7
+bWFyZ2luLWJvdHRvbTowcHg7bGluZS1oZWlnaHQ6MS4yOyI+PGJyIC8+PC9wPg0KPHAgc3R5bGU9
+ImZvbnQtZmFtaWx5Ouq1tOumvOyytDtmb250LXNpemU6OXB0O2NvbG9yOnJnYigwLCAwLCAwKTtt
+YXJnaW4tdG9wOjBweDttYXJnaW4tYm90dG9tOjBweDtsaW5lLWhlaWdodDoxLjI7Ij7quLDsobTs
+l5Ag7Iug7LKt7ZWY7IugIOybkOuzuOymneuqhSDshJzruYTsiqTsmYAg6rSA66Co7ZWY7JesIOyV
+hOuemOydmCDslYjrgrQg65Oc66a964uI64ukLjwvcD4NCjxwIHN0eWxlPSJmb250LWZhbWlseTrq
+tbTrprzssrQ7Zm9udC1zaXplOjlwdDtjb2xvcjpyZ2IoMCwgMCwgMCk7bWFyZ2luLXRvcDowcHg7
+bWFyZ2luLWJvdHRvbTowcHg7bGluZS1oZWlnaHQ6MS4yOyI+PGJyIC8+PC9wPg0KPHAgc3R5bGU9
+ImZvbnQtZmFtaWx5Ouq1tOumvOyytDtmb250LXNpemU6OXB0O2NvbG9yOnJnYigwLCAwLCAwKTtt
+YXJnaW4tdG9wOjBweDttYXJnaW4tYm90dG9tOjBweDtsaW5lLWhlaWdodDoxLjI7Ij4xKSDsm5Dr
+s7jspp3rqoUg7ISc67mE7Iqk66W8IOyLoOyyre2VnCDsp4Dsm5DsnpAg7KCE7JuQ7JeQ6rKMIDxi
+Pu2PrOyduO2KuCDsp4DquInsnbQg7JmE66OMPC9iPuuQmOyXiOyKteuLiOuLpC48L3A+DQo8cCBz
+dHlsZT0iZm9udC1mYW1pbHk66rW066a87LK0O2ZvbnQtc2l6ZTo5cHQ7Y29sb3I6cmdiKDAsIDAs
+IDApO21hcmdpbi10b3A6MHB4O21hcmdpbi1ib3R0b206MHB4O2xpbmUtaGVpZ2h0OjEuMjsiPjIp
+IDxiPuybkOuzuOymneuqhSDrk7HroZ3snYQgPHNwYW4gc3R5bGU9ImNvbG9yOnJnYigyNTUsIDAs
+IDApOyI+MTHsm5Qg64K0PC9zcGFuPuuhnCDsp4Ttlok8L2I+IOu2gO2DgeuTnOumveuLiOuLpC48
+L3A+DQo8cCBzdHlsZT0iZm9udC1mYW1pbHk66rW066a87LK0O2ZvbnQtc2l6ZTo5cHQ7Y29sb3I6
+cmdiKDAsIDAsIDApO21hcmdpbi10b3A6MHB4O21hcmdpbi1ib3R0b206MHB4O2xpbmUtaGVpZ2h0
+OjEuMjsiPjxiciAvPjwvcD4NCjxwIHN0eWxlPSJmb250LWZhbWlseTrqtbTrprzssrQ7Zm9udC1z
+aXplOjlwdDtjb2xvcjpyZ2IoMCwgMCwgMCk7bWFyZ2luLXRvcDowcHg7bWFyZ2luLWJvdHRvbTow
+cHg7bGluZS1oZWlnaHQ6MS4yOyI+6rCQ7IKs7ZWp64uI64ukLjwvcD4NCjxwIHN0eWxlPSJmb250
+LWZhbWlseTrqtbTrprzssrQ7Zm9udC1zaXplOjlwdDtjb2xvcjpyZ2IoMCwgMCwgMCk7bWFyZ2lu
+LXRvcDowcHg7bWFyZ2luLWJvdHRvbTowcHg7bGluZS1oZWlnaHQ6MS4yOyI+66qo65GQ7J2YIOyw
+veyXhSDri7Tri7nsnpAg65Oc66a8PC9wPg0KPC9ib2R5PjwvaHRtbD4=
+
+---=Part.944aa.83601ae90a90a523.1a162b22912.fea288dbf7d68be0=---
+
+---=Part.944ab.eae380ed85cc893b.1a162b22912.faee605a6f6a86c5=---
+
+

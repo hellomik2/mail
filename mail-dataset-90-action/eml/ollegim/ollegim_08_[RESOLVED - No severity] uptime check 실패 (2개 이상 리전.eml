@@ -1,0 +1,255 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7108:ba17:b0:68e:eca1:d996 with SMTP id po23csp1077561gdb;
+        Tue, 22 Dec 2026 16:11:38 -0800 (PST)
+X-Received: by 2002:a05:600c:198b:b0:4bd:d50f:5342 with SMTP id 5b1f17b1804b1-4bdd50f5b43mr48928515e9.15.1797984698112;
+        Tue, 22 Dec 2026 16:11:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797984698; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ea8Q4yplblDV9ctsT1/hYh2wsJi7XfG8/iw03a3muZ/Kn2oLoIngTP8UwhSxlQziBX
+         ya5Bh12/UqzOy6mznRtdE3v00kUDrmuSB4s1Sj0qyZWulqMJBUCEITVs/i06uUSwtTa/
+         6ijokMCat8ss7W/pZvlb4jyom0AEMvoCZVX0xGZELSLWgyV46ONdNjm9+G77H2ukX3dM
+         oNv07hshP19NAcVq4FoTeC2KYj6UQh3eMdDEbeLBikKoHvUaN+4TvzPuppWEZyofdq1E
+         erQlM6llxZxHFd021Oi6yZJEPLt+9PQsq8N15Kj3kmULhu0Vd8u392Y2cy8ltnK/bfcz
+         ZRhw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:references:message-id:in-reply-to:from:date
+         :auto-submitted:mime-version:content-transfer-encoding
+         :dkim-signature;
+        bh=AtcURsDlfUu8ozNvuBJZCZHtIzKalARd64xZuJODLK4=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=LDxKeW1jlGbpKwg9K11As6ORHgjiqj0YA1HsTG/GyOjN783zdWQ+ZYm4VU4j3GJb6y
+         Feko3P4AbZJSidiPmvhq+fgF8I4oAXKA5yaRssgo1MKk0WIvC5Ygf8Jd0WbFJ8D8k1TL
+         KsmR8h8NerlEHB5SYkZ8mrcd3t1vgv0xHJ1R0guiucUc9f40k2GJfXGMP8DWPMorufYR
+         +oaAEaoEv3MW8VrJqWRU4iTBFQFQ/LwO+xjl0RSwSUKPRzvrWsll161WIJhx4Id9eZY8
+         iUR1UMUzBlFxuR+YTyONM9IQhpx4G5RaSRjm9XRtM+or3w1L+sxPrkDezOjgZ89xshi5
+         Sjdg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20260707 header.b="gz8E3zE/";
+       spf=pass (google.com: domain of 3ureraxakb-gkvobdsxq-xybozviqyyqvo.mywyvvoqswqwksv.myw@alertmanager-cloud-prod.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3uREraxAKB-gKVObdSXQ-XYbOZViQYYQVO.MYWYVVOQSWQWKSV.MYW@alertmanager-cloud-prod.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <3uREraxAKB-gKVObdSXQ-XYbOZViQYYQVO.MYWYVVOQSWQWKSV.MYW@alertmanager-cloud-prod.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id 5b1f17b1804b1-4bdc3997c3dsor13604135e9.5.2026.12.22.16.11.37
+        for <ollegim@gmail.com>
+        (Google Transport Security);
+        Tue, 22 Dec 2026 16:11:38 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3ureraxakb-gkvobdsxq-xybozviqyyqvo.mywyvvoqswqwksv.myw@alertmanager-cloud-prod.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20260707 header.b="gz8E3zE/";
+       spf=pass (google.com: domain of 3ureraxakb-gkvobdsxq-xybozviqyyqvo.mywyvvoqswqwksv.myw@alertmanager-cloud-prod.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3uREraxAKB-gKVObdSXQ-XYbOZViQYYQVO.MYWYVVOQSWQWKSV.MYW@alertmanager-cloud-prod.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797984697; x=1798589497; dara=google.com;
+        h=to:subject:references:message-id:in-reply-to:from:date
+         :auto-submitted:mime-version:content-transfer-encoding:content-type
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AtcURsDlfUu8ozNvuBJZCZHtIzKalARd64xZuJODLK4=;
+        b=gz8E3zE/g9lNbR8feNi1DXrYI3al7SM4fa8ZA88HGEkkF80RszjcXeuAPHZqyTLNKr
+         l6QMc04ykXnfoDB20E8ZLJnxqUmZHoaMXB6QnQfKqDLspdLV9Q1B4vhiC2csECzr9wpW
+         keM77Dy8PX5lOwkGM2zXcKxps+qN0CsZXb6W2fIrCsTeGESPx9x4WOWeUV4sgNRlkokF
+         UWXBbrEv3Do3x+8Yz71j7i/8Kd3/19gCBw6seiXFiOGlV9jpqzoOGT+GIhnCChs6W7Wc
+         V7gDbcQj+2bLY++PfjdDVaujpdFxr5dc+RzzB2E0NVk+PAENFkHKssZOFNXUTf5nzVZS
+         SZpQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797984697; x=1798589497;
+        h=to:subject:references:message-id:in-reply-to:from:date
+         :auto-submitted:mime-version:content-transfer-encoding:content-type
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AtcURsDlfUu8ozNvuBJZCZHtIzKalARd64xZuJODLK4=;
+        b=HXZplbJH8WsWnhHNW2WOH6MPgoZ8fmqazILIgDYuvA6xk2wr11xDPWO6SV2vyrbftJ
+         Cl698jxWxMOKrzp9zVHA4EK8pbp6DNauAp+3hu17GrMLW5rzee5VSW+8Z8zu9PTgEu+t
+         lfg10c5cHO0cJhQszOSalx4lzzw0OLApkJ3yg1JRaxuvOXnC/TuXHI80EmmhliTrobie
+         hqO/aegm5OCSSTh3cOFbkYsY7u/gczAlobLH5qSBdjQ2gaI2rtSxR2+QX7hlDDaB7Bwm
+         e6gIz17fnUxShy4g5Bv4mYncMTevQag0nF0G6xhtsFC/qTwXv1g3+uLwYdv83UVK5AWi
+         sEHQ==
+X-Gm-Message-State: AB4q+uFqDwprq81wFyhCAAyHbCBEG9xstqm76ESJpv4lPxPd2fC4ByQl
+	cdV7ABM5YBdyDum74+NUa6JEKrQIU9seR6sZHm7bxprQlFAxVj1du2iqr3+Nzg7Fsg9BRMl0+9g
+	3/JjW2AqBSglmzhUkWTt/b647Hny8+ec=
+X-Received: by 2002:a05:600c:8705:b0:4bd:d2be:c85b with SMTP id 5b1f17b1804b1-4bdd2bec9f8mr63910645e9.9.1797984697837;
+        Tue, 22 Dec 2026 16:11:37 -0800 (PST)
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+Auto-Submitted: auto-generated
+Date: Tue, 22 Dec 2026 16:11:37 -0800
+From: Google Cloud Alerting <alerting-noreply@google.com>
+In-Reply-To: <3219370556989112480@inc.cloud_prod.monitoring-cloud.google.com>
+Message-ID:
+ <3219370795359797379@messageid.cloud_prod.monitoring-cloud.google.com>
+References: <3219370556989112480@inc.cloud_prod.monitoring-cloud.google.com>
+ <3219370795359797379@rrid.cloud_prod.monitoring-cloud.google.com>
+Subject: [RESOLVED - No severity] uptime check =?utf-8?b?7Iuk7YyoICgy6rCc?=
+ =?utf-8?b?IOydtOyDgSDrpqzsoIQp?= on gen-lang-client-0901056890 Uptime Check
+ URL labels {project_id=gen-lang-client-0901056890,
+ host=briefing-app-641890073107.asia-northeast3.run.app}
+To: ollegim@gmail.com
+X-ACME-Seen-Count: 1
+X-Original-From: Google Cloud Alerting <alerting-noreply@google.com>
+
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset=3D"utf-8">
+    <title>[RESOLVED - No severity] uptime check =EC=8B=A4=ED=8C=A8 (2=EA=B0=
+=9C =EC=9D=B4=EC=83=81 =EB=A6=AC=EC=A0=84) on gen-lang-client-0901056890 Upti=
+me Check URL labels {project_id=3Dgen-lang-client-0901056890, host=3Dbriefing=
+-app-641890073107.asia-northeast3.run.app}</title>
+  </head>
+  <body itemscope itemtype=3D"http://schema.org/EmailMessage"
+        style=3D"background-color: #fafafa; font-family: Roboto, sans-serif;">
+    <div style=3D"width: 600px; margin:0 auto;">
+      <table style=3D"width: 100%; padding: 34px 0px; border-spacing: 0;">
+  <tr>
+    <td style=3D"padding: 0;">
+      <img src=3D"https://www.gstatic.com/cloud-monitoring/google_cloud_full_=
+color_rgb_207x36px.png" alt=3D"Google Cloud" style=3D"vertical-align: top;">
+    </td>
+    <td itemprop=3D"potentialAction" itemscope itemtype=3D"http://schema.org/=
+ViewAction"
+        style=3D"text-align: right; padding: 0; font-family: inherit;">
+      <a itemprop=3D"target" href=3D"https://console.cloud.google.com/monitor=
+ing/alerting/alerts/0.ogj7m8mirijk?channelType=3Dmail&project=3Dgen-lang-clie=
+nt-0901056890" style=3D"font-weight: 500; text-decoration: none;">VIEW INCIDE=
+NT</a>
+      <meta itemprop=3D"name" content=3D"View alert" />
+      <meta itemprop=3D"description" content=3D"Navigate to the details page =
+for this Cloud Monitoring alert." />
+    </td>
+  </tr>
+</table>
+<div style=3D"background-color: white; padding: 16px 24px; border-left: 1px s=
+olid #eee; border-right: 1px solid #eee; border-top: 1px solid #eee; font-siz=
+e: 14px; color: #333;">
+  This is an automated notification set up by a Google Cloud user, not an off=
+icial message from Google. If you weren't expecting this, please ignore it. <=
+a href=3D"https://docs.cloud.google.com/monitoring/alerts" style=3D"text-deco=
+ration: none;">Learn more about Cloud Alerting</a>.
+</div>
+<div style=3D"background-color: white; border-top: 4px solid #22a667; border-=
+left: 1px solid #eee; border-right: 1px solid #eee; border-radius: 6px 6px 0 =
+0; height: 24px;"></div>
+<div style=3D"background-color: white; border-left: 1px solid #eee; border-ri=
+ght: 1px solid #eee; padding: 0 24px; overflow: hidden;">
+  <div style=3D"display:flex">
+    <span style=3D"margin-left: 35px; background-color: #1880381F; padding:6p=
+x; align-items:center; border-radius: 2px;">
+      <img src=3D"https://www.gstatic.com/stackdriver/notification/success.pn=
+g" alt=3D"success icon" style=3D"vertical-align: top; width: 18px; height: 18=
+px;">
+  <span style=3D"font-size: 100%;">
+  Alert recovered
+    </span>
+</span>
+    <span style=3D"margin-left: 5px; background-color: #0000001F
+  ; padding:6px; align-items:center">
+      <span style=3D"font-size: 100%;"> No severity</span>
+    </span>
+  </div>
+  <div style=3D"margin-left: 35px;">
+    <h3 style=3D"font-weight:normal">Condition type Uptime Monitoring closed
+    </h3>
+
+  <div>
+    <table>
+      <tr>
+        <td style=3D"width:49%">
+          <p><strong>Start time</strong><br>
+          Dec 23, 2026 at 12:07AM UTC (~3 min, 30 sec ago)</p>
+        </td>
+        <td></td>
+        <td style=3D"width:49%">
+          <p><strong>Policy</strong><br>
+          <a href=3D"https://console.cloud.google.com/monitoring/alerting/pol=
+icies/14613128989709625040?project=3Dgen-lang-client-0901056890" style=3D"tex=
+t-decoration: none;">
+          [=EB=B9=A0=EB=A6=BF] =EC=84=9C=EB=B9=84=EC=8A=A4 =EB=8B=A4=EC=9A=B4=
+ (=EC=97=85=ED=83=80=EC=9E=84 =EC=8B=A4=ED=8C=A8)</a></p>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <p><strong>Project</strong><br>
+          <a href=3D"https://console.cloud.google.com/?project=3Dgen-lang-cli=
+ent-0901056890" style=3D"text-decoration: none;">
+          gen-lang-client-0901056890</a></p>
+        </td>
+        <td></td>
+        <td>
+          <p><strong>Condition</strong><br>
+          uptime check =EC=8B=A4=ED=8C=A8 (2=EA=B0=9C =EC=9D=B4=EC=83=81 =EB=
+=A6=AC=EC=A0=84)</p>
+        </td>
+      </tr>
+    </table>
+  </div>
+
+  <div>
+    <div style=3D"display: inline-block; background-color:#EBEBEB; padding:0p=
+x 8px 0px 8px; border-radius: 12px; gap: 1px; margin: 0 8px 8px 0;"
+>
+        <span>duration : 3 mins 41 secs</span>
+      </div>
+    <div style=3D"display: inline-block; background-color:#EBEBEB; padding:0p=
+x 8px 0px 8px; border-radius: 12px; gap: 1px; margin: 0 8px 8px 0;"
+>
+        <span><a style=3D"color: inherit; cursor: text; text-decoration: none=
+;">metric : monitoring.googleapis.com/uptime_check/check_passed</a></span>
+      </div>
+    <div style=3D"display: inline-block; background-color:#EBEBEB; padding:0p=
+x 8px 0px 8px; border-radius: 12px; gap: 1px; margin: 0 8px 8px 0;"
+>
+      <span>check_id : pparit-briefing-app-uptime-4hrXkialqKk</span>
+    </div><div style=3D"display: inline-block; background-color:#EBEBEB; padd=
+ing:0px 8px 0px 8px; border-radius: 12px; gap: 1px; margin: 0 8px 8px 0;"
+>
+      <span>host : briefing-app-641890073107.asia-northeast3.run.app</span>
+    </div><div style=3D"display: inline-block; background-color:#EBEBEB; padd=
+ing:0px 8px 0px 8px; border-radius: 12px; gap: 1px; margin: 0 8px 8px 0;"
+>
+      <span>project_id : gen-lang-client-0901056890</span>
+    </div></div>
+
+  <h2 style=3D"margin-bottom: 3px;">Policy documentation</h2>
+    <div style=3D"overflow: hidden; width: 100%;">
+      <p>briefing-app =EC=9A=B4=EC=98=81 URL=EC=9D=B4 =EC=99=B8=EB=B6=80 =EC=
+=A0=91=EC=86=8D =EC=A0=90=EA=B2=80(=EC=97=85=ED=83=80=EC=9E=84 =EC=B2=B4=ED=
+=81=AC)=EC=97=90 =EC=8B=A4=ED=8C=A8=ED=96=88=EC=8A=B5=EB=8B=88=EB=8B=A4. =EC=
+=84=9C=EB=B9=84=EC=8A=A4=EA=B0=80 =EC=A3=BD=EC=97=88=EA=B1=B0=EB=82=98 =EC=9D=
+=91=EB=8B=B5 =EB=B6=88=EA=B0=80 =EC=83=81=ED=83=9C=EC=9D=BC =EC=88=98 =EC=9E=
+=88=EC=8A=B5=EB=8B=88=EB=8B=A4. Cloud Run =EC=BD=98=EC=86=94=EC=97=90=EC=84=
+=9C =EC=84=9C=EB=B9=84=EC=8A=A4 =EC=83=81=ED=83=9C=EC=99=80 =EC=B5=9C=EA=B7=
+=BC =EB=B0=B0=ED=8F=AC=EB=A5=BC =ED=99=95=EC=9D=B8=ED=95=98=EC=84=B8=EC=9A=94=
+.</p>
+</div>
+  </div>
+  <div style=3D"height: 54px;"></div>
+  <div style=3D"text-align: center;">
+  <a href=3D"https://console.cloud.google.com/monitoring/alerting/alerts/0.og=
+j7m8mirijk?channelType=3Dmail&project=3Dgen-lang-client-0901056890" style=3D"=
+display: inline-block; background-color: #4285f4; color: white; padding: 10px=
+ 18px; border-radius: 2px; text-decoration: none;">VIEW INCIDENT</a>
+
+  </div>
+</div>
+<div style=3D"background-color: white; border-left: 1px solid #eee; border-ri=
+ght: 1px solid #eee; border-bottom: 1px solid #eee; height: 58px;"></div>
+<div style=3D"padding: 62px 6px; text-align: center; color: #757575;">
+  <img src=3D"https://www.gstatic.com/stackdriver/notification/google_logo.pn=
+g" alt=3D"Google" style=3D"vertical-align: top;">
+  <p>&copy; 2023 Google LLC<br>
+  <a style=3D"color: inherit; cursor: text; text-decoration: none;">1600 Amph=
+itheatre Parkway, Mountain View, CA 94043</a></p>
+  <p>You have received this mandatory service announcement to update you abou=
+t important changes to Google Cloud Platform or your account.</p>
+  <p><a href=3D"https://console.cloud.google.com/monitoring/alerting/policies=
+/14613128989709625040/edit?project=3Dgen-lang-client-0901056890" style=3D"tex=
+t-decoration: none;">Manage notifications</a></p>
+</div>
+</div>
+  </body>
+</html>

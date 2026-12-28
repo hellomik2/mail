@@ -1,0 +1,1955 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:ab3:7f07:0:b0:322:ee2d:99c3 with SMTP id a7csp8315951ltm;
+        Wed, 9 Dec 2026 08:59:39 -0800 (PST)
+X-Received: by 2002:a05:622a:120e:b0:535:70b5:806 with SMTP id d75a77b69052e-55e7da67ee8mr47151531cf.62.1796835579386;
+        Wed, 09 Dec 2026 08:59:39 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796835579; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CIgkTHQOPRrdFXfFyv4jIIeEyW4voIyR92ffLF7GZ/ShcqtcQggnseNBy+h0vx7HCf
+         n7GI2JU/RT0vO+nvu+fzIupb10s9HmONnxQ4qZdpC1XW29IX4aloeoNTnkPJeLafUylV
+         dFVTeR0tpK18becRcxg8NYTtnEvG46zt7FIt3A32/FW2/VctBcbQzpUJXw0TFNV8UPsd
+         WHa/c78/sd6kqYXdab8nS8ZrUgZ4sLURyp/FS1Z7jUTMtA1URFZcJ2mx0ZqIMKb84NEX
+         fcJKiwjDS+8ZEnQ84a8H7kA4bmRC90C8m4xlp1wEO2K7pILAAMeJHRKvTPapy4G613nX
+         vQ5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:list-id:list-unsubscribe-post:precedence:form-sub
+         :mime-version:subject:message-id:to:reply-to:from:date
+         :list-unsubscribe:dkim-signature:dkim-signature;
+        bh=CiANniAg+BU8SpwdLciQaT+YQ1CrswKZtEed1JhIat4=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=dAqNOZqmlOtyWDTGbpw+HZuBwf34OMjGVLLNU/qdCWVs0YpUqrYa8RK6G9iwwXVLJ5
+         PctEKwTk3B+cHE5jKll+VDM5lGM+bVmQrrOCERqj8/J2Kp4yD/dKIkT4cb+/lXUGT5Bu
+         HzNSPlAB9rvqVpJKdOzOUF12JmrXs9clgy9MK2Hz2OajSDjbne82M3mLYVc2Ds9xO2Sx
+         5gRDFRcn3Yhssj/wAMn9egH4u+9yT+Juo1P6HP7hcdsFp/Qe20dAJdrjtJB0DixCIZr9
+         9FEPk4ekgBzLn312qr0VcDlZsMTrIeyrB5ZmRtHaCetp7Z5uIeNqliOJzNCu2BtVRm+u
+         Q1yg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@bf02x.hubspotemail.net header.s=hs2 header.b="14xi/yvX";
+       dkim=pass header.i=@mail.anthropic.com header.s=hs2-23987127 header.b=pobctPOT;
+       spf=pass (google.com: domain of 1axbzqfpzk8n0cdtfaf7m6v6mdefch6uay1nva-biz=publikgasan.com@bf02x.hubspotemail.net designates 108.179.150.204 as permitted sender) smtp.mailfrom="1axbzqfpzk8n0cdtfaf7m6v6mdefch6uay1nva-biz=publikgasan.com@bf02x.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=mail.anthropic.com
+Return-Path: <1axbzqfpzk8n0cdtfaf7m6v6mdefch6uay1nva-biz=publikgasan.com@bf02x.hubspotemail.net>
+Received: from 4f2o16.bf02x.hubspotemail.net (4f2o16.bf02x.hubspotemail.net. [108.179.150.204])
+        by mx.google.com with ESMTPS id d75a77b69052e-55e7c4072c2si32451451cf.41.2026.12.09.08.59.39
+        for <biz@publikgasan.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 09 Dec 2026 08:59:39 -0800 (PST)
+Received-SPF: pass (google.com: domain of 1axbzqfpzk8n0cdtfaf7m6v6mdefch6uay1nva-biz=publikgasan.com@bf02x.hubspotemail.net designates 108.179.150.204 as permitted sender) client-ip=108.179.150.204;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@bf02x.hubspotemail.net header.s=hs2 header.b="14xi/yvX";
+       dkim=pass header.i=@mail.anthropic.com header.s=hs2-23987127 header.b=pobctPOT;
+       spf=pass (google.com: domain of 1axbzqfpzk8n0cdtfaf7m6v6mdefch6uay1nva-biz=publikgasan.com@bf02x.hubspotemail.net designates 108.179.150.204 as permitted sender) smtp.mailfrom="1axbzqfpzk8n0cdtfaf7m6v6mdefch6uay1nva-biz=publikgasan.com@bf02x.hubspotemail.net";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=mail.anthropic.com
+Received: by 172.16.170.87 with SMTP id a0b9znrox27ui27co3qsz0w44nwb57l839t3f9ldh2s;
+        Wed, 9 Dec 2026 16:59:39 GMT
+DKIM-Signature: v=1; s=hs2; d=bf02x.hubspotemail.net; 
+        i=@bf02x.hubspotemail.net; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=CiANniAg+BU8SpwdLciQaT+YQ1CrswKZtEed1JhIat4=; 
+        b=14xi/yvXO25lxIxLeBIwjcHe+xpOMcmp01MCMc/CwG8t4kpOciKkT6FsnQw2Ck
+         RJz7RwaFLchtc7/niJOcN7CvmL8iSkqUFceDyRhqkjJYrIHQzSOqJPUI/xaWTOZ
+         Xuf65Gypev4t/+ynoWp7JzWlB7Uo6BeJs5QbM0z/8Rz+Ttj63LGmC62Mawb9fd6
+         kr/YSK1BFptR+hxEi5C51EP5Xbf3lQ0MfM7GQ4jYgFQXAIoMKvmKq0kiHzXSA4S
+         U/bSeZF0tN8HLp+ZmjTC/QaDBoZLFRv6l5LsYXNLRP4HPHHB4OUufX4o30vAO9C
+         uuy87oCql8q0HkiMcMHjaRBh/3Aw==; q=dns/txt; t=1796835579; 
+        x=1797098379;
+DKIM-Signature: v=1; s=hs2-23987127; d=mail.anthropic.com; 
+        i=@mail.anthropic.com; 
+        h=sender:from:from:reply-to:to:to:cc:cc:subject:subject:list-unsubscribe:list-id:form-sub:feedback-id:list-unsubscribe-post; 
+        a=rsa-sha256; c=relaxed/relaxed; 
+        bh=CiANniAg+BU8SpwdLciQaT+YQ1CrswKZtEed1JhIat4=; 
+        b=pobctPOTTIWnHF9K++N5cs7chv3dq3Ff1VAAX99JFurZL+yngEVaeER7iari96
+         2qbqtWNqyh7QzDdrO8OLSZgOEa0bbWaVKh9kpvVx/SxA/JqdcTjA8zNmM7a3Crh
+         Kt6Z88/RbxOgVJgiY7KjpynLLaDlC+gXaDG2xerfGuI3Xz+JchOldfR+qj1J4b4
+         dJnXuoAu6fUYH8iR0nfNQplg0A4QnLeIJwK1BoY5OqI75SvnyXRe+wsj0aMHfFP
+         4AG/504HIl+ExH+1OorkveTBhiruzN3IyqPVrsDHOXWaDIIE9C87kc0tbOfpkfs
+         KxhqwDhXjhagO9u3M7cml1P7c8Jg==; q=dns/txt; t=1796835579; 
+        x=1797098379;
+Return-Path: <1axbzqfpzk8n0cdtfaf7m6v6mdefch6uay1nva-biz=publikgasan.com@bf02x.hubspotemail.net>
+X-HS-Cid: 1axe6szqs3basx1lt1clzyym5sybmk3mi6970m
+List-Unsubscribe: <mailto:1axcyhb4vfiklaru9wfevaoqhmvz7l2hbb05hy-biz=publikgasan.com@bf02x.hubspotemail.net?subject=unsubscribe>, <https://communityportal.claude.com/hs/subscription-preferences/v2/unsubscribe-all?data=aM2L-Qv4LGLwW142bXZ2nTz4JW9j2sv026zhQsW6M5dLb8rYQv9VphY2F6yM49DW46ZMyr5NSjH3N2F4YQx9CflFW8V4kQB2zWmB7N728d9Wzmy6rW45CYCj60KvklVw6v8b2jWc2fW1csHVb5KSBm13mqZ2>
+Date: Wed, 9 Dec 2026 08:59:39 -0800
+From: Claude Startups <claudestartups@mail.anthropic.com>
+Reply-To: claudestartups@mail.anthropic.com
+To: biz@publikgasan.com
+Message-ID: <1796835550530.8c8e12af-df9e-463d-8318-17e7e7e7f407@bf02x.hubspotemail.net>
+Subject: December Startup Newsletter: How Anthropic works in multiplayer
+ mode + Claude Ship
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_683118_866140750.1796835578878"
+Form-Sub: v=1; ip=none
+Precedence: bulk
+X-Report-Abuse-To: abuse@hubspot.com (see
+ https://policy.hubspot.com/abuse-complaints)
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Id: "Claude Startups Program"
+ <sub2921506755.23987127.list-id.hubspot.com>
+Feedback-ID: aeokevd:aihr7sp2:aidf:HubSpot
+
+------=_Part_683118_866140750.1796835578878
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+How Anthropic works in multiplayer mode + Claude Ship
+
+The open
+
+In November, startups in San Francisco and New York joined our Claude Multi=
+player Workshops to build with Claude as a team. They spent the sessions ha=
+nds-on with Claude Tag (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2=
+Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3pyd8W7Y8-PT6lZ3pnW6vc9y=
+T2PwjhdW8k8v0h2W_2d4W77JBtJ3cS347W96WScC72hvlDW3gR0nT8yqtdSW5fQLLF6_FFy6W8v=
+7qcq80_33NW3ffvMv7cnbt-W6Z6BKv4Cv7v5W8_7JzK19zmLTW7kTdTw23m0k0W4-WZ1p3KxGqB=
+V_YmZ15-XQXwW13SmYB4J6Jn5W8_G0Y062HV3gN5R0kdDjkjVQVQfp1q8GGwrnW501sdv85m8LB=
+N2_LWBK9XcvDW6YyG1q6gB9CgW3-WbTz3FDz-mW2ntSc76-hs_TN1t2fj5mT19rW5kpMzl3J3Tg=
+zW3vxhPf2kvmZMW5qjCw22WB-pwf1pbdkv04 ) , working alongside people from Anth=
+ropic.
+
+You can run your own version this week. Pick one busy Slack channel, tag @C=
+laude on a real request, and let the whole team engage.
+
+The Claude Tag guide (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl=
+2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3gVF4W8wLKSR6lZ3nHN7V0Wc8X=
+thsrW3dSX3H3Lf3qfN7NTZMGBnDCKW4Ssc-P2S5GVmVVmd9Y3CQWBxN8k5jMKM-0kSW7snRGM7p=
+JcNgN1th84xn0t7NW1SYbys6PfBfzW2Qmnnl2n3LFsW5LH3632JFm0-W8nSMmS54Z6xBW2cybm9=
+1gy30FN5QFj4qtG0WhN6d69RZv_PDLN91dm70ZsZWLW5rf7124Bn207W4_T_2w3hjZmCVh2pB93=
+vc2nyN4sXTckbwxbdW4GWdrT2CGDb5W2fbSDf70s0XcVypH1y2d4JCqW1s5lCd6yvzfTW2ZXZVt=
+3PnZJFW4-92sN8P-hFSW64BmbJ2lQhPSW5sQ_FD8W9GbWf6BlXVl04 ) for startups has t=
+he channels to start with, instructions you can paste in, and a getting-sta=
+rted checklist.
+
+For example, at Campfire, an engineer tagged Claude on a bug report and had=
+ a pull request open 21 minutes later. At Moritz, questions that took up to=
+ 30 minutes of searching in Slack now get answered in under two.
+
+New with Claude
+
+- Introducing Claude Ship (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113=
+/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3pyd8W95jsWP6lZ3nmW4L=
+dM554p_kwQMMXXGmSprg7W4fQ3Bw3WGWRTMbST-KgcPSmW8PRPTN2Xz2t4W6cnJLY6C03wyW1zn=
+WG92KXchVW4bfyjW4h598gW7R-5cM8GqfZ4W5JM4Wl5vLdWmW63MgVq7W8M2YW4cKlhg1j3MMjW=
+7cx3dt6WKFZLW4tLDnz6-JskbW3jKL603kqVxwW2Jpvkq3_JHV6W211hqs7RGyS9W71MM7d7DNN=
+nWW3_gnBy1_GhprW4bXDhk54xwbjW698MbK6lX6gKW8G_Vc86gdyWfW5ZT19g76hkBJVFkQcH7v=
+-2yjW33BlfQ4xhnmLW8GYD8-4Z2BqbW4Py_NB5PSD_-W8WBqJZ4vfVRgW1sBS2K4ft1WTW7y2bz=
+y3GcBSFf3BTvzH04 ) (beta). Claude can now review your pull requests, work o=
+n fixes, and approve the ones your team=E2=80=99s policy allows. Try it on =
+your next PR with /ship in Claude Code. Claude Ship is available on Team an=
+d Enterprise plans for repositories on GitHub.
+- Linked billing on the Claude Platform (https://d2Rl2304.na1.hubspotlinks.=
+com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5n4LlW5=
+0kH_H6lZ3m2W8S6wZ-69pNpfW3xp0qb7SrSJ_W47sspj2q5WP3W558JKQ2RyQyRW8YtDnw612m1=
+3W5n_71f8gL2jLN5PsVq66RJZNW7P1GgL6hBXJrVfyfKh70mqg4Vqj0d68Xnjk8N6m4pNZnX-2G=
+W1kbzpW6138V6W4Vm60T73jK7cW43rwP83YQLjQW2JSvJ83Q5M4FW3YDvhP6_mvW7W7BFgRc5Ds=
+sn2W6HSdWx4YnnyQW37nBjk5GdcyfVwXNjp4j8K90W7CsdVS6PjLgMW8-nF798TH81ZN2Mkbkp4=
+NLM7W7817Rs6fj6wDW6lQkYn8-6fLhW8y95Xh6VrYv1W6qLsGl3cYtG-N2c-rKwYsHb3W259LWX=
+7yxMkhW8T7-tT40zBb6W3lnGtq8wRjpMV1PW0H3CqY1bf6w0MXv04 ) (beta). If you buil=
+d on Claude, your customers can now pay for their Claude API usage in your =
+product through their own Anthropic billing, with no API key to share. Line=
+ar, Railway, Tines, and Warp already support it.
+- MCP servers can now ship skills (https://d2Rl2304.na1.hubspotlinks.com/Ct=
+c/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5n4LlW50kH_H6=
+lZ3kHW4_hJm_6D3vyTW2nzKCZ7Ql6nDW7FNKjB8ybZnyW1s9_sG5CgmY-W7rrTJ73N184nW4YrH=
+th1MlsWTW2sBqvY3KbFYrW1B5nw-29f327W5S6lrZ5xLT0YV2MvLF8bqDNyW95t77f6wkZMpW9l=
+b2RY17j_MPW8Sz3PL8048cTV4tqzK6vZLTXW1r3LSz2bN6xtVbqSMr7MWLXzW1WKrQd2HQYZHVy=
+xnr14SXh4LVMDTyK4tMChgW6tNd_v2SyhnSW2mw12B7HwgzGW26W_xP2CY_4GN5GC5cCqwBQ2VH=
+ghKm2xn8bLVj0fVq1NhkvkW2NqjyP96MHY9W6pzKk28KRdsTN1v3Y3Xqy9m9W6f92kz8PySbSW8=
+L9fDt1NfRQvW2pDf3K8-14fCVTfQ2S1wPflMf5PLmcv04 ) (beta). Publish skills alon=
+gside your server=E2=80=99s tools so Claude knows how to use them well. Ski=
+lls update with the server, so your users have nothing separate to install.
+- Install artifacts as Mac and Windows apps (https://d2Rl2304.na1.hubspotli=
+nks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3py=
+d8W95jsWP6lZ3kxW7R6y8h82W_P7VkYqSn8hg0TQW1dCgD58FVPmyN9gvKc8jXZTVW3R45Xp8Mq=
+lSYW8DglPw8gyFk2W2nMyhx1MVpv7W3m47f94QMsFTMYBTndgfqcmW6PlCMb4qKMFWF2wkKvXMH=
+yQW4kNzZy3gRNn9VDH8Ph27c2XBW1FdDzB7nVxMjMJN7JGcpC0sW3fg6Zw3j_pBPW34zP5x3D4v=
+lVW3c52Yk5GJrcDW5j-HyV5-nYRmVSqz9R2Z8hf_W36VYgc2h3kB7W4RyjQQ5KcnLVW4NNTxH40=
+hM80W6Y7Kw_5rW1lqW6wSSbM3vjq0qW41g_5V2bsT38W4rZPPM7jJ8pPN6CSv18DDWJ-W6X7HH3=
+32Kl_0VVS8RK10x81lf7Q9qQT04 ) (beta). Open the artifacts you use every day =
+in their own window, with their own icon, and let them send notifications o=
+r sit in your menu bar or system tray. Rolling out on all plans, except HIP=
+AA-ready organizations and hybrid deployments.
+- Claude Whiteboards, Claude Sheets, and Claude Data (https://d2Rl2304.na1.=
+hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N=
+2qdv2P3pyd8W95jsWP6lZ3lPW3s0vkg7nKlhVW5YnY9h4X1PhhW33PJ2F705pcdN443jxm6pzpJ=
+W8zYDL78h_LrCW8SBJgf4WVTr6W9lpqzN59fYWTW6DwSvV1ZM1sDW5J30Bk516y6fN26Z4nHrk4=
+1GW5S3rmN8P9d37N5gTS9BDDZcBVZ-VyV1cMYWFW3Hc3ld7G3rkbW8Fd9hP5c-0TwW79ZTmB53l=
+-dKW73ng_32FRC32W25YY4w60kC0vW3ycfm96RsqLXW8mTbRX5NK6CpW1H3yZ17mfJ4-W3CNx6P=
+4x4tPJW6z3HxN2BTqrCW38MXmC8X9Zn9W8-wTzz7-HvDbW4gXkVM5VZNjwVQ90FB7BHPkpW3kPK=
+5s8_5tc4N7w8GCsz_jQCW4BdDB73qb-YMf9dSZHH04 ) . Brainstorm with Claude on a =
+shared board and build spreadsheets together (both in beta). Claude Data, n=
+ow generally available, answers quick questions about your company=E2=80=99=
+s data in tools like BigQuery and ClickHouse.
+
+New with startups
+
+- Synthesia: Synthesia, an AI video platform for business, built its new AI=
+ video agent Syren with Claude, using Claude models for the proof of concep=
+t and Opus 5.5 for the art direction and coding behind every video. Syren a=
+lso works directly inside Claude, letting you describe a video or pull in a=
+ doc from Notion or Drive and watch it come together in the chat, on deskto=
+p or mobile. (Try it yourself (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP=
++113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv1W3gVF4W7lCdLW6lZ3p=
+wW7h1_Vt7My8FtW98ZlB312LzfjW2CKxwf3B6prWW56gpz67pQmnpW8mRRQW2cV3NYW9jJMXF6X=
+fYNxW3VPdx08lZQMZW4b7ytS5RGf4ZMJwYpj4Ng2YW2w52X07nfpX-W1Vc7ML7zFCbyW7zJk2h5=
+QkGS7W5GZ5rN6pY5KMW1CBsM786G4RhN3k5jLXGs1zBVSrrw52d-qQXW7X74Nm68s-scVsbBbY3=
+x3Cf2W7Nv1Qb5pxWwpW5rZv6s7QJQM4W9d4DqB7MhqCHN2wPbZVQlg1wW6wdHx42vZlLcW2dqxK=
+D5G-V8cf9ljXTM04 ) )
+- Quarby: Quarby says its agents, powered by Fable and Opus, complete techn=
+ical accounting projects in under an hour that take experienced corporate C=
+PAs days, for pre-IPO companies, SEC filers and their accounting firms. (Qu=
+arby (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS=
+8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3pyd8W8wLKSR6lZ3mHW3f2Qkt8r0f-QN6YppDCd8P7=
+sW6bjnxh49Z5S-W83JtyS3WJspcW5zlZmY5RNQ-YW1R2PpG2YpwGNW7pTDRZ6cSm3DW6wr5K88p=
+VBTdVMRFN26Src8PW1NcCpq1SbhHpW8Kbdkr6_k0HHW8Djdw62_pvJ4W5XtWfl5vDx-lW2JmHJw=
+6Fr1wxW6tC6Xv6w9VrqW1hXqLk75zJnwW7rBSbC3sb9npW6rSrMX8BgPQCW4crQfP8Lgn1_W87d=
+23H8Ftl0xV2CBcy86cF1-W7ms9Q74J5XTJW789rQC4Pbm24W7CWhlN23LqlVW7HTsGs7Bp6sBW7=
+Bchzp1bGP1bW7GN1_p9hw65xW22t-SY2dT7B3f6KNCm604 ) )
+- Model ML: Model ML raised a $250M Series B at a $1.5B valuation, announce=
+d Nov 17, 2026 and co-led by General Atlantic and QED Investors, bringing t=
+otal funding to $350M. (Model ML (https://d2Rl2304.na1.hubspotlinks.com/Ctc=
+/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv1C5n4LlW6N1X8z6l=
+Z3kFN8S39GPRfg4QW38CYsz9kZVqZW2J14jJ7WLpDfW1-3-N77M7rTCW1-4tXl298kcWW39Q3Qr=
+7brJVWN6CbVYkplGFzW62YN1z2nvYBkW2XvVWH27f26fW7Tq__12RBP68W1cvDhN5FBkJMW2G9f=
+Vz6p_frbW8p_P0d6gVdXzN7N8GJyYM3CnW21f5j_7S4YvwW7STsc_7ld2VJW8nP2B04rL63FW6H=
+Lb8J359H9TW3Gt-1c4-DcF9W6P7n4F4MF0_TW9kV2N-1DxDW-W6yLPgm8_n8FPW3fMxHh7d8KBc=
+W3yn51G4x3MMgVXpXMr2ZtrrFMDfdLGXk3HdW7ZRDZV8ch6kFW5ZnJzr5qHvXGW1-Vmlt5ftcFZ=
+W8z_V6p84RQdfMdp_jKjzMHWW9cKcVL3NwBxgW6_J_P28syGyhW1PNXzY5ZzL_dW4lvXyD3Jrcw=
+RW3BWGxX1ktRBQW8XPShS80N-QrW7Z_Rhg2dC4xwf45Dcwv04 ) )
+- Rillet: Rillet, the AI-native ERP built around zero-day close, is now ava=
+ilable on Claude Marketplace. Teams can put Claude to work on bank reconcil=
+iations, accruals and flux analysis with humans still in control, and apply=
+ a portion of their committed Anthropic spend to Rillet. (Claude Marketplac=
+e (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2=
+fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3pyd8W95jsWP6lZ3m8W7R_D-q9bfyKPW70fkTL7C2v9fW=
+257zW77jYCc3W6jvb9n8dp_V_N1Lv56QtmmT1W1rNwYX8mvl2sW5Cr6xG75KSnrW4MrDvf91wBH=
+LW1SDVw92fx3VfW3TPFHt8nWdVyW1j-nWq94Bx9VW5BWHl06BPFGjW7zmjr-2-Z9T3W2l0Px41J=
+12mMW1XkgwY7gkHSJW1r4VfM86znh4W8ScHfw3t3qNmW2jrhL-1-ndLTW8t5GTK7JcS_8W4-KpL=
+28jKVQ4N5c2LNd9gY2BW1tJBrn4tc91HW1BSn6_4YGMY0W7Pj96Z1jMn_YW707-J714GWxWW5fB=
+xdY59HSKFW26pH_G6JrF8YVLJWX-1f1hkDW5g7BxB7Npp3xW6yXyb15kl5_xf4PChrP04 ) )
+- Daylight: Daylight raised an $80 million Series B led by Goldman Sachs Al=
+ternatives, backed by Okta Ventures and existing investors, bringing total =
+funding to $120 million. AI agents are built and tuned to each customer=E2=
+=80=99s environment rather than sold as a product, and its security enginee=
+rs are accountable for the outcome, including threats inside the AI platfor=
+ms companies now run themselves. (Daylight (https://d2Rl2304.na1.hubspotlin=
+ks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv105n4L=
+lW5BWr2F6lZ3n3W7-VQp74vJQTJW51StWQ83dd5dW76JnD98_99s3W32mPP514cxpKW2Y4QP36n=
+Bl7NW2Px8kb1vs4H7W77VsCF1XCLWcW1XnytK3DQHxBMJ-_q8BcKL-N2JN30p5SjZcW8gPxMC8H=
+V1-cW5Fdqz42KWL88W8S3xCF2fQtDQVCx--B16DCZDW6tPsGl5P8HtyW6VbSQK7-ymGJW3c9yms=
+1zj1MZW9jglZd6jDlB0W5pdZH385kxm1W2-mJSl8D3LRlW94JLL81TMmJ7W5f_Lb73W2JkWN6zR=
+CK4YJ8bDW3V8j313JKFdYW6y0hb78gdMVvW8bBbpF4pfQxsW5cRnd37fwfgQW3NmkcF6NFVNKW7=
+JbZ1s8wmKzlW5Z765p1lTQfLW1B_sbk89ZFncW1gqvvb3cx5hMN3Qrp04CRWY-W23D2h615qpzm=
+f8ztXM-04 ) )
+- BrightAI: BrightAI raised $97M led by Smith Point Capital, with participa=
+tion from customer GE Vernova, to scale physical AI for essential services.=
+ The new funding brings its total raised to $184M (Business Wire (https://d=
+2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTV=
+fQRxk5YlJv5N2qdv2b5n4LlW7Y9pgv6lZ3mNW22g_sS5JzgrhVbwcCd15xmxfW1lqbpV8CM1bgV=
+k9flP7_7x0TN2ljRZW1MLGcW51tHBB7qlQRRW1xgl3j51gTnBW7prXKx79c7kpW66rN5G6_tG_V=
+W8vWKX56VfVsRW59Dhj83nzNLCW3g6dRH2KNV_3W2_mt7X5PGNcqW4Fhx906ng1qdW4GC3zQ1LT=
+vLWW1r_L_67V3g5rW5j8b0r5fV4rYW3tmt3M609zS9W3s8by34d9mhpW721-Fn62L1qGW1BlWXf=
+4WrkRWVS30XW1xmL5CW36bbH73P5fjgN4mWs0B_M7wfN8_5CzMZd-FBN4NXYXKcTwqkW6q5Kr01=
+_V7LxV5Kxmk7Gj7vFW1gDs8v2NHbr7W4RftWX2Dlyp8W6DkKW33NSqhhW9kpHFW4lqZv7W7G4HR=
+y3cXXwJW3qm8HH6tLyK8W5X-TGb479Q4KW9gwxC048M2qzW8mdlSm7Qw_t9W1ffgy43BQz4sN8F=
+Qn3NFy_2gW4NHmFN3hNk4pW6PH3t75TY_VqW6Cg-b31sXTVqf535wlC04 ) )
+- Quadrillion: Quadrillion raised $18.5M led by Audacious Ventures and Conv=
+iction, and released Qualia, its AI research platform, powered by Claude. (=
+Linkedin (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066=
+r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5n4LlW50kH_H6lZ3nXN3xVfWQWLRcqW1qccrS1=
+8SltfW1Wbpm560gBQFW3DwjKS926Tr2N2K5S7K3jzy9W4d3Lr31vF0G1W6S57Zy2SrZZVN32m1L=
+H67zk8W838XLx2f5sdWW2_s9Cg6CK3k6W3Xgm1G4HgVsgW7mh-T_21JzThW4pbl552Hffw7W58L=
+QWG72216TW161Wtr1Rs0_kW8MmwQt2pl6GRW1PBBgq711W89W7ys6x68rl__FW3D-dsY7RthzsW=
+70lnF71f_z8HVdS_Sn2_q_HnW4qMVlk5RxCHqW4Zsc2r81k1m4W7pYLpN41nVPmVn5HYv5msv2R=
+W2mB2lN3N_kYkW6QGJ-M8jbtS-W7tR6dh75st9SW1y7gjz6Lryv6W2MpbHG4WRZX8W7Pn-cd5zD=
+YHgW81XNWY71HThkf8LW4v404 ) )
+- Voyage Labs: Voyage Labs raised $12M. Atlas, its personal AI agent, helps=
+ you plan and book, then keeps watch while you=E2=80=99re out there and tel=
+ls you early when something needs your attention. (TechCrunch (https://d2Rl=
+2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQR=
+xk5YlJv5N2qdv1j5n4LlW69t95C6lZ3nHW97RyDx3xQ-qBW4lthJ1222RBhW6LGCvm3-MVB7N7K=
+xDLZdnybfW3fp9P152vn8QW8pX6gQ8n76rFW2mc1Y12b3DVYW7wNRmY8y7TX_N4NZcg1LSCb5W8=
+mcx0Z2ywLcVN1KNH12QsD5TW44hPTS2xfCslW8C8Gh96QvR5yW1tbzBp68fy7-W7FT-H982NdkZ=
+W2Kwt5k6dTbCnW8S2wn37v4FVvW6CkR7z1gX3tXW3yH4y72GYZCQW70D_Wh4QKfdLN6PS43HKZ3=
+4jW97PlcG6JYJL1W6PKcpR8GY-CRW4dnGSg5lstrXW4NRvBF27sHgMW3cfGzl3Pr6DBW6cJBdZ2=
+LGGH4W7s-FWV6NC6HXN1k_pysZrFDnW7ShG3n5bp5GGW5gf_sb2jVDYsW2d_W_63LcVyXW5ydqK=
+x4n9gyxW3-M1Jk5B-YH5W5MMlh55K4_j2W1fRz-f5CMx2nf1BN9Lv04 ) )
+- Kalepa: Kalepa raised a $75M Series B led by Updata Partners, bringing to=
+tal funding to $91M. (Kalepa (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+=
+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3pyd8W95jsWP6lZ3nq=
+W8Rt17j3pTvbRN7fY2zqmkr4BW3KVJzF35-B6hW883_R28TPBybW1L-rg87wQN4QW4QdWrY19gq=
+PKW95cV9b34QzcPW6L4-zR834f8VW7T-_W02h7zCRVgLtzR36ck6VN1FbntlZG6pQW1D1_jc7Dx=
+m8nW4CN5wf8bCf4lW25spW96XgcNgW5Hjhv86tSMB5W50QPc27SDqHyW8RJZTp2m4gMlW8Tzj3P=
+2jfqZ8W48FY8J5T6LrPW2q3-qx6FdD14W41jmWc5GkP-yW2_lRYK4pd9_tW2BJKN18G-2JDW1mV=
+pDn95vVGFW1ZNp4s6JNh8kW3l7DR53hq-xcW8k-ZbF96mCTWW4PRlfZ83nv97W1S7TGK8dT5STW=
+3j-JtM6LQqtKf8sVyTj04 ) )
+- Tacit: Emerged from stealth with $93.5M from investors including Khosla V=
+entures, General Catalyst and Greylock. Its headphones turn silent lip sync=
+ing into text, prompts and commands, and the closed beta is now open (Tacit=
+ (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2f=
+mV__8tzLhTVfQRxk5YlJv5N2qdv2b3pyd8W7Y8-PT6lZ3q6VG9VBZ8dlCJvW2B__1l50hZdJN1Q=
+1DW74lDXwW924rKt8SGjTvW2sk3g95pvCVhW8fRJH-8nJHYzVKQjvc5mMRYJW29Fq5s2mZ0VRW5=
+znh6w7_MWF1W2Xl60c4WKDg0W7VPrsJ8wt0blN909Lq-6qxGKW4sMg6d5PfqYHW3k5N8j56hQ3W=
+W8xfbkF58-_vwW7mpcfg5K55N6N75srH1gYM7rW6bW7c77SQpFKN7_mmFnYQLvvW94n2RZ76jwX=
+LW8-r0CL16llmqW5D5J_12WxFxtVcm3_s2FTYTdW13YQ3L4vQBmgW8HNqDk7pzcvjW6plKXY696=
+Hsrf7Bpq8W04 ) , PR Newswire (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+=
+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv1j5n4LlW69t95C6lZ3nG=
+W7rmR_11SK7mLW8TzGmq3Kc55rTt63B24dbjCN2MvB8dBqBYzW1z0tgD8wRd1yF4Mj8k0zMJFN6=
+18hV_dQl7MW5d36GD8L7VgBW31CwSK4fLHbZN2Q7ZfPB1D9-W5m7Wy05ccglJW2Z4z5D1TXqh_W=
+81HsBy3mKB2kW8ByTsT68XtX7N42DhdlCkYV9W1rFPxJ4L5CB7W4PPf7w2BNl2_W8sDF9l710rm=
+qW3t1jBB1v19y8W7jt7dL5FrrprW1G-pkc5bYL2pW7v5cDC8fjHHxW3t8dPF16TXqhW6y84ZK1K=
+Mv2cW9bvN3L7KVtjsW7rwtVs6YJp8DW4MTZPl90v7PwN3VlHSTtfSzjW8vj1DW2X9T60W8QcbHF=
+6c4mtLN1Tx-tbkyX1NW2mJz2R46-jQ8W1t2vCl5P7xc0W5RkLCf4Xg9n3W8H-cjJ4TGfXfN4Ydj=
+325GrHXf8HLBxn04 ) )
+
+Primary sources: Tips from startups
+
+What Gamma learned about agent harnesses. Gamma co-founder and CPO Jon Noro=
+nha sat down with Greg Isenberg of The Startup Ideas Podcast to talk about =
+agent harnesses: the tools an agent uses to act, check its own work, and de=
+liver a finished result.
+
+He explains how Gamma rebuilt its product as a creative agent this year, wh=
+y taste carries more weight than evals in creative work, and which harnesse=
+s he=E2=80=99d like to see founders build next. (Watch the full conversatio=
+n (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2=
+fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3pyd8W8wLKSR6lZ3mlW1_pB0m8MqNjRW31Ztpr2l-v33N=
+5mDJKY_TQDRW3Wz6XQ7_2j5XW8cSTMf9ctRx4W8NlCdJ2lZXL2W5HDB098SjjGhW1gqNXX2KnY9=
+2N5P53CXXzsPxW7Kntwf3NyrXlW5P5Jr74Yk3_TW6_8kyQ6m6SmfW8pg8qz4Fp4mrW7QZxl71sq=
+RHQN5ZDJp-3nBXNW98F6NV2BwfJ0W3K18H01WlN6vW6N0N145CvcyqW7-r84M3rThB9W2H_JHn1=
+nqwbCW69nxBL2r_-w1W7txnYq3-zSdVN7hbFkFm-s51W20LLhH2MwjY0W1sNKTw3m8tghW38C0V=
+27dzj1rW2v8pZM34-79RW1HCyg22Ybrdtf6PWJh204 ) )
+
+Anthropic sponsored this episode.
+
+In practice: Tips from us
+
+Building always-on agents: An always-on agent spends most of its time aslee=
+p, waking up periodically to do work. Five core primitives control when it =
+wakes up, what carries over between runs, and how its work reaches the user=
+: an event inbox, timers, memory, permissions, and an outbox. The post walk=
+s through each one and how they fit together. (Claude blog (https://d2Rl230=
+4.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5=
+YlJv5N2qdv2P3pyd8W95jsWP6lZ3q3W1zYN4z6LBGxNW6St5ZB4-jgxBW1YP5rD7Pj6X6W8SpC6=
+v7q6RkHW83gDHR6R9XRyW40dnjR161L01VwKn3r2B9LQXW7zq33Z8dgXfCW74p4yy2Rk8wvW2Z6=
+S8C93BcpRW8kQ_lh7W17FVW5xJ3xv2pNl4vW5lcQN71Kr17qVWTMdd1qbGgyVm5Wtv81CGW9W5g=
+NByH81SzKHW8GnFK72KZCT6W8hL0CV4BgnpzW2Q3ddC1MYPKtW1W5HX46MqQBJW3Zw9W46g7Qdz=
+VxkYCg4_9BmpW41slbF46vS9BW100lxF8v3bfPW5hbhC41lt0r0W4pXDsH5Zh8sZW2GKYq257tV=
+RfW717Kny7-TT8ZW8wtZnV5Jh6TwW1nkVkT7fXZ7FdZGpW-04 ) )
+
+How the Claude Code team thinks about verification: If you focus on one typ=
+e of test for your coding agents, pick end-to-end. These tests are hard to =
+fool, because either the whole feature works or it doesn=E2=80=99t. The pos=
+t also covers property and differential tests, and how the team keeps its v=
+erifiers honest. (Claude dev blog (https://d2Rl2304.na1.hubspotlinks.com/Ct=
+c/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5n4LlW50kH_H6=
+lZ3pVW2NPwqv5JbR1MW8s0TmJ8-g138W2Fg5wm8LMf2mN7sywjDWclK7W3qnwMt7pZKJTN37sN7=
+5Ylq7SW62B_-T7kydYlW6DTjny6_CcZ6VwWSCf1hbx7mV6q6Nl8kdf6fN7R0t9QLPvsyW5wD_5-=
+1bbFJBW95Wdv-8Fl-8cVjh6vn7Jf_bKN49Z0tpZ2d9jW99hnrB7wJ4RdV4d7q85sDMxMVb95mN6=
+7SyTzW8BgK9F6dYs3vN6C50db3bYcRW6SYP4x2V7DZ2W8mV-Sm8BSnsYW8k0dKw1vZgZWW8jPTj=
+c5b71hXW4GH-Pv3cXZjgW7qD5Kd7fkzPKW3_vNY55VlMWtVqhft64-LD8-VyV_wS46zD_DW7PmN=
+y15wsSnRW1yKj6y1Np9zBVtDNQ63zsRnPf8Xr6tP04 ) )
+
+Startup spotlight: Curative
+
+In all of 2025, Curative signed 2,100 healthcare provider contracts. Now it=
+ signs about that many every week.
+
+The health insurance startup built Gwen, an agent on Claude that works a pr=
+ovider deal from first outreach to signature. Smaller agents review the rat=
+es and check every message before it=E2=80=99s sent, and people step in on =
+non-standard pricing.
+
+Some of what the team learned is surprising. Giving Gwen a fax tool more th=
+an doubled the win rate, and adding a second agent to review rates worked b=
+etter than giving Gwen more authority. Every few days, CEO Fred Turner also=
+ has Claude Code sample the last 10,000 runs, flag anything weird, and open=
+ a PR to fix it.
+
+=E2=80=9CSometimes naivety is good in startups, because you don=E2=80=99t k=
+now that it=E2=80=99s impossible,=E2=80=9D Turner said. =E2=80=9CAnd then a=
+long the way you figure out a way to make it not impossible.=E2=80=9D
+
+See how Curative built it (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113=
+/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv105fr7gW5BWr2F6lZ3p6N8v=
+X_yNpPHlQW8TwsZz6ZN2kdN74nXd24ThvRW3LCD0K4JZ7nsW6w3wH85bkkdrW9c3Sp23l620KW2=
+WKDQq7tw8B3W1Kgj693jSgpmW1v8HM05s7hMLN646RtGgJfygW31BMCt7h-bjzW8S8vnT5RZDL8=
+W8T845w17vz1pW61m0Gr8T8FRWW89_26w2WPddvVvrSy066NdvtW67GmTC6xNkzKW6t-z0j4FNn=
+Z3W1zM9rD36nFMKW6LmdjH7jGtyVW85KHDf7yRlPhW5wFSQ732y4mnW8J0vQJ8TsslxW5pLGdM5=
+ssQ94W48vVcH1ZqGRnW6H__lV405FKGW7lCcP890CbQYW2dh4287Q1nXFW5p1QgQ4SQ9LpMylW6=
+TXKnCNW24pnfD8Bwk-CV6dPcz4vcP01W7BHzPP7hCnQzW3xY_dQ3jz2Ngf6rXkgC04 )
+
+Events & Webinars
+
+- December 10: Building an AGI-Pilled Company (https://d2Rl2304.na1.hubspot=
+links.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3=
+pyd8W95jsWP6lZ3m6W5xyw4-8X21ZVVLRtYy1vdpVdW8lj5P914sDPqW4dx0XC1_lHFkW37KHBk=
+4113KcW5h2z7M9db_rgW7dpZFH4V7xGfN6zTwbk-3nG9W6fyrTc6GVrqLW4QKMF61zGrv5W4WRC=
+qt4fMmMCW7Cknsk4RVrn7N1qdMYLQWN7MW1YRyTs90LklNW1mrNsS3Tk6dWN6Y7z11v6v0cW2kf=
+yTS3ZVWc2W5N21wN6GjrV8V5G7kK2GGb57N3h_JyPsMF9vW3T6-cs8_tV7tW59sPsj7sbgPmW2P=
+J0084msk0mW6vhCVB7PX2RHW6z74685ml4BrW7L-2WR7LFkm-W6XjL086CRTtRN1vdJlf9GKcNW=
+4Pblwq6LtRbSW8VTCZS5QVQQPf4SMHwT04 ) (virtual). A live session on building =
+your startup around frontier AI, for Claude Startups members. 1pm PT.
+- December 17: From Claude Code to an AI-native SDLC (https://d2Rl2304.na1.=
+hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N=
+2qdv0K5n4LlW50kH_H6lZ3mzW6rn8V04txsRjVPPlQc2dcQQnW7QWxfF5_KfpZW5Dtn2v3DD6p0=
+W2VxXdS3SfmZFW7gNhJm52nVFCW8K7hnB2gH_MJW5gyr384vBVzPW8-R4Lt6y3ysNW5NV4j-660=
+QBQW4q_nDS83pN38W2tg2Z14c1D9GW6tGBwp6MMg8PW46cQNc7mL0C5W1kysHs6tYTDQW1nS7Vs=
+5wn3lzW3n78BK1y_qHTN6lqwQ1b8GF9W244WtZ28c6wVW4dmZ1z6SGHZqW8j2gX248ZwHHW704j=
+nd1rxsRMN1bRMvvpq26PW461wZq2w9J-rN2TF3Mrh86TlW2ZwySt29ppfVW29HS2W4fjm-WW12G=
+2nc4Bc_6KW3671pW2-YpnKW3GQYwL32HFcFW4H8HYT456fjXW1yqz7f69kLMff43s5x-04 ) (v=
+irtual). Anthropic=E2=80=99s Applied AI team shares the path from first use=
+ of Claude Code to an AI-native process running in your own environment. 10=
+am PT.
+- On demand: How the Claude Code team does code review (https://d2Rl2304.na=
+1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv=
+5N2qdv0K5n4LlW50kH_H6lZ3pxW6z6lQ96qDz6fW8w0d9j48PRyDW5LCy347_tfV_W8KnkPl4fJ=
+-qQMXNthGwPd8GW4s2Lz-6dr6qTVQXv6G1k10-TW1YW3Yp1X2ZT_W8QDdPT3X2nTxW4kGvVm8w-=
+PT9W7w-s_S631tb6VHNj2r6cmz6PVrCYpp3q6jswW71_7nz4wxqcXV7KJTQ1CtRCHW6CK4YH7RB=
+B74W4cKr8B7GP0slW2fRq1b5yLtwBW3_3v3l84nV8mW8xnl6N7vnwKGW2Pm8sP7hSfhzW8SNfCN=
+7bYBWPW4w517t6z6TLCW79Yx-m22P6vwW18jpv37hKgsnVczwjJ79PNLtW81td-v3yHhqvW2Mtk=
+wZ24ybL-W1V8P-110pSDqW93WF813pXtvHW8D7yq-8DKDQ8W6GB2sC2GSm71d6Pk4-04 ) . Ho=
+w the Claude Code team cut its revert rate by more than 40% even as merged =
+pull requests more than doubled.
+
+Check out our calendar (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2=
+Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3pyd8W7Y8-PT6lZ3kJW5TBqs=
+55P-DTPW8HWlnp3WBS_KW7cCTd939NHV3W8nltnF1JZ0BHW4JZP-b2qHc08VZFWB13Fsq54W1kG=
+J4k7qwXnfW1XRPqp7P17nQW7Hbhr36m0tFLW2pJx6w8pB1yxW21hm_23B2vHpW53Mrk43RCJY5W=
+7tBjbp12smdvW1C_MlJ1Fz9hHW6wQw_F6XThZmW4Rr6Cx2gQmRMW8ZrpFP17ppbBW1QVS997RPY=
+1gN1ZYFqlhCRMPV46Z2527zfcsW90qwSy7L_B0JW5M-P9S6XjrBTW1clgf19cWc1kW3XpsS36yZ=
+tfHV7zY0-5lcZr_Vh0x8j1cv3jXdG4PxC04 ) and our startup focused events to net=
+work with fellow builders shipping with Claude in your city.
+
+Next Steps
+
+Claude Startup webinars
+
+Live monthly sessions for Claude Startups members, with a short presentatio=
+n and Q&A. See upcoming sessions (https://d2Rl2304.na1.hubspotlinks.com/Ctc=
+/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3gVF4W8wLKSR6l=
+Z3kTW6sYtd243hGstN10Kgvlgv5_DW6Nrpwf2y0tWjW83F9Rp88JkcNW3hZHF67h6zQzW2Nn-01=
+38ZgJCW7SQZD59ly9y4W8xw5dN8sDk9KW1Q3jqz848n1yW8Rl7BZ92DNH5W6M2hpG8mBT2KW1Lw=
+RtD85NRNnW6dvF5S1nRSJ7W4Q4zR13g3QRPV2Mh2-5TKtGDW58qncF7BbtKWVJrJBN6LH8LGW46=
+_JJs3KYkThW2BR0W386KrVlN1KMF3S3w61bW48Fwrq3Y-5rKW1GWFcj6kCgcCN3W86nWg5fC-N9=
+k4P2HhQ_DXW7YWClk2gCRtSN6jFZVvzXq4PW7h5M-B96wrbWW27PJBL41_wg4f5bgBDz04 )
+
+Get listed in the Claude directory
+
+Submit your connector or plugin. Submit (https://d2Rl2304.na1.hubspotlinks.=
+com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3pyd8W8=
+wLKSR6lZ3pVW3qkSRj7GTKsXW5QSht977tgd8W25HDcf1m4L-RW5R4K0W7Q-DWQW2ZG4zv38mNY=
+xV9r5hH8bVDyXW3qgxNk5fBBp1W8sr-R36tjBxpW8p4L6f69YpZwW6Pv2Wn3mkdkRW93zXZW7ll=
+dH5W7R225z6389X7N6X-3Y5m2WmqW77mZ8H8Yc-q_W21Cnvv1NCjSKVj69FX1fSj8-V5Rn8D8CC=
+hYDW2pqHYY7BLzyZW27ZtDW1rzrLMW7NsXlS1pnWj5W2GFBq-3kpqWQW4GLJG_2hGNLqW9lpknX=
+61qKY2W1_r7vn6nvrdXW1HmKvh7S33g4W6-wKGG5vmR5dW6YsL0c35yx6dW4dKQWd2Hd0syf8lc=
+_mF04 )
+
+The Claude Code guide for startups.
+
+Five principles from more than a dozen startups. Read here (https://d2Rl230=
+4.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5=
+YlJv5N2qdv2P3pyd8W95jsWP6lZ3nzW5qyQwz8GQG6bW8trtcd1bShFVW4Z8-2_8TwMgPVT7K95=
+2F1qwCW7g1nrJ3TNN8PW7qSFNn1FjdlcW1ZrSzV7TZsmpW6QkkNQ2vbzc5W8Gg_Tr5d-4ktN5F_=
+gjZ-mStvW3h1M_x1cTCHxN7WsyBl2zFHLW8x8TKh99zDdcW40k4hj8-k9bjW8zC39k8HXdQNW5j=
+YmgH2Q3v4BW8l64bw7x17-JW1m1bjv1LL6R2W5ZD7Cg4H5GCtW1x3z972cGnT2V1gN147bXh2gW=
+4TTth751RxxHW53cQC74kMNM4W7HLwCw4z_HD5W4Q9jZ36TPX6XN2N3qSTr-rCGW8v-Pqh6_0wn=
+7W27TWdH2br2B5W13hDFL8r1T1dW4XptK6385TFjf23-gw604 )
+
+X (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2=
+fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3pyd8W7Y8-PT6lZ3mpW2SGYby1Wl7m-W8m6GsK6xDTn-W=
+7RT2y45KCy8mVfPp8z4D2b0fW1sCdfJ8z4LJCVjVzcY19J4DqW8mTY9G6-_TWKN39d2tXm45rXW=
+7C3Pj622lFtWW1X5QfY2DRJhwW98wFJv2XxgcqN43XJT0GqYshW57HZr63VsCXcV807sP8Ft3L7=
+N5JT8BkmnqP_W1rNX8812S4TZW1lgs5l1DKFY7N5vWG_clsTssW63V3423SrQjPW3f-8K-6xmRX=
+kW3Wkkdq3BfkSpN5xKFPxQ5CTsW6KL3wr3x85gvW7yt9pw4K7dnbW7vChxP8bR1ksW8rpm0c8m5=
+BjZf8C1YnM04 )
+
+LinkedIn (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066=
+r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3pyd8W8wLKSR6lZ3mnW2dMByr7g1Zz-W47sp0R=
+3_G5nNW40s_Wp6MGM7hW5txm3g3C4RXVW8lbxPG8FhVG_W3rtKBG7Myb1ZW505Dm82q_gQBW2PP=
+DRP280S2LN4Pnr_2c1Ps7W7WmYwF2_rXzLM63qxLT1XbxW3Y2Pf55mCmt9W2RLJLV4p1L26W8Lj=
+hxx8TkJqgW923lkz2mmtCKV6sJX58vq63VW5q82L46rY5FKW2pwgrF3l_dLFW4816DL91C-v3W5=
+DkmFq4cjHf6W1V4mXB12yQr-N3HtwhDvLrHvW12gnFY6Vppj0W82gf5L1hDLKYW1XKtLM30bzBK=
+W2DbqhX7FzJCXN5yZ4-kM0tmqW8DdCkv9hZ9Nxf7Y7n3K04 )
+
+YouTube (https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r=
+0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3pyd8W8wLKSR6lZ3n3W2Czz3f6Z1drmN2BZvCb_=
+rMY7W5f-HB68crdPKW2L6mC-315M3VW5C4Q4X71XLFRW22q_pv45qrxpW6VMPhH1WVQW_W217vK=
+b3F8RRBW8P0yrZ2Pkd5qN1hRjc9GjvWKW3C1PQG7f38PsW51CYZn5yJDZtW6bZrJq7ySJNvW60Z=
+H8-2Cp1HkW1nPQbF46kgfwW7Myc6g1vWmP_W48cg-B1LwtDmW8bDdpz3Bj_3tVFgf_F6V-GpVW7=
+KkqDQ4BKhCdW7fzRzq7mv1lZW2sHwmB21x4GxW911_z739BBxGW2DH06X5FlJjKW52tQqC8WNmf=
+pW6X_MW73F6svlW6RYbG77h5mSyW2J1D6V97hBr9f4M_YjC04 )
+
+This email was sent to biz@publikgasan.com Unsubscribe (https://communitypo=
+rtal.claude.com/hs/preferences-center/en/direct?data=3DW2nXS-N30h-z6W47Sgf4=
+23n6FfW3_H7Bt3bgXmhW2qST471QBDM1W23gnL51LmWrkW3SL4Fw38xYB6W2WHcfN2PMzXDW3XD=
+Gv838bG08W2nTXP82Mp9BdW2t3S0B30FGKWW2HHzKw49TPMxW47QGHS2YNL_HW2RlfQB2KxrGnW=
+3LNn-w23kDTmW4ftc5-3BJz-pW1N5BHn2YtbtdW3QTM2s4tBpVCW3bgy3N41VCN-W38CC0l43FZ=
+dlW2-drX53h-ZXkW4pCFyf2RtKdgW3BNh2X2PyMNfW43DbBh3VM6Q-W3C2hL43672crW3gp81w2=
+CVSHnW2Tympx3y_BtxW3P0XMk2xWcrzW2qGW9Q2PlY8GW3z9bBx2MzLKqW2HH-p-2zKW2yW2TMB=
+q_3J-nRjW3W3blt2FLFvLW3P4BxY1VqsvkW4ft87K3NH3KpW2MF0TT32F8lxW3Y3lHv2Ft34zW2=
+Wrhz-1S2HTjW3JFVtb4pkjH5W1LwQ5p1BrfTfW3bxgjl2w63bFW3XvF6H3GXJ-zW1XnZml3dym1=
+BW4rhRV34tkKC1W2KVzZZ3VKtJVW2Y9P_81Qg70ZW4ph97Z3g2rQ8W3jcrbq4pskvHW2FZR1-30=
+yKMPW2-bmPs43Tc0SW4tfY2s36B-vXW2r6tTt3VMVQHW1NBQdx2xYLrXW2xYlVV2KqGS0W4mLXk=
+B1ZvftpW1Sv0B62CFW7HW2q_0Rj2szNtyW38rtZ94rvz_BW4kMD5g1LwQ1zW237LpZ3C1VYTf2K=
+HNHD04&_hsenc=3Dp2ANqtz--49FM7GpP1kTN5Gtkt5leYRWccn8E7uN9Ougy1-_GSseCvDma8W=
+8f8bXG4F5WXRwqnA7KInBqTlX7IKpQ_1kalfOeMRw&_hsmi=3D453380248 ) Manage Prefer=
+ences (https://communityportal.claude.com/hs/preferences-center/en/page?dat=
+a=3DW2nXS-N30h-z6W47Sgf423n6FfW3_H7Bt3bgXmhW2qST471QBDM1W23gnL51LmWrkW3SL4F=
+w38xYB6W2WHcfN2PMzXDW3XDGv838bG08W2nTXP82Mp9BdW2t3S0B30FGKWW2HHzKw49TPMxW47=
+QGHS2YNL_HW2RlfQB2KxrGnW3LNn-w23kDTmW4ftc5-3BJz-pW1N5BHn2YtbtdW3QTM2s4tBpVC=
+W3bgy3N41VCN-W38CC0l43FZdlW2-drX53h-ZXkW4pCFyf2RtKdgW3BNh2X2PyMNfW43DbBh3VM=
+6Q-W3C2hL43672crW3gp81w2CVSHnW2Tympx3y_BtxW3P0XMk2xWcrzW2qGW9Q2PlY8GW3z9bBx=
+2MzLKqW2HH-p-2zKW2yW2TMBq_3J-nRjW3W3blt2FLFvLW3P4BxY1VqsvkW4ft87K3NH3KpW2MF=
+0TT32F8lxW3Y3lHv2Ft34zW2Wrhz-1S2HTjW3JFVtb4pkjH5W1LwQ5p1BrfTfW3bxgjl2w63bFW=
+3XvF6H3GXJ-zW1XnZml3dym1BW4rhRV34tkKC1W2KVzZZ3VKtJVW2Y9P_81Qg70ZW4ph97Z3g2r=
+Q8W3jcrbq4pskvHW2FZR1-30yKMPW2-bmPs43Tc0SW4tfY2s36B-vXW2r6tTt3VMVQHW1NBQdx2=
+xYLrXW2xYlVV2KqGS0W4mLXkB1ZvftpW1Sv0B62CFW7HW2q_0Rj2szNtyW38rtZ94rvz_BW4kMD=
+5g1LwQ1zW237LpZ3C1VYTf2KHNHD04&_hsenc=3Dp2ANqtz--49FM7GpP1kTN5Gtkt5leYRWccn=
+8E7uN9Ougy1-_GSseCvDma8W8f8bXG4F5WXRwqnA7KInBqTlX7IKpQ_1kalfOeMRw&_hsmi=3D4=
+53380248 )
+
+Anthropic PBC, 548 Market St, PMB 90375, San Francisco,CA,94104
+------=_Part_683118_866140750.1796835578878
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional //EN" "http://www=
+.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd"><html xmlns=3D"http://www.w3=
+.org/1999/xhtml" xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:=
+v=3D"urn:schemas-microsoft-com:vml" lang=3D"en"><head>
+    <title>December Startup Newsletter: How Anthropic works in multiplayer =
+mode + Claude Ship</title>
+    <meta property=3D"og:title" content=3D"December Startup Newsletter: How=
+ Anthropic works in multiplayer mode + Claude Ship">
+    <meta name=3D"twitter:title" content=3D"December Startup Newsletter: Ho=
+w Anthropic works in multiplayer mode + Claude Ship">
+   =20
+   =20
+   =20
+<meta name=3D"x-apple-disable-message-reformatting">
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+<meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+<meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D1.=
+0">
+<style>
+a.cta_button{-moz-box-sizing:content-box !important;-webkit-box-sizing:cont=
+ent-box !important;box-sizing:content-box !important;vertical-align:middle}=
+.hs-breadcrumb-menu{list-style-type:none;margin:0px 0px 0px 0px;padding:0px=
+ 0px 0px 0px}.hs-breadcrumb-menu-item{float:left;padding:10px 0px 10px 10px=
+}.hs-breadcrumb-menu-divider:before{content:'=E2=80=BA';padding-left:10px}.=
+hs-featured-image-link{border:0}.hs-featured-image{float:right;margin:0 0 2=
+0px 20px;max-width:50%}@media (max-width: 568px){.hs-featured-image{float:n=
+one;margin:0;width:100%;max-width:100%}}.hs-screen-reader-text{clip:rect(1p=
+x, 1px, 1px, 1px);height:1px;overflow:hidden;position:absolute !important;w=
+idth:1px}
+</style>
+<!-- $$__SECOND_PASS_CSS_HEAD__$$ -->
+    <!--[if gte mso 9]>
+  <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    <w:WordDocument xmlns:w=3D"urn:schemas-microsoft-com:office:word">
+      <w:DontUseAdvancedTypographyReadingMail/>
+    </w:WordDocument>
+  </xml>
+ =20
+  <style>
+    ul > li {
+      text-indent: -1em;
+    }
+  </style>
+<![endif]-->
+<!--[if mso]>
+<style type=3D"text/css">
+ body, td {font-family: Arial, Helvetica, sans-serif;}
+ .hse-body-wrapper-table {background-color: #FFFFFF;}
+</style>
+<![endif]-->
+<!--[if mso | IE]>
+  <style type=3D"text/css">
+    .hse-column-container { border: none !important; padding: 0 !important;=
+ }
+  </style>
+<![endif]-->
+   =20
+     =20
+ =20
+ =20
+   =20
+  <meta name=3D"generator" content=3D"HubSpot"><meta property=3D"og:url" co=
+ntent=3D"https://23987127.hs-sites.com/-temporary-slug-d8ca4285-d3cf-4efc-b=
+088-28492fb25e96"><meta name=3D"robots" content=3D"noindex,follow"><!--[if =
+!((mso)|(IE))]><!-- --><style type=3D"text/css">@media only screen and (max=
+-width:639px){img.stretch-on-mobile,.hs_rss_email_entries_table img,.hs-str=
+etch-cta .hs-cta-img{height:auto !important;width:100% !important}
+.display_block_on_small_screens{display:block}.hs_padded{padding-left:20px =
+!important;padding-right:20px !important}
+.hs-hm,table.hs-hm{display:none}.hs-hd{display:block !important}table.hs-hd=
+{display:table !important}
+}@media only screen and (max-width:639px){.hse-border-m{border-left:1px sol=
+id #eaf0f6 !important;border-right:1px solid #eaf0f6 !important;box-sizing:=
+border-box}
+.hse-border-bottom-m{border-bottom:1px solid #eaf0f6 !important}.hse-border=
+-top-m{border-top:1px solid #eaf0f6 !important}
+.hse-border-top-hm{border-top:none !important}.hse-border-bottom-hm{border-=
+bottom:none !important}
+}.moz-text-html .hse-column-container{max-width:600px !important;width:600p=
+x !important}
+.moz-text-html .hse-column{display:table-cell;vertical-align:top}.moz-text-=
+html .hse-section .hse-size-3{max-width:150px !important;width:150px !impor=
+tant}
+.moz-text-html .hse-section .hse-size-9{max-width:450px !important;width:45=
+0px !important}
+.moz-text-html .hse-section .hse-size-12{max-width:600px !important;width:6=
+00px !important}
+@media only screen and (min-width:640px){.hse-column-container{max-width:60=
+0px !important;width:600px !important}
+.hse-column{display:table-cell;vertical-align:top}.hse-section .hse-size-3{=
+max-width:150px !important;width:150px !important}
+.hse-section .hse-size-9{max-width:450px !important;width:450px !important}=
+.hse-section .hse-size-12{max-width:600px !important;width:600px !important=
+}
+}@media only screen and (max-width:639px){.hse-body-wrapper-td{padding-top:=
+20px !important}
+#section-0 .hse-column-container{padding-top:10px !important;padding-bottom=
+:10px !important}
+#section-0 .hse-column-container{background-color:#fafaf8 !important} }@med=
+ia only screen and (max-width:639px){ #section-1 .hse-column-container{padd=
+ing-top:0px !important;padding-bottom:0px !important}
+#section-1 .hse-column-container{background-color:#fafaf8 !important} }@med=
+ia screen and (max-width:639px){.social-network-cell{display:inline-block}
+}@media only screen and (max-width:639px){ #section-2 .hse-column-container=
+{padding-top:0px !important;padding-bottom:0px !important}
+#section-2 .hse-column-container{background-color:#141413 !important} }@med=
+ia only screen and (max-width:639px){ #section-3 .hse-column-container{padd=
+ing-top:0px !important;padding-bottom:5px !important}
+#section-3 .hse-column-container{background-color:#141413 !important} }@med=
+ia only screen and (max-width:639px){.hse-body-wrapper-td{padding-bottom:20=
+px !important}
+#section-4 .hse-column-container{padding-top:0px !important;padding-bottom:=
+10px !important}
+#section-4 .hse-column-container{background-color:#141413 !important} }</st=
+yle><!--<![endif]--><style type=3D"text/css">#hs_body #hs_cos_wrapper_main =
+a[x-apple-data-detectors]{color:inherit !important;text-decoration:none !im=
+portant;font-size:inherit !important;font-family:inherit !important;font-we=
+ight:inherit !important;line-height:inherit !important}
+a{text-decoration:underline}p{margin:0}body{-ms-text-size-adjust:100%;-webk=
+it-text-size-adjust:100%;-webkit-font-smoothing:antialiased;moz-osx-font-sm=
+oothing:grayscale}
+table{border-spacing:0;mso-table-lspace:0;mso-table-rspace:0}table,td{borde=
+r-collapse:collapse}
+img{-ms-interpolation-mode:bicubic}p,a,li,td,blockquote{mso-line-height-rul=
+e:exactly}
+.ShadowHTML p,.sh-modified-inline p{margin:0}</style></head>
+  <body id=3D"hs_body" bgcolor=3D"#FFFFFF" style=3D"margin:0 !important; pa=
+dding:0 !important; font-family:Georgia, serif; font-size:15px; color:#2349=
+6d; word-break:break-word">
+    <div id=3D"preview_text" style=3D"display:none;font-size:1px;color:#FFF=
+FFF;line-height:1px;max-height:0px;max-width:0px;opacity:0;overflow:hidden;=
+" lang=3D"en">How Anthropic works in multiplayer mode + Claude Ship=E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=
+=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=
+=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=
+=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=
+=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =E2=80=87=CD=8F =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=
+=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =
+=C2=AD =C2=AD =C2=AD =C2=AD =C2=AD =C2=AD &nbsp;
+</div>
+   =20
+<!--[if gte mso 9]>
+<v:background xmlns:v=3D"urn:schemas-microsoft-com:vml" fill=3D"t">
+    <v:fill type=3D"tile" size=3D"100%,100%" color=3D"#ffffff"/>
+</v:background>
+<![endif]-->
+    <div class=3D"hse-body-background" lang=3D"en" style=3D"background-colo=
+r:#ffffff" bgcolor=3D"#ffffff">
+      <table role=3D"presentation" class=3D"hse-body-wrapper-table" cellpad=
+ding=3D"0" cellspacing=3D"0" style=3D"margin:0; padding:0; width:100% !impo=
+rtant; min-width:320px !important; height:100% !important" width=3D"100%" h=
+eight=3D"100%">
+        <tbody><tr>
+          <td class=3D"hse-body-wrapper-td" valign=3D"top" style=3D"font-fa=
+mily:Georgia, serif; font-size:15px; color:#23496d; word-break:break-word; =
+padding-top:20px; padding-bottom:20px">
+            <div id=3D"hs_cos_wrapper_main" class=3D"hs_cos_wrapper hs_cos_=
+wrapper_widget hs_cos_wrapper_type_dnd_area" style=3D"color: inherit; font-=
+size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" d=
+ata-hs-cos-type=3D"dnd_area">  <div id=3D"section-0" class=3D"hse-section h=
+se-section-first" style=3D"padding-left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#fafaf8; padding-bottom:10px; pad=
+ding-top:10px" bgcolor=3D"#fafaf8">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#fafaf8">
+      <tr style=3D"background-color:#fafaf8;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;padding-bottom:10px; padding-top:=
+10px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-0-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module-0-0-0" class=3D"hs_cos_wrapper hs_cos_wr=
+apper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size=
+: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-=
+hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"presentat=
+ion" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"left" valign=3D"top" style=3D"font-f=
+amily:Georgia, serif; color:#23496d; word-break:break-word; text-align:left=
+; padding:30px 0px 30px 25px; font-size:0px">
+        <img alt=3D"Logo for email" src=3D"https://hs-23987127.f.hubspotema=
+il.net/hub/23987127/hubfs/Logo%20for%20email%20outline.png?width=3D222&amp;=
+upscale=3Dtrue&amp;name=3DLogo%20for%20email%20outline.png" style=3D"outlin=
+e:none; text-decoration:none; max-width:100%; font-size:16px" width=3D"111"=
+ align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:0px 30px"><div id=3D"hs_cos_wrapper_module-0-0-1" class=3D"hs_=
+cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"colo=
+r: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-general-=
+type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wrapper_modul=
+e-0-0-1_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type=
+_rich_text" style=3D"color: inherit; font-size: inherit; line-height: inher=
+it;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"rich_text"><h2=
+ style=3D"margin:0; line-height:175%; font-size:22px"><span style=3D"color:=
+ #29261b;"><strong><span style=3D"font-family: Georgia, serif;">The open</s=
+pan></strong></span></h2></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-1" class=3D"hse-section" style=3D"padding-left:10px; p=
+adding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#fafaf8" bgcolor=3D"#fafaf8">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#fafaf8">
+      <tr style=3D"background-color:#fafaf8;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-1-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module_17816330572023" class=3D"hs_cos_wrapper =
+hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; =
+font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widg=
+et" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"=
+presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:10px 20px; font-size:0px">
+        <img alt=3D"opener" src=3D"https://hs-23987127.f.hubspotemail.net/h=
+ub/23987127/hubfs/opener.jpg?width=3D1000&amp;upscale=3Dtrue&amp;name=3Dope=
+ner.jpg" style=3D"outline:none; text-decoration:none; max-width:100%; font-=
+size:16px" width=3D"500" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:20px 30px 0px"><div id=3D"hs_cos_wrapper_module-1-0-0" class=
+=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=
+=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-=
+general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wrapp=
+er_module-1-0-0_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrap=
+per_type_rich_text" style=3D"color: inherit; font-size: inherit; line-heigh=
+t: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-type=3D"rich_t=
+ext"><p style=3D"line-height:175%"><span style=3D"color: #000000;">In Novem=
+ber, startups in San Francisco and New York joined our Claude Multiplayer W=
+orkshops to build with Claude as a team. They spent the sessions hands-on w=
+ith <a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VW=
+rD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3qn9qW7Y8-PT6lZ3mCW8gJKW44lRqxwN2=
+XFgF-7wgxNV89Lcq6R0NN_VqPtCt8PJjVJW3Bz8Rg8dc-8NW8X_vql3f2hY6W5N1X-h8WF718W1=
+kg28v438qRwVvX_Dl56wrQRN80LK8g71qXbN3FxDTgdn6RbW11X-XD15kn77W661WnZ26XqcsW5=
+rN_zQ7FlgZtW1N-7_b5V53XcW9gXCwr6fCX3lW4-_2Sg66XdvzW8056_x1y0nyKW5fTxxj369cv=
+rW4T-kR668nqChN3d79HsV5NgfW3n5FD-64--DwW2QVqR86rmXsqW4Rgqy_342T5xW67xNfV1yZ=
+ZY5W4t4-5R7Ynd52f97NjDF04" style=3D"color:#000000" data-hs-link-id=3D"0" da=
+ta-hs-link-id-v2=3D"a720JHfl" target=3D"_blank">Claude Tag</a>, working alo=
+ngside people from Anthropic.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">You can run y=
+our own version this week. Pick one busy Slack channel, tag @Claude on a re=
+al request, and let the whole team engage.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;"><a href=3D"ht=
+tps://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__=
+8tzLhTVfQRxk5YlJv5N2qdv2v3hKBlW8wLKSR6lZ3n2W1FMgK295gLXgW4gFL2R6yk3wCVrfSs7=
+2VRm7LVGDzPP5yRf5RW80NCZH5DSWNDW13S3t84LTd5pW8QNBwJ7SyF_GW3kYS317Xqrc5W2TfK=
+f-3tMSwzW6SpPxW378551W1QjlmW7rNvxLW959y4L6t6F6wW4Z9Plg4wXnxBN4kg4Xn7YN5DW6c=
+wdYL80ChBGW2MnHzB1WghzPW3XvtHR4h7_LfW8Z4LHc8R7MKPW1WpcM72Gxm_pW5sFs1p4glFW8=
+W5pyDnN7hymVvW6Yqz6H5yc_LqW5GLlWG1w8gSDW6nG04d7k-B4_W39Nfkn5VKpnwW7y0Fr03bH=
+McHW6HsmPF2lsf1JW4DbgBq2Tdc09f4qxTXY04" style=3D"color:#000000" data-hs-lin=
+k-id=3D"0" data-hs-link-id-v2=3D"59UdLmIW" target=3D"_blank">The Claude Tag=
+ guide</a> for startups has the channels to start with, instructions you ca=
+n paste in, and a getting-started checklist.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">For example, =
+at Campfire, an engineer tagged Claude on a bug report and had a pull reque=
+st open 21 minutes later. At Moritz, questions that took up to 30 minutes o=
+f searching in Slack now get answered in under two.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<h2 style=3D"margin:0; line-height:175%; font-size:22px"><span style=3D"col=
+or: #29261b;"><strong>New with Claude</strong></span></h2>
+<ul style=3D"line-height:175%">
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><a href=3D"ht=
+tps://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__=
+8tzLhTVfQRxk5YlJv5N2qdv2P3qn9qW95jsWP6lZ3ppW8f67_S7G_1KPN4sS3vP7JkHNW441Sx6=
+40DSbQW7Bsrj04bZmb2VGsmWB1ycCGyW925k3g18JG0yW7V-0dV1v1YYLW75rhr73hD0-BW8smL=
+xk3N30QPW7y9sr93vlCTGW93PQv06vJR3yN7c0NvRF7490N4JjD5PLqXl0W3-RC3G4BR424W3_L=
+bwK8qS_Q_W5CXWXK8WqcfTW87B-tl500JByN73m3sDSrtXJW1_lP1w7FhVnRN6v38Fk3vl33N79=
+n28NhczSxW62TB5_7cz7-HW3km_z_76J8-bW341Bwf7GXpP2W73gjqm5FlV-wVcT_fW8y3zcZW4=
+DwwwQ8V0Bz9W72pMXz7fdhNNW77KZRN8fZzpvW3xS1z-50RjCdf1-wVv004" style=3D"color=
+:#000000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"6+HEQ6J/" target=3D"_=
+blank">Introducing Claude Ship</a> (beta). Claude can now review your pull =
+requests, work on fixes, and approve the ones your team=E2=80=99s policy al=
+lows. Try it on your next PR with /ship in Claude Code. Claude Ship is avai=
+lable on Team and Enterprise plans for repositories on GitHub.</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><a href=3D"ht=
+tps://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__=
+8tzLhTVfQRxk5YlJv5N2qdv0K5nXHCW50kH_H6lZ3q0W1JJFbl5FR9WcW9gtgdn2V7m7hW2CnQN=
+Q280pqHW66QZ6098TQNrW3tRx1g4V2Y2DW4XsvN57mB0S9N7f9yknnYfLzN3gQ-7hcw2NyVW6Rp=
+V1TF2SZVC_K5K5fBCDGW7y_gbV12BjCTW9bdtqT47lLRYW92TvBS2HJhM2W2ZB0jS8xL0bqN1T4=
+mcmRyjyXW84CL036gBpXYVpbL6P4y5CtvN3lVMn19mdpkW1-cdFG4ksF7gW1t6cR497r-SyW6s0=
+myz5LqXfsW4T6jQZ2lk-GFW269fhY4nYlTqW4k_zT61PdXZvW7-cQ7w7hYndcW1p8NVX63K0xjW=
+3S5V-W7v_pJxW5VKD5p2XZ37_Vk7crH38XkzqW1s5yZ55TTw1rW5GPGMZ3NBTslW6LNVL58MF0c=
+5f4MX2SF04" style=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-id-v=
+2=3D"AfQnpjMC" target=3D"_blank">Linked billing on the Claude Platform</a> =
+(beta). If you build on Claude, your customers can now pay for their Claude=
+ API usage in your product through their own Anthropic billing, with no API=
+ key to share. Linear, Railway, Tines, and Warp already support it.</span><=
+/li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><a href=3D"ht=
+tps://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__=
+8tzLhTVfQRxk5YlJv5N2qdv0K5nXHCW50kH_H6lZ3kGW7Gr-zk6cMnypW4T8CXy8YBk7GW8-MCC=
+q1hWrfGW54-R5P1l2kFMN2HKkp5cBkgVW7wLFHs87PvFjW1lBJ0r3vSVK8N6BGST3HL_zGW3YNc=
+lW2834p0W2k_Lgw2_2Rq2W58rkVD53c7p1W3nFD9H6SSBmhV5nclY2HzmjkW8mRZb45d89-9N4S=
+Hgczvg34KW9hrtlD4b_2VCW1p3CK62yFTBpW5-Y32z2ZfDt5W6SZdPx1K8F7sW78NShX308zNFW=
+7T0hs64BdHNRN3vxkkT9D4_2W6m0yyN807-7xW8ycRJK3-xM_4W24tn2J5N3WhpW1Z3ZFF22J4Y=
+ZW4C5K7n5BVCKkW8NtgPQ4Fx2_TW67Tb4p7fQNLlW1gWQGG7f9G_YW87wg8l6b-h5TVwBLjW3--=
+R2Lf6wJ90n04" style=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-id=
+-v2=3D"l1JHkfzK" target=3D"_blank">MCP servers can now ship skills</a> (bet=
+a). Publish skills alongside your server=E2=80=99s tools so Claude knows ho=
+w to use them well. Skills update with the server, so your users have nothi=
+ng separate to install.</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><a href=3D"ht=
+tps://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__=
+8tzLhTVfQRxk5YlJv5N2qdv2P3qn9qW95jsWP6lZ3n-W6XvLQv8BrWFxW3d_99L82y_6LW7mr4f=
+d65hdWTW4vTXmf8473lvW1FJkfb4SXB9yW7rTP-r15YQ7gVdFnYM6fbJ9lW6Ncssj8QsfHtW3qb=
+yTZ8Rd793W8LrcGR1Wf0ZCW40w8Rs6WM5-2W5Vxq4s7D9WkXW9kZPVT8wMzy6VKg4Ww2Rg7DCVn=
+M7bx1Jklt2W5K8D_L2gKRBTW1LWvnL4NFBxMW4pz7yX6PXCbSW71F1Lk3rzLzQW3MBRbS48P6s2=
+W9b4yTC1hDN6pW5wMdw49jnKY_W86vNK28zdRfFW3XZG7N8Knn_PW4Glyb85bbzpmN3XSQ5BK16=
+GSVKZ49352tF-yW67KQ7v6W_LQbMvWcDzyjrFVW4yghhR280yPLf2CmF0W04" style=3D"colo=
+r:#000000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"3764cUZd" target=3D"=
+_blank">Install artifacts as Mac and Windows apps</a> (beta). Open the arti=
+facts you use every day in their own window, with their own icon, and let t=
+hem send notifications or sit in your menu bar or system tray. Rolling out =
+on all plans, except HIPAA-ready organizations and hybrid deployments.</spa=
+n></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><a href=3D"ht=
+tps://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__=
+8tzLhTVfQRxk5YlJv5N2qdv2P3qn9qW95jsWP6lZ3mZW2VqlrC7kbBvsW4VMjWq4ZWC-8W3-1_8=
+q56g8t2W8PRqjg7phsTPW3nzWKC78qKyMN2J34bm7fWYXW2xtzwf4bqQvGW374KfK8FTQ7KW6bj=
+kJ57X1H15N4DJrf-rK9W3W23GJDK2ktCc3W7pJ9qw1YVl06W5PX--H7TbkPsW2r0PQn12bs54W2=
+1rW6L4P5LK4W1S780s4pq9X1W6LvTGV86MXTmW4Jx8WR83GQMCW10Mv3B4xWfy8W5B_hl35NZsX=
+dW6LXt_V5bt8CBW6XfDms1C1F84W7HzTLd8fSQhcW6rPMfF7NDP8YW50w83H93z4v9W6d5MJw64=
+Y6-lW3fb8_C98c6DZW53656l3r1QwgW5gpfg2760W2jN8mGZBG652vqf3MypzC04" style=3D"=
+color:#000000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"RQYFwjd6" target=
+=3D"_blank">Claude Whiteboards, Claude Sheets, and Claude Data</a>. Brainst=
+orm with Claude on a shared board and build spreadsheets together (both in =
+beta). Claude Data, now generally available, answers quick questions about =
+your company=E2=80=99s data in tools like BigQuery and ClickHouse.</span></=
+li>
+</ul>
+<ul style=3D"line-height:175%"></ul>
+<ul style=3D"line-height:175%"></ul>
+<h2 style=3D"margin:0; line-height:175%; font-size:22px"><span style=3D"col=
+or: #29261b;"><strong>New with startups</strong></span></h2>
+<ul style=3D"line-height:175%">
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><strong>Synth=
+esia</strong>: Synthesia, an AI video platform for business, built its new =
+AI video agent Syren with Claude, using Claude models for the proof of conc=
+ept and Opus 5.5 for the art direction and coding behind every video. Syren=
+ also works directly inside Claude, letting you describe a video or pull in=
+ a doc from Notion or Drive and watch it come together in the chat, on desk=
+top or mobile. (<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113=
+/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3hKBlW7Y8-PT6lZ3ktW2H=
+S5NV5f2h96VJ-mCQ5G0g12W6Vy2NB9dhSRxW4F_RVx42n_t6N7x09T4vTFJhVZkTZl8_FxxyW1q=
+TKmH7MtZNpW6bG_mF1V7Sf2W4Z82mQ3qf_sVW3BQ2hJ3hk95BN4gz6KT_k6mRW38p4281BQrFNW=
+59xt-g757rRjW5HCqJk83b_7_W6GVnHx443_x3W5NtPfs7z81J4V5xJlS6_NPMQW72ztvL1XPG3=
+1VVzn6v4L_RLJW2jvfp99lh5R5W94nXvr2rnf2hN2qcKPXJPb81N11_8WLxGDmkN2w-YCgHrndW=
+N1Ns6TGKSx-zW3fvrF24bTr3Jf8QgKss04" style=3D"color:#000000" data-hs-link-id=
+=3D"0" data-hs-link-id-v2=3D"tbRVmgPr" target=3D"_blank">Try it yourself</a=
+>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><strong>Quarb=
+y</strong>: Quarby says its agents, powered by Fable and Opus, complete tec=
+hnical accounting projects in under an hour that take experienced corporate=
+ CPAs days, for pre-IPO companies, SEC filers and their accounting firms. (=
+<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD06=
+6r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3qn9qW8wLKSR6lZ3lvW3RDMZJ3Y77QDW7PCRb=
+z1T0FjBW2GRfq23GrXslVtCHqb8snw6zW4yfFFP5RJhtZW8n6Mht4DTtSQW7FyhQk4SxXG9W6tC=
+ZHB8s5vhBW4n4l6G2vwFCQW1K8y2Q7X5GG_W2BRFrM4gnpZdW749PpG7kbPqSW63SPWM79jT9qW=
+97TlgF4yCgnsW50sSxM3DWXyqW2hfCLw1H1YK_W1XqL-Y6RClq-W5C-7Tw6xVWb0W7t88786qpm=
+VRW7bbCg98ljYSzW5V_tl78kzTf8W9hP98F1rfzkPW29N3Rh2byyy1W6B6nvr1VYMs2Mqy38rwq=
+r4xN2njKc1-hDmwW4Cw3pn53PzcWW7wj1ht3GGsHff9hdrSq04" style=3D"color:#000000"=
+ data-hs-link-id=3D"0" data-hs-link-id-v2=3D"bbDzJRl9" target=3D"_blank">Qu=
+arby</a>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><strong>Model=
+ ML: </strong>Model ML raised a $250M Series B at a $1.5B valuation, announ=
+ced Nov 17, 2026 and<span style=3D"white-space-collapse: preserve;"> </span=
+>co-led by General Atlantic and QED Investors, bringing total funding to $3=
+50M. (<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/=
+VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv1C5nXHCW6N1X8z6lZ3nDW2Bmb973BDzKK=
+W2_0yTl1y99rDW17t3rh8MnJffW2z1v4K38SrJCW41b6n02F76N2W2R4hWv7DdgClW7G6kJD5qy=
+DwDW7Gg3t11pZDdGVBGp3s8hnJj6W30m_J-91GYkQW1bg9Rx1zl0hPW4FHQkB6H86JTW7Sv7p94=
+gHt2HW3K-7S-2lPt-3N74wp-PggHy9W6YbflL5fkqD-W7tx-mx4X43QjW2ysTwB5m1MLlW5WB6T=
+55k9LzRW7z9kb-1v8Nw8W8_5CTN13Pz7wW4jLrmQ58yHDfV6Q-Wh4DvDWkW91dNLM6vK372W1l0=
+wWM4HDFjTD7JgTX1kfqN4bgJv3tvfpqN4LwgWYr1qwCW4HxT2Z5WfbhYW3W7yXS57vy5FW1hzl8=
+K5pLkgFW3tZQBD85326bW6CVrV26blMMSW246j355dvj6qW953g_b3ClK2NW2n91m_1PgDxkW73=
+3yl19h9JCTW7c4vS16k2qK0f6cfTfF04" style=3D"color:#000000" data-hs-link-id=
+=3D"0" data-hs-link-id-v2=3D"edhdaaMF" target=3D"_blank">Model ML</a>)</spa=
+n></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><strong>Rille=
+t: </strong>Rillet, the AI-native ERP built around zero-day close, is now a=
+vailable on Claude Marketplace. Teams can put Claude to work on bank reconc=
+iliations, accruals and flux analysis with humans still in control, and app=
+ly a portion of their committed Anthropic spend to Rillet. (<a href=3D"http=
+s://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8t=
+zLhTVfQRxk5YlJv5N2qdv2P3qn9qW95jsWP6lZ3pKW8QFND_8nSHy8Vln_gN5bB8XXN3MBcfhRq=
+FcvMMZjr7QrkCjW3p1y-B4cgzz7W4BRyqk6rc0vgW3JS4PW54g9DjW91dx936cxYnpW8rQqjh2D=
+0NfZVSch9Q84_wdSW3qJmVg1Z53rvW8pK1J87CZQhfW9lmVWg4QKgKzW91JP__66pgl4W517QJP=
+2p25v9MbjY_vtjz_RW1z6TvG9kyjjlW48g-7p3f19ySW5nbRJm8rvgXDW2wsmL61zbjTXW3PkXq=
+26yZCFnW3ZMgMF6m5wG4W1LSF2Q2lTC-fW1-FxNm5_hzWvW8cv0s587_tsZV94cJN92Dm_VW14X=
+mBn2tjmN4W1YHgQ-1_V-6BMzRn49NtXGkW7Mfft24BRl8Vf3Ytzv-04" style=3D"color:#00=
+0000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"4hJMlEyB" target=3D"_blan=
+k">Claude Marketplace</a>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><strong>Dayli=
+ght: </strong>Daylight raised an $80 million Series B led by Goldman Sachs =
+Alternatives, backed by Okta Ventures and existing investors, bringing tota=
+l funding to $120 million. AI agents are built and tuned to each customer=
+=E2=80=99s environment rather than sold as a product, and its security engi=
+neers are accountable for the outcome, including threats inside the AI plat=
+forms companies now run themselves. (<a href=3D"https://d2Rl2304.na1.hubspo=
+tlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv10=
+5nXHCW5BWr2F6lZ3nMW7YFQLG78f6cKW851HDq661Z3zVX3LlF3CF3gvW3dlvPc8XlRRkW4bCNY=
+02Fc_2rW8Ryf-76P8ySLW4Clq7c91m8ndW7QMZSx4FRwZQW6thkYG7JkpBDW6hP0q375J543W7J=
+y0fl9kTTHJW2lT3Vy46qzM_W14fPkz1NhpSQW7kCgtY45TGT2W8KhCRC4v96RBW1vwyvF7mXK5S=
+F5n469VtcMrW8xMHJ_3V2sD6W2Ml2074h_CcTW25x28F49mRTCW93R5685lcTyJW5k9dzw2d3Tt=
+fW2zFRjz4QhxP1W5WXHXx9cfr7BV90tdN8gJbNZW2Pk_C18Jg8F7W3xZ1-K97p8rqVmBDzG5Nsn=
+JwW7bGZKR39Qt5hW10PZJh4Q-SqFW77826t6J8HzXVWbM_89kTh22W91YCXg8Mxmt2W7hfgF_7b=
+gKM3f1qXwVY04" style=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-i=
+d-v2=3D"JSK+Lt3l" target=3D"_blank">Daylight</a>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><strong>Brigh=
+tAI:</strong> BrightAI raised $97M led by Smith Point Capital, with partici=
+pation from customer GE Vernova, to scale physical AI for essential service=
+s. The new funding brings its total raised to $184M (<a href=3D"https://d2R=
+l2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQ=
+Rxk5YlJv5N2qdv2b5nXHCW7Y9pgv6lZ3pyW9kvsqY7QhpHzW23YctV2101rTW4-zjXT14r7HNW4=
+sJFnR3WcLj4N20sPZtmMMjNW30j3CZ1JY6BtW7FyFzL51tZ04W5XNXMs5TsnKWVTkf3J2BK-G1W=
+9fsHr63dQlnDW42xmR_2DfjpgW1rRCBJ6pzWjgW7_jbRF8LVRXMW96czLP11jvHPN6Rd-6ylP0j=
+SW5YZwM88Y8d2NW4G46Ff2yt477W8kb0lj49GW68W2RgXPD3pHN_fW5wgpW61wzMnCMGp7Pw6-z=
+KtW3-FYwk3LfS-TW8VJVFL5pkqY4W1W1ssV6sMqNPW3ZrnS-2_fDwHW3XwZdQ5yXy75W6dP_BC3=
+DMMSLW78crkg9knVd_W2lcmgg8CJdLBW1P_jFv8RJN4LW6-2SN48-hyxJW6XRm1R7rLgJYW8SK3=
+233GGRccW2mRYbw5CXT29W4-Rbk57MJhg8N3-n7TK35kMxW2vKBCX9hrB_6W4Z1KNk3cZyBGW19=
+2M9J1lxq9jW1zq3QK8d0BV2VDCBjl2wHKh5W7c2kGc2gDWMGdZGXj404" style=3D"color:#0=
+00000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"XOveZWEY" target=3D"_bla=
+nk">Business Wire</a>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><strong>Quadr=
+illion:</strong> Quadrillion raised $18.5M led by Audacious Ventures and Co=
+nviction, and released Qualia, its AI research platform, powered by Claude.=
+ (<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD=
+066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5nXHCW50kH_H6lZ3kvW8Yzp_k6HTVsWW7RR=
+wS24CpQ3dW5BGsHT2kwKHvW4w8Gd_1_90kNVLqkk233jmKmW6FC0yb6dZ84wVcd3M_6tP6NkW3M=
+LRp76cBhqCW5v3Mv85bVJ8HW77CXRv1xPyCnW661YCh8wj_WkW7JYf7D4ZNWYNW5H3Yhg1n8dBk=
+W30kdF02-vSv1V6snNr1lhXRMW4m3TK-7lMLldVKZgGr5bWrcNW3s0vfx6ZlVKkW1WYvRg2D0WQ=
+gW43Kyy42Ff7DlW4TKfCM4_RQ9fW6Mc89n2fJQ4PN6dh9dHwRkV9W1lpW0F25R835W3gtQSn8G1=
+4JbW8rFXcT31YYs0W7BCYD319-SnyW5FYmwf82kVJ-W7Rc4yJ3CJVhsW92BDnn6hhZYsW1nlyvp=
+4wLc5VMVnKS9f4k3Kf3vJ8N204" style=3D"color:#000000" data-hs-link-id=3D"0" d=
+ata-hs-link-id-v2=3D"I+CFD/bS" target=3D"_blank">Linkedin</a>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><span style=
+=3D"font-weight: bold;">Voyage Labs:</span> Voyage Labs raised $12M. Atlas,=
+ its personal AI agent, helps you plan and book, then keeps watch while you=
+=E2=80=99re out there and tells you early when something needs your attenti=
+on. (<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/V=
+WrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv1j5nXHCW69t95C6lZ3m3W8KlVMx1-NzRgW=
+8mqP421s7tsVW5p7qYk91j83_W19wKcF2LDzgkN4pjbR2jGMHNW7lzDzB8cfR1tW78L9_N5zRMS=
+nW57KttG2mbtYMW918XX199b8W-V3qvRf6jz-q8W3Cm1xR7nl77gW36RQPZ2m4_SGW5Ty4rk5Zl=
+zXHVsND4f6Tr4lzW7hsM9k7hzSwZW34rnWz4B8Xl0W1Y2y2p4BRnN6W57VMxP2L7L8cV_xfQH8R=
+H46bW6Sqhqv4N6CDTW5gYztT7r-pSrW8cbyN44MDXsKW91ksYK1ylTn7W7vR76B3h0GT3W56mCh=
+33X3M7QW5hJqbW29PN5hVmxxKN21yw60W5nXhHK3lnY_zW2rvkSM7_LNB1W8lB6Wg7gR4gsW3TF=
+KwF722spZN8bmg_4lL1j5W3DdHCw6SFFJdW4VVvNz78JzlMW3lYlzj6L1gprN4zp5ZL-zgsZf5H=
+MHxM04" style=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D=
+"4/D9x+q4" target=3D"_blank">TechCrunch</a>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><span style=
+=3D"font-weight: bold;">Kalepa:</span> <span style=3D"font-weight: normal;"=
+>Kalepa r</span>aised a $75M Series B led by Updata Partners, bringing tota=
+l funding to $91M. (<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP=
++113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5nXHCW50kH_H6lZ3l=
+lW267vz05ZpfvtVb8zch10zmsSW1cYvBk8gSCmgW3f6Smj8ndH6RW1BvTkl8RZ3GgW51CM6q4F2=
+X5MV6Qhcn4qjz7DW8XsnKC8hSQPNW1zT-VJ9h9-jhMnbMyx_V2H6W2ZTsFp7n68sJW1gmd0p8pN=
+JGkW4DHVZm69PmM4W1YbYxl33xRWGW7-xt5Y15XvVsW1dDP4S8vfFXBW2mxr031szZTJN7ltSYG=
+v6QrmW3G0GM75zC_MDW4q8wNq2CvpwwW3hJTw47T_9PhW3p4_GY2j0tf5W4wPW8g31LgmtW2NvL=
+yZ5bGWXhW6PqKZ32N4WQbW5D2-x57-NY8MW49QDMv6bynBgW1xQ6H-5M5KM8VXfDsx77ftFFVL9=
+RFn73nMkhW1PctKX6CJvlBW1JsJjw5LMG83f618rZY04" style=3D"color:#000000" data-=
+hs-link-id=3D"0" data-hs-link-id-v2=3D"ucpHSbqr" target=3D"_blank">Kalepa</=
+a>)</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;"><span style=
+=3D"font-weight: bold;">Tacit: </span>Emerged from stealth with $93.5M from=
+ investors including Khosla Ventures, General Catalyst and Greylock. Its he=
+adphones turn silent lip syncing into text, prompts and commands, and the c=
+losed beta is now open (<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ct=
+c/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3qn9qW7Y8-PT6=
+lZ3ncW11P-_G36lqpnN307Q8QVCtgFW45Zrmh5jjGCBW5SFMNP3QCTzpW94xh857qmTw0W8V_lJ=
+H5BkzbQVRBzJ24lWrg-N8-NzWx-r3YJN3nDZy9FRMkqW64J6Mq6mShy_W1Svv2t8_zJ_LW4tQT-=
+k1nDWbVW4PgTYD1Mb7DdN8cw0v6GMD3LW6c6Llv19M2D8F4DdB54Cqw0N7l3tZJB-Xw9W1dJ8F0=
+1nJCb-W5kh3302V9YG6W7TzhXj6TpkrjW26LDyt6HNml3W6p42V34LFTp_W9dhR1y2020SzW1bq=
+Jq2699DYRW93g30b2HTpFmW4NSdfm2ZkWHDf8NMFXl04" style=3D"color:#000000" data-=
+hs-link-id=3D"0" data-hs-link-id-v2=3D"z0Kq7YSJ" target=3D"_blank">Tacit</a=
+>, <a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWr=
+D066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv1j5nXHCW69t95C6lZ3msW7tjjj299TdkqVrY=
+r--8VVt7pN8MmpXVYV0B2W7pyn1L2xGwzMW1t9Krd4XvyyzW7MS52B8vgvQ6W43nDNk2vkGJ5W8=
+4nb_h3wDlkKW6c2nG04WM6qXW5_5dQ91s9F-yW2bcFpg5LT7WyW6fXJlB5DFkp4W3ZwZHn8ShzQ=
+gW6YcBZ5640RDQW2tNMYz92bRgHN3mGFjXqj614N2mhk1mFlr_HW4l7KSk1_79m5W3XNw9s4YQ1=
+C0V1dxp311kP8nW5TG1_D8Jp3PsN872yr_6QYX7W2HkgPR6jN0GtW31CPyn4qqpz3W2yPGqk3dP=
+3rWN7T1Pk5GYx2JN34pxDP6WfrSW6-zvWr4-GBHrW55r8_R4xTlhMN1034BndPkbMW44PH452_x=
+PJ9W3f-4mT6DR3TpVJWn7T3hsQyxN8qDjVtnCrJkW56d6Zx7rctrXW4ylM5P1r6x_ff25cQ5g04=
+" style=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"bDrsI=
+F6Y" target=3D"_blank">PR Newswire</a>)</span></li>
+</ul>
+<ul style=3D"line-height:175%"></ul>
+<h2 style=3D"margin:0; line-height:175%; font-size:22px"><span style=3D"col=
+or: #29261b;"><strong>Primary sources: Tips from startups</strong></span></=
+h2>
+<p style=3D"line-height:175%">&nbsp;</p></div></div></td></tr></tbody></tab=
+le>
+<div id=3D"hs_cos_wrapper_module_17964052723511" class=3D"hs_cos_wrapper hs=
+_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; fo=
+nt-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget=
+" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"pr=
+esentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:10px 20px; font-size:0px">
+        <img alt=3D"image 2" src=3D"https://hs-23987127.f.hubspotemail.net/=
+hub/23987127/hubfs/image%202.jpg?width=3D1000&amp;upscale=3Dtrue&amp;name=
+=3Dimage%202.jpg" style=3D"outline:none; text-decoration:none; max-width:10=
+0%; font-size:16px" width=3D"500" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:20px 30px 0px"><div id=3D"hs_cos_wrapper_module_17816333081325=
+" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module"=
+ style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-h=
+s-cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos=
+_wrapper_module_17816333081325_" class=3D"hs_cos_wrapper hs_cos_wrapper_wid=
+get hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inhe=
+rit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos=
+-type=3D"rich_text"><p style=3D"line-height:175%"><span style=3D"color: #00=
+0000;"><strong>What Gamma learned about agent harnesses.</strong> Gamma co-=
+founder and CPO Jon Noronha sat down with Greg Isenberg of The Startup Idea=
+s Podcast to talk about agent harnesses: the tools an agent uses to act, ch=
+eck its own work, and deliver a finished result.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">He explains h=
+ow Gamma rebuilt its product as a creative agent this year, why taste carri=
+es more weight than evals in creative work, and which harnesses he=E2=80=99=
+d like to see founders build next. (<a href=3D"https://d2Rl2304.na1.hubspot=
+links.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3=
+qn9qW8wLKSR6lZ3pNW1LRZyB51BsV8W6mCV2r1Y485BW62-s4-7gn1YRW3vPdJc19hg7lW5bgGr=
+w5ZCF8mW8Y475S2-2ZdpW3w8Msk5pxScpW1k52v_3GSXXLW5pDtV_2C7PmKW6TR8277ZVP3lW7j=
+Kkg91HH3kXT6SrB7myjgdW3J31-D8kl02yW7j4XZ18ty3FZW2jynD083dsGwW8mvslg3LVPtyF7=
+8q2v7M9j5W6_gMPX4WhxRzW4-lxjQ6jQf2CW4h1Yz76Hq6cPW4jJgFF7q4QqHW36FXP46Gx7ZHW=
+59g-FP6TS3NwW3BTF382Nm-ZYW7_wP5P5GZGd9W2xR5wJ2XFPpBW7JlXCW7k2GcyW4shKJZ76JQ=
+dff8q4Q2804" style=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-id-=
+v2=3D"GuFvqjef" target=3D"_blank">Watch the full conversation</a>)</span></=
+p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;"><em>Anthropic=
+ sponsored this episode.</em></span></p></div></div></td></tr></tbody></tab=
+le>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_17842242232183" cl=
+ass=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" sty=
+le=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-co=
+s-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wra=
+pper_module_17842242232183_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget =
+hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inherit;=
+ line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-typ=
+e=3D"rich_text"><h2 style=3D"margin:0; line-height:175%; font-size:22px"><s=
+pan style=3D"color: #000000;"><strong>In practice: Tips from us</strong></s=
+pan></h2></div></div></td></tr></tbody></table>
+<div id=3D"hs_cos_wrapper_module_17945077045791" class=3D"hs_cos_wrapper hs=
+_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; fo=
+nt-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget=
+" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"pr=
+esentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:10px 20px; font-size:0px">
+        <img alt=3D"image 3" src=3D"https://hs-23987127.f.hubspotemail.net/=
+hub/23987127/hubfs/image%203.png?width=3D1000&amp;upscale=3Dtrue&amp;name=
+=3Dimage%203.png" style=3D"outline:none; text-decoration:none; max-width:10=
+0%; font-size:16px" width=3D"500" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_17885423104362" cl=
+ass=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" sty=
+le=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-co=
+s-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wra=
+pper_module_17885423104362_" class=3D"hs_cos_wrapper hs_cos_wrapper_widget =
+hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inherit;=
+ line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-typ=
+e=3D"rich_text"><p style=3D"line-height:175%"><span style=3D"color: #000000=
+;"><strong>Building always-on agents:</strong> An always-on agent spends mo=
+st of its time asleep, waking up periodically to do work. Five core primiti=
+ves control when it wakes up, what carries over between runs, and how its w=
+ork reaches the user: an event inbox, timers, memory, permissions, and an o=
+utbox. The post walks through each one and how they fit together. (<a href=
+=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W=
+2fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3qn9qW95jsWP6lZ3lPW6-0TmB4_dBvXW3kq1BV504XPQ=
+W5vWfcf6DSPQgW83VwVT4QqpS2Vbtx6t2ldTLVW6tgN5J3173PVW3n8bJW2j9D6qVb8hHk7v4Gb=
+BW2pGkvm6RM0pJW5QR30R4VGmpdN3VGdbTj3BFNW4tZngW79z7Q8W5D5nj48s711fW3rm8dF591=
+_8-V8FMdt2vCZzmW2CJD1F65d5QBW8Cf0_X6zxYyjW8G-fsC2PgWcpW622R2m9gWhVzW56dMLW1=
+7vhkzN4mbmyJCWktWW6HfG7P3105VZW3rgLZL2-mDc5W55RplN5wqXKQW8-yz1V7HHvhgW7cjR9=
+68smwMrW1CkSLx1L19jsW1-Vl_C81WWWcW16gxpq33MWy9W1H_HPv6MwGxXf1qZMwK04" style=
+=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"kjNpXAKY" ta=
+rget=3D"_blank">Claude blog</a>)</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;"><strong>How t=
+he Claude Code team thinks about verification:</strong> If you focus on one=
+ type of test for your coding agents, pick end-to-end. These tests are hard=
+ to fool, because either the whole feature works or it doesn=E2=80=99t. The=
+ post also covers property and differential tests, and how the team keeps i=
+ts verifiers honest. (<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/=
+DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5nXHCW50kH_H6lZ=
+3n0W8lW4cK1Kfj0wV3lmT23QrhzhW889vbH7zlPs_W3_v-Pv60FFrQW6pKl-F7TbSvsVQmHmV1y=
+xl-rW5fDktr2pnC5RW9k1JVs9m0zZTW6gh0Ql9f0hjVW91h5ph4yHFTJN7g0rnphPYPMVDwYwW7=
+TmTfsW2rhVzP8YB1GRW7SxGxx8Cl60XVgcwFf8-Ttp7N6hMCVTwVHGqW7xNspH1L6_B6W1GwCl0=
+1-kY52W3GgNLc4nSZ16VqGrj29dSVtlN8z_y19b5Ds-W7hTwPt2ys-xpW2cQR9W7S-bnQW4jbyx=
+53CPL0XW3jfYNC2BHTGTW7680h12PS6BLN89xM9tQl-fdW61hB7F8FYdr-W8rmlfL2bgtnlW7GC=
+g7G7YFWHdW717X2h7PHMz7W1myhck5N3pfXf2MVG3b04" style=3D"color:#000000" data-=
+hs-link-id=3D"0" data-hs-link-id-v2=3D"ZUtJ5xvA" target=3D"_blank">Claude d=
+ev blog</a>)</span></p></div></div></td></tr></tbody></table>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_178422457354810" c=
+lass=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" st=
+yle=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-c=
+os-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wr=
+apper_module_178422457354810_" class=3D"hs_cos_wrapper hs_cos_wrapper_widge=
+t hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inheri=
+t; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-t=
+ype=3D"rich_text"><h2 style=3D"margin:0; line-height:175%; font-size:22px">=
+<span style=3D"color: #000000;"><strong>Startup spotlight: Curative</strong=
+></span></h2></div></div></td></tr></tbody></table>
+<div id=3D"hs_cos_wrapper_module_17924784879171" class=3D"hs_cos_wrapper hs=
+_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; fo=
+nt-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget=
+" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"pr=
+esentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:10px 20px; font-size:0px">
+        <img alt=3D"image 4" src=3D"https://hs-23987127.f.hubspotemail.net/=
+hub/23987127/hubfs/image%204.png?width=3D1000&amp;upscale=3Dtrue&amp;name=
+=3Dimage%204.png" style=3D"outline:none; text-decoration:none; max-width:10=
+0%; font-size:16px" width=3D"500" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_178422460222811" c=
+lass=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" st=
+yle=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-c=
+os-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos_wr=
+apper_module_178422460222811_" class=3D"hs_cos_wrapper hs_cos_wrapper_widge=
+t hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inheri=
+t; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-cos-t=
+ype=3D"rich_text"><p style=3D"line-height:175%"><span style=3D"color: #0000=
+00;">In all of 2025, Curative signed 2,100 healthcare provider contracts. N=
+ow it signs about that many every week.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">The health in=
+surance startup built Gwen, an agent on Claude that works a provider deal f=
+rom first outreach to signature. Smaller agents review the rates and check =
+every message before it=E2=80=99s sent, and people step in on non-standard =
+pricing.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">Some of what =
+the team learned is surprising. Giving Gwen a fax tool more than doubled th=
+e win rate, and adding a second agent to review rates worked better than gi=
+ving Gwen more authority. Every few days, CEO Fred Turner also has Claude C=
+ode sample the last 10,000 runs, flag anything weird, and open a PR to fix =
+it.</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">=E2=80=9CSome=
+times naivety is good in startups, because you don=E2=80=99t know that it=
+=E2=80=99s impossible,=E2=80=9D Turner said. =E2=80=9CAnd then along the wa=
+y you figure out a way to make it not impossible.=E2=80=9D</span></p>
+<p style=3D"line-height:175%">&nbsp;</p>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;"><a href=3D"ht=
+tps://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__=
+8tzLhTVfQRxk5YlJv5N2qdv105gg4xW5BWr2F6lZ3mlW76y0gs6Rd28MVZ13yL5W4bqgW4KL4qS=
+4CGh-gW8lltp93d0dvxW63KBNh31FKYvW25dvyJ2ghJd4W3yQr_7551VFTW1tZFN-1rT83xW3Rn=
+Kvv8rjg6BW4tDRJQ4-fXT3W6BsPkH1XJcxwW91dRPp3kHdjHN15PZnVd-LfYW1dcDL17bg5_JMP=
+QRdf1jkkVN67yV3y_GnlxW5lYcbp57r7_xW6PmWfm1WchggW68T8h44qpD1-Ml44kmjcpdRW9kJ=
+Zg22NnwmtW7rgDWc1Hw-L3W2sqMYQ5QwxpHW8Cx9yK87SBt1VC2-HD8zy5tGW4MjTWJ6PFRlRW8=
+zNC4w5_zHJvN43HHm3V5NDtW8J7W7L3pHSTTW9hsRm45VQb6zW5_2gB16PYYgpW6D-dk77GkJmH=
+W6CCCdT5WgxtwW3rfHgz2xy9jGf68KWfY04" style=3D"color:#000000" data-hs-link-i=
+d=3D"0" data-hs-link-id-v2=3D"n3AzJBAU" target=3D"_blank">See how Curative =
+built it</a></span></p></div></div></td></tr></tbody></table>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:20px 30px 15px"><div id=3D"hs_cos_wrapper_module_1781633542035=
+9" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module=
+" style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-=
+hs-cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_co=
+s_wrapper_module_17816335420359_" class=3D"hs_cos_wrapper hs_cos_wrapper_wi=
+dget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inh=
+erit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-co=
+s-type=3D"rich_text"><h2 style=3D"margin:0; line-height:175%; font-size:22p=
+x"><span style=3D"color: #000000;"><strong>Events &amp; Webinars</strong></=
+span></h2>
+<ul style=3D"line-height:175%">
+<li style=3D"color: #000000;"><span style=3D"color: #000000;">December 10: =
+<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD06=
+6r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3qn9qW95jsWP6lZ3myW3VMN1z6tYD-KW6pRgt=
+M4WzB1nW79KV0897xM7XW3QRx5Q4rJqKlN8CN26n98Jb4VHFXh78Mj_8jW1T8lqr2b6wrRW4-yQ=
+Pk5ZTpFkW2RqRbq1mfXXmN1Kl_VqZFn98W4CM6hK30jKNLVdQLJ-6Rzz1VVGZFR92mqvjpW4fDm=
+JG8NbgpdW6hWlkw62jWHPVlk2w72nB-yvW6pvfZl63vyQ7N5Vsvr16P1L3W1byvks9cwyl3W1DQ=
+BKt4rCcKRW5_mfK06zmxP6VgJnYw8m58CvVghLV-8l-0jCW8Wscp28lMNF1N5xrfjQSTvf2W7f7=
+rws97VgfKW27-0vC4VqYnQW1gdkm86JtH6nW6bXKdl7-hdQmW2982Yp72H4WBf4y5MYd04" sty=
+le=3D"color:#000000" rel=3D"noopener" data-hs-link-id=3D"0" data-hs-link-id=
+-v2=3D"DpjaMFRR" target=3D"_blank">Building an AGI-Pilled Company</a> (virt=
+ual). <span style=3D"color: #141413; background-color: #faf9f5;"><span styl=
+e=3D"color: #000000;">A l</span>ive session on building your startup around=
+ frontier AI, for Claude Startups members. <span style=3D"color: #000000;">=
+1pm PT.</span></span></span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;">December 17: =
+<a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD06=
+6r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5nXHCW50kH_H6lZ3kHW8ccVT0635t-HVZXFc5=
+7R_YWPW1fv95k6VcWlfW1zSP2P5C--kBW3mP16t743FqWN41CLCcvBkGPW47NRSr5zjfbnW3_FG=
+tx1MgynfW4PlkfB38-gRgW8f2kg66NxzJJW3CvsLv7gwNMKW1PKvN42BGLkKW5v4MxD1CM1PXW1=
+F3wy44nght6W3JDyLJ3Gk9lgW8l9CB61tdTYMW72p2G64Md_nFW1JZvQX28tzTgW2cB96V3SbzJ=
+6W48pVpT8nmvvHW4DFlKv4X6HPDW3hbtt572CQvsW3NJBrZ2zHVnFN7SPkxvT1kfGW4jWN607X_=
+GFwN5F-cCmDBnQDN3VG_jR3Cp8MW86JLdV7C7hlPW36VQrh5jCyM6W30vQBN6pc9wLVRg_HD4qX=
+krSW7FWpjT7ww0Syf3JkH9204" style=3D"color:#000000" data-hs-link-id=3D"0" da=
+ta-hs-link-id-v2=3D"QbBeicEM" target=3D"_blank">From Claude Code to an AI-n=
+ative SDLC</a> (virtual). Anthropic=E2=80=99s Applied AI team shares the pa=
+th from first use of Claude Code to an AI-native process running in your ow=
+n environment. 10am PT.</span></li>
+<li style=3D"color: #000000;"><span style=3D"color: #000000;">On demand: <a=
+ href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r=
+0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv0K5nXHCW50kH_H6lZ3ljW9l-mgG4vCmSsVv21Ht6f=
+RW6pW7WKGBg2NC4czW8_dSXz2CTNY2W1TcV9g2xbqNkW6Z4n7r4dMwxMVRvNv58F_0W-N8nrySs=
+zz0RfW7GHbdg9hClxLW1kXLdQ5tF_mMW72jrpY2jJrhNW31vcWV7SklFCW9cssq94YLHzmW7GNl=
+5t3v9V6zW3h1H-k6kYWtcW6NVZNJ7l4_fnW3-rxnG5_RksnN5hkQ-_rmQ80W8nvcwH42XnkmW7H=
+QxFz1Lw7PFW6bRVp52v-3q-W2MZ2yP53YV5QW8Tfr5L2NQsVMW6wYs9h4bh3W2W4Zq7z51Xz_gz=
+W5BlPk4583rD9W1C-X7y4KwfwYW3zp9rk2Yg0VHW6kFY5D270QF6W96N-sH6kg9SpN3HV2ZMSSg=
+9PW331xnZ8qh0M_f19hCbd04" style=3D"color:#000000" data-hs-link-id=3D"0" dat=
+a-hs-link-id-v2=3D"DE8o4/yw" target=3D"_blank">How the Claude Code team doe=
+s code review</a>. How the Claude Code team cut its revert rate by more tha=
+n 40% even as merged pull requests more than doubled.</span></li>
+</ul>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">Check out <a =
+href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD066r0=
+HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3qn9qW7Y8-PT6lZ3mPW5Rbv1v9m1RqqW7f36x77H=
+STlSW560nxG3w0jWDW96GJZK4kR0t0VsrtFB5919LxW996Kff6Wr6SDW4p9hYD62t1VnW28YJyD=
+618y21W7xzWbw7dZ_4FW91VM8k5Y0ttjW8XNZy83k32rHW47D6415PjHfcW6qCLwJ27rbmCW97v=
+Xfd7BdRpZW52jZSw9gLR7tW5RXXYm5Y0zx0N6DG5_vBw8p_N2cq-Y2DLg-zW8tcy6z57Nq0yW2G=
+XbqG80J8b9W6Yd5K129TGh3N3BBzYWFH1NGW3mbPZ43wq2G4VY9fcn74hLlXW5VXGq33Rf1N3W3=
+j4yMQ2cdz5YdqDkfK04" style=3D"color:#000000" data-hs-link-id=3D"0" data-hs-=
+link-id-v2=3D"pzKYWIET" target=3D"_blank">our calendar</a> and our startup =
+focused events to network with fellow builders shipping with Claude in your=
+ city.</span></p></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section_1781634441651" class=3D"hse-section" style=3D"padding-=
+left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#fafaf8" bgcolor=3D"#fafaf8">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#fafaf8">
+      <tr style=3D"background-color:#fafaf8;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column_1781634441651_0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Georgia, serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_178163446872124=
+" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module"=
+ style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-h=
+s-cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos=
+_wrapper_module_178163446872124_" class=3D"hs_cos_wrapper hs_cos_wrapper_wi=
+dget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inh=
+erit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-co=
+s-type=3D"rich_text"><h2 style=3D"margin:0; line-height:175%; font-size:22p=
+x"><span style=3D"color: #29261b;"><strong>Next Steps</strong></span></h2><=
+/div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section_1781634396436" class=3D"hse-section" style=3D"padding-=
+left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#fafaf8" bgcolor=3D"#fafaf8">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#fafaf8">
+      <tr style=3D"background-color:#fafaf8;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:150px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"150" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:150px">
+<![endif]-->
+<div id=3D"column_1781634396436_0" class=3D"hse-column hse-size-3">
+  <div id=3D"hs_cos_wrapper_module_178163439643621" class=3D"hs_cos_wrapper=
+ hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit;=
+ font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"wid=
+get" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D=
+"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:10px 20px; font-size:0px">
+        <img alt=3D"Screenshot 2026-06-16 at 12.22.57 PM" src=3D"https://hs=
+-23987127.f.hubspotemail.net/hub/23987127/hubfs/Screenshot%202026-06-16%20a=
+t%2012.22.57%20PM.png?width=3D220&amp;upscale=3Dtrue&amp;name=3DScreenshot%=
+202026-06-16%20at%2012.22.57%20PM.png" style=3D"outline:none; text-decorati=
+on:none; max-width:100%; font-size:16px" width=3D"110" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+<!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:450px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"450" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:450px">
+<![endif]-->
+<div id=3D"column_1781634396436_1" class=3D"hse-column hse-size-9">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Georgia, serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_178163439643622=
+" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module"=
+ style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-h=
+s-cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos=
+_wrapper_module_178163439643622_" class=3D"hs_cos_wrapper hs_cos_wrapper_wi=
+dget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inh=
+erit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-co=
+s-type=3D"rich_text"><h3 style=3D"font-size:17px; margin:0; line-height:175=
+%"><span style=3D"color: #000000;"><strong>Claude Startup webinars</strong>=
+</span></h3>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">Live monthly =
+sessions for Claude Startups members, with a short presentation and Q&amp;A=
+. <a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113/d2Rl2304/VWrD=
+066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3hKBlW8wLKSR6lZ3mdW9d355824JqS7W7bT=
+YJm4mLVZ_W4v4sBt9chcyMW2BrCMJ3X4L_PW9ksT1g2mWq83W85M-MT7HpKJDW25-ghk1wf1VwW=
+4wlrRq6SwTL9W7ZSqsB4NWZDGW1s7ffl6vj3NVW55rKRk40-wZ9W11sXvb2Z8nv_W5rNchC6G_g=
+VQVNMCSk3Y8xlTW5PMs8C5y96cMW3pHxFW7bK92SW3sSy3T8SZJJgW2rxzm340L37BN4WqX8lvv=
+-rZW34cBqQ6LJ4NRTl2Yc56vJPQW6G_Zkg4H49qgW27FPNm4dF8hlW4mf7fW9c3-rsV1qNzM3P2=
+x17W5Dr4819bQMq4W5BcFTW68DTphW4gxMPn4ZNlkYf2mZjrT04" style=3D"color:#000000=
+" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"mIcEXpHb" target=3D"_blank">S=
+ee upcoming sessions</a></span></p></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section_1781634541851" class=3D"hse-section" style=3D"padding-=
+left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#fafaf8" bgcolor=3D"#fafaf8">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#fafaf8">
+      <tr style=3D"background-color:#fafaf8;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:150px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"150" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:150px">
+<![endif]-->
+<div id=3D"column_1781634541851_0" class=3D"hse-column hse-size-3">
+  <div id=3D"hs_cos_wrapper_module_178163454185125" class=3D"hs_cos_wrapper=
+ hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit;=
+ font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"wid=
+get" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D=
+"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:10px 20px; font-size:0px">
+        <img alt=3D"Screenshot 2026-06-16 at 12.23.38 PM" src=3D"https://hs=
+-23987127.f.hubspotemail.net/hub/23987127/hubfs/Screenshot%202026-06-16%20a=
+t%2012.23.38%20PM.png?width=3D220&amp;upscale=3Dtrue&amp;name=3DScreenshot%=
+202026-06-16%20at%2012.23.38%20PM.png" style=3D"outline:none; text-decorati=
+on:none; max-width:100%; font-size:16px" width=3D"110" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+<!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:450px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"450" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:450px">
+<![endif]-->
+<div id=3D"column_1781634541851_1" class=3D"hse-column hse-size-9">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Georgia, serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_178163454185126=
+" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module"=
+ style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-h=
+s-cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos=
+_wrapper_module_178163454185126_" class=3D"hs_cos_wrapper hs_cos_wrapper_wi=
+dget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inh=
+erit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-co=
+s-type=3D"rich_text"><h3 style=3D"font-size:17px; margin:0; line-height:175=
+%"><span style=3D"color: #000000;"><strong>Get listed in the Claude directo=
+ry</strong></span></h3>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">Submit your c=
+onnector or plugin. <a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP=
++113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3qn9qW8wLKSR6lZ3p=
+zW72pmNb7XYRJ9MCHT7SRmLxwW1mK-Kg3ksyLNW97kPP56zFkzbW5PFcjd7mMGwGN7DTv6_vlZ4=
+jW7Q506c48-j3mVlTpQF7cKdM-W8MWHQS4XPVygW7g9QFL7gStH7W42_0B72nqjyfN889bx2M5y=
+gWW8FYPXN5j6jfFW1L9g7f4NZMvtVGfMH82fcXmhW3bg_-46MMFsYW3gqNSX9g4NSPW7QZ_yt2s=
+4Y8QN5P968lCs67sW8xYv_B6LtkbjW62RdLB6t_tzFW4S4gKp82xKYjW6HQmch4nMkxxW2sgYnL=
+2PRS7HW5qJvpP4kLmWSW3hzmJr4NnsPwW18Fk204JNPqFW1yXvp-9cPZjpf49vRyY04" style=
+=3D"color:#000000" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"qUj3Bozp" ta=
+rget=3D"_blank">Submit</a></span></p></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section_1781634588005" class=3D"hse-section" style=3D"padding-=
+left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#fafaf8" bgcolor=3D"#fafaf8">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#fafaf8">
+      <tr style=3D"background-color:#fafaf8;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:150px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"150" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:150px">
+<![endif]-->
+<div id=3D"column_1781634588005_0" class=3D"hse-column hse-size-3">
+  <div id=3D"hs_cos_wrapper_module_178163458800529" class=3D"hs_cos_wrapper=
+ hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"color: inherit;=
+ font-size: inherit; line-height: inherit;" data-hs-cos-general-type=3D"wid=
+get" data-hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D=
+"presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:10px 20px; font-size:0px">
+        <img alt=3D"Icon - lightbulb" src=3D"https://hs-23987127.f.hubspote=
+mail.net/hub/23987127/hubfs/Icon%20-%20lightbulb.png?width=3D220&amp;upscal=
+e=3Dtrue&amp;name=3DIcon%20-%20lightbulb.png" style=3D"outline:none; text-d=
+ecoration:none; max-width:100%; font-size:16px" width=3D"110" align=3D"midd=
+le">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+<!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:450px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"450" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:450px">
+<![endif]-->
+<div id=3D"column_1781634588005_1" class=3D"hse-column hse-size-9">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Georgia, serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:10px 20px"><div id=3D"hs_cos_wrapper_module_178163458800530=
+" class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module"=
+ style=3D"color: inherit; font-size: inherit; line-height: inherit;" data-h=
+s-cos-general-type=3D"widget" data-hs-cos-type=3D"module"><div id=3D"hs_cos=
+_wrapper_module_178163458800530_" class=3D"hs_cos_wrapper hs_cos_wrapper_wi=
+dget hs_cos_wrapper_type_rich_text" style=3D"color: inherit; font-size: inh=
+erit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-hs-co=
+s-type=3D"rich_text"><h3 style=3D"font-size:17px; margin:0; line-height:175=
+%"><span style=3D"color: #000000;"><strong>The Claude Code guide for startu=
+ps.</strong></span></h3>
+<p style=3D"line-height:175%"><span style=3D"color: #000000;">Five principl=
+es from more than a dozen startups. <a href=3D"https://d2Rl2304.na1.hubspot=
+links.com/Ctc/DP+113/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2P3=
+qn9qW95jsWP6lZ3kyW6ywLqg7HnNM7W7cHb108Hs3QHW9fHVqP3C6JFWW8Rl-g38wsvHHW14Kzk=
+Y3QSyY5W80dK7624rh3fW6yDmby3SbcpYW8bTqnT3x9jBWW5L7Lsh7dFfsVN6lP2F8WcTnyW2Gv=
+qP437C9lLW2L_l4v9hZ4KmW8N2MgM7ZQ71LW3gpQ0v4hc7-SW8XGQQX60mHk5W8pyfwF8wXDFTW=
+7Cf40g6vld8wW6PPGRF2GCCZXW55X9s31kRGfxW4cxZ9B8cGVqpMJf6G4Nv0zQW6LKhNb7rjVGy=
+W5R38vt7Ps38CW2b5NZb3jTZM-N5nShFz8d5dvW42mYLt2LPztTW5htDPW7kS2LcW6QRCMp1sQv=
+--W6J8dHQ1FJ0xrW7Vfdq02L6jnxf8X9KFn04" style=3D"color:#000000" data-hs-link=
+-id=3D"0" data-hs-link-id-v2=3D"LFEDe2ON" target=3D"_blank">Read here</a></=
+span></p></div></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-2" class=3D"hse-section" style=3D"padding-left:10px; p=
+adding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#141413" bgcolor=3D"#141413">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#141413">
+      <tr style=3D"background-color:#141413;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-2-0" class=3D"hse-column hse-size-12">
+  <div id=3D"hs_cos_wrapper_module-2-0-0" class=3D"hs_cos_wrapper hs_cos_wr=
+apper_widget hs_cos_wrapper_type_module" style=3D"color: inherit; font-size=
+: inherit; line-height: inherit;" data-hs-cos-general-type=3D"widget" data-=
+hs-cos-type=3D"module"><table class=3D"hse-image-wrapper" role=3D"presentat=
+ion" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0">
+  <tbody>
+    <tr>
+      <td class=3D"hs_padded" align=3D"center" valign=3D"top" style=3D"font=
+-family:Georgia, serif; color:#23496d; word-break:break-word; text-align:ce=
+nter; padding:20px 20px 10px 25px; font-size:0px">
+        <img alt=3D"Anthropic wordmark - Ivory" src=3D"https://hs-23987127.=
+f.hubspotemail.net/hub/23987127/hubfs/Anthropic%20wordmark%20-%20Ivory.png?=
+width=3D300&amp;upscale=3Dtrue&amp;name=3DAnthropic%20wordmark%20-%20Ivory.=
+png" style=3D"outline:none; text-decoration:none; max-width:100%; font-size=
+:16px" width=3D"150" align=3D"middle">
+      </td>
+    </tr>
+  </tbody>
+</table></div>
+  <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=3D=
+"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D"fo=
+nt-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-w=
+ord; padding:0px 20px 10px 25px"><div id=3D"hs_cos_wrapper_module-2-0-1" cl=
+ass=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" sty=
+le=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-co=
+s-general-type=3D"widget" data-hs-cos-type=3D"module"><table role=3D"presen=
+tation" align=3D"center" style=3D"width: auto; text-align: center; margin: =
+0 auto; " class=3D"hs_cos_wrapper_type_social_module">
+  <tbody>
+    <tr>
+      <td class=3D"social-network-cell" align=3D"center" style=3D"font-fami=
+ly:Georgia, serif; font-size:15px; color:#23496d; word-break:break-word">
+        <table role=3D"presentation" align=3D"center" style=3D"width: auto;=
+ text-align: center; margin: 0 auto; " class=3D"hs_cos_wrapper_type_social_=
+module_single">
+          <tbody>
+            <tr>
+              <td class=3D"display_block_on_small_screens" align=3D"center"=
+ style=3D"font-family:Georgia, serif; font-size:15px; color:#23496d; word-b=
+reak:break-word; padding:8px 0px; line-height:1; vertical-align:middle" val=
+ign=3D"middle">
+                <a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113=
+/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2b3qn9qW7Y8-PT6lZ3mWW1w=
+4TwK24PGnBW74VJy17-9Kj2W8LJYsl8J_6l-W95K9L15YZ7RdW74KWQF2gcNSHW1trcp72tTkv0=
+W91QqPw649Kg4W817_kQ5ZmjZnW4kNfrV7Z7QtXW6fyhgL8TpMQdW7vWvyc5_2qbyVJ17rM1HgV=
+2xVkBzGr7zG9N5W4vGZH73FjsHvW32rnZR717BtcW7y8Ns56bV-zpW5ZvP8_2kxszxN3zCCN3Ht=
+W0-W56sd3m4fHNTFW46kR4H2QvVJBW2_YryY748x1HW4pVc8w3wjVp8W3YvYt54YfSbqN1JfBTy=
+vdGgPVVh46V2lVzSSW6WNB2s6Lb6vvf2cYHl404" style=3D"color:#00a4bd; text-decor=
+ation:none !important" data-hs-link-id=3D"0" data-hs-link-id-v2=3D"a2AVLy3R=
+" target=3D"_blank"><img src=3D"https://hs-23987127.f.hubspotemail.net/hs/h=
+sstatic/TemplateAssets/static-1.262/img/hs_default_template_images/modules/=
+Follow+Me+-+Email/twitter_original_white.png" alt=3D"X" height=3D"25" style=
+=3D"outline:none; text-decoration:none; border:none; width:auto!important; =
+height:25px!important; vertical-align:middle" valign=3D"middle" width=3D"au=
+to">
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </td><td class=3D"social-network-cell" align=3D"center" style=3D"font=
+-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-wor=
+d">
+        <table role=3D"presentation" align=3D"center" style=3D"width: auto;=
+ text-align: center; margin: 0 auto; " class=3D"hs_cos_wrapper_type_social_=
+module_single">
+          <tbody>
+            <tr>
+              <td class=3D"display_block_on_small_screens" align=3D"center"=
+ style=3D"font-family:Georgia, serif; font-size:15px; color:#23496d; word-b=
+reak:break-word; padding:8px 0px; line-height:1; vertical-align:middle" val=
+ign=3D"middle">
+                <a  href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+11=
+3/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3qn9qW8wLKSR6lZ3njW1=
+2n9-688TLV4N6j2p-0tT_z1N14MbpR8sZ5vW8Mgw5K2J108lW6nlrmq5r8DWRW5wV1q65-V-btW=
+8sKTNs39ms2wW6bLfCw827RnPN1XP3J8HqfZmW5RN2Wg50rDFqW5_nndk93wlx0W224NVm6P5Z0=
+LW4Vz0C36k_0ZJN9hTkxjMVtlgW8x8zTJ3Rfj-kW744rMZ8lQ-2NW2c7T-T3FgGD6W7mBGs47gK=
+DFHW2sfk1q2Z9QkbW7DDXgd6Wh6KHW6JRzQq5njTQvW5VRpg-8sX-THW8kP64C7DVfVsVrFNTc1=
+ln_KLN1w_pN8Mxt2qVnvd7T7FH7QlW2JXWcH6gGs_jW4DVL6N4NsYSbf4C8T8s04" style=3D"=
+color:#00a4bd; text-decoration:none !important" data-hs-link-id=3D"0" data-=
+hs-link-id-v2=3D"mKaXvoYB" target=3D"_blank"><img src=3D"https://hs-2398712=
+7.f.hubspotemail.net/hs/hsstatic/TemplateAssets/static-1.262/img/hs_default=
+_template_images/modules/Follow+Me+-+Email/linkedin_original_white.png" alt=
+=3D"LinkedIn" height=3D"25" style=3D"outline:none; text-decoration:none; bo=
+rder:none; width:auto!important; height:25px!important; vertical-align:midd=
+le" valign=3D"middle" width=3D"auto">
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </td><td class=3D"social-network-cell" align=3D"center" style=3D"font=
+-family:Georgia, serif; font-size:15px; color:#23496d; word-break:break-wor=
+d">
+        <table role=3D"presentation" align=3D"center" style=3D"width: auto;=
+ text-align: center; margin: 0 auto; " class=3D"hs_cos_wrapper_type_social_=
+module_single">
+          <tbody>
+            <tr>
+              <td class=3D"display_block_on_small_screens" align=3D"center"=
+ style=3D"font-family:Georgia, serif; font-size:15px; color:#23496d; word-b=
+reak:break-word; padding:8px 0px; line-height:1; vertical-align:middle" val=
+ign=3D"middle">
+                <a href=3D"https://d2Rl2304.na1.hubspotlinks.com/Ctc/DP+113=
+/d2Rl2304/VWrD066r0HS8W2fmV__8tzLhTVfQRxk5YlJv5N2qdv2v3qn9qW8wLKSR6lZ3mnN7X=
+dsw4blyc-W7t7V1Z7RcQwpW2X1tjY1Tz9mLW5yfgjb6PKQQcW2ttn2W8_pY4QW6spgwv8rb04vW=
+1TgT385YycftN1dS14-jVKH0W7QvD4z2WxPf9W1Pm4y_7S_xfrW1lG6km7RMP-wW3flVQt8Cdww=
+tW27Cyzy79tG5TW1W0QYN6D4QMyW8jNkK92Ym8WPW4Pq1CG5Dzgl4VvLKkh5D5vSVW1KSh2L7vp=
+VVWW1TL6rt4XFwdfW26JvvZ8NPbx2W3LSY6X5s1J4VW8kNcsz8FWh5bVJlCn67gvRTtW6K4N4d2=
+fXmSvW8pyW3r4r_nSDW4sWqGy4npgz2W3DbKDf6f0pYFW1dqFfd88x5k7f9dVYfY04" style=
+=3D"color:#00a4bd; text-decoration:none !important" data-hs-link-id=3D"0" d=
+ata-hs-link-id-v2=3D"B/BWlapc" target=3D"_blank"><img src=3D"https://hs-239=
+87127.f.hubspotemail.net/hs/hsstatic/TemplateAssets/static-1.262/img/hs_def=
+ault_template_images/modules/Follow+Me+-+Email/youtube_original_white.png" =
+alt=3D"YouTube" height=3D"25" style=3D"outline:none; text-decoration:none; =
+border:none; width:auto!important; height:25px!important; vertical-align:mi=
+ddle" valign=3D"middle" width=3D"auto">
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </td>
+    </tr>
+  </tbody>
+</table>
+</div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-3" class=3D"hse-section" style=3D"padding-left:10px; p=
+adding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#141413; padding-bottom:5px" bgco=
+lor=3D"#141413">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#141413">
+      <tr style=3D"background-color:#141413;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;padding-bottom:5px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-3-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Georgia, serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:5px 25px"><div id=3D"hs_cos_wrapper_module-3-0-0" class=3D"=
+hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" style=3D"c=
+olor: inherit; font-size: inherit; line-height: inherit;" data-hs-cos-gener=
+al-type=3D"widget" data-hs-cos-type=3D"module"><table role=3D"none" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" style=3D"vertical-align:top" wid=
+th=3D"100%">
+  <tbody><tr>
+    <td align=3D"center" style=3D"font-family:Georgia, serif; color:#23496d=
+; font-size:0; word-break:break-word">
+      <p style=3D"font-size:1px;border-top:1px solid #a3a299;width:100%;mar=
+gin:0 auto;"></p>
+      <!--[if mso]>
+        <table role=3D"none" align=3D"center" border=3D"0" cellpadding=3D"0=
+" cellspacing=3D"0" style=3D"font-size:1px;border-top:1px solid #a3a299;wid=
+th:550px;">
+          <tr>
+            <td style=3D"height:0;line-height:0">&nbsp;</td>
+          </tr>
+        </table>
+      <![endif]-->
+    </td>
+  </tr>
+</tbody></table></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div>
+  <div id=3D"section-4" class=3D"hse-section hse-section-last" style=3D"pad=
+ding-left:10px; padding-right:10px">
+   =20
+   =20
+      <div class=3D"hse-column-container" style=3D"min-width:280px; max-wid=
+th:600px; margin:0 auto; background-color:#141413; padding-bottom:10px" bgc=
+olor=3D"#141413">
+   =20
+    <!--[if (mso)|(IE)]>
+      <table align=3D"center" style=3D"width:600px;" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" width=3D"600" bgcolor=3D"#141413">
+      <tr style=3D"background-color:#141413;">
+    <![endif]-->
+    <!--[if (mso)|(IE)]>
+  <td valign=3D"top" style=3D"width:600px;padding-bottom:10px;">
+<![endif]-->
+<!--[if gte mso 9]>
+  <table role=3D"presentation" width=3D"600" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"width:600px">
+<![endif]-->
+<div id=3D"column-4-0" class=3D"hse-column hse-size-12">
+    <table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"100%" class=3D"" style=3D""><tbody><tr><td class=3D"hs_padded" style=3D=
+"font-family:Georgia, serif; font-size:15px; color:#23496d; word-break:brea=
+k-word; padding:0px 25px 15px 5px"><div id=3D"hs_cos_wrapper_module-4-0-0" =
+class=3D"hs_cos_wrapper hs_cos_wrapper_widget hs_cos_wrapper_type_module" s=
+tyle=3D"color: inherit; font-size: inherit; line-height: inherit;" data-hs-=
+cos-general-type=3D"widget" data-hs-cos-type=3D"module"><table role=3D"pres=
+entation" class=3D"hse-footer hse-secondary" width=3D"100%" cellpadding=3D"=
+0" cellspacing=3D"0" style=3D"font-family:Arial, sans-serif; font-size:12px=
+; line-height:135%; color:#23496d; margin-bottom:0; padding:0">
+  <tbody>
+    <tr>
+      <td align=3D"left" valign=3D"top" style=3D"font-family:Georgia, serif=
+; font-size:15px; color:#23496d; word-break:break-word; text-align:left; ma=
+rgin-bottom:0; line-height:135%; padding:10px 20px">
+          <p style=3D"font-size: 12px; line-height: 125%;"><span style=3D"c=
+olor: #a3a299; font-family: Georgia, serif;">This email was sent to biz@pub=
+likgasan.com <a href=3D"https://communityportal.claude.com/hs/preferences-c=
+enter/en/direct?data=3DW2nXS-N30h-z6W47Sgf423n6FfW3_H7Bt3bgXmhW2qST471QBDM1=
+W23gnL51LmWrkW3SL4Fw38xYB6W2WHcfN2PMzXDW3XDGv838bG08W2nTXP82Mp9BdW2t3S0B30F=
+GKWW2HHzKw49TPMxW47QGHS2YNL_HW2RlfQB2KxrGnW3LNn-w23kDTmW4ftc5-3BJz-pW1N5BHn=
+2YtbtdW3QTM2s4tBpVCW3bgy3N41VCN-W38CC0l43FZdlW2-drX53h-ZXkW4pCFyf2RtKdgW3BN=
+h2X2PyMNfW43DbBh3VM6Q-W3C2hL43672crW3gp81w2CVSHnW2Tympx3y_BtxW3P0XMk2xWcrzW=
+2qGW9Q2PlY8GW3z9bBx2MzLKqW2HH-p-2zKW2yW2TMBq_3J-nRjW3W3blt2FLFvLW3P4BxY1Vqs=
+vkW4ft87K3NH3KpW2MF0TT32F8lxW3Y3lHv2Ft34zW2Wrhz-1S2HTjW3JFVtb4pkjH5W1LwQ5p1=
+BrfTfW3bxgjl2w63bFW3XvF6H3GXJ-zW1XnZml3dym1BW4rhRV34tkKC1W2KVzZZ3VKtJVW2Y9P=
+_81Qg70ZW4ph97Z3g2rQ8W3jcrbq4pskvHW2FZR1-30yKMPW2-bmPs43Tc0SW4tfY2s36B-vXW2=
+r6tTt3VMVQHW1NBQdx2xYLrXW2xYlVV2KqGS0W4mLXkB1ZvftpW1Sv0B62CFW7HW2q_0Rj2szNt=
+yW38rtZ94rvz_BW4kMD5g1LwQ1zW237LpZ3C1VYTf2KHNHD04&amp;utm_campaign=3D453664=
+38-2026%20Startups%20Newsletter&amp;utm_source=3Dhs_email&amp;utm_medium=3D=
+email&amp;utm_content=3D453380248&amp;_hsenc=3Dp2ANqtz-_Aqv-qVVaRx60uLKu0ps=
+QKrNbP-oBFnPLcVh9M50DkDpVZCNWz_2uJimI8IkHgCY9y9Jj9Enl8IQBux3sKaXjMHQhKEw&am=
+p;_hsmi=3D453380248" style=3D"color:#a3a299" data-unsubscribe=3D"true" data=
+-hs-link-id=3D"0" data-hs-link-id-v2=3D"SFRZzEXk" target=3D"_blank">Unsubsc=
+ribe</a> <a href=3D"https://communityportal.claude.com/hs/preferences-cente=
+r/en/page?data=3DW2nXS-N30h-z6W47Sgf423n6FfW3_H7Bt3bgXmhW2qST471QBDM1W23gnL=
+51LmWrkW3SL4Fw38xYB6W2WHcfN2PMzXDW3XDGv838bG08W2nTXP82Mp9BdW2t3S0B30FGKWW2H=
+HzKw49TPMxW47QGHS2YNL_HW2RlfQB2KxrGnW3LNn-w23kDTmW4ftc5-3BJz-pW1N5BHn2Ytbtd=
+W3QTM2s4tBpVCW3bgy3N41VCN-W38CC0l43FZdlW2-drX53h-ZXkW4pCFyf2RtKdgW3BNh2X2Py=
+MNfW43DbBh3VM6Q-W3C2hL43672crW3gp81w2CVSHnW2Tympx3y_BtxW3P0XMk2xWcrzW2qGW9Q=
+2PlY8GW3z9bBx2MzLKqW2HH-p-2zKW2yW2TMBq_3J-nRjW3W3blt2FLFvLW3P4BxY1VqsvkW4ft=
+87K3NH3KpW2MF0TT32F8lxW3Y3lHv2Ft34zW2Wrhz-1S2HTjW3JFVtb4pkjH5W1LwQ5p1BrfTfW=
+3bxgjl2w63bFW3XvF6H3GXJ-zW1XnZml3dym1BW4rhRV34tkKC1W2KVzZZ3VKtJVW2Y9P_81Qg7=
+0ZW4ph97Z3g2rQ8W3jcrbq4pskvHW2FZR1-30yKMPW2-bmPs43Tc0SW4tfY2s36B-vXW2r6tTt3=
+VMVQHW1NBQdx2xYLrXW2xYlVV2KqGS0W4mLXkB1ZvftpW1Sv0B62CFW7HW2q_0Rj2szNtyW38rt=
+Z94rvz_BW4kMD5g1LwQ1zW237LpZ3C1VYTf2KHNHD04&amp;utm_campaign=3D45366438-202=
+6%20Startups%20Newsletter&amp;utm_source=3Dhs_email&amp;utm_medium=3Demail&=
+amp;utm_content=3D453380248&amp;_hsenc=3Dp2ANqtz-_Aqv-qVVaRx60uLKu0psQKrNbP=
+-oBFnPLcVh9M50DkDpVZCNWz_2uJimI8IkHgCY9y9Jj9Enl8IQBux3sKaXjMHQhKEw&amp;_hsm=
+i=3D453380248" style=3D"color:#a3a299" data-unsubscribe=3D"true" data-hs-li=
+nk-id=3D"0" data-hs-link-id-v2=3D"qjPJqCop" target=3D"_blank">Manage Prefer=
+ences</a></span></p>
+<p style=3D"font-size: 12px; line-height: 125%;">&nbsp;</p>
+<p style=3D"font-size: 12px; line-height: 125%;"><span style=3D"color: #a3a=
+299; font-family: Georgia, serif;">Anthropic PBC, 548 Market St, PMB 90375,=
+ San Francisco,CA,94104</span></p>
+      </td>
+    </tr>
+  </tbody>
+</table></div></td></tr></tbody></table>
+</div>
+<!--[if gte mso 9]></table><![endif]-->
+<!--[if (mso)|(IE)]></td><![endif]-->
+    <!--[if (mso)|(IE)]></tr></table><![endif]-->
+    </div>
+  =20
+  </div></div>
+          </td>
+        </tr>
+      </tbody></table>
+    </div>
+ =20
+<img src=3D"https://d2Rl2304.na1.hubspotlinks.com/Cto/DP+113/d2Rl2304/VWrD0=
+66r0HS8W2fmV__8tzLhTVfQRxk5YlJv5W2qdtPL8fZ1jQf6L7hNK04" alt=3D"" width=3D"1=
+" height=3D"1" border=3D"0" style=3D"display:none!important;min-height:1px!=
+important;width:1px!important;border-width:0!important;margin-top:0!importa=
+nt;margin-bottom:0!important;margin-right:0!important;margin-left:0!importa=
+nt;padding-top:0!important;padding-bottom:0!important;padding-right:0!impor=
+tant;padding-left:0!important"></body></html>
+------=_Part_683118_866140750.1796835578878--
+

@@ -1,0 +1,344 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:63cc:b0:668:c8c:59f3 with SMTP id j12csp1814564mag;
+        Mon, 18 Aug 2025 17:57:48 -0700 (PDT)
+X-Received: by 2002:a05:600c:1c96:b0:458:bfb1:1fc7 with SMTP id 5b1f17b1804b1-45b43db5420mr3831105e9.6.1755565068403;
+        Mon, 18 Aug 2025 17:57:48 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1755565068; cv=none;
+        d=google.com; s=arc-20240605;
+        b=XdDPZPOJEevUIaAZQ3PX27McVKJJ1gR1L/b03twMUzaZZ0OdDYWtLDE7ry1DdODr1b
+         7AA/Y8UaCrLMx2XaDJh7oPZo0n6hEgGuptE/41xKij0ip93ykDel5ZqAh48mit5bw+mQ
+         hmrD2ROa5T13cMwMlpgPDP2vpjd4ZSFXf/Pvt9EpsDx4LhAIvLsW8WgXVpOVg0R6P+Tr
+         M06e14Q2CuH+wUBL90IYp/6vnBpfh0JGTUFuSK3XWi6zmz6URixI2qP51dyPUEY1fvJi
+         RQF3lPWvArBUQ+HDxc6spxoLoDPMxgx1uyPG9ZdxnKsTqJRw1MOLXBEftrgXVbM3zF3a
+         /1bA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=MxrbXNSd0i6XoMOrWUhRXx951UOEPxDy3jmOG51QAd8=;
+        fh=s19ZD+eOKsroqA4Gy64dSGDQHuvWmMJkgNUW4OSd3Io=;
+        b=Z/GspzeO5u3biOQ4z9e1lMesw7sf4syXNU8Pa7+SfZoeg6dtcNsDQJ072pCBaP5jaP
+         od+yWJ2qgR/72i6ysuUWqdsSGN/EqvOwyrdERVT5JMNXFWzaD5ZO7gQxBi0rH5jmBXyd
+         GyX3PmqhBA1OA1rYHwsv5Ve7/vVdhluXkl93Yrqio89xnoKND3lGjJKPp1WAlrf3/4LW
+         GkLgBP4WJ2zGBXm+VfO5Q8tKs4Jcex63hCHjf4LFqOO5wjDdsYyWNuIfM8kIeqPyUrnX
+         xIsIVjeAlpe5QRSwsEhE0GT28HFEKpfQ7t0rbQ8Q51fUa/O8anlJOsp+Pf8kSx41B04t
+         NJew==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@landing.ai header.s=google header.b=qIjvt7TR;
+       spf=pass (google.com: domain of tony.li@landing.ai designates 209.85.220.41 as permitted sender) smtp.mailfrom=tony.li@landing.ai;
+       dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=landing.ai;
+       dara=pass header.i=@gmail.com
+Return-Path: <tony.li@landing.ai>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 5b1f17b1804b1-45a2212afa7sor16557545e9.6.2025.08.18.17.57.48
+        for <ollegim@gmail.com>
+        (Google Transport Security);
+        Mon, 18 Aug 2025 17:57:48 -0700 (PDT)
+Received-SPF: pass (google.com: domain of tony.li@landing.ai designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@landing.ai header.s=google header.b=qIjvt7TR;
+       spf=pass (google.com: domain of tony.li@landing.ai designates 209.85.220.41 as permitted sender) smtp.mailfrom=tony.li@landing.ai;
+       dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=landing.ai;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=landing.ai; s=google; t=1755565067; x=1756169867; dara=google.com;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:from:to:cc:subject:date:message-id:reply-to;
+        bh=MxrbXNSd0i6XoMOrWUhRXx951UOEPxDy3jmOG51QAd8=;
+        b=qIjvt7TRVhTHlNz9zKxS5vSMnSKvJARFjVsIHNIR7aDmAbP0bf6V0dhT/0uyhqaWZF
+         P3A9ivifQgoptzLZ33XXJFtIC3E2jEFfextg3cdjogYDA1dPP+d1B8H34RT/G01AgQxl
+         PFOUMVYvyS6IgSjS3sC1EMye+BpMBpIMcEoYCkQRRindKI8CpmuzbjElFz0itMxjI+Md
+         QdzVjRMGJBBfwXK6grX78aqXRReeTalXVOiXyGxFn5JJVoQnFgYIVmdXn47BghNp+slt
+         ssUfKXymg1lHae5KWQh/JivUPcQW0KlUVhWXaYQQz9wwh4e7qBbJG/zDHMVkArkcbcNF
+         Xb0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1755565067; x=1756169867;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to;
+        bh=MxrbXNSd0i6XoMOrWUhRXx951UOEPxDy3jmOG51QAd8=;
+        b=gaPzEiI5zYDg/iZEWypJ8QmU2nmqHu1quq5gfjBCYsiHFC7moopEU+qapFuzGDoGc2
+         ooCtFTGESyJxgi4VcZvEYp3eMWjKm1ScOqlQdMkx886AOLh9Y9rY+4/Ii6UXS1zJNBOP
+         9CalSiCLqVEzO3aChXLkwG8IoLM0+1qSmu0IVoWwwbZ6Zr0y7WLG9GYItb61hBl2tCUD
+         caf8DY/ZWDctHzzJDml0U68u7EOoE+ZHLvjwCCyjV2CHpGHJHTVboszu+KUiEzNGZUFw
+         HtrO5GEh3d3kGkQinAHqeKVZZr7HqmME3M0xUzxyd3Vp/n+nskGX00GNN8NGuA+430Jl
+         6wyA==
+X-Gm-Message-State: AOJu0YxLPGoUIYZsI9GN+yZtHN+JiZVGqNrBuB9cV1BtSPDwWLNfQy4E
+	HL620Z3XKTnsN2B+WQmJe4jf0X4mGHy2aMpJQ7idCb8stGT93AuaL8zrET9HB0KG/2J67WZ6RxQ
+	JAi5K7vKQfOOwPGgDty06EA1M/2RWtm2gFGQ6xJ7aKvtuZPV17HRB4m0ynQ==
+X-Gm-Gg: ASbGncuVg6k69Q5VnnL9/JfHxSbpoW4AXvysWdqpanG+gGR5EZx8eaLicnasuBeMi14
+	SqZRqNjvBJTd9nSlAGsjHT3pgAe2shuazbm9j76I5AVcOh3OZ40PPM9ATgK6tvK9+bquqjE+C0i
+	OV8SclqFH72ZV72NJUEHMV+Igrh0F79//0MfMMeyy1C/YFjHOgL/BbslBtvei5fr4uoCAf+BA/u
+	TYzOxE8QxyjFN4=
+X-Google-Smtp-Source: AGHT+IEhQ7m2vTageYFH+Wm8N5656MKbgOLlS4VKNuNRLSTKhHrNyGc5KJbgf+rdX4bHaG9zTV1is9TzkNVHB//6rcE=
+X-Received: by 2002:a05:6000:4284:b0:3b7:940e:6529 with SMTP id
+ ffacd0b85a97d-3c0e00a25f8mr373235f8f.10.1755565067573; Mon, 18 Aug 2025
+ 17:57:47 -0700 (PDT)
+MIME-Version: 1.0
+References: <1755488997860.a7729732-dea6-4011-8428-d0dc194a3710@notifybf1.hubspot.com>
+In-Reply-To: <1755488997860.a7729732-dea6-4011-8428-d0dc194a3710@notifybf1.hubspot.com>
+From: Tony Li <tony.li@landing.ai>
+Date: Mon, 18 Aug 2025 17:57:36 -0700
+X-Gm-Features: Ac12FXyI4XHVFk5lELMIU-GR42bZpC_02cROd5s5LzUB5gBl0EHCJpgEdAjlt8A
+Message-ID: <CAG3Ox9CDQ9TFPdD3K=NqsxbRo_xbyciosyCuWDGTXm=qe0QjbQ@mail.gmail.com>
+Subject: Re: Partner Request via Contact Us Form
+To: ollegim@gmail.com
+Cc: Emilie Cooksey <emilie.cooksey@landing.ai>
+Content-Type: multipart/alternative; boundary="0000000000003bb024063cad5893"
+
+--0000000000003bb024063cad5893
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello Jaekyeom,
+
+Thanks for the message. We appreciate you reaching out and wanting to
+partner. Do you have some time this or next week at 5PM PST which is 9AM
+KST to discuss?
+
+Kind regards
+
+On Sun, Aug 17, 2025 at 8:49=E2=80=AFPM 'HubSpot' via partners@landing.ai <
+partners@landing.ai> wrote:
+
+>
+> [image: HubSpot]
+> ------------------------------
+>
+>  Partner Request via Contact Us Form
+>
+> ------------------------------
+>
+>
+> Inbound Partner Request
+>
+> JAEKYEOM KIM
+> ollegim@gmail.com
+>
+> Nexora
+>
+> I Want To Become A Partner
+>
+> Hello, I'm Kim Jae-kyeom, the founder of Nexora, a company that conducts
+> comprehensive corporate consulting in Korea. Korea still has 28% of GDP i=
+n
+> manufacturing, the second highest among OECD countries. It's a huge marke=
+t.
+> However, the manufacturing industry's digital transformation technology i=
+s
+> not high. Therefore, I was looking for a company to propose a
+> collaboration, and I'm proposing it to your company. If you reply by emai=
+l,
+> I will make a specific proposal.
+>
+> View in HubSpot
+> <https://app.hubspot.com/api/notification-station/general/v1/notification=
+s/cta/fd5117f8-597a-421e-a5c5-ecdd5eb870b8?notificationPortalId=3D5754110&d=
+eliveryMethod=3DEMAIL>
+>
+>
+> Sent from automation
+> <https://app.hubspot.com/workflows/5754110/platform/flow/380818271>
+>
+>
+> This email was sent to partners@landing.ai because the notification Custo=
+m
+> notification from workflows tool is turned on in the account landing.ai
+> (Hub ID: 5754110)
+>
+>
+>
+> Do you want to stop receiving these emails?
+>
+> Turn off
+> <https://app.hubspot.com/email-quick-opt/email-optout?data=3DW2nXS-N30h-z=
+CW4t6q-r2RxdtSW2xxg8P3VZp1dW2xzh5P3_tk3PW43B7gX47v8ZXW3NPPhr1Sz_BPW1BLThv4k=
+qghCW34xYP71BrLpkW1NcRxw2-s-CzW1BJV6g41Rj6fW3z9z8k2CDGlDW3VJd4w4cR3CdW2Mm3h=
+t3jdHgZW1BqRHj2p7_lgW3LBQsk1ZbQVsW2PxV924plxJHW1X6Wzx2MRZlSW36yY7v1S0_M6W2n=
+W_Qz4ft4KVW2CSlzf3XVT8NW2Yxs6S2FSVrPW45qcyw2sR4SbW41Cfw245qHFKW1BNYjB1XgPxM=
+W2HPS853yMM5lW38nD8B3dr3bGW2THL-K21gw33W2YM79B2WP1bPW4frrCS4pyP6tW4pr3tj2p5=
+2m3W3Z-9Bs4rj7VQW2sRs824p5Gc-W3NF4fn4cQKshW49J-FQ2Pz98bW1_kgdx2-dXh8W3ST_Ry=
+3ZwFWrW1BHz9s1VnkvJW2r39RN2PkDc5f2TKpJc04&portalId=3D5754110&language=3DEN>=
+ Custom
+> notification from workflows tool email notifications.
+>
+>
+> HubSpot, Inc.
+> 2 Canal Park
+> Cambridge, MA 02141
+>
+
+
+--=20
+*Tony Li* | *LandingAI *| VP Partners & BD | M +1 510.928.3042
+Check out Landing.ai on Snowflake here <https://landing.ai/snowflake>
+
+--0000000000003bb024063cad5893
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div dir=3D"ltr">Hello Jaekyeom,=C2=A0<div><br></div><div>Thanks for the me=
+ssage. We appreciate you reaching out and wanting to partner. Do you have s=
+ome time this or next week at 5PM PST which is 9AM KST to discuss?=C2=A0</d=
+iv><div><br></div><div>Kind regards</div></div><br><div class=3D"gmail_quot=
+e"><div dir=3D"ltr" class=3D"gmail_attr">On Sun, Aug 17, 2025 at 8:49=E2=80=
+=AFPM &#39;HubSpot&#39; via <a href=3D"mailto:partners@landing.ai" target=
+=3D"_blank">partners@landing.ai</a> &lt;<a href=3D"mailto:partners@landing.=
+ai" target=3D"_blank">partners@landing.ai</a>&gt; wrote:<br></div><blockquo=
+te class=3D"gmail_quote" style=3D"margin:0px 0px 0px 0.8ex;border-left:1px =
+solid rgb(204,204,204);padding-left:1ex"><div><u></u><div bgcolor=3D"#f5f8f=
+a" style=3D"margin:0px;padding:0px;font-family:Helvetica,Arial,sans-serif;f=
+ont-size:16px;height:100%;width:100%;min-width:100%"><table id=3D"m_-808978=
+7065245703974m_-327378280605734480outerWrapper" border=3D"0" cellpadding=3D=
+"0" cellspacing=3D"0" height=3D"100%" width=3D"100%" bgcolor=3D"#f5f8fa" st=
+yle=3D"font-family:Helvetica,Arial,sans-serif;font-size:16px;color:rgb(66,9=
+1,118);line-height:1.5;width:100%;min-width:100%;background-color:rgb(245,2=
+48,250)"><tbody><tr><td align=3D"center" valign=3D"top"><table border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" width=3D"700" bgcolor=3D"#ffffff" styl=
+e=3D"width:700px;background-color:rgb(255,255,255)"><tbody><tr><td align=3D=
+"center" valign=3D"top" width=3D"100%" bgcolor=3D"#ffffff" style=3D"width:1=
+00%;min-width:100%;background-color:rgb(255,255,255)"><table cellpadding=3D=
+"0" border=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"width:100%;min-w=
+idth:100%"><tbody><tr><td cellpadding=3D"0" align=3D"center" valign=3D"midd=
+le" width=3D"100%" style=3D"height:4px;background-color:rgb(255,122,89);wid=
+th:100%;min-width:100%;font-size:4px;line-height:4px"><span style=3D"color:=
+transparent;background:none;text-overflow:ellipsis;opacity:0;width:100%;min=
+-width:100%;padding:0px;font-size:0px"> =C2=A0</span></td></tr><tr><td alig=
+n=3D"center" valign=3D"middle" width=3D"100%" style=3D"width:100%;min-width=
+:100%"><img src=3D"https://static.hsappstatic.net/EmailNotificationSharedAs=
+sets/ex/hubspot-logo-standard.png" alt=3D"HubSpot" width=3D"150" style=3D"v=
+ertical-align: middle; clear: both; width: 150px; max-width: 150px; padding=
+-top: 40px; padding-bottom: 40px;"></td></tr></tbody></table><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"500" bgcolor=3D"#ffffff=
+" style=3D"width:500px;background-color:rgb(255,255,255)"><tbody><tr><td al=
+ign=3D"left" valign=3D"top" width=3D"100%" style=3D"width:100%;min-width:10=
+0%"><hr style=3D"height:1px;color:rgb(234,240,246);background-color:rgb(234=
+,240,246);border:none;margin:0px;padding:0px"><table border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"font-size:0px;height:15p=
+x;width:100%;min-width:100%;line-height:0"><tbody><tr><td height=3D"15"><sp=
+an style=3D"color:transparent;background:none;text-overflow:ellipsis;opacit=
+y:0;width:100%;min-width:100%;padding:0px;font-size:0px"> =C2=A0</span></td=
+></tr></tbody></table><table cellpadding=3D"0" border=3D"0" cellspacing=3D"=
+0" width=3D"100%"><tbody><tr><td align=3D"center" valign=3D"middle" style=
+=3D"padding:0px"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" wi=
+dth=3D"100%" style=3D"font-size:0px;height:10px;width:100%;min-width:100%;l=
+ine-height:0"><tbody><tr><td height=3D"10"><span style=3D"color:transparent=
+;background:none;text-overflow:ellipsis;opacity:0;width:100%;min-width:100%=
+;padding:0px;font-size:0px"> =C2=A0</span></td></tr></tbody></table><h1 sty=
+le=3D"font-size:24px;font-weight:600;margin:0px;text-align:center">Partner =
+Request via Contact Us Form</h1><table border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0" width=3D"100%" style=3D"font-size:0px;height:30px;width:100%;m=
+in-width:100%;line-height:0"><tbody><tr><td height=3D"30"><span style=3D"co=
+lor:transparent;background:none;text-overflow:ellipsis;opacity:0;width:100%=
+;min-width:100%;padding:0px;font-size:0px"> =C2=A0</span></td></tr></tbody>=
+</table><hr style=3D"height:1px;color:rgb(234,240,246);background-color:rgb=
+(234,240,246);border:none;margin:0px;padding:0px"><table border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"font-size:0px;height=
+:30px;width:100%;min-width:100%;line-height:0"><tbody><tr><td height=3D"30"=
+><span style=3D"color:transparent;background:none;text-overflow:ellipsis;op=
+acity:0;width:100%;min-width:100%;padding:0px;font-size:0px"> =C2=A0</span>=
+</td></tr></tbody></table></td></tr></tbody></table><p>Inbound Partner Requ=
+est</p>
+<p>JAEKYEOM KIM<br><a href=3D"mailto:ollegim@gmail.com" target=3D"_blank">o=
+llegim@gmail.com</a></p>
+<p>Nexora<br><br></p>
+<p>I Want To Become A Partner</p>
+<p>Hello, I&#39;m Kim Jae-kyeom, the founder of Nexora, a company that cond=
+ucts comprehensive corporate consulting in Korea.
+Korea still has 28% of GDP in manufacturing, the second highest among OECD =
+countries. It&#39;s a huge market.
+However, the manufacturing industry&#39;s digital transformation technology=
+ is not high.
+Therefore, I was looking for a company to propose a collaboration, and I&#3=
+9;m proposing it to your company.
+If you reply by email, I will make a specific proposal.</p><table border=3D=
+"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"font-size:0=
+px;height:50px;width:100%;min-width:100%;line-height:0"><tbody><tr><td heig=
+ht=3D"50"><span style=3D"color:transparent;background:none;text-overflow:el=
+lipsis;opacity:0;width:100%;min-width:100%;padding:0px;font-size:0px"> =C2=
+=A0</span></td></tr></tbody></table><table width=3D"100%" border=3D"0" cell=
+spacing=3D"0" cellpadding=3D"0" style=3D"width:100%;min-width:100%"><tbody>=
+<tr><td align=3D"center"><table border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0"><tbody><tr><td align=3D"center" style=3D"border-radius:3px" bgcolor=
+=3D"#425b76" width=3D"auto"><a href=3D"https://app.hubspot.com/api/notifica=
+tion-station/general/v1/notifications/cta/fd5117f8-597a-421e-a5c5-ecdd5eb87=
+0b8?notificationPortalId=3D5754110&amp;deliveryMethod=3DEMAIL" style=3D"bor=
+der:1px solid rgb(66,91,118);border-radius:3px;color:rgb(255,255,255);displ=
+ay:inline-block;font-size:14px;font-weight:400;line-height:1;padding:12px 2=
+0px;text-decoration:none;width:auto;min-width:170px;white-space:nowrap" tar=
+get=3D"_blank">View in HubSpot</a></td></tr></tbody></table></td></tr></tbo=
+dy></table><div><div></div></div><div></div><table border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"font-size:0px;height:20px;=
+width:100%;min-width:100%;line-height:0"><tbody><tr><td height=3D"20"><span=
+ style=3D"color:transparent;background:none;text-overflow:ellipsis;opacity:=
+0;width:100%;min-width:100%;padding:0px;font-size:0px"> =C2=A0</span></td><=
+/tr></tbody></table><table cellpadding=3D"0" border=3D"0" cellspacing=3D"0"=
+ width=3D"100%"><tbody><tr><td align=3D"center" valign=3D"middle" style=3D"=
+padding:0px"><p style=3D"font-size:14px;margin:0px"> <u></u><a href=3D"http=
+s://app.hubspot.com/workflows/5754110/platform/flow/380818271" style=3D"tex=
+t-decoration:none;color:rgb(0,164,189)" target=3D"_blank">Sent from automat=
+ion</a><u></u> </p></td></tr></tbody></table><table border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"font-size:0px;height:50px=
+;width:100%;min-width:100%;line-height:0"><tbody><tr><td height=3D"50"><spa=
+n style=3D"color:transparent;background:none;text-overflow:ellipsis;opacity=
+:0;width:100%;min-width:100%;padding:0px;font-size:0px"> =C2=A0</span></td>=
+</tr></tbody></table></td></tr></tbody></table></td></tr><tr><td><table id=
+=3D"m_-8089787065245703974m_-327378280605734480footer" border=3D"0" cellpad=
+ding=3D"0" cellspacing=3D"0" height=3D"100%" width=3D"100%" bgcolor=3D"#f5f=
+8fa" style=3D"width:100%;min-width:100%"><tbody><tr><td align=3D"center" va=
+lign=3D"top"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" height=
+=3D"100%" width=3D"500" style=3D"width:500px"><tbody><tr><td align=3D"cente=
+r" valign=3D"top"><table cellpadding=3D"0" border=3D"0" cellspacing=3D"0" w=
+idth=3D"100%"><tbody><tr><td align=3D"center" valign=3D"middle" style=3D"pa=
+dding:20px 0px 65px"><p style=3D"margin:0px"> <u></u>This email was sent to=
+ <a href=3D"mailto:partners@landing.ai" style=3D"text-decoration:none;color=
+:rgb(0,164,189)" target=3D"_blank">partners@landing.ai</a> because the noti=
+fication <span style=3D"font-style:italic;text-transform:lowercase">Custom =
+notification from workflows tool</span> is turned on in the account <a href=
+=3D"http://landing.ai" style=3D"text-decoration:none;color:rgb(0,164,189)" =
+target=3D"_blank">landing.ai</a> (Hub ID: 5754110)<u></u> </p>=C2=A0<table =
+border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"fo=
+nt-size:0px;height:15px;width:100%;min-width:100%;line-height:0"><tbody><tr=
+><td height=3D"15"><span style=3D"color:transparent;background:none;text-ov=
+erflow:ellipsis;opacity:0;width:100%;min-width:100%;padding:0px;font-size:0=
+px"> =C2=A0</span></td></tr></tbody></table><p style=3D"margin:0px"> <u></u=
+><span style=3D"font-weight:bold">Do you want to stop receiving these email=
+s?</span><u></u> =C2=A0</p><p style=3D"margin:0px"> <u></u><a href=3D"https=
+://app.hubspot.com/email-quick-opt/email-optout?data=3DW2nXS-N30h-zCW4t6q-r=
+2RxdtSW2xxg8P3VZp1dW2xzh5P3_tk3PW43B7gX47v8ZXW3NPPhr1Sz_BPW1BLThv4kqghCW34x=
+YP71BrLpkW1NcRxw2-s-CzW1BJV6g41Rj6fW3z9z8k2CDGlDW3VJd4w4cR3CdW2Mm3ht3jdHgZW=
+1BqRHj2p7_lgW3LBQsk1ZbQVsW2PxV924plxJHW1X6Wzx2MRZlSW36yY7v1S0_M6W2nW_Qz4ft4=
+KVW2CSlzf3XVT8NW2Yxs6S2FSVrPW45qcyw2sR4SbW41Cfw245qHFKW1BNYjB1XgPxMW2HPS853=
+yMM5lW38nD8B3dr3bGW2THL-K21gw33W2YM79B2WP1bPW4frrCS4pyP6tW4pr3tj2p52m3W3Z-9=
+Bs4rj7VQW2sRs824p5Gc-W3NF4fn4cQKshW49J-FQ2Pz98bW1_kgdx2-dXh8W3ST_Ry3ZwFWrW1=
+BHz9s1VnkvJW2r39RN2PkDc5f2TKpJc04&amp;portalId=3D5754110&amp;language=3DEN"=
+ style=3D"text-decoration:none;color:rgb(0,164,189)" target=3D"_blank">Turn=
+ off</a> <span style=3D"text-transform:lowercase">Custom notification from =
+workflows tool</span> email notifications.<u></u> =C2=A0</p><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%" style=3D"font-siz=
+e:0px;height:15px;width:100%;min-width:100%;line-height:0"><tbody><tr><td h=
+eight=3D"15"><span style=3D"color:transparent;background:none;text-overflow=
+:ellipsis;opacity:0;width:100%;min-width:100%;padding:0px;font-size:0px"> =
+=C2=A0</span></td></tr></tbody></table><p style=3D"font-size:12px;color:rgb=
+(81,111,144)">HubSpot, Inc.<br>2 Canal Park<br>Cambridge, MA 02141</p></td>=
+</tr></tbody></table></td></tr></tbody></table></td></tr></tbody></table></=
+td></tr></tbody></table></td></tr></tbody></table><img src=3D"https://cmm8H=
+04.na1.hubspotlinks.com/Cto/GB+113/cmm8H04/VWFQpS1Tm_7bVFzhPM82gL7kVBzM2_5B=
+l_-JW8kT_lK8fYxKg28b1" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=
+=3D"display: none; min-height: 1px; width: 1px; border-width: 0px; margin: =
+0px; padding: 0px;"></div></div></blockquote></div><div><br clear=3D"all"><=
+/div><div><br></div><span class=3D"gmail_signature_prefix">-- </span><br><d=
+iv dir=3D"ltr" class=3D"gmail_signature"><div dir=3D"ltr"><b style=3D"color=
+:rgb(34,34,34);font-size:12.8px"><span style=3D"font-size:8pt;line-height:1=
+1.4133px;font-family:Arial,sans-serif;color:gray"><span>Tony</span>=C2=A0<s=
+pan>Li</span></span></b><b style=3D"color:rgb(34,34,34);font-size:12.8px"><=
+span style=3D"background-image:initial;background-repeat:initial"><span sty=
+le=3D"font-size:8pt;line-height:11.4133px;font-family:Arial,sans-serif;colo=
+r:rgb(0,51,102)">=C2=A0</span></span></b><span style=3D"font-size:8pt;line-=
+height:11.4133px;font-family:Arial,sans-serif;color:gray">|=C2=A0<b>Landing=
+AI=C2=A0</b>| VP Partners &amp; BD | M +1 510.928.3042</span><div><a href=
+=3D"https://landing.ai/snowflake" style=3D"font-size:10.6667px;font-family:=
+Arial,sans-serif" target=3D"_blank">Check out Landing.ai on Snowflake here<=
+/a></div></div></div>
+
+--0000000000003bb024063cad5893--

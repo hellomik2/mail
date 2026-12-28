@@ -1,0 +1,104 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:6a20:8998:b0:8f:64df:fbcb with SMTP id h24csp3695924pzg;
+        Mon, 5 Sep 2022 08:01:00 -0700 (PDT)
+X-Google-Smtp-Source: AA6agR4Tu9QjteSq99/aWLI2W+GT9wVrureWk3/WZfpju0XJ4D53x1SQHQKXknQVpahvDoZqgn3w
+X-Received: by 2002:a5d:59af:0:b0:226:ffd5:58d with SMTP id p15-20020a5d59af000000b00226ffd5058dmr9995554wrr.405.1662390060784;
+        Mon, 05 Sep 2022 08:01:00 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1662390060; cv=none;
+        d=google.com; s=arc-20160816;
+        b=LVDVlGnY9bsv/L8Q/wjmkHFt+wTWHfg4tZBEXBhR2Z4eKIpuzh0ZqxyzYdbKL1eAxr
+         l4ySikuz5zdHsa75fsyKW4NaXuxYybBf7bppM05GOGlLKeI1Gci4oK0szww0zEBIIhbY
+         eGjn/VjhV1v96r+03Fs4jzUPLJL7shwidr+8TkBqo3yO1507PSVrCKaIDP8npO1TjclT
+         oqY4KiD8viMr74e4EpMixL+S3T9EBFFqw8E+5s5L0E+/MH7vMZQjE2+zYrs1cglIQbun
+         yDUBNU4mWqqhoZIn27tTnU/VOz4Azj9X5GfhGExOv+79f5WLrrspNMLwbUpr0lRi9lEq
+         fhVw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=feedback-id:mime-version:list-unsubscribe:message-id:subject
+         :reply-to:from:to:date:dkim-signature;
+        bh=n5CaxKl7bIjMkqJbk2xvkbYbFGiabNwj8TCuqPPHMEc=;
+        b=qA1emUfzFqufKEZFNXy3aOCArIJRU4xfPR73u5bouhng/MfTmBh7+CqRUZWt3N0gmW
+         VL6mgwI/xPfu+wE/ITtJwIajDHU3DxLlrS+0Zt+7zA0CdW9R1gdqcAarRYqO2iSYlXcV
+         8I8HDTs0JblzSHdv7bOvzVv2+8RcPbFVndGBFB9x+v4N/cmWiwxJAaHc2vetxYIzIEpM
+         2q3WtjaIWfhqv9D0nkYnzBDxGd1mPskPp2x+lvASjcOULAFAiiHvEmcW4A69z7gSmEyh
+         bxpKZiK274ZjM9tr3y6Jxx2SYtKj02DDAaA/pdlS19/Da1gGzMkw447pwtJsGJkK/gAW
+         oNpw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@amazonses.com header.s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn header.b=x8zkVEmZ;
+       spf=pass (google.com: domain of 010201830e2b4435-8f5795fa-55dd-47c4-b191-586548d15030-000000@eu-west-1.amazonses.com designates 54.240.7.37 as permitted sender) smtp.mailfrom=010201830e2b4435-8f5795fa-55dd-47c4-b191-586548d15030-000000@eu-west-1.amazonses.com;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=hypetraindigital.com
+Return-Path: <010201830e2b4435-8f5795fa-55dd-47c4-b191-586548d15030-000000@eu-west-1.amazonses.com>
+Received: from a7-37.smtp-out.eu-west-1.amazonses.com (a7-37.smtp-out.eu-west-1.amazonses.com. [54.240.7.37])
+        by mx.google.com with ESMTPS id o10-20020a5d47ca000000b00226d5ba1645si6220654wrc.554.2022.09.05.08.01.00
+        for <ollegim@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 05 Sep 2022 08:01:00 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010201830e2b4435-8f5795fa-55dd-47c4-b191-586548d15030-000000@eu-west-1.amazonses.com designates 54.240.7.37 as permitted sender) client-ip=54.240.7.37;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@amazonses.com header.s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn header.b=x8zkVEmZ;
+       spf=pass (google.com: domain of 010201830e2b4435-8f5795fa-55dd-47c4-b191-586548d15030-000000@eu-west-1.amazonses.com designates 54.240.7.37 as permitted sender) smtp.mailfrom=010201830e2b4435-8f5795fa-55dd-47c4-b191-586548d15030-000000@eu-west-1.amazonses.com;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=hypetraindigital.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=ihchhvubuqgjsxyuhssfvqohv7z3u4hn; d=amazonses.com; t=1662390060;
+	h=Date:To:From:Reply-To:Subject:Message-ID:List-Unsubscribe:MIME-Version:Content-Type:Feedback-ID;
+	bh=ZybbhIdX6Broro7S8Rm3hez4x7/bkk6qB4l1XNT/trA=;
+	b=x8zkVEmZogRz4ayd1trvc06AX0+YkYURrkN5kbr/eMjKW78zyh1Wrivl5MWORO9X
+	0V7DHvdTC5AAfSnePNuwMpGfT8/hYmf8YAPUxRpV3HFnkA6WBqVoEyi62JBV7r1TT29
+	BaG2AmYC7IeoJZ/kyemLaX4BmFYtplK5paykDEVA=
+Date: Mon, 5 Sep 2022 15:01:00 +0000
+To: - <ollegim@gmail.com>
+From: HypeTrain Digital <pr@hypetraindigital.com>
+Reply-To: HypeTrain Digital <pr@hypetraindigital.com>
+Subject: =?UTF-8?Q?=F0=9F=91=B8[Keys_avl]_Play_Tower_Princess,_a_charming_Shrek-in?=
+ =?UTF-8?Q?spired_3D_roguelike_platformer_=E2=80=93_Out_in_3_days?=
+Message-ID: <010201830e2b4435-8f5795fa-55dd-47c4-b191-586548d15030-000000@eu-west-1.amazonses.com>
+X-Mailer: Sendy (https://sendy.co)
+List-Unsubscribe: <http://sendy.hypetraindigital.com/unsubscribe/ix3q3UT5bsGWw8ObfWZQZrrsXW9J1Q1CUts9BMzTUeA/gZJVGocd8o763GfC9IWjqTXw/dLiwbo79VwB4qV107AnDfA>
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Feedback-ID: 1.eu-west-1.w9G00b1qT8tXqlyJln8XNpo3UTd9yY6j6saWa2Bjiz8=:AmazonSES
+X-SES-Outgoing: 2022.09.05-54.240.7.37
+
+<html>
+<head>
+	<title></title>
+</head>
+<body data-gr-ext-disabled="forever" data-gr-ext-installed="" data-new-gr-c-s-check-loaded="14.1078.0">
+<p dir="ltr"><span style="font-family:helvetica;">Hi there,</span></p>
+
+<p><span style="font-family:helvetica;">We&rsquo;re working on <a href="https://store.steampowered.com/app/1138650/Tower_Princess/">Tower Princess</a>, a charming <strong>3D roguelike platformer</strong> coming to PC, PS4, and Nintendo Switch on September 8. And so, we&rsquo;d be super grateful if you could give it a shot in one of your streams/videos &ndash; it&rsquo;s gonna be fun, promise!</span></p>
+
+<p><strong><span style="font-family:helvetica;">We&rsquo;d be more than happy to provide you with a Tower Princess Steam Key &ndash; simply reply to this email!</span></strong></p>
+
+<p><em><span style="font-family:helvetica;">If you&rsquo;re going to stream Tower Princess, it&rsquo;d be incredibly nice of you to do it on the release day, i.e. September 8 (as well). It&rsquo;s just a tiny request of ours, so no worries if you can&rsquo;t :)</span></em></p>
+
+<p><br />
+<span style="font-family:helvetica;">Tower Princess is an upcoming 3D roguelike platformer about a normal day in the life of a knight: you&#39;ll have to do your best to beat the dungeon, defeat the dragon, and manage the most perfect date with a princess/prince of your choice! Yes, it&rsquo;s a platformer with dating sim elements &ndash; we&rsquo;ve got some fancy combo for you here :3</span><br />
+&nbsp;</p>
+
+<p dir="ltr" style="text-align: center;"><span style="font-family:helvetica;"><img alt="Gameplay GIF" src="https://media.giphy.com/media/9VKHUCwDeFzpyay4Vb/giphy-downsized-large.gif" style="width: 650px; height: 366px;" /></span></p>
+
+<p><br />
+<span style="font-family:helvetica;"><strong>Extra links you might need</strong>:</span><br />
+&nbsp;</p>
+
+<ul>
+	<li aria-level="1" dir="ltr">
+	<p dir="ltr" role="presentation"><span style="font-family:helvetica;">Trailer: <a href="https://youtu.be/BsNpHUFmqTo">https://youtu.be/BsNpHUFmqTo</a></span></p>
+	</li>
+	<li aria-level="1" dir="ltr">
+	<p dir="ltr" role="presentation"><span style="font-family:helvetica;">Press kit: <a href="https://gentle-laborer-534.notion.site/Tower-Princess-press-kit-8e0805762a944f918dcb897fd3e538f5">https://gentle-laborer-534.notion.site/Tower-Princess-press-kit-8e0805762a944f918dcb897fd3e538f5</a>&nbsp;</span></p>
+	</li>
+	<li aria-level="1" dir="ltr">
+	<p dir="ltr" role="presentation"><span style="font-family:helvetica;">Twitter: <a href="https://twitter.com/AweKteaM">https://twitter.com/AweKteaM</a></span></p>
+	</li>
+	<li aria-level="1" dir="ltr">
+	<p dir="ltr" role="presentation"><span style="font-family:helvetica;">Discord: <a href="https://discord.com/invite/aMegu2j">https://discord.com/invite/aMegu2j</a></span></p>
+	</li>
+</ul>
+
+<p>&nbsp;</p>
+
+<p><span style="font-family:helvetica;">Let me know if I can be of any help, and have a lovely day!</span></p>
+</body>
+</html>
+<img src="http://sendy.hypetraindigital.com/t/dLiwbo79VwB4qV107AnDfA/0DL0Icoq8dGRC2H0Dz9tqg" alt="" style="width:1px;height:1px;"/>

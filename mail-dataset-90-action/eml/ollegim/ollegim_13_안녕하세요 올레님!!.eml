@@ -1,0 +1,88 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a50:3744:0:0:0:0:0 with SMTP id z4csp2564796ecb;
+        Tue, 8 Dec 2020 08:07:29 -0800 (PST)
+X-Received: by 2002:ac2:5b1e:: with SMTP id v30mr5615788lfn.540.1607443649082;
+        Tue, 08 Dec 2020 08:07:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1607443649; cv=none;
+        d=google.com; s=arc-20160816;
+        b=lLFgDpQrXE1Ys0Kmp2Fg3ju/70RXa0nhU9+IHdkg+CkdD+3x6lu2E+T6cUGy6uLTQI
+         JPy5tdITOYZNueyndY1LnvrjJWe8c3KAoWPzKsepMsArAGZ/1BqWQVqMpaX38Vmn8adJ
+         m92dwSBCuT+vlTZUYKX01ZFpqFf90JWStlcyy5terkwSMWkdxnoM9PuMVxmaTIPsusrh
+         D5RwJ74kXEIbDFgGICc6W8O5mDdocA289UWxz23Q6pTeNhqNcBD4F709ZlfE5hajCw/K
+         BtnuvNZ2VTNlacoHHX4K8Vyeu86VEU29ux/VmtlVRKx2HWRnqywY/v3w4kKBmwMuJE4k
+         Cguw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20160816;
+        h=to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=3Ktp2Z08KHueFeNGFXW1jHoPnZ5dEebDQLY8FNk3qq4=;
+        b=PMllGaw+s6wsvO4CO3jSFV4Skik1aTl6hywoxOYDQp5v6FeVUHs6YuFAyavC39I7MG
+         3p3V6TQesoTZATMnTda3mZv3scEmLkM2a/BiZRtuAU2CWsnYxCGL3vywXQCKnj4UpY/V
+         Q8PNUBF+i6ndbEIvENxXKuQKKk6UuoCXhCjZcmprcWRfcd/hYGYJesFbbcpNF7SJyU7W
+         1rS0mUC410gEqM08T/OfnkKkp0Np6c/PxY26XuzjpkSF3LOyZ3nVUSwAAvcHdpkKRq8A
+         YW7/4OnhtPCYcGRAvrNgDO/qlwwdK5ahWsO+5jO4VI9FsFDzzVajh6TNcMXsDMIhwOx5
+         lmhw==
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@britishcollegebrazil-org.20150623.gappssmtp.com header.s=20150623 header.b=MQi8WdDG;
+       spf=pass (google.com: domain of heejoo_kim@britishcollegebrazil.org designates 209.85.220.41 as permitted sender) smtp.mailfrom=heejoo_kim@britishcollegebrazil.org;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=britishcollegebrazil.org
+Return-Path: <heejoo_kim@britishcollegebrazil.org>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id w26sor244128ljd.69.2020.12.08.08.07.27
+        for <ollegim@gmail.com>
+        (Google Transport Security);
+        Tue, 08 Dec 2020 08:07:28 -0800 (PST)
+Received-SPF: pass (google.com: domain of heejoo_kim@britishcollegebrazil.org designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@britishcollegebrazil-org.20150623.gappssmtp.com header.s=20150623 header.b=MQi8WdDG;
+       spf=pass (google.com: domain of heejoo_kim@britishcollegebrazil.org designates 209.85.220.41 as permitted sender) smtp.mailfrom=heejoo_kim@britishcollegebrazil.org;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=britishcollegebrazil.org
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=britishcollegebrazil-org.20150623.gappssmtp.com; s=20150623;
+        h=mime-version:from:date:message-id:subject:to;
+        bh=3Ktp2Z08KHueFeNGFXW1jHoPnZ5dEebDQLY8FNk3qq4=;
+        b=MQi8WdDGtUZkpwOyCe0WrS+0O451B46KNPJ43Ih9kJnOc9tWX4NKECJ0pWPN/FcVxk
+         4ZONjGDds9LXHyqJZUHwIKH0L+cXHpszOlOCEX/tCf/4//TBG5SKJAOz4mGaDEAyj1cY
+         +T3Ux1ayVekAW5kkG+UOWbMF8+8yJx4ZhI4Qdnh8WihJBr+QO1pulbC1PNDPDFU7UYg3
+         j7D6Lub10/Km/hkXPkFCT6YZOPzlKsHhtEH1yErwoz4c3atLdrbbL46MOd/MJR9UwSjw
+         L0vXmciHdMP77JnYsL02tAJxWtSimTx0lhmzfCJqqbvUZbnrUdvfn1mbSRUYs6Cxz0dU
+         LwfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20161025;
+        h=x-gm-message-state:mime-version:from:date:message-id:subject:to;
+        bh=3Ktp2Z08KHueFeNGFXW1jHoPnZ5dEebDQLY8FNk3qq4=;
+        b=hMOoy2pk8bzIirh4whLNDTQtoeRFifZpwoQsh6K6ydHvz706rfwa12Je6SazsaO/m1
+         ZM4sxrXIuGR19N06GGckkj4yDH1nwd3lcery3IX00Pfa3MZQkJqUXlUzj2e40qrGheKG
+         IqvY7IU5jkz0wnLBNJOFtvrbIz15uvK97al8wYKyTcdw9Y4Pg91RDd9htxOnhLnnElSF
+         ksQbLRDfDRDatK2K7yv+IMY8NeOcR9Zovjq6woNxyhiFzdpar01l7YhiXzFAZUm7SoHn
+         BlS8sMp/rav7yFjAvxs3EbmaLjTbx2VZunnl0Eq0lonDI+386p8/cJDojR0ad1bozQkj
+         etmg==
+X-Gm-Message-State: AOAM532PXKJTY5Vimfhwxq9pOo1sxB8a4kSOaMQutdZLMXe3reGefFcb
+	UcIGZg6aQ5qQ1exT+Zosth+1iZeXoJ8u8Vnb4XonA3ia+gqVyA==
+X-Google-Smtp-Source: ABdhPJzVRlI3pSi98+VqvygGfVa/j0xoLpO93ang8GOeRRc6uJiBBx0qQTdhU/3i/irXJb3tjcFd8aiLKHSUmdY3Zq0=
+X-Received: by 2002:a2e:b167:: with SMTP id a7mr11257746ljm.41.1607443647190;
+ Tue, 08 Dec 2020 08:07:27 -0800 (PST)
+MIME-Version: 1.0
+From: Heejoo Kim <heejoo_kim@britishcollegebrazil.org>
+Date: Tue, 8 Dec 2020 13:07:15 -0300
+Message-ID: <CAJbwaC4stwpkS_Yv6AsP6eNdNRs3cccCe02pyc0=5eoWycHoOw@mail.gmail.com>
+Subject: =?UTF-8?B?7JWI64WV7ZWY7IS47JqUIOyYrOugiOuLmCEh?=
+To: "ollegim@gmail.com" <ollegim@gmail.com>
+Content-Type: multipart/alternative; boundary="000000000000966ee205b5f62331"
+
+--000000000000966ee205b5f62331
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+7J2066CH6rKMIOydtOuplOydvOydhCDrk5zroKTshJwg7KOE7Iah7ZWp64uI64ukIOOFnOOFnOOF
+nOOFnCDtlZjsp4Drp4wg7Jis66CI64uYIOuwqeyGoSDsnqzrsIvqsowg67Co7JeI64qU642wIOyZ
+nCDsmpTsppgg67Cp7IahIOyViO2VmOyLnOuCmOyalCDrrLTsiqjsnbwg7JeG7Jy87Iug6rGw66m0
+IOqxseygleydtA0K65CY64Sk7JqU44Wc44Wc44Wc44Wc44WcDQo=
+--000000000000966ee205b5f62331
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+PGRpdiBkaXI9Imx0ciI+7J2066CH6rKMIOydtOuplOydvOydhCDrk5zroKTshJwg7KOE7Iah7ZWp
+64uI64ukIOOFnOOFnOOFnOOFnCDtlZjsp4Drp4wg7Jis66CI64uYIOuwqeyGoSDsnqzrsIvqsowg
+67Co7JeI64qU642wIOyZnCDsmpTsppgg67Cp7IahIOyViO2VmOyLnOuCmOyalCDrrLTsiqjsnbwg
+7JeG7Jy87Iug6rGw66m0IOqxseygleydtCDrkJjrhKTsmpTjhZzjhZzjhZzjhZzjhZw8L2Rpdj4N
+Cg==
+--000000000000966ee205b5f62331--

@@ -1,0 +1,122 @@
+ARC-Seal: i=2; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1795543090;
+	cv=pass; b=N53RxsHhrzyj8J9xhjtnm+ahIM9s5Nbc5fiCcY9N0l4sEVT6In/PWDo1Brmp
+	 5cJbF21i16EbC8/0K312dOc0DWFcrC2aTuLw/aa6ZS4AmRL6dJziyuPv8/e3+VzRByUlYu
+	 tfSfN445yLcJaInZIfe9RhVqr/cCu3ktY6LW85+s9gvTQ4SQALwaJG1xapIxNrUFwLyBHO
+	 ZXVPMheGmb3CYYLOawH/eU/DDKQsfJOitW9jO1u7XJPIl15ORE0xpm/MM9lFzClmqDT+JW
+	 VZXR6n0jnGGXCt6eOaeZn202aiYUAOSuk5qEBoW3b/OVnZqhGeKravZ2cRHUyidS9BMbOB
+	 vA==
+ARC-Message-Signature: i=2; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1795543090; c=relaxed/relaxed;
+	bh=mR6AnEtDh9V9bhttG8ChonIVyp982fzX6RbXVvO+Y/E=;
+	h=dkim-signature:from:date:message-id:subject:to; b=HW4fvRvRiG7iaxqKjUM
+	 fl6zI4HLCCz+NXQzEckMt+CLJ2XNWHIpMOBLrxcxHsaeYvsvp7ZUkcsooDN27sSxKQjsed
+	 +NIYOoxQuV/lFtlp4T429o8lcM8YiB303LSSJ9u/ZfrykSK1TqX3oaitDm7jaORenuOPQv
+	 SzngxSMMxtfHdmjHvxF7W3TeduThL/9vJ/ITisM6O57ghSyY/b30eSmPp4E8BzWLCfRZHZ
+	 Osh8RHLyVuTY/wEUBDUGm9EVegjSdeNBgleQSCq3SVg4WndVXk57xemD6YBgn5qWFbHMxO
+	 Sbxz2N8ZPEi98J1AZ+euorPgrnPKGQMVyyAbr3ubdOQ==
+ARC-Authentication-Results: i=2; mx.naver.com; 
+  arc=pass (i=1);
+  spf=pass (mx.naver.com: domain of bhattiabdullah1234@gmail.com designates 209.85.128.174 as permitted sender) smtp.mailfrom=bhattiabdullah1234@gmail.com;
+  dkim=pass header.i=@gmail.com;
+  dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com
+Return-Path: <bhattiabdullah1234@gmail.com>
+Received-SPF: pass (mx.naver.com: domain of bhattiabdullah1234@gmail.com designates 209.85.128.174 as permitted sender)
+  client-ip=209.85.128.174; x-iptype=white;
+Authentication-Results: mx.naver.com;
+  arc=pass (i=1);
+  spf=pass (mx.naver.com: domain of bhattiabdullah1234@gmail.com designates 209.85.128.174 as permitted sender) smtp.mailfrom=bhattiabdullah1234@gmail.com;
+  dkim=pass header.i=@gmail.com;
+  dmarc=pass (p=NONE sp=QUARANTINE dis=NONE) header.from=gmail.com
+X-Naver-ESV: +wFYpB3G1H+qbrJmjAKwjAuXFx2wKHwBjAIY
+X-Session-IP: 209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+  by crcvmail19.nm.naver.com with ESMTP id gTkblm4GQdSF9QX5eMR-nA
+  for <worua19@naver.com>
+  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256);
+  Tue, 24 Nov 2026 17:58:10 -0000
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4efdc8c20so29516927b3.1
+        for <worua19@naver.com>; Tue, 24 Nov 2026 09:58:10 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795543089; cv=none;
+        d=google.com; s=arc-20260327;
+        b=F6lLmxRDPWJ4IjRXe2ep1cP9ylG0p12GobFaVKAsUGWa9zTQpOfafLGKdWpDcKsuZK
+         vIMDu8eK5u8G/OKaJItUN/si1DcvxfrGYYTU4pvJh1OqzqXxaZ1lKtFxyJrM7RLhmdji
+         5U0dNWOokXoHU3WfjfkLFKIR5IMTHsrwKg7r/ym3SaOJntZf+z6TlqmfxNIWaZHfJMcD
+         j3C13vQljLAzqQC3c8+rMrSyGSdy2tWlliMF/yB/bvhWI2g98hROD809Y1ooDeeQh3YO
+         iWFATq07CCN0J314n8j5BrCL4oVPZGZCiPbcEYXm+herh1Y6jfjYacN3bF5qG4D//zJj
+         7n/Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:mime-version
+         :from:dkim-signature;
+        bh=mR6AnEtDh9V9bhttG8ChonIVyp982fzX6RbXVvO+Y/E=;
+        fh=90EJpCxYI/YUbEVKz5aQmIlCZIsYoDA3m1lFoot8WU8=;
+        b=H8rU+8hQ5XAjaTZxBGHPThgfqRJTvOrdrk5GCBycjuApCKTUk2PeQAarZoY/B82nM7
+         UHKfTmTqoMWqSHbUHXQB2glbe0EW5GtIX2lWwsOnRvesKGoxKLbmJLzdnhO3PKBY2Sva
+         ash8DJ7AysGM/SUpXfHM4XKWD9sMzifhAjBPTWKa2zGlpynhH0bSbz1avXdEQfVitl6R
+         crlw1NEOkMqBqiHyN2wQoO3eRMQQJxXTiwvR+GrT0m5QN0eCsQ/Vf18qcew7g7UPrKFZ
+         P3Q0sboy+iZCUqg9b39iKZbRQWyjK4oRgANWP8SfHbKVXByAv5RhcUu/SEiNxLjDfRqC
+         FBLw==;
+        darn=naver.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1795543089; x=1796147889; darn=naver.com;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=mR6AnEtDh9V9bhttG8ChonIVyp982fzX6RbXVvO+Y/E=;
+        b=D8MJiiCnjXHRv8bWMpO1J5yiGkLkz4Sdi5zdMJn8oIFC1wFER1JyLPvZisUiR8GpJb
+         Bf5D1plrTRBZStqNIaiNvU6/nZY52kOrdnZ8g2Q09FqdvlfaaPiK4NBEbQyVtvu3427Q
+         eb4O11yiLwE/3plDB+nrg2/BO+FvHtpoWYj+ccY26W2ySGk3l93s89Yu5UJSqKGaCeP8
+         0gUv/GC/Q/G+kUeQfiv8ln3vRU3M0MX0hlgXCQgQX32ASurSseavZcxuGVkmWvDquls0
+         igXe6D60uKOHUjeC52RDQ8SBFBPfT2A8g4ZWC+L3tlKZeOrhCyowQlgwo7evyoCt0fKP
+         0Z4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1795543089; x=1796147889;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=mR6AnEtDh9V9bhttG8ChonIVyp982fzX6RbXVvO+Y/E=;
+        b=NdiQLfQcTOGcB41dLsfUOdQbDye8qE+C8NNjgJP+WutEMzB+vLEoW5nz1JRsgjI2nd
+         /Ko7lWDSpjOoDSsEX/gwJcJACEvVxBCFLIrMKtMluCI7dwybeYTQ2d1o6Hnd/56oJHY/
+         EHy99TCW1hx/AGdAcMD2yGLPSRBmdBnpOnTe4VmaotTEtThhawnZXlq96uelJlzrWWkC
+         IyYCccIYEcSKQNT4JgFiLmQ8qUX1gx/6KfUCMCn3aLv7htK6UcWiorZdLgTZ7Am9zxF/
+         oaLj8pnNSKBV4PFKr18Ye63SkqaGHEb6vvDHTTflek094GlihPpN37HX/1bRLo5YftQy
+         5rwA==
+X-Gm-Message-State: APuU4Z9PbiZv60Zd9MFO+lqQ7hxjzMS0zwXzEMv0Eq90idip5m771DfK
+	TTdqo4upR/d8G4h+8OxFW7+YhRQV+2WiQZS1dVC/jeCQBqcmCZaDDdSutQfU+yXBZSUBltgAlzk
+	k3I05M9JPNFCLDrfwf+Xl3M5unD+4meKYUk2mkljfWA==
+X-Gm-Gg: AZFdTZdMxcv4qc7xwRFshd/3nIqCwmHtLpUONPiK+Me/FP26OG7HeNbCNun61TZ9HPp
+	xQmMcBZlB2PZgSTjfsqi76cFjRluR0zg1RhpK7tDqLZUIbV7Ac56VpZVCCCgjWpHk7fEelK/PB6
+	l9Me0NJmRy7VOwToCInwnrc1x13kX/JUfMR3pnIO3cHJP4uxiR1lM+IQnfs9MPVYquiRGGDSOUg
+	zI1VxFTsUx/0RtxUIFbuER99limos2u5FKO82y1jnb2cUOiT5TkttSHoq6ijW5jiGQ06knLMz3l
+	4pb8fv3dndlxRzmSeaV84gPhZ0Kn4r/I8sEN6I774wOXtiKniXFkjNjZGjGe7vFR0lyhwp0uMWz
+	8UmDneacn6u7kQZt24Fhr9KhW2xjEfISZBRofU/sHu4Y8wx+Wwe+F7G21kwq03iIQg7W7DMPZRO
+	c/q9BL64rPQw==
+X-Received: by 2002:a05:690c:9b0c:b0:8b1:e7c:cdcb with SMTP id
+ 00721157ae682-8b52042f583mr74996847b3.23.1795543089291; Tue, 24 Nov 2026
+ 09:58:09 -0800 (PST)
+Received: from 138594053405 named unknown by gmailapi.google.com with
+ HTTPREST; Tue, 24 Nov 2026 09:58:08 -0800
+From: bhattiabdullah1234@gmail.com
+MIME-Version: 1.0
+Date: Tue, 24 Nov 2026 09:58:08 -0800
+X-Gm-Features: Aa3M54qqQMjj93CxnQqhfxigEvkhG7sEWai5wxemiSe_s8rgtCNYTYJv7tcHWjs
+Message-ID: <CAJWsnLXmW-pnkemU2NKb_jQ+K-18fv3OwwpdHFLXYtxuvaGBKg@mail.gmail.com>
+Subject: =?UTF-8?Q?Financial_statement_extraction_=2B_indicator_report_?=
+	=?UTF-8?Q?=E2=80=94_sample_first?=
+To: worua19@naver.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hello,
+
+I extract financial statements from PDFs into clean, copyable tables
+and report the key indicators: growth, profitability, financial
+structure, debt repayment ability and activity =E2=80=94 with improvement
+recommendations connected to the company's sales.
+
+First milestone: one company's complete extraction + indicator report
+for $50, delivered within 3 days. Korean-language output is available.
+
+If the sample meets your standard, we continue company by company.
+
+Abdullah Bhatti

@@ -1,0 +1,186 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:6504:1b47:b0:323:5b72:1ff5 with SMTP id u7csp2202614ltx;
+        Sun, 13 Dec 2026 16:51:33 -0800 (PST)
+X-Received: by 2002:a05:6300:210b:b0:3e0:c5c9:d55e with SMTP id adf61e73a8af0-423438de07emr3391913637.63.1797209493343;
+        Sun, 13 Dec 2026 16:51:33 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797209493; cv=none;
+        d=google.com; s=arc-20260327;
+        b=JkzzOYtHaUvM+SBPc5slKm1vrCk+XyWWN5/bczkT5Mx0fWXbtPe75Kc2bdqFGki0g/
+         /oYLDQ8jTNsjxXlLn65dnXReVg5EXEWaMGegZaMobdssjY+rOYKtj9RuPgVifT2aL6YV
+         x6wk3Nz37OcgSSsrIXqSu2PIVHnz4PqeevkhSGqmrze+wkpk7LH6zXx9Sbfs4w/XOyq2
+         YZwiExV5jhH/jXNSrCgW3br6zIpNUb8NMMae7hZuRD6LZXKbAF+/7HDaJgpwHNipK0Zg
+         /s8G161+CstmHGH3Ja/CvpRd0mqKU4cZzYv+pgI7Ao9rgJF06VTWrQGPXASJ6pWBtNfu
+         39Jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:date:message-id:mime-version:subject:to:reply-to:from
+         :dkim-signature:dkim-signature;
+        bh=dFLigt1krNF840N2u+JAwfI3iVXpnRa08Qye2J+swL0=;
+        fh=/uw9gXYHOTCmz65eyWxWKasJdBxTL81OecMoo/3w6/I=;
+        b=dpAA+at6yiOlAH70Ykou9seCaEnsjtW/w5ntU5d6IsOA6bW38EtZXqVddjnZoBQj6J
+         TKxoMV/a9tugfgIA2VZU+2lRlShFhKYFR4iyjeoQK+tcWEDutXGpyi7gQ6VhmM7IONGO
+         OAJBUP3WPf0sfZia/EHkPUrgOmKmaKjBbMwwRLpvCXLDARUsNSx0PZswQka7f8AfREfn
+         b6gTDuY4q6Zoco+XXA6uMB8aheuXOFjA/Ds4wREAP2bzo6MXlmi6TxG39dHnIzXScf7q
+         iZ6WvxV7YSa0qFnJesZQdpCbMA/bxjr+N/tz0ReaEB/ez7ofsbj0tpCumgYrEBa2aPEv
+         Ag6w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@aifactory.space header.s=sl4xwgwaxogxbsweaaxd2bw75v73obpo header.b=ViKIHuhV;
+       dkim=pass header.i=@amazonses.com header.s=fjorytowieawoqs5yj2get7wp7ckelq7 header.b=hPE9cRAL;
+       spf=pass (google.com: domain of 010c01a272088a04-9388c40b-e75f-4208-8554-078f201c7e87-000000@mail.aifactory.space designates 76.223.177.1 as permitted sender) smtp.mailfrom=010c01a272088a04-9388c40b-e75f-4208-8554-078f201c7e87-000000@mail.aifactory.space;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=aifactory.space
+Return-Path: <010c01a272088a04-9388c40b-e75f-4208-8554-078f201c7e87-000000@mail.aifactory.space>
+Received: from c177-1.smtp-out.ap-northeast-2.amazonses.com (c177-1.smtp-out.ap-northeast-2.amazonses.com. [76.223.177.1])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-ce1bbbf5027si3468915a12.200.2026.12.13.16.51.32
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sun, 13 Dec 2026 16:51:33 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010c01a272088a04-9388c40b-e75f-4208-8554-078f201c7e87-000000@mail.aifactory.space designates 76.223.177.1 as permitted sender) client-ip=76.223.177.1;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@aifactory.space header.s=sl4xwgwaxogxbsweaaxd2bw75v73obpo header.b=ViKIHuhV;
+       dkim=pass header.i=@amazonses.com header.s=fjorytowieawoqs5yj2get7wp7ckelq7 header.b=hPE9cRAL;
+       spf=pass (google.com: domain of 010c01a272088a04-9388c40b-e75f-4208-8554-078f201c7e87-000000@mail.aifactory.space designates 76.223.177.1 as permitted sender) smtp.mailfrom=010c01a272088a04-9388c40b-e75f-4208-8554-078f201c7e87-000000@mail.aifactory.space;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=aifactory.space
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=sl4xwgwaxogxbsweaaxd2bw75v73obpo; d=aifactory.space;
+	t=1797209492;
+	h=From:Reply-To:To:Subject:MIME-Version:Content-Type:Message-ID:Date;
+	bh=dFLigt1krNF840N2u+JAwfI3iVXpnRa08Qye2J+swL0=;
+	b=ViKIHuhVj3ZF3f6KyMeab3k4nWFPtqffXe6efLbd0hiV6VLqNZPtIg+37M4AQOTU
+	cmLkcZShc28fftfk0CJ0WVTUOwOAOpYlUPkP5hC8DU2I84JJR0q5CgI32J9R5KQOWSh
+	4y0m7cRGbnTrIF8UOS8Cin6sFT1lFx23gzcFV6BZ1rJPfYoE71mwLGclkn0j4iNgV8z
+	Zh0yQW2N7A6pGxhDo7M08ARCDh6oZmYMxZ8R6DPGLIQCJepq+FN4Pm8wtuQoM99kKSC
+	y1BQI71EVCJ4h5B3bkXlwIvsjpPxTvaTapF6q3RyIPw8Ne+WpZL9qDi5DJs+dEtcNl3
+	mo3VKWLqzQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=fjorytowieawoqs5yj2get7wp7ckelq7; d=amazonses.com; t=1797209492;
+	h=From:Reply-To:To:Subject:MIME-Version:Content-Type:Message-ID:Date:Feedback-ID;
+	bh=dFLigt1krNF840N2u+JAwfI3iVXpnRa08Qye2J+swL0=;
+	b=hPE9cRALOjjHoKt4kEco5+Ph0kYQ2L2pWASZtYqP1B5FKZJtnbo+oZg3f/mPLboZ
+	CNP5onWhoyTVMCMBzYb47iz4FRp8r4eBI9uxgVAemg8oKhnhI/EHIkWhgAPRpx/tHd6
+	tLQVcyAL9KJGY2aUJFXbMmzbJhBd+7gTx/76NLOQ=
+From: =?UTF-8?B?MjAyNiDruYQg66eI7J20IOyXkOydtOyghO2KuCDqs7XrqqjsoIQ=?= <noreply@aifactory.space>
+Reply-To: cs@aifactory.page
+To: =?UTF-8?B?6rmA7J6s6rK4?= <ollegim@gmail.com>
+Subject: =?UTF-8?B?7KeI66y47JeQIOuLteuzgOydtCDri6zroLg=?=
+ =?UTF-8?B?7Iq164uI64ukIOKAlCBb7KCR7IiY67KI?=
+ =?UTF-8?B?7Zi4IDAzOTkgLyDquYDsnqzqsrhdIOuniOqwkCDsoIQg7KCc?=
+ =?UTF-8?B?7Lac7ZWcIOyLnOyXsCDsmIHsg4EgWW91VHViZSDqs4TsoJUg?=
+ =?UTF-8?B?7KCV66asIOykkSDsgq3soJzroZwg7J24?=
+ =?UTF-8?B?7ZWcIOunge2BrCDrs4Dqsr0g7JqU7LKt?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_88797_1706851226.1797209491972"
+Message-ID: <010c01a272088a04-9388c40b-e75f-4208-8554-078f201c7e87-000000@ap-northeast-2.amazonses.com>
+Date: Mon, 14 Dec 2026 00:51:31 +0000
+Feedback-ID: ::1.ap-northeast-2.pC9wEWRSDLFnudFezaEy0WWJ2x1uHrcjbzfToUIXzAg=:AmazonSES
+X-SES-Outgoing: 2026.12.14-76.223.177.1
+
+------=_Part_88797_1706851226.1797209491972
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+MjAyNiDruYQg66eI7J20IOyXkOydtOyghO2KuCDqs7XrqqjsoIQKCuq5gOyerOqyuCDri5jsnbQg
+USZBIOyXkCDsmKzrprAg7KeI66y47JeQIOuLteuzgOydtCDri6zroLjsirXri4jri6QuCgrsp4jr
+rLg6IFvsoJHsiJjrsojtmLggMDM5OSAvIOq5gOyerOqyuF0g66eI6rCQIOyghCDsoJzstpztlZwg
+7Iuc7JewIOyYgeyDgSBZb3VUdWJlIOqzhOyglSDsoJXrpqwg7KSRIOyCreygnOuhnCDsnbjtlZwg
+66eB7YGsIOuzgOqyvSDsmpTssq0K64u17ZWcIOyCrOuejDog7Jq07JiB7YyACgo+IOyViOuFle2V
+mOyEuOyalCwgMjAyNiDruYQg66eI7J20IOyXkOydtOyghO2KuCDqs7XrqqjsoIQg7Jq07JiB7IKs
+66y06rWt7J6F64uI64ukLgo+IOusuOydmO2VmOyLoCDrgrTsmqkg7JWI64K065Oc66a964uI64uk
+Lgo+IOygnOy2nCDsnpDro4zripQg7KCc7LacIOuniOqwkCDsnbTtm4Qg7IiY7KCV7ZWgIOyImCDs
+l4bsnLzrqbAsIOyLrOyCrOuKlCDrp4jqsJAg7Iuc7KCQ7J2YIOygnOy2nOuzuOycvOuhnCDsp4Tt
+lontlanri4jri6QuCj4g66eI6rCQIOydtO2bhOyXkCDsg4jroZwg7Jis66awIOyYgeyDgeydtOuC
+mCDrsJTrgJAg7KO87IaM64qUIOygnOy2nCDsnpDro4zroZwg67Cb7KeAIOyViuycvOupsCwg7Ius
+7IKsIOuVjCDrlLDroZwg7ZmV7J247ZW0IOuTnOumrOyngCDslYrsirXri4jri6QuCj4g66qo65Og
+IOywuOqwgO2MgOyXkCDqsJnsnYAg6riw7KSA7J2EIOyggeyaqe2VmOqzoCDsnojripQg7KCQIOyW
+ke2VtCDrtoDtg4Hrk5zrpr3ri4jri6QuCj4g6rCQ7IKs7ZWp64uI64ukLgo+IOyatOyYgeyCrOus
+tOq1rSDrk5zrprwKClEmQSDsl5DshJwg67O06riwOiBodHRwczovL2FyZW5hLmFpZmFjdG9yeS5z
+cGFjZS9iZW15YWdlbnQvcW5hL2ZlNDVjYzVhLTM0M2UtNDM4Mi1iYjQ3LTMxMDgzZWJhMzRhYgoK
+LS0KCjIwMjYg67mEIOuniOydtCDsl5DsnbTsoITtirgg6rO166qo7KCEIOywuOqwgCDsi6Dssq0g
+65WMIOyggeydgCDsl7Drnb0g7J2066mU7J2866GcIOuztOuCuCDrqZTsnbzsnoXri4jri6QuIO2a
+jOyLoO2VmOuptCDsmrTsmIEg66y47J2Y7LKYKGNzQGFpZmFjdG9yeS5wYWdlKeuhnCDqsJHri4jr
+i6Qu
+------=_Part_88797_1706851226.1797209491972
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html><html lang=3D"ko"><head><meta charset=3D"utf-8"><meta name=
+=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1"><meta name=
+=3D"color-scheme" content=3D"light only"><title>=EC=A7=88=EB=AC=B8=EC=97=90=
+ =EB=8B=B5=EB=B3=80=EC=9D=B4 =EB=8B=AC=EB=A0=B8=EC=8A=B5=EB=8B=88=EB=8B=A4 =
+=E2=80=94 [=EC=A0=91=EC=88=98=EB=B2=88=ED=98=B8 0399 / =EA=B9=80=EC=9E=AC=
+=EA=B2=B8] =EB=A7=88=EA=B0=90 =EC=A0=84 =EC=A0=9C=EC=B6=9C=ED=95=9C =EC=8B=
+=9C=EC=97=B0 =EC=98=81=EC=83=81 YouTube =EA=B3=84=EC=A0=95 =EC=A0=95=EB=A6=
+=AC =EC=A4=91 =EC=82=AD=EC=A0=9C=EB=A1=9C =EC=9D=B8=ED=95=9C =EB=A7=81=ED=
+=81=AC =EB=B3=80=EA=B2=BD =EC=9A=94=EC=B2=AD</title></head><body style=3D"m=
+argin:0;padding:0;background:#f6f7f9;"><table role=3D"presentation" width=
+=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"background:#f6f7f9;"=
+><tr><td align=3D"center" style=3D"padding:24px 12px;"><table role=3D"prese=
+ntation" width=3D"600" cellpadding=3D"0" cellspacing=3D"0" style=3D"width:1=
+00%;max-width:600px;background:#ffffff;border:1px solid #e5e7eb;border-radi=
+us:12px;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo',=
+'Malgun Gothic','=EB=A7=91=EC=9D=80 =EA=B3=A0=EB=94=95','Noto Sans KR',sans=
+-serif;color:#1f2328;text-align:left;"><tr><td style=3D"padding:14px 24px;b=
+order-bottom:1px solid #e5e7eb;font-size:13px;line-height:1.4;font-weight:7=
+00;color:#374151;">2026 =EB=B9=84 =EB=A7=88=EC=9D=B4 =EC=97=90=EC=9D=B4=EC=
+=A0=84=ED=8A=B8 =EA=B3=B5=EB=AA=A8=EC=A0=84</td></tr><tr><td style=3D"paddi=
+ng:24px 24px 8px;font-size:16px;line-height:1.7;"><p style=3D"margin:0 0 16=
+px;font-size:16px;">=EA=B9=80=EC=9E=AC=EA=B2=B8 =EB=8B=98=EC=9D=B4 Q&amp;A =
+=EC=97=90 =EC=98=AC=EB=A6=B0 =EC=A7=88=EB=AC=B8=EC=97=90 =EB=8B=B5=EB=B3=80=
+=EC=9D=B4 =EB=8B=AC=EB=A0=B8=EC=8A=B5=EB=8B=88=EB=8B=A4.</p><table role=3D"=
+presentation" width=3D"100%" cellpadding=3D"0" cellspacing=3D"0" style=3D"m=
+argin:0 0 16px;background:#f6f7f9;border-radius:8px;"><tr><td style=3D"padd=
+ing:12px 16px;"><table role=3D"presentation" cellpadding=3D"0" cellspacing=
+=3D"0" style=3D"font-size:14px;line-height:1.6;"><tr><td style=3D"padding:2=
+px 16px 2px 0;color:#6b7280;white-space:nowrap;vertical-align:top;">=EC=A7=
+=88=EB=AC=B8</td><td style=3D"padding:2px 0;font-weight:700;">[=EC=A0=91=EC=
+=88=98=EB=B2=88=ED=98=B8 0399 / =EA=B9=80=EC=9E=AC=EA=B2=B8] =EB=A7=88=EA=
+=B0=90 =EC=A0=84 =EC=A0=9C=EC=B6=9C=ED=95=9C =EC=8B=9C=EC=97=B0 =EC=98=81=
+=EC=83=81 YouTube =EA=B3=84=EC=A0=95 =EC=A0=95=EB=A6=AC =EC=A4=91 =EC=82=AD=
+=EC=A0=9C=EB=A1=9C =EC=9D=B8=ED=95=9C =EB=A7=81=ED=81=AC =EB=B3=80=EA=B2=BD=
+ =EC=9A=94=EC=B2=AD</td></tr><tr><td style=3D"padding:2px 16px 2px 0;color:=
+#6b7280;white-space:nowrap;vertical-align:top;">=EB=8B=B5=ED=95=9C =EC=82=
+=AC=EB=9E=8C</td><td style=3D"padding:2px 0;font-weight:700;">=EC=9A=B4=EC=
+=98=81=ED=8C=80</td></tr></table></td></tr></table><blockquote style=3D"mar=
+gin:0 0 16px;padding:0 0 0 14px;border-left:4px solid #d1d5db;font-size:14p=
+x;color:#374151;white-space:pre-wrap;">=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=
+=EC=9A=94, 2026 =EB=B9=84 =EB=A7=88=EC=9D=B4 =EC=97=90=EC=9D=B4=EC=A0=84=ED=
+=8A=B8 =EA=B3=B5=EB=AA=A8=EC=A0=84 =EC=9A=B4=EC=98=81=EC=82=AC=EB=AC=B4=EA=
+=B5=AD=EC=9E=85=EB=8B=88=EB=8B=A4.
+=EB=AC=B8=EC=9D=98=ED=95=98=EC=8B=A0 =EB=82=B4=EC=9A=A9 =EC=95=88=EB=82=B4=
+=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.
+=EC=A0=9C=EC=B6=9C =EC=9E=90=EB=A3=8C=EB=8A=94 =EC=A0=9C=EC=B6=9C =EB=A7=88=
+=EA=B0=90 =EC=9D=B4=ED=9B=84 =EC=88=98=EC=A0=95=ED=95=A0 =EC=88=98 =EC=97=
+=86=EC=9C=BC=EB=A9=B0, =EC=8B=AC=EC=82=AC=EB=8A=94 =EB=A7=88=EA=B0=90 =EC=
+=8B=9C=EC=A0=90=EC=9D=98 =EC=A0=9C=EC=B6=9C=EB=B3=B8=EC=9C=BC=EB=A1=9C =EC=
+=A7=84=ED=96=89=ED=95=A9=EB=8B=88=EB=8B=A4.
+=EB=A7=88=EA=B0=90 =EC=9D=B4=ED=9B=84=EC=97=90 =EC=83=88=EB=A1=9C =EC=98=AC=
+=EB=A6=B0 =EC=98=81=EC=83=81=EC=9D=B4=EB=82=98 =EB=B0=94=EB=80=90 =EC=A3=BC=
+=EC=86=8C=EB=8A=94 =EC=A0=9C=EC=B6=9C =EC=9E=90=EB=A3=8C=EB=A1=9C =EB=B0=9B=
+=EC=A7=80 =EC=95=8A=EC=9C=BC=EB=A9=B0, =EC=8B=AC=EC=82=AC =EB=95=8C =EB=94=
+=B0=EB=A1=9C =ED=99=95=EC=9D=B8=ED=95=B4 =EB=93=9C=EB=A6=AC=EC=A7=80 =EC=95=
+=8A=EC=8A=B5=EB=8B=88=EB=8B=A4.
+=EB=AA=A8=EB=93=A0 =EC=B0=B8=EA=B0=80=ED=8C=80=EC=97=90 =EA=B0=99=EC=9D=80 =
+=EA=B8=B0=EC=A4=80=EC=9D=84 =EC=A0=81=EC=9A=A9=ED=95=98=EA=B3=A0 =EC=9E=88=
+=EB=8A=94 =EC=A0=90 =EC=96=91=ED=95=B4 =EB=B6=80=ED=83=81=EB=93=9C=EB=A6=BD=
+=EB=8B=88=EB=8B=A4.
+=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.
+=EC=9A=B4=EC=98=81=EC=82=AC=EB=AC=B4=EA=B5=AD =EB=93=9C=EB=A6=BC</blockquot=
+e><table role=3D"presentation" cellpadding=3D"0" cellspacing=3D"0" style=3D=
+"margin:0 0 6px;"><tr><td style=3D"border-radius:8px;background:#1f2328;"><=
+a href=3D"https://arena.aifactory.space/bemyagent/qna/fe45cc5a-343e-4382-bb=
+47-31083eba34ab" style=3D"display:inline-block;padding:12px 20px;font-size:=
+15px;line-height:1;font-weight:700;color:#ffffff;text-decoration:none;borde=
+r-radius:8px;">Q&amp;A =EC=97=90=EC=84=9C =EB=B3=B4=EA=B8=B0</a></td></tr><=
+/table><p style=3D"margin:0 0 16px;font-family:ui-monospace,SFMono-Regular,=
+Menlo,Consolas,'Courier New',monospace;font-size:12px;color:#6b7280;word-br=
+eak:break-all;">https://arena.aifactory.space/bemyagent/qna/fe45cc5a-343e-4=
+382-bb47-31083eba34ab</p></td></tr><tr><td style=3D"padding:16px 24px;borde=
+r-top:1px solid #e5e7eb;font-size:12px;line-height:1.6;color:#6b7280;"><p s=
+tyle=3D"margin:0;">2026 =EB=B9=84 =EB=A7=88=EC=9D=B4 =EC=97=90=EC=9D=B4=EC=
+=A0=84=ED=8A=B8 =EA=B3=B5=EB=AA=A8=EC=A0=84 =EC=B0=B8=EA=B0=80 =EC=8B=A0=EC=
+=B2=AD =EB=95=8C =EC=A0=81=EC=9D=80 =EC=97=B0=EB=9D=BD =EC=9D=B4=EB=A9=94=
+=EC=9D=BC=EB=A1=9C =EB=B3=B4=EB=82=B8 =EB=A9=94=EC=9D=BC=EC=9E=85=EB=8B=88=
+=EB=8B=A4. =ED=9A=8C=EC=8B=A0=ED=95=98=EB=A9=B4 =EC=9A=B4=EC=98=81 =EB=AC=
+=B8=EC=9D=98=EC=B2=98(cs@aifactory.page)=EB=A1=9C =EA=B0=91=EB=8B=88=EB=8B=
+=A4.</p></td></tr></table></td></tr></table></body></html>
+------=_Part_88797_1706851226.1797209491972--

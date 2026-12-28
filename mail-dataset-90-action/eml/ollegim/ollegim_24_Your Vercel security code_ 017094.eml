@@ -1,0 +1,84 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:6504:1b47:b0:323:5b72:1ff5 with SMTP id u7csp341966ltx;
+        Fri, 11 Dec 2026 22:16:48 -0800 (PST)
+X-Received: by 2002:a05:6a00:3013:b0:8e3:ce80:8f2b with SMTP id d2e1a72fcca58-8e9eacb6d8cmr139015b3a.40.1797056207617;
+        Fri, 11 Dec 2026 22:16:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797056207; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gZ0vy5nv8cUacsWWk/T0bCc6AuakRpdSqlo1u4yuqV05TBik1iYkZmhMF6/1u3ePx4
+         uJBeWL3ld6YJoMosYCZfRGxAX/rhI+Nnf1RIV57QbTYpoBk5TE2dgpGeLhJx0Uk2S8Y6
+         j8+/pwaGuABQN7kxvnKH5SBSSQ/wbFPCB68PB978BQ7+LwX/bzLaaGKZpkNh85cfNUYs
+         +sU1dT7U59qgRYqXcV6GzeBGt+9LheNNZE3xdPiVZvyD0HyqLt6sWNb6G2PAU5MJ8Pbl
+         bP4VOFS8KpxgTdMfgOPezbSMsQUQBjztXabIUPAuitmpIETOEdJCpD8acmNtEUn/IUU3
+         QSRg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:date:message-id:mime-version:subject:to:reply-to:from
+         :dkim-signature:dkim-signature;
+        bh=lWZOCIVcj/8oquEcpxC+oGxkUbMcKK2rrT+olRMwo4I=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=VvgJKdV3uuZ2Y922dcqdhvWWNvR+gZCwCnBKLL+dvU2Y0GyvSoRyTAHD7iUd4hQu+f
+         FP6DKzrfRed/68d4iK77gOLkQDe/In9GIHbGyVPQlwQ/55ZKTMuSwX8FqZZetHwlXUmS
+         m3h4/yrGwydpUL70Nkd1q3PYI2SCJz0XK6pFwzm7uiiXD+nVJ6PLYASwmvi51HKfKhKp
+         xALxNCUmHfxKmaQekgxlmIP+Pc41Tuai/+J8kESbjBFVsjI/ORce/RSkjuimVVYD76V5
+         7W6cRIfdsyrjngeGBz0kdtourMI2geqfPoMNzXEtuDJaoav+wwSNI29Cb35UkdkdbRW9
+         Mx4w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@vercel.com header.s=xrxz75cdd7hqmueggvr2yk4ulqxz34zd header.b=wqwOEhvL;
+       dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=HY6ZTSgQ;
+       spf=pass (google.com: domain of 010101a268e5996c-45bc53d4-b874-406d-b55c-d1828c9eb7c8-000000@mail.vercel.com designates 206.55.150.68 as permitted sender) smtp.mailfrom=010101a268e5996c-45bc53d4-b874-406d-b55c-d1828c9eb7c8-000000@mail.vercel.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=vercel.com
+Return-Path: <010101a268e5996c-45bc53d4-b874-406d-b55c-d1828c9eb7c8-000000@mail.vercel.com>
+Received: from h150-68.smtp-out.us-west-2.amazonses.com (h150-68.smtp-out.us-west-2.amazonses.com. [206.55.150.68])
+        by mx.google.com with ESMTPS id d2e1a72fcca58-8e7ee822769si9216415b3a.2.2026.12.11.22.16.47
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 11 Dec 2026 22:16:47 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010101a268e5996c-45bc53d4-b874-406d-b55c-d1828c9eb7c8-000000@mail.vercel.com designates 206.55.150.68 as permitted sender) client-ip=206.55.150.68;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@vercel.com header.s=xrxz75cdd7hqmueggvr2yk4ulqxz34zd header.b=wqwOEhvL;
+       dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=HY6ZTSgQ;
+       spf=pass (google.com: domain of 010101a268e5996c-45bc53d4-b874-406d-b55c-d1828c9eb7c8-000000@mail.vercel.com designates 206.55.150.68 as permitted sender) smtp.mailfrom=010101a268e5996c-45bc53d4-b874-406d-b55c-d1828c9eb7c8-000000@mail.vercel.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=vercel.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=xrxz75cdd7hqmueggvr2yk4ulqxz34zd; d=vercel.com; t=1797056207;
+	h=From:Reply-To:To:Subject:MIME-Version:Content-Type:Message-ID:Date;
+	bh=lWZOCIVcj/8oquEcpxC+oGxkUbMcKK2rrT+olRMwo4I=;
+	b=wqwOEhvL6ljM/Qup1dMMeU4PToNxeBjup+TES1u769/vtby3teUmwHO5CW8TCaMX
+	HCwey1jsMwSALjAZxJNXwwo33tgvEmUW3/q3Qk9ehhWT6cZpde4OH5GbTvc4jkJoVZx
+	RqO6Q7TlnVXcvNkVplcS17rbKhNT9vJr39fibleA7Mue6V6PntnIu3+SAIot8451HfX
+	1XJhcdASd7DZYr9tn1qE+/3NH88xdesrkA75SGTmjR5Mo9DxPLBmjPAjmeB2ahoLwR7
+	D13FVswkRzte6mmp8hD66oaq6oMKpVBd8r/mO/U8QYkdHIsJ7+RrGBSf1RjookjJMzA
+	A1oK8nT4QQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1797056207;
+	h=From:Reply-To:To:Subject:MIME-Version:Content-Type:Message-ID:Date:Feedback-ID;
+	bh=lWZOCIVcj/8oquEcpxC+oGxkUbMcKK2rrT+olRMwo4I=;
+	b=HY6ZTSgQJx/r2VEIWmAs/tw3M00rb6JBu8r7g75nNMJUoqF63j7FUKeTrB4qLkji
+	4EnbfDEfA7TBoAylTZtTG5BbpFrnzTTl0vOelDtDlMrNMFNPNQcGg/xGT9C1zXi38LL
+	w7xotaJsDr/Q+l8mP9aH2H3UyGg1/RKW20TL36r4=
+From: Vercel <system@vercel.com>
+Reply-To: no-reply@vercel.com
+To: ollegim@gmail.com
+Subject: Your Vercel security code: 017094
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_397892_915805243.1797056207212"
+Message-ID: <010101a268e5996c-45bc53d4-b874-406d-b55c-d1828c9eb7c8-000000@us-west-2.amazonses.com>
+Date: Sat, 12 Dec 2026 06:16:47 +0000
+Feedback-ID: ::1.us-west-2.FoOqCThWXVf6UxtlBCXjpN6DawGbMccagHDueWriYXM=:AmazonSES
+X-SES-Outgoing: 2026.12.12-206.55.150.68
+
+------=_Part_397892_915805243.1797056207212
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+We received a request from Geumcheon-gu, South Korea to confirm the following action on your Vercel account: create deployment. Use this code: 017094
+
+This code expires in 5 minutes. If you did not request it, you can safely ignore this email.
+------=_Part_397892_915805243.1797056207212
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+<p>We received a request from <strong>Geumcheon-gu, South Korea</strong> to confirm the following action on your Vercel account: <strong>create deployment</strong>. Use this code:</p><p><strong style="font-size:20px;letter-spacing:2px">017094</strong></p><p>This code expires in 5 minutes. If you did not request it, you can safely ignore this email.</p>
+------=_Part_397892_915805243.1797056207212--

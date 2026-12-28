@@ -1,0 +1,41 @@
+{
+  "dataset": "real-10-core",
+  "schema_version": "1.0",
+  "created_at": "2026-12-23T11:40:10+09:00",
+  "source_root": "D:/Downloads/mail-dataset",
+  "formats": [
+    "jsonl",
+    "csv"
+  ],
+  "row_count": 10,
+  "ids": [
+    "biz_01",
+    "biz_02",
+    "biz_03",
+    "biz_05",
+    "biz_06",
+    "biz_08",
+    "biz_09",
+    "worua19_01",
+    "worua19_03",
+    "worua19_04"
+  ],
+  "id_set_hash": "4107ef8d2eba77dbfa6e8c4d3ac86124e25ca15c6591619cdcf83151605b3aed",
+  "masking_status": "raw_draft",
+  "sensitivity": "high",
+  "note": "제안 라벨/규칙 분류 검토용이에요. 공유 전 마스킹과 라벨 확정이 필요해요.",
+  "files": {
+    "jsonl": {
+      "path": "real-10-core.jsonl",
+      "rows": 10,
+      "sha256": "d84f015fd7727cbb2e488a8be1e57bdce276fdb8945a5e4111635e185c3a78fb",
+      "bytes": 77397
+    },
+    "csv": {
+      "path": "real-10-core.csv",
+      "rows": 10,
+      "sha256": "982cbe5ccaf9e8cb75c97af39c4bd9060a10f0b0340cac80ccf3392bbd043b05",
+      "bytes": 6432
+    }
+  }
+}

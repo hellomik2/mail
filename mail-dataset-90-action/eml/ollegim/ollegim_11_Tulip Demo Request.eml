@@ -1,0 +1,233 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:63cc:b0:668:c8c:59f3 with SMTP id j12csp1196639mag;
+        Sun, 17 Aug 2025 21:02:27 -0700 (PDT)
+X-Received: by 2002:a05:6a21:32a1:b0:23d:b341:c2a4 with SMTP id adf61e73a8af0-240e63a8ae3mr11747903637.38.1755489747498;
+        Sun, 17 Aug 2025 21:02:27 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1755489747; cv=none;
+        d=google.com; s=arc-20240605;
+        b=WqOVHNNXBS/VPtIEscIAOL7nplS9s6rjURNvAz4WzVDZSdqN+3G6jJrkVVELy0gXWA
+         0nwQRmBrP3Q/tyFXuReWx+o0zzlpxuPqHyWYUszDvGNReWKwPgpQNKRqZ7OsKBqOY52h
+         FIj9pvlyaanQgHZ4ShQvxSJ2F3hwGL/ckHoOFHo/Rsys2B4FHARxWVthkyLsEdfI/bYJ
+         cwnhtXbmtNbpfosS2SWt7w5d4DGgCDnFbTDZccSOYKeLuAoH/gTHTKeNh6LJ8//V1/Qx
+         CN3i3HJgfd5fTBFNUG712WdyEKn4AaTYgo+DLueMPcx8pNprZE8XKzQWdsHkcp0gsu6z
+         z7Yg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=rhv64WxlDTI5Iv67bprA0gs3wXIDXbzCiqRUH/xCPSM=;
+        fh=l4JlBDsdyjYECp6yoKSV/XltoXYFt3zVwPRHXqL0Ib8=;
+        b=HXWPuLbE1bU5qsnRJziQ/FT/mQWCaEryUTOzj0H0iMR3502QL3ELJjCiDI040wNtLJ
+         /EWzFw3pgCeTtGZGmborJ6nNHOtPTC8pccCk+3Cl5IYBx+HpUKsH7fxjDQ6X3FH1mWoB
+         Sk2xmJUR7M+u2/MxfuiH0pKZZgaPWXIomHZK9OKBZHxCpgCzo/jketQEg5SZDUMX4EgQ
+         HkkP4lCNBsS8y8Gcauj7E+27WGNMUeFwxwfuAWJuQDCeOxUK4Exl3J7NLzdwzCZPlwCq
+         ODVEa7a2f4KTIZ73fWBdj86J8qCvf0R2uq9fsB/YFLNCKAzJeVrFdM3acMaL9qCczhJ0
+         EDsA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@tulip.co header.s=google header.b=Yp6eknoa;
+       spf=pass (google.com: domain of steve.neuber@tulip.co designates 209.85.220.41 as permitted sender) smtp.mailfrom=steve.neuber@tulip.co;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tulip.co;
+       dara=pass header.i=@gmail.com
+Return-Path: <steve.neuber@tulip.co>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 41be03b00d2f7-b472d7f5a10sor3518378a12.8.2025.08.17.21.02.27
+        for <ollegim@gmail.com>
+        (Google Transport Security);
+        Sun, 17 Aug 2025 21:02:27 -0700 (PDT)
+Received-SPF: pass (google.com: domain of steve.neuber@tulip.co designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@tulip.co header.s=google header.b=Yp6eknoa;
+       spf=pass (google.com: domain of steve.neuber@tulip.co designates 209.85.220.41 as permitted sender) smtp.mailfrom=steve.neuber@tulip.co;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tulip.co;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tulip.co; s=google; t=1755489747; x=1756094547; dara=google.com;
+        h=to:subject:message-id:date:mime-version:from:from:to:cc:subject
+         :date:message-id:reply-to;
+        bh=rhv64WxlDTI5Iv67bprA0gs3wXIDXbzCiqRUH/xCPSM=;
+        b=Yp6eknoa2OBVxk31ooKwvEtgfqvRMezWLJTWAmEPX0c94tTQXINPzp9S3WlJCCOykU
+         P7BPfplSRcZpKFYGXWcNfZDWBrLVAo/yY/+U9PxRLINJbvxW+biyADLGUa3ljGTg1JUx
+         W+L8fntSJtquJnzeU6ZN3jkYa8iAh1e+iX8GjJUDzhCqeGE8u5Lj2WXCnXEShRV5ufwj
+         fnokvitd3cbuHKB3tsxhRxZSV4x36DlAlN4qpIzhfEYVcYv7L8lHYx4DMRa+EeJbAgqt
+         0eGLpKFp+zJ/j903Ni58cIwdfgjc9zG8tqixzeDXDTFlY6WbUXvboUT5CBQLelwJsilb
+         /yUA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20230601; t=1755489747; x=1756094547;
+        h=to:subject:message-id:date:mime-version:from:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to;
+        bh=rhv64WxlDTI5Iv67bprA0gs3wXIDXbzCiqRUH/xCPSM=;
+        b=j9nv/Em2QJRa8wDAtYX+LMw2/g2Ea9bjBu0ar4RwOkBRgUbvp3IwvvQW3MZTO9gy6R
+         8ECgpQcGXlJdGeTWgmoX2ibjPJtt6MQ3oMTUfZRdCFmKxbq7M9WfFmwPEfno0Ep6daWO
+         E4kTpXKxsAql0vhjFSVVPTOMj9ReFGkZyduryzT47AOke+qxDDfBW+CznLbDaCatqG+r
+         jKvo4DP7ZUfRaVHR0r3mT4Kgm7zhNjVClYI5NOejsecrxqnlEWwRu8WaO9bkwhE/Mtw4
+         dxiua6kpoYW6u6smeLvA3fhO9fDqzeZ82oSPaHVm5DjQ9mW5GI+8uV6Nt3dCUiJxwL3N
+         XMzQ==
+X-Gm-Message-State: AOJu0YyCzZSF3OORxUGNKgWmKI6AYmfkZECU8NwCbt0L+PpC8aqNjjgD
+	ZizLbfKKkKPcGKIcxO8DDcKXsGg65lONBDUbwI4vCuytiaqpeG+m/2T1ajdCxkxuN6uoVHJNDaW
+	fPJzz3ALswwDkMUl2PFDmYsuTlZQgvJmRCW/XQJmlaOfFkqWRWLVv
+X-Gm-Gg: ASbGncs21mKHXw7VQotsXdx83ACxvF+CrcpllqKWe3CgfWqMSSsdseaDh8YktMc/UvQ
+	5FI+EkER3emyeHeYxb68f6ui1or5mQuxE+6Qx8algDSmQUzgu798dY8kECQbayvrrGE52O40eem
+	5VS8iJoC7TX2gPajTUKPj6vfGh4zeEctzmyms1ZzOmhg+c+5RJN1BVBfX6UKKKL5lGxsZmxQ67k
+	d63Zms=
+X-Google-Smtp-Source: AGHT+IELqzj6AW7eK3DOaMPOsL07KIbYVxzaTM9B1KrHMGupQHtHhrtcdk5N3J5O4KeYBqoUJIvTJbB6ivzvNOVR06s=
+X-Received: by 2002:a17:90b:5148:b0:31e:f397:b5b4 with SMTP id
+ 98e67ed59e1d1-3234dc3be0dmr9598726a91.22.1755489746625; Sun, 17 Aug 2025
+ 21:02:26 -0700 (PDT)
+Received: from 300935273661 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 18 Aug 2025 00:02:26 -0400
+Received: from 300935273661 named unknown by gmailapi.google.com with
+ HTTPREST; Mon, 18 Aug 2025 00:02:26 -0400
+From: Steve Neuber <steve.neuber@tulip.co>
+Mime-Version: 1.0
+Date: Mon, 18 Aug 2025 00:02:26 -0400
+X-Gm-Features: Ac12FXz-U37nRmXtCa7RbZpTvC9ZGGQQk8S1QK4gQ5fNmp1oyO5zKBUVb3a2PEg
+Message-ID: <CAMAT0pJdQ+1VtUjxRJjWJYWuuaVEmgEsCQMAFQKN2TzCtoPKaQ@mail.gmail.com>
+Subject: Tulip Demo Request
+To: Jae Kyeom KIM <ollegim@gmail.com>
+Content-Type: multipart/alternative; boundary="000000000000c14ac7063c9bceaa"
+
+--000000000000c14ac7063c9bceaa
+Content-Type: text/plain; charset="UTF-8"
+
+Hi Jae Kyeom,
+
+Thanks for your interest in Tulip! Our platform has many capabilities so I
+would love to learn more about your current manufacturing process and goals
+to tailor a custom demo for Nexora.
+
+You can add some time to my calendar below for a 15 minute phone call:
+
+Book a meeting with Steve Neuber
+<https://meetings.salesloft.com/tulipinterfacesinc/steveneuber?meeting_detail=9ab98d9d-bde1-42d6-8fab-2b1ae75f2cd5>
+
+ Or if you would prefer you can respond to this email providing more
+context on:
+
+   - Current systems
+   - Current process and how many operators you have
+   - Any specific part of Tulip you are interested in
+
+Most importantly, I don't want to be a bother so if you could *provide a
+few 30 min time slots *that work for you - I can set up next steps with the
+appropriate people internally.
+
+
+
+Best,
+
+Steve
+--
+
+*Steve Neuber*
+
+Digital Advisor EMEA | Tulip.co
+
+(he/him)
+
+(+49) 176 45778704
+
+Linkedin  <https://www.linkedin.com/in/steve-n-44b53b174/>| Book a Meeting
+<https://meetings.salesloft.com/tulipinterfacesinc/steveneuber?meeting_detail=9ab98d9d-bde1-42d6-8fab-2b1ae75f2cd5>
+ | Infos about Tulip
+<https://tulip.co/?mtl=bcUEblLL4a8&sbrc=1NdQwG_CxuOOJOGvcXPsq8Q%3D%3D%24Vi-SIsmyXmBWvKEOudN3YQ%3D%3D>
+ | Linkedin Tulip <https://www.linkedin.com/company/tulip-interfaces/>
+
+
+Would you like to opt out?
+<https://hello.tulip.co/t/111446/opt_out/a09a94e1-18f7-4090-bdf4-e5c8ae112bba>
+
+--000000000000c14ac7063c9bceaa
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"font-family:Arial,Helvetica,sans-serif;font-size:13.333333px"=
+>
+
+<div class=3D"sales_loft_wrapper" style=3D"font-family:Arial,Helvetica,sans=
+-serif;font-size:10pt">
+
+<p><span>Hi Jae Kyeom,=C2=A0</span></p>
+
+<p><span>Thanks for your interest in Tulip! Our platform has many capabilit=
+ies so I would love to learn more about your current manufacturing process =
+and goals to tailor a custom demo for Nexora.</span></p>
+
+<p><span>You can add some time to my calendar below for a 15 minute phone c=
+all:</span></p>
+
+<p><span><a href=3D"https://meetings.salesloft.com/tulipinterfacesinc/steve=
+neuber?meeting_detail=3D9ab98d9d-bde1-42d6-8fab-2b1ae75f2cd5" target=3D"_bl=
+ank">Book a meeting with Steve Neuber</a></span></p>
+
+<p><span>=C2=A0Or if you would prefer you can respond to this email providi=
+ng more context on:</span></p>
+
+<ul>
+
+<li><span>Current systems</span></li>
+
+<li><span>Current process and how many operators you have</span></li>
+
+<li>
+
+<span>Any specific part of Tulip you are interested in</span><span>=C2=A0</=
+span>
+
+</li>
+
+</ul>
+
+<div style=3D"font-family:Arial,Helvetica,sans-serif;font-size:10pt"><span>=
+Most importantly, I don&#39;t want to be a bother so if you could <strong>p=
+rovide a few 30 min time slots </strong>that work for you - I can set up ne=
+xt steps with the appropriate people internally.</span></div>
+
+<p><span>=C2=A0</span></p>
+
+<p><span>Best,</span></p>
+
+<p>Steve</p>
+
+</div>
+
+<div class=3D"sl-signature"><div class=3D"sales_loft_wrapper" style=3D"font=
+-family:Arial,Helvetica,sans-serif;font-size:10pt">
+
+<span>--</span><br>
+
+<div dir=3D"ltr">
+
+<div dir=3D"ltr">
+
+<p style=3D"text-align:center"><strong>Steve Neuber</strong></p>
+
+<p style=3D"text-align:center">Digital Advisor EMEA |=C2=A0Tulip.co</p>
+
+<p style=3D"text-align:center">(he/him)</p>
+
+<p style=3D"text-align:center">(+49) 176 45778704</p>
+
+<p style=3D"text-align:center"><a href=3D"https://www.linkedin.com/in/steve=
+-n-44b53b174/" target=3D"_blank" rel=3D"noopener">Linkedin=C2=A0</a>|=C2=A0=
+<a href=3D"https://meetings.salesloft.com/tulipinterfacesinc/steveneuber?me=
+eting_detail=3D9ab98d9d-bde1-42d6-8fab-2b1ae75f2cd5" target=3D"_blank" rel=
+=3D"noopener">Book a Meeting</a>=C2=A0<span>|=C2=A0<a href=3D"https://tulip=
+.co/?mtl=3DbcUEblLL4a8&amp;sbrc=3D1NdQwG_CxuOOJOGvcXPsq8Q%3D%3D%24Vi-SIsmyX=
+mBWvKEOudN3YQ%3D%3D" target=3D"_blank" rel=3D"noopener">Infos about Tulip</=
+a>=C2=A0</span><span>|</span><span>=C2=A0</span><a href=3D"https://www.link=
+edin.com/company/tulip-interfaces/" target=3D"_blank" rel=3D"noopener">Link=
+edin Tulip</a></p>
+
+</div>
+
+</div>
+
+</div></div>
+
+<br><br><div class=3D"sl-email-footer mceNonEditable"><a class=3D"sl_opt_ou=
+t_link_class" href=3D"https://hello.tulip.co/t/111446/opt_out/a09a94e1-18f7=
+-4090-bdf4-e5c8ae112bba">Would you like to opt out?</a></div>
+
+</div><img src=3D"https://hello.tulip.co/t/111446/open/a09a94e1-18f7-4090-b=
+df4-e5c8ae112bba.gif" alt=3D"" width=3D"1" height=3D"1">
+
+--000000000000c14ac7063c9bceaa--

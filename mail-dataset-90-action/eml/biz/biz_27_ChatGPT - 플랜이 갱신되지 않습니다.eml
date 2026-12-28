@@ -1,0 +1,413 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:242b:b0:319:23b7:9eca with SMTP id pn11csp613071ltc;
+        Fri, 16 Oct 2026 02:40:02 -0700 (PDT)
+X-Received: by 2002:a05:6830:258a:b0:811:a535:60 with SMTP id 46e09a7af769-83094a8b66cmr22050623a34.9.1792143602454;
+        Fri, 16 Oct 2026 02:40:02 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1792143602; cv=none;
+        d=google.com; s=arc-20260327;
+        b=egH3DOqpv+9NnlbM8UMNx2AKCeuAXQv0dT0KRIfiIHSe8lw+XkQmUgClQezVT2XPd6
+         jFg0yUZ0n7tpwCYYaAUfjEXR0FrhSNIszofEjxbPlwLwCLfM6qtJ//uj9fgyWwgUHMb6
+         bbz0gCkk554BJbo8/2KQPhSGi6jS14PLTMxqyR+3zaKeI5KBvDJQ8Esr9Pjkc0wrDiQn
+         eS2gMZqikmx3xBNUNYX649pnjtIxrbkSvkR5+MOejopxnCMaw7V5LmLk9209/GoSjZ84
+         GorA8TVcouHc2U+ki/YmOJ1FkR9BAC8id/0QezJu7OrzXvokWw+DFcilIvduRE+ZNLLi
+         FI/g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:date:feedback-id:to:reply-to:message-id:subject:from
+         :dkim-signature:dkim-signature;
+        bh=a7snTXC/JuXEY/+1L8U21fNuac1q7fOeMv92CDdXbCA=;
+        fh=3SK94aUmJBlbbLroqTQBpGw/KJqhv1pSjVWzxoWRW/M=;
+        b=h3DOwpLt+vAigYXeBMeU5Bvv/1F7ykcDYAnjLHnze6X36iBXoSwXPx+sJWcDSZHXxP
+         dbLB2q3GzC+W1O73pQXLkjbDcCVm4AjXiBpWfIXAKs6nV5HAIiMFa1kXt10DSod0pnjd
+         xeCuLyMXXZLT1ddF4b3PAR/Tvcw0b38kRj5AsX1DbEJDS6hDq1IPWVV07YTBOl7znrgF
+         H+I9xJ9bW4a6JsgBuK43Iy7iOhuFZO0Ptm2aWXakEjuV3uMzOvyjZba8kQGHpfNkQArP
+         qZXOxOUmgQMSrzAABpvjMqnxmuzAqAVST9gp9VKPWT+giBM0zptafIoHra+H8OQoZu3t
+         +yBg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mandrillapp.com header.s=mte1 header.b=kH2dbzov;
+       dkim=pass header.i=@tm.openai.com header.s=mte1 header.b=R830Ezgb;
+       spf=pass (google.com: domain of bounce-md_31165340.6ad1f0f1.v1-60a08987eedd42a8b1a832cf34cb76c2@mandrillapp.com designates 198.2.180.169 as permitted sender) smtp.mailfrom=bounce-md_31165340.6ad1f0f1.v1-60a08987eedd42a8b1a832cf34cb76c2@mandrillapp.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tm.openai.com
+Return-Path: <bounce-md_31165340.6ad1f0f1.v1-60a08987eedd42a8b1a832cf34cb76c2@mandrillapp.com>
+Received: from mail180-169.suw31.mandrillapp.com (mail180-169.suw31.mandrillapp.com. [198.2.180.169])
+        by mx.google.com with ESMTPS id 46e09a7af769-842a981a3f7si2867982a34.100.2026.10.16.02.40.01
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 16 Oct 2026 02:40:02 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce-md_31165340.6ad1f0f1.v1-60a08987eedd42a8b1a832cf34cb76c2@mandrillapp.com designates 198.2.180.169 as permitted sender) client-ip=198.2.180.169;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mandrillapp.com header.s=mte1 header.b=kH2dbzov;
+       dkim=pass header.i=@tm.openai.com header.s=mte1 header.b=R830Ezgb;
+       spf=pass (google.com: domain of bounce-md_31165340.6ad1f0f1.v1-60a08987eedd42a8b1a832cf34cb76c2@mandrillapp.com designates 198.2.180.169 as permitted sender) smtp.mailfrom=bounce-md_31165340.6ad1f0f1.v1-60a08987eedd42a8b1a832cf34cb76c2@mandrillapp.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=tm.openai.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandrillapp.com;
+	s=mte1; t=1792143601; x=1792413601;
+	bh=a7snTXC/JuXEY/+1L8U21fNuac1q7fOeMv92CDdXbCA=;
+	h=From:Subject:Message-Id:Reply-To:To:Feedback-ID:Date:MIME-Version:
+	 Content-Type:CC:Date:Subject:From;
+	b=kH2dbzov04rO6PJtI5AiZsgKG0T9gv+i3JilsGglegq3z3ByOJk/W+lwKqKNe4Lvu
+	 Pv6g1BSvglID2U0B/Rni4d5+EdFsxLDzBPzd5QtnqBTvdnITHwDzImQXylOO1S7nuh
+	 IsxdtS/D09mgkwCB4cpqIGNUAVDB+cUf2j22LGvGq5ahjNsvsEak10Yj7UZciODLLF
+	 35864YHso+Ut4nOOYtLOA/rFw4XyBAIcydii1kO7esCTOqJ9STXkTe4KuMEADKyYYp
+	 88+zk1wc1dfILBBmnMWgox6VkfzRrA72qh1fRkn0VRjcP7GQKB76FxS2SnawshtvMj
+	 eL2APpOPTe48Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tm.openai.com;
+	s=mte1; t=1792143601; x=1792404101; i=noreply@tm.openai.com;
+	bh=a7snTXC/JuXEY/+1L8U21fNuac1q7fOeMv92CDdXbCA=;
+	h=From:Subject:Message-Id:Reply-To:To:Feedback-ID:Date:MIME-Version:
+	 Content-Type:CC:Date:Subject:From;
+	b=R830Ezgbk2pzb9INMQ2totQcrBbqdSUawGIktQtjOCq8nZWl8RSSaUegmOlRSaYe1
+	 fDCGXGKSPWYytrCzXnOyY8//yg3hD1eaTKp4qG+iYww3xrIylgCclp5dETxW0yNKeQ
+	 ixLquhvwrHngxdOzmq2ChGACpptu0pnrefDhT9bRUok0BTjGsGT/xc+iG4d8XJsZdg
+	 M4XxJh0kYQk6P8s8SG0v6zicakxaLh1gZjHvvPTzeDvRm8QS2Yc5GKdaCRklckuYj5
+	 B9dz1wiPuNkL3YUJavflbp9zva6iPgptGd2Jl9JeXOP312dcdq6U009/sP8rGyjSQr
+	 6JENWZN9jJXKw==
+Received: from mta008-md-use2.delv.a.intuit.com (localhost [127.0.0.1])
+	by mail180-169.suw31.mandrillapp.com (Mailchimp) with ESMTP id 4j5g0144v9z9Pg
+	for <biz@publikgasan.com>; Fri, 16 Oct 2026 09:40:01 +0000 (UTC)
+From: OpenAI <noreply@tm.openai.com>
+Subject: =?utf-8?Q?ChatGPT=20-=20=ED=94=8C=EB=9E=9C=EC=9D=B4=20=EA=B0=B1=EC=8B=A0=EB=90=98=EC=A7=80=20=EC=95=8A=EC=8A=B5=EB=8B=88=EB=8B=A4?=
+Received: from [9.129.58.85] by mandrillapp.com id 60a08987eedd42a8b1a832cf34cb76c2; Fri, 16 Oct 2026 09:40:01 +0000
+Message-Id: <179214360006.22328.12296582577039370528@sa-server-54d9f7df76-566kw>
+Reply-To: support@openai.com
+To: biz <biz@publikgasan.com>
+X-Native-Encoded: 1
+X-Report-Abuse: =?UTF-8?Q?Please=20forward=20a=20copy=20of=20this=20message,=20including=20all=20headers,=20to=20abuse@mandrill.com.=20You=20can=20also=20report=20abuse=20here:=20https://mandrillapp.com/contact/abuse=3Fid=3D31165340.60a08987eedd42a8b1a832cf34cb76c2?=
+X-Mandrill-User: md_31165340
+Feedback-ID: 31165340:31165340.20261016:md
+Date: Fri, 16 Oct 2026 09:40:01 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="_av-hUEyWMicFNrrabR7CfwnMg"
+
+--_av-hUEyWMicFNrrabR7CfwnMg
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+          
+                      ChatGPT Pro 100 =EA=B5=AC=EB=8F=85=EC=9D=80 =EA=B0=B1=
+=EC=8B=A0=EB=90=98=EC=A7=80 =EC=95=8A=EA=B3=A0
+=EC=B7=A8=EC=86=8C=EB=90=A0 =EC=98=88=EC=A0=95=EC=9D=B4=EC=A7=80=EB=A7=8C, =
+=EA=B2=B0=EC=A0=9C =EA=B8=B0=EA=B0=84=EC=9D=B4 =EB=81=9D=EB=82=98=EB=8A=94 =
+2026=EB=85=84 10=EC=9B=94
+21=EC=9D=BC=EA=B9=8C=EC=A7=80=EB=8A=94 =EA=B3=84=EC=86=8D =EC=9D=B4=EC=9A=
+=A9=ED=95=A0 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.
+
+ =EC=83=9D=EA=B0=81=EC=9D=B4 =EB=B0=94=EB=80=8C=EB=A9=B4 =EA=B5=AC=EB=8F=85=
+=EC=9D=84 =EA=B0=B1=EC=8B=A0=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=9A=94.
+
+           =ED=94=8C=EB=9E=9C =EA=B0=B1=EC=8B=A0
+<https://chatgpt.com/account/manage?account_id=3Dfa714875-9e4a-4388-a825-1c=
+77e5c4c47f>
+           =EA=B6=81=EA=B8=88=ED=95=9C =EC=A0=90=EC=9D=80 =EB=8F=84=EC=9B=
+=80=EB=A7=90 =EC=84=BC=ED=84=B0
+<https://help.openai.com/ko-kr/>=EC=97=90 =EB=AC=B8=EC=9D=98=ED=95=B4 =EC=
+=A3=BC=EC=84=B8=EC=9A=94. 
+
+ =EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.
+OpenAI =ED=8C=80
+
+               =EC=9D=B4 =EC=9D=B4=EB=A9=94=EC=9D=BC=EC=9D=80 OpenAI =EC=9C=
+=A0=EB=A3=8C =EA=B3=84=EC=A0=95 =EC=86=8C=EC=9C=A0=EC=9E=90=EC=97=90=EA=B2=
+=8C
+=EB=B0=9C=EC=86=A1=EB=90=A9=EB=8B=88=EB=8B=A4.
+
+--_av-hUEyWMicFNrrabR7CfwnMg
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+<html>
+<head>
+  
+  <meta charset=3D"utf-8">
+  <meta http-equiv=3D"x-ua-compatible" content=3D"ie=3Dedge">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1">
+  <style type=3D"text/css">
+  /**
+   * Google webfonts. Recommended to include the .woff version for cross-cl=
+ient compatibility.
+   */
+  @media screen {
+    @font-face {
+      font-family: Colfax;
+      src: url(https://openai-public.s3-us-west-2.amazonaws.com/beta/fonts/=
+ColfaxAIRegular.woff2);
+      font-weight: normal;
+    }
+
+    @font-face {
+      font-family: Colfax;
+      src: url(https://openai-public.s3-us-west-2.amazonaws.com/beta/fonts/=
+ColfaxAIMedium.woff2);
+      font-weight: bold;
+    }
+  }
+
+  /**
+   * Avoid browser level font resizing.
+   * 1. Windows Mobile
+   * 2. iOS / OSX
+   */
+  body,
+  table,
+  td,
+  a {
+    -ms-text-size-adjust: 100%; /* 1 */
+    -webkit-text-size-adjust: 100%; /* 2 */
+    font-family: Colfax, Helvetica, Arial, sans-serif;
+  }
+
+  /**
+   * Remove extra space added to tables and cells in Outlook.
+   */
+  table,
+  td {
+    mso-table-rspace: 0pt;
+    mso-table-lspace: 0pt;
+  }
+
+  /**
+   * Better fluid images in Internet Explorer.
+   */
+  img {
+    -ms-interpolation-mode: bicubic;
+  }
+
+  /**
+   * Remove blue links for iOS devices.
+   */
+  a[x-apple-data-detectors] {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+
+  /**
+   * Fix centering issues in Android 4.4.
+   */
+  div[style*=3D"margin: 16px 0;"] {
+    margin: 0 !important;
+  }
+
+  body {
+    width: 100% !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /**
+   * Collapse table borders to avoid space between cells.
+   */
+  table {
+    border-collapse: collapse !important;
+  }
+
+  a {
+    color: #10A37F;
+  }
+
+  img {
+    height: auto;
+    line-height: 100%;
+    text-decoration: none;
+    border: 0;
+    outline: none;
+  }
+
+  h1 {
+      font-size: 26px;
+      line-height: 1.4;
+      font-weight: 700;
+      margin: 0;
+  }
+  h2 {
+      font-size: 24px;
+      line-height: 1.4;
+      font-weight: 700;
+      margin: 0;
+  }
+  p {
+      margin: 0;
+  }
+  p + p {
+      margin-top: 16px;
+  }
+  </style>
+
+  
+</head>
+<body style=3D"background-color: #ffffff;">
+
+  <div class=3D"preheader" style=3D"display: none; max-width: 0; max-height=
+: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #fff; opaci=
+ty: 0;">
+      
+  </div>
+
+  <!-- start body -->
+  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%">
+    <!-- start body block -->
+    <tr>
+      <td align=3D"center">
+        <!--[if (gte mso 9)|(IE)]>
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"600">
+        <tr>
+        <td align=3D"center" valign=3D"top" width=3D"600">
+        <![endif]-->
+        <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" style=3D"width: 560px;background-color:#fff;">
+            
+            <!-- header image -->
+            <tr>
+                <td valign=3D"top" style=3D"padding: 27px 20px 24px 15px;">
+                    <table align=3D"left" width=3D"100%" border=3D"0" cellp=
+adding=3D"0" cellspacing=3D"0" style=3D"min-width:100%;">
+                        <tbody><tr>
+                            <td valign=3D"top" style=3D"padding-top: 0; pad=
+ding-bottom: 0; text-align:left;">
+                                <img align=3D"left" alt=3D"" src=3D"https:/=
+/cdn.openai.com/API/logo-assets/openai-logo-email-header-1.png" width=3D"56=
+0" height=3D"168" style=3D"width:140px; max-width:100%; padding-bottom: 0; =
+display: inline !important; vertical-align: bottom;">
+                            </td>
+                        </tr>
+                        </tbody></table>
+                </td>
+            </tr>
+            
+
+          
+    <tr>
+      <td bgcolor=3D"#ffffff" style=3D"padding: 16px 24px; font-size: 16px;=
+ line-height: 24px; text-align: start">
+        
+        
+          
+        
+        
+          
+          <p style=3D"color: #333">ChatGPT Pro 100 =EA=B5=AC=EB=8F=85=EC=9D=
+=80 =EA=B0=B1=EC=8B=A0=EB=90=98=EC=A7=80 =EC=95=8A=EA=B3=A0 =EC=B7=A8=EC=86=
+=8C=EB=90=A0 =EC=98=88=EC=A0=95=EC=9D=B4=EC=A7=80=EB=A7=8C, =EA=B2=B0=EC=A0=
+=9C =EA=B8=B0=EA=B0=84=EC=9D=B4 =EB=81=9D=EB=82=98=EB=8A=94 2026=EB=85=84 1=
+0=EC=9B=94 21=EC=9D=BC=EA=B9=8C=EC=A7=80=EB=8A=94 =EA=B3=84=EC=86=8D =EC=9D=
+=B4=EC=9A=A9=ED=95=A0 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.</p>
+        
+        
+        <p style=3D"color: #333">=EC=83=9D=EA=B0=81=EC=9D=B4 =EB=B0=94=EB=
+=80=8C=EB=A9=B4 =EA=B5=AC=EB=8F=85=EC=9D=84 =EA=B0=B1=EC=8B=A0=ED=95=B4 =EC=
+=A3=BC=EC=84=B8=EC=9A=94.</p>
+      </td>
+    </tr>
+    <tr>
+    <td align=3D"left" bgcolor=3D"#ffffff">
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"100%=
+">
+        <tr>
+          <td align=3D"left" bgcolor=3D"#ffffff" style=3D"padding: 12px 24p=
+x;">
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0">
+              <tr>
+                <td align=3D"left" bgcolor=3D"#10A37F" style=3D"border-radi=
+us: 3px; background-color: #10A37F;">
+                  <a href=3D"https://mandrillapp.com/track/click/31165340/c=
+hatgpt.com?p=3DeyJzIjoiWEJDaXJSbjVRc01HMnd1a3lSSTI3WXJMX1FZIiwidiI6MiwicCI6=
+IntcInVcIjozMTE2NTM0MCxcInZcIjoyLFwidXJsXCI6XCJodHRwczpcXFwvXFxcL2NoYXRncHQ=
+uY29tXFxcL2FjY291bnRcXFwvbWFuYWdlP2FjY291bnRfaWQ9ZmE3MTQ4NzUtOWU0YS00Mzg4LW=
+E4MjUtMWM3N2U1YzRjNDdmXCIsXCJpZFwiOlwiNjBhMDg5ODdlZWRkNDJhOGIxYTgzMmNmMzRjY=
+jc2YzJcIixcInVybF9pZHNcIjpbXCIyNzRlZjYyM2JlZDIzYWVmMTkwNzI2ODQ2ODEzMjVjZmQ3=
+Y2RmNzg5XCJdLFwibXNnX3RzXCI6MTc5MjE0MzYwMX0ifQ" target=3D"_blank" style=3D"=
+display: inline-block; padding: 12px 20px 11px; font-weight: 400; font-size=
+: 16px; line-height: 24px; color: #ffffff; text-decoration: none; border-ra=
+dius: 3px;">=ED=94=8C=EB=9E=9C =EA=B0=B1=EC=8B=A0</a>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+    <tr>
+      <td bgcolor=3D"#ffffff" style=3D"padding: 16px 24px; font-size: 16px;=
+ line-height: 24px; text-align: start">
+        <p>
+          
+          
+          =EA=B6=81=EA=B8=88=ED=95=9C =EC=A0=90=EC=9D=80 <a href=3D"https:/=
+/mandrillapp.com/track/click/31165340/help.openai.com?p=3DeyJzIjoiU0tkbngwT=
+EN4VGQ5Nk9HSl9yNnZMZWx0M0RrIiwidiI6MiwicCI6IntcInVcIjozMTE2NTM0MCxcInZcIjoy=
+LFwidXJsXCI6XCJodHRwczpcXFwvXFxcL2hlbHAub3BlbmFpLmNvbVxcXC9rby1rclxcXC9cIix=
+cImlkXCI6XCI2MGEwODk4N2VlZGQ0MmE4YjFhODMyY2YzNGNiNzZjMlwiLFwidXJsX2lkc1wiOl=
+tcImU1ZjdmMzExMmNmZGJmZjQ0Y2JiMGU1N2VhYzMwZTkwMDE3YTBiODFcIl0sXCJtc2dfdHNcI=
+joxNzkyMTQzNjAxfSJ9">=EB=8F=84=EC=9B=80=EB=A7=90 =EC=84=BC=ED=84=B0</a>=EC=
+=97=90 =EB=AC=B8=EC=9D=98=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=9A=94.
+        </p>
+        <p>=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.<br />OpenAI =ED=
+=8C=80</p>
+      </td>
+    </tr>
+
+
+        </table>
+        <!--[if (gte mso 9)|(IE)]>
+        </td>
+        </tr>
+        </table>
+        <![endif]-->
+      </td>
+    </tr>
+    <!-- end body block -->
+
+    <!-- start footer -->
+    <tr>
+      <td align=3D"center" style=3D"padding: 24px;">
+        <!--[if (gte mso 9)|(IE)]>
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"600">
+        <tr>
+        <td align=3D"center" valign=3D"top" width=3D"600">
+        <![endif]-->
+        <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"10=
+0%" style=3D"max-width: 560px;">
+            
+    <tr>
+    <td align=3D"left" style=3D"padding: 4px 24px; font-size: 14px; line-he=
+ight: 20px; color: #666;">
+      <p style=3D"margin: 0; text-align: start">=EC=9D=B4 =EC=9D=B4=EB=A9=
+=94=EC=9D=BC=EC=9D=80 OpenAI =EC=9C=A0=EB=A3=8C =EA=B3=84=EC=A0=95 =EC=86=
+=8C=EC=9C=A0=EC=9E=90=EC=97=90=EA=B2=8C =EB=B0=9C=EC=86=A1=EB=90=A9=EB=8B=
+=88=EB=8B=A4.</p>
+    </td>
+  </tr>
+
+        </table>
+        <!--[if (gte mso 9)|(IE)]>
+        </td>
+        </tr>
+        </table>
+        <![endif]-->
+      </td>
+    </tr>
+    <!-- end footer -->
+
+  </table>
+  <!-- end body -->
+  <div class=3D"debug-string" style=3D"display: none; max-width: 0; max-hei=
+ght: 0; overflow: hidden; font-size: 1px; line-height: 1px; color: #ececf1;=
+ opacity: 0;">
+      
+  </div>
+
+<img src=3D"https://mandrillapp.com/track/open.php?u=3D31165340&id=3D60a089=
+87eedd42a8b1a832cf34cb76c2" height=3D"1" width=3D"1" alt=3D""></body>
+</html>
+
+--_av-hUEyWMicFNrrabR7CfwnMg--
+

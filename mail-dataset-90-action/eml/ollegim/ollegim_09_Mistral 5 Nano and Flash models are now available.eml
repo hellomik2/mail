@@ -1,0 +1,1087 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7108:8d86:b0:68e:eca1:d996 with SMTP id qs6csp119188gdb;
+        Mon, 21 Dec 2026 03:25:27 -0800 (PST)
+X-Received: by 2002:a05:6214:6512:20b0:924:9647:4894 with SMTP id 6a1803df08f44-92496474b0dmr13171736d6.2.1797852327115;
+        Mon, 21 Dec 2026 03:25:27 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797852327; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NUg14yn2yDdOPQqQqGbEv98Giye07iwYsUlX/qU5YngKTb3wi+0cNxYByVIm45S6j7
+         DnXlRQ6P1wSMUgn84kSk7Hm1fmOb3lR/Gh5dCIu2p2+CB14/f+ATmQOCwfmp01On/BHl
+         QbJeGIIlKISFG41uUr2+Xj/0g1D05KJXtWV7U7QXKS9OsL3OoQlFRnKf5hb7FqhBF/lN
+         WiiSSqSCEtcHiCSm2nuaeb1j9CrHowCLZc5yZ1jg4Oc+vSXQYEPVc9Na3IGehFUe4vtI
+         HGYEIMsz5DUPLO5TELVnLmoW3ve7lzogZLH3L9/WGXWxD6Vg0qKXQz9hTluoP87sSVhL
+         eMbA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:precedence:list-id:list-unsubscribe-post
+         :list-unsubscribe:mime-version:subject:message-id:cc:to:reply-to
+         :from:date:dkim-signature:dkim-signature;
+        bh=C5N+AlK7LbKgeeKQATsd7VO89BOU/iGt9Q2eJFn0ShI=;
+        fh=Nn/y11juvL9BHyk08CwT/jvOgDH3qyoTJXojskZg03U=;
+        b=o4Pv/aDttO88IarEjC9zAkwGGPSbHan7RBFcCvm4kTsqglgznABs6Z3loZu8ZJR6YH
+         6vXTlil8KAL7YkX9sUVsKdvAzeyeUqHIjXa6t6oebnlrlAT7vylJsY0e6SITmAJNppSn
+         mxMwILzeroPG6UGPnwgSK/yhQrIoOWjL4ZKXIVgwhEToUprQJ57inMkFKSX0W9TsPSSS
+         bmTMU13r0mY2+oQ1pQMVnD/2wrdfDMsojV5jiDAObnNVaqlb+lq2KeiF2hdfOHA/1hfN
+         40WiXDpL3pmo7zpg4/t21Ub9lp06I63aB/kekM8KHOpIKWdZ7bTFtEGZwr58yYfpnXFX
+         YIRA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@ollama.com header.s=elfmudtlneeqwtkhh5dcvjpsfwxoewoe header.b=iO8YyyIk;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=osCEuvD0;
+       spf=pass (google.com: domain of 010001a298596b9e-17c6df39-e4f6-42c4-bffe-1d9a34dc9206-000000@envelope.ollama.com designates 24.110.89.109 as permitted sender) smtp.mailfrom=010001a298596b9e-17c6df39-e4f6-42c4-bffe-1d9a34dc9206-000000@envelope.ollama.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=ollama.com
+Return-Path: <010001a298596b9e-17c6df39-e4f6-42c4-bffe-1d9a34dc9206-000000@envelope.ollama.com>
+Received: from i89-109.smtp-out.amazonses.com (i89-109.smtp-out.amazonses.com. [24.110.89.109])
+        by mx.google.com with ESMTPS id 6a1803df08f44-9248e4302cdsi27788626d6.640.2026.12.21.03.25.27
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 03:25:27 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010001a298596b9e-17c6df39-e4f6-42c4-bffe-1d9a34dc9206-000000@envelope.ollama.com designates 24.110.89.109 as permitted sender) client-ip=24.110.89.109;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@ollama.com header.s=elfmudtlneeqwtkhh5dcvjpsfwxoewoe header.b=iO8YyyIk;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=osCEuvD0;
+       spf=pass (google.com: domain of 010001a298596b9e-17c6df39-e4f6-42c4-bffe-1d9a34dc9206-000000@envelope.ollama.com designates 24.110.89.109 as permitted sender) smtp.mailfrom=010001a298596b9e-17c6df39-e4f6-42c4-bffe-1d9a34dc9206-000000@envelope.ollama.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=ollama.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=elfmudtlneeqwtkhh5dcvjpsfwxoewoe; d=ollama.com; t=1797852326;
+	h=Date:From:Reply-To:To:Cc:Message-ID:Subject:MIME-Version:List-Unsubscribe:List-Unsubscribe-Post:List-ID:Content-Type;
+	bh=HlKqbEEsovkmTuMTMewbkIdC/KD8llroU/69yIevv2A=;
+	b=iO8YyyIktWhJkeYcf9vCfXRZH3oY4KPQhsWu3C3Ot2xyAUGtYmuPr/CBBDySfBSA
+	ylQ4cQ6CZhSL+I0m1dZaUmw/QPabzJ79Rz8nmQ3ZxMK90uGWNDxwEi4jTJyxQl1KgSG
+	I7FzEC8pujtpuD6OcrVXFOVBAGQcp9C/eA/uup7dcN8DM0BGndX6SudXFwST7G2iVyL
+	AXa4iuOtHWaJNBe+w0x0N0ONRTmn39rqJRPRo1ZwEbb28Gc1cjZ/n5r65rBb9UsSbnW
+	anZZsvSRwkWaveI7Uh74rJst4WcJk7gKYPwvhL/E5QdEawqWH8Sw32hQio4xhPVi+D7
+	mYr7wD/ndw==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1797852326;
+	h=Date:From:Reply-To:To:Cc:Message-ID:Subject:MIME-Version:List-Unsubscribe:List-Unsubscribe-Post:List-ID:Content-Type:Feedback-ID;
+	bh=HlKqbEEsovkmTuMTMewbkIdC/KD8llroU/69yIevv2A=;
+	b=osCEuvD0irh3FwXMLIAxPpIEglI600IW8aZOcKkbdACL/tim764UswKxc3/kI49s
+	J91PJqSrkfgXvyKV7nT0dsA5Imc9ZV/8HHtAX9lyqheUnDlLHubljDIYCcTPTCA1Zv4
+	w+LBYNtT72LR7Q4g0ifl49W5n2LWADlmKOsKdDDA=
+Date: Mon, 21 Dec 2026 11:25:26 +0000
+From: Ollama <hello@ollama.com>
+Reply-To: Ollama <hello@ollama.com>
+To: ollegim@gmail.com
+Cc: 
+Message-ID: <010001a298596b9e-17c6df39-e4f6-42c4-bffe-1d9a34dc9206-000000@email.amazonses.com>
+Subject: Mistral 5 Nano and Flash models are now available on Ollama
+MIME-Version: 1.0
+List-Unsubscribe: <mailto:cmxx6uotxulso0175fc1j15q9+f6a6987fe89d8e572f12d5d3924da198df0da796776bec5b8d962bd0616c8db13644a1fed576f40f1e409fb07a5094d88304d928805626338bb33947@unsubscribe.loops.so?subject=unsubscribe>,<https://app.loops.so/unsubscribe/cmxx6uotxulso0175fc1j15q9/f6a6987fe89d8e572f12d5d3924da198df0da796776bec5b8d962bd0616c8db13644a1fed576f40f1e409fb07a5094d88304d928805626338bb33947>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-ID: "Ollama" <general.ollama.com>
+Precedence: Bulk
+X-Auto-Response-Suppress: All
+Content-Type: multipart/alternative; boundary=6p86pjfpe3h
+Feedback-ID: :1.us-east-1.JDzjX75ORX7ZOlDQyH3e+sAhM8zXt0YcbCHaAUiTifupgpKOd0I9rAZkeLPRsSzJJxHTof/pHxfonOD0A05jDGayFrCfJJZf9pd+N1bB5d6OKiOV9J4UJMd5BbKaJxykDuLbmlFxDOt6RI624h7C+sx/dQ4pKDGs1SnKa2fxkKM=:1.us-east-1.1nRXWOT+ETvogqnAUaOa7HjKGx1p40xVES7T8DfH/Gc=:AmazonSES
+X-SES-Outgoing: 2026.12.21-24.110.89.109
+
+--6p86pjfpe3h
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+Mistral 5 Nano [https://ollama.com/library/mistral-5-nano] (95B parameters =
+and 7B active) and Mistral 5 Flash
+[https://ollama.com/library/mistral-5-flash] (422B parameters and 24B =
+active) are available to run locally on Ollama.
+
+
+
+
+
+
+Both models are multimodal (text and image input) and support up to 1 =
+million tokens of context.
+
+
+
+Download Ollama [https://ollama.com/download]
+
+=C2=A0
+To get started with Mistral 5, download [https://ollama.com/download] the =
+latest version of Ollama.
+
+
+
+
+Mistral 5 Nano
+
+=C2=A0
+Run the model:
+ollama run mistral-5-nano
+=C2=A0
+Note: Mistral 5 Nano is a 54GB download and 64GB+ of VRAM or unified memory=
+ is recommended.
+=C2=A0
+For use with Claude Code:
+ollama launch claude --model mistral-5-nano
+=C2=A0
+For use with Codex:
+ollama launch codex --model mistral-5-nano
+=C2=A0
+For use with Hermes Agent:
+ollama launch hermes --model mistral-5-nano
+=C2=A0
+See the model page [https://ollama.com/library/mistral-5-nano] to use it in=
+ your favorite apps and coding agents, or through the
+API.
+
+
+Mistral 5 Flash
+
+=C2=A0
+Run the model:
+ollama run mistral-5-flash
+=C2=A0
+Note: Mistral 5 Nano is a 232GB download and 512GB+ of VRAM or unified =
+memory is recommended.
+=C2=A0
+See the model page [https://ollama.com/library/mistral-5-flash] to use it =
+in your favorite apps and coding agents, or through the
+API.
+=C2=A0
+If you have any feedback, reply directly to this email or join Ollama's =
+Discord channel [https://discord.gg/ollama].
+=C2=A0
+=E2=9D=A4=EF=B8=8F Ollama
+
+If you're looking to use Ollama for your team, email us here
+[https://ollama.com/contact-sales?utm_source=3Dloops&utm_medium=3Demail&utm=
+_campaign=3Dmistral-5].
+You are receiving this email because you opted in to receive updates from =
+Ollama
+Ollama, 744 High Street, Palo Alto, CA 94301
+Unsubscribe [https://app.loops.so/unsubscribe/cmxx6uotxulso0175fc1j15q9/f6a=
+6987fe89d8e572f12d5d3924da198df0da796776bec5b8d962bd0616c8db13644a1fed576f4=
+0f1e409fb07a5094d88304d928805626338bb33947]
+
+--6p86pjfpe3h
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html lang=3D"en" dir=3D"auto" xmlns=3D"http://www.w3.org/1999/xhtml" =
+xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-=
+com:office:office" style=3D"background-color: #FFFFFF;">
+  <head>
+    <title>Mistral 5 Nano and Flash models are now available on =
+Ollama</title>
+    <!--[if !mso]><!-->
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <!--<![endif]-->
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; =
+charset=3DUTF-8">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, =
+initial-scale=3D1">
+    <style type=3D"text/css">
+      #outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+=2Dadjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }
+    </style>
+    <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+    <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+   =20
+   =20
+    <style type=3D"text/css">
+      @media only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+      }
+    </style>
+    <style media=3D"screen and (min-width:480px)">
+      .moz-text-html .mj-column-per-100 { width:100% !important; max-width:=
+ 100%; }
+    </style>
+   =20
+   =20
+ =20
+   =20
+    <style type=3D"text/css">
+
+    @media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }
+ =20
+    </style>
+    =20
+    <style type=3D"text/css">
+.wfix, .wfix-nested {
+          max-width: 600px !important;
+        }
+       =20
+        @media(max-width: 480px) {
+          .body-image-mobile-width-418 td { width: 418px !important; } .=
+body-image-mobile-width-552 td { width: 552px !important; }
+          .body-image td  { max-width: 100% !important; }
+          .body-image img  { box-sizing: border-box; }
+          .social-icon-mobile-spacer {
+            display: inline-block !important;
+          }
+        }
+       =20
+    .mobile-only { display: none !important; } .desktop-only { display: =
+block !important; }
+    @media(max-width: 480px) { .column-stack { width: 100% !important; =
+max-width: 100% !important; display: block !important; } .column-stack > =
+table > tbody > tr > td,.column-stack > table > tbody > tr > th { =
+padding-left: 0 !important; padding-right: 0 !important; } .mobile-only { =
+display: block !important; } .desktop-only { display: none !important; } }
+        @media (min-width: 481px) {
+      .column-row { display: table !important; table-layout: fixed; width: =
+100% !important; }
+      .column-row > .column-stack, .column-row > .column-persist { display:=
+ table-cell !important; float: none !important; }
+      .mobile-only { display: none !important; }
+    }
+    </style>
+    <style>
+          .wrapper {
+            padding: 0 12px;
+          }
+
+          /* Superhuman selector */
+          .ShadowHTML .wrapper {
+            padding: 0 !important;
+          }
+        =20
+        =20
+        =20
+        =20
+  .ShadowHTML :is(.styleUnquotedContent .unquoted-content, .=
+styleUnquotedContent .sh-unquoted-content, .styleQuotedContent .=
+sh-quoted-content, .sh-signature, .Signature-settings) :is(td.=
+column-container, div[class^=3D"mj-column-per-"]){font-size:0!important}
+  html.sh-color :is(td.column-container, div[class^=3D"mj-column-per-"], =
+div.mj-column-per-100.mj-outlook-group-fix){font-size:0!important}
+  @media(max-width:480px){
+    html.sh-color .column-stack{width:100%!important;max-width:100%!=
+important;display:block!important}
+    html.sh-color :is(.column-stack > table > tbody > tr > td,.column-stack=
+ > table > tbody > tr > th){padding-left:0!important;padding-right:0!=
+important;width:100%!important;max-width:100%!important;display:block!=
+important}
+    html.sh-color :is(.column-stack, .column-stack *){word-break:break-word=
+!important;overflow-wrap:anywhere!important}
+    html.sh-color :is(.column-persist, .column-persist =
+*){word-break:break-word!important;overflow-wrap:anywhere!important}
+  }
+  html.sh-color a[href^=3D"tel:"]{color:inherit!important;text-decoration:n=
+one!important;font-size:inherit!important;line-height:inherit!=
+important;letter-spacing:inherit!important;vertical-align:baseline!=
+important}
+
+        =20
+  .ShadowHTML td.list-node, .sh-color td.list-node {
+    padding-left: 0 !important;
+  }
+
+        =20
+      .isMarketing { background-color: #FFFFFF !important; }
+      .isMarketing .styled-primary-column { background-color: transparent !=
+important; border-radius: 12px; }
+   =20
+        =20
+         [class~=3D"x_social-icon-dark-mode"] { display: none !important; =
+mso-hide:all;  width: 0px !important; padding: 0px !important; }
+
+          /* Gmail selectors */
+          u + .body .wrapper {
+            padding: 0 !important;
+          }
+          div > u + .body .wrapper {
+            padding: 0 !important;
+          }
+         =20
+    a { text-decoration: none; color: #2D2A2A; }
+   =20
+ =20
+         =20
+         =20
+          .link-unsubscribe { color: #9ca3af !important; }
+          </style>
+<meta name=3D"color-scheme" content=3D"light">
+          <meta name=3D"supported-color-schemes" content=3D"light">
+  </head>
+ =20
+      <body class=3D"body email-body" style=3D"word-spacing:normal;backgrou=
+nd-color:#FFFFFF;">
+       =20
+    <div style=3D"display:none;font-size:1px;color:#ffffff;line-height:1px;=
+max-height:0px;max-width:0px;opacity:0;overflow:hidden;"><span =
+class=3D"loops-preview"></span></div>
+ =20
+        <div aria-label=3D"Mistral 5 Nano and Flash models are now =
+available on Ollama" aria-roledescription=3D"email" role=3D"article" =
+lang=3D"en" dir=3D"auto" style=3D"word-spacing:normal;background-color:#FFF=
+FFF;">
+        <div class=3D"loops-preview-padding" style=3D"display: none; =
+max-height: 0px; overflow: hidden;"></div>
+        <!--[if mso]><style type=3D"text/css"> a { text-decoration: =
+underline !important; } .button a { text-decoration: none !important; } .=
+outlook-list-fix { margin-left:4px !important; } .outlook-break-full-link {=
+ word-break: break-all !important; } .outlook-hide-social-icon { display: =
+none !important; mso-hide:all; width: 0px !important; padding: 0px !=
+important; } .outlook-hide-social-icon * { display: none !important; =
+mso-hide:all; width: 0px !important; padding: 0px !important; } .=
+outlook-hide-social-icon table { display: none !important; mso-hide:all; =
+width: 0px !important; padding: 0px !important; } .outlook-hide-social-icon=
+ tbody { display: none !important; mso-hide:all; width: 0px !important; =
+padding: 0px !important; } .outlook-hide-social-icon tr { display: none !=
+important; mso-hide:all; width: 0px !important; padding: 0px !important; } =
+.outlook-hide-social-icon td { display: none !important; mso-hide:all; =
+width: 0px !important; padding: 0px !important; } .outlook-hide-social-icon=
+ img { display: none !important; mso-hide:all; width: 0px !important; =
+padding: 0px !important; } .outlook-hide-social-icon a { display: none !=
+important; mso-hide:all; width: 0px !important; padding: 0px !important; }
+</style><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"wfix-outlook gmail-no-padding-outlook =
+wrapper-outlook" role=3D"presentation" style=3D"width:600px;" width=3D"600"=
+ ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exact=
+ly;"><![endif]-->
+   =20
+     =20
+      <div class=3D"wfix gmail-no-padding wrapper" style=3D"margin:0px =
+auto;max-width:600px;">
+       =20
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:0px;padding-=
+top:0;text-align:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"wfix-outlook" =
+width=3D"600px" ><table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" class=3D"wfix-outlook" role=3D"presentation" =
+style=3D"width:600px;" width=3D"600" ><tr><td style=3D"line-height:0px;font=
+=2Dsize:0px;mso-line-height-rule:exactly;"><![endif]-->
+   =20
+     =20
+      <div class=3D"wfix" style=3D"margin:0px auto;max-width:600px;">
+       =20
+        <table align=3D"center" border=3D"0" cellpadding=3D"0" =
+cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:20px =
+0;padding-bottom:24px;padding-left:0px;padding-right:0px;padding-top:24px;t=
+ext-align:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td align=3D"center" =
+class=3D"wfix-outlook rounded-corners-outlook styled-primary-column-outlook=
+" style=3D"vertical-align:top;width:600px;" ><![endif]-->
+           =20
+      <div class=3D"mj-column-per-100 mj-outlook-group-fix wfix =
+rounded-corners styled-primary-column" style=3D"font-size:0px;text-align:le=
+ft;direction:ltr;display:inline-block;vertical-align:top;width:100%;">
+       =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" width=3D"100%" style=3D"border-collapse: separate;">
+        <tbody>
+          <tr>
+            <td style=3D"background-color:transparent;border-radius:12px;ve=
+rtical-align:top;border-collapse:separate;padding-top:4px;padding-right:24p=
+x;padding-bottom:4px;padding-left:24px;">
+             =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style width=3D"100%">
+        <tbody>
+         =20
+              <tr>
+                <td align=3D"center" class=3D"body-image =
+body-image-mobile-width-418" style=3D"font-size:0px;padding:10px =
+25px;padding-top:4px;padding-right:0px;padding-bottom:4px;padding-left:0px;=
+word-break:break-word;">
+                 =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"border-collapse:collapse;border-spacing:0px;=
+">
+        <tbody>
+          <tr>
+            <td style=3D"width:418px;">
+             =20
+      <img alt src=3D"https://images.vialoops.com/cljxdpsf70154jt0o2m5pzpx8=
+/cmxtu5uzk5qff0k0k2xcycq0q.png" style=3D"border:0;border-radius:20px;displa=
+y:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:=
+13px;" width=3D"418" height=3D"auto">
+   =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><br><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"body-link =
+dark-force" href=3D"https://ollama.com/library/mistral-5-nano" =
+style=3D"text-decoration: none; color: #2D2A2A;"><span =
+style=3D"font-weight: 600; font-size: 14px; white-space: pre-wrap; =
+text-decoration: underline !important; line-height: 25px !important; =
+font-size: 14px !important;" class=3D"bold underline">Mistral 5 =
+Nano</span></a><span style=3D"line-height: 25px !important; font-size: =
+14px; font-size: 14px !important; white-space: pre-wrap;"> (95B parameters =
+and 7B active) and </span><a target=3D"_blank" rel=3D"noopener noreferrer" =
+class=3D"body-link dark-force" href=3D"https://ollama.=
+com/library/mistral-5-flash" style=3D"text-decoration: none; color: =
+#2D2A2A;"><span style=3D"font-weight: 600; font-size: 14px; white-space: =
+pre-wrap; text-decoration: underline !important; line-height: 25px !=
+important; font-size: 14px !important;" class=3D"bold underline">Mistral 5 =
+Flash</span></a><span style=3D"font-weight: 600; font-size: 14px; =
+white-space: pre-wrap; line-height: 25px !important; font-size: 14px !=
+important;" class=3D"bold"> </span><span style=3D"line-height: 25px !=
+important; font-size: 14px; font-size: 14px !important; white-space: =
+pre-wrap;">(422B parameters and 24B active)</span><span =
+style=3D"font-weight: 600; font-size: 14px; white-space: pre-wrap; =
+line-height: 25px !important; font-size: 14px !important;" class=3D"bold"> =
+</span><span style=3D"line-height: 25px !important; font-size: 14px; =
+font-size: 14px !important; white-space: pre-wrap;">are available to run =
+locally on Ollama.</span><br><br></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"body-image =
+body-image-mobile-width-552" style=3D"font-size:0px;padding:10px =
+25px;padding-top:4px;padding-right:0px;padding-bottom:4px;padding-left:0px;=
+word-break:break-word;">
+                 =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"border-collapse:collapse;border-spacing:0px;=
+">
+        <tbody>
+          <tr>
+            <td style=3D"width:552px;">
+             =20
+      <img alt src=3D"https://images.vialoops.com/cljxdpsf70154jt0o2m5pzpx8=
+/cmxtl75pk3n3w0ky4bzil9g6c.png" style=3D"border:0;border-radius:20px;displa=
+y:block;outline:none;text-decoration:none;height:auto;width:100%;font-size:=
+13px;" width=3D"552" height=3D"auto">
+   =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><br><span style=3D"line-height: 25px !important; font-size: 14px; =
+font-size: 14px !important; white-space: pre-wrap;">Both models are =
+multimodal (text and image input) and support up to 1 million tokens of =
+context.</span><br><br></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"button sh-button" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:4px;padding-right:0px;=
+padding-bottom:4px;padding-left:0px;word-break:break-word;">
+                 =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" =
+role=3D"presentation" style=3D"border-collapse:separate;line-height:100%;">
+        <tbody>
+          <tr>
+            <td align=3D"center" bgcolor=3D"#000000" role=3D"presentation" =
+style=3D"border:none;border-radius:100px;cursor:auto;mso-padding-alt:12px=20
+  16px;background:#000000;" valign=3D"middle">
+              <a href=3D"https://ollama.com/download" style=3D"display: =
+inline-block; background: #000000; color: #ffffff; font-family: =
+ui-sans-serif, sans-serif; font-weight: normal; margin: 0; text-decoration:=
+ none; text-transform: none; padding: 12px=20
+  16px; mso-padding-alt: 0px; border-radius: 100px; font-size: 15px !=
+important; line-height: 15px !important;" target=3D"_blank" =
+class=3D"sh-preserve-color">
+                Download Ollama
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">To get started with Mistral 5, =
+</span><a target=3D"_blank" rel=3D"noopener noreferrer" class=3D"body-link =
+dark-force" href=3D"https://ollama.com/download" style=3D"text-decoration: =
+none; color: #2D2A2A;"><span style=3D"font-size: 14px; white-space: =
+pre-wrap; text-decoration: underline !important; line-height: 25px !=
+important; font-size: 14px !important;" class=3D"underline">download</span>=
+</a><span style=3D"line-height: 25px !important; font-size: 14px; =
+font-size: 14px !important; white-space: pre-wrap;"> the latest version of =
+Ollama.</span><br><br></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:12px;padding-right:0px=
+;padding-bottom:4px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:20px;le=
+tter-spacing:0px;line-height:32px !important;text-align:left;color:#2D2A2A;=
+"><h3 class=3D"dark-force" style=3D"padding: 0; margin: 0; font-weight: =
+500; color: #2D2A2A; font-size: 20px; line-height: 32px !important; =
+font-size: 20px !important;"><span style=3D"line-height: 32px !important; =
+font-size: 20px; font-size: 20px !important; white-space: =
+pre-wrap;">Mistral 5 Nano</span></h3></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">Run the model: </span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force-skip =
+border-radius-10" style=3D"border-radius: 10px; overflow: hidden; =
+background: #f3f3f3; font-size: 0px; padding: 10px 25px; padding-top: 10px;=
+ padding-right: 20px; padding-bottom: 10px; padding-left: 20px; word-break:=
+ break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:15px;le=
+tter-spacing:0px;line-height:27px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"font-family: monospace; background-color: rgb(243, 244, =
+246, 0.75); padding: 1px 4px; color: #2D2A2A; font-size: 15px; white-space:=
+ pre-wrap; line-height: 27px !important; font-size: 15px !important;" =
+class=3D"code">ollama run mistral-5-nano</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">Note:</span><span =
+style=3D"font-weight: 600; font-size: 14px; white-space: pre-wrap; =
+line-height: 25px !important; font-size: 14px !important;" class=3D"bold"> =
+</span><span style=3D"line-height: 25px !important; font-size: 14px; =
+font-size: 14px !important; white-space: pre-wrap;">Mistral 5 Nano is a =
+54GB download and 64GB+ of VRAM or unified memory is recommended. =
+</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">For use with Claude =
+Code:</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force-skip =
+border-radius-10" style=3D"border-radius: 10px; overflow: hidden; =
+background: #f3f3f3; font-size: 0px; padding: 10px 25px; padding-top: 10px;=
+ padding-right: 20px; padding-bottom: 10px; padding-left: 20px; word-break:=
+ break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:15px;le=
+tter-spacing:0px;line-height:27px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"font-family: monospace; background-color: rgb(243, 244, =
+246, 0.75); padding: 1px 4px; color: #2D2A2A; font-size: 15px; white-space:=
+ pre-wrap; line-height: 27px !important; font-size: 15px !important;" =
+class=3D"code">ollama launch claude --model mistral-5-nano</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">For use with Codex:</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force-skip =
+border-radius-10" style=3D"border-radius: 10px; overflow: hidden; =
+background: #f3f3f3; font-size: 0px; padding: 10px 25px; padding-top: 10px;=
+ padding-right: 20px; padding-bottom: 10px; padding-left: 20px; word-break:=
+ break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:15px;le=
+tter-spacing:0px;line-height:27px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"font-family: monospace; background-color: rgb(243, 244, =
+246, 0.75); padding: 1px 4px; color: #2D2A2A; font-size: 15px; white-space:=
+ pre-wrap; line-height: 27px !important; font-size: 15px !important;" =
+class=3D"code">ollama launch codex --model mistral-5-nano</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">For use with Hermes =
+Agent:</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force-skip =
+border-radius-10" style=3D"border-radius: 10px; overflow: hidden; =
+background: #f3f3f3; font-size: 0px; padding: 10px 25px; padding-top: 10px;=
+ padding-right: 20px; padding-bottom: 10px; padding-left: 20px; word-break:=
+ break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:15px;le=
+tter-spacing:0px;line-height:27px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"font-family: monospace; background-color: rgb(243, 244, =
+246, 0.75); padding: 1px 4px; color: #2D2A2A; font-size: 15px; white-space:=
+ pre-wrap; line-height: 27px !important; font-size: 15px !important;" =
+class=3D"code">ollama launch hermes --model mistral-5-nano</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">See the </span><a =
+target=3D"_blank" rel=3D"noopener noreferrer" class=3D"body-link =
+dark-force" href=3D"https://ollama.com/library/mistral-5-nano" =
+style=3D"text-decoration: none; color: #2D2A2A;"><span style=3D"font-size: =
+14px; white-space: pre-wrap; text-decoration: underline !important; =
+line-height: 25px !important; font-size: 14px !important;" =
+class=3D"underline">model page</span></a><span style=3D"line-height: 25px !=
+important; font-size: 14px; font-size: 14px !important; white-space: =
+pre-wrap;"> to use it in your favorite apps and coding agents, or through =
+the API.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:12px;padding-right:0px=
+;padding-bottom:4px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:20px;le=
+tter-spacing:0px;line-height:32px !important;text-align:left;color:#2D2A2A;=
+"><h3 class=3D"dark-force" style=3D"padding: 0; margin: 0; font-weight: =
+500; color: #2D2A2A; font-size: 20px; line-height: 32px !important; =
+font-size: 20px !important;"><span style=3D"line-height: 32px !important; =
+font-size: 20px; font-size: 20px !important; white-space: =
+pre-wrap;">Mistral 5 Flash</span></h3></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">Run the model:</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force-skip =
+border-radius-10" style=3D"border-radius: 10px; overflow: hidden; =
+background: #f3f3f3; font-size: 0px; padding: 10px 25px; padding-top: 10px;=
+ padding-right: 20px; padding-bottom: 10px; padding-left: 20px; word-break:=
+ break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:15px;le=
+tter-spacing:0px;line-height:27px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"font-family: monospace; background-color: rgb(243, 244, =
+246, 0.75); padding: 1px 4px; color: #2D2A2A; font-size: 15px; white-space:=
+ pre-wrap; line-height: 27px !important; font-size: 15px !important;" =
+class=3D"code">ollama run mistral-5-flash</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">Note: Mistral 5 Nano is a 232GB =
+download and 512GB+ of VRAM or unified memory is recommended. </span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">See the </span><a =
+target=3D"_blank" rel=3D"noopener noreferrer" class=3D"body-link =
+dark-force" href=3D"https://ollama.com/library/mistral-5-flash" =
+style=3D"text-decoration: none; color: #2D2A2A;"><span style=3D"font-size: =
+14px; white-space: pre-wrap; text-decoration: underline !important; =
+line-height: 25px !important; font-size: 14px !important;" =
+class=3D"underline">model page</span></a><span style=3D"line-height: 25px !=
+important; font-size: 14px; font-size: 14px !important; white-space: =
+pre-wrap;"> to use it in your favorite apps and coding agents, or through =
+the API.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">If you have any feedback, reply =
+directly to this email or join </span><a target=3D"_blank" rel=3D"noopener =
+noreferrer" class=3D"body-link dark-force" href=3D"https://discord.=
+gg/ollama" style=3D"text-decoration: none; color: #2D2A2A;"><span =
+style=3D"font-size: 14px; white-space: pre-wrap; text-decoration: underline=
+ !important; line-height: 25px !important; font-size: 14px !important;" =
+class=3D"underline">Ollama's Discord channel</span></a><span =
+style=3D"line-height: 25px !important; font-size: 14px; font-size: 14px !=
+important; white-space: pre-wrap;">.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span>&nbsp;</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:14px;le=
+tter-spacing:0px;line-height:25px !important;text-align:left;color:#2D2A2A;=
+"><span style=3D"line-height: 25px !important; font-size: 14px; font-size: =
+14px !important; white-space: pre-wrap;">=E2=9D=A4=EF=B8=8F =
+Ollama</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:12px;le=
+tter-spacing:0px;line-height:21px !important;text-align:left;color:#2D2A2A;=
+"><br><span style=3D"line-height: 21px !important; font-size: 12px; =
+font-size: 12px !important; white-space: pre-wrap;">If you're looking to =
+use Ollama for your team, </span><a target=3D"_blank" rel=3D"noopener =
+noreferrer" class=3D"body-link dark-force" href=3D"https://ollama.=
+com/contact-sales?utm_source=3Dloops&utm_medium=3Demail&utm_campaign=3Dmist=
+ral-5" style=3D"text-decoration: none; color: #2D2A2A;"><span =
+style=3D"font-size: 12px; white-space: pre-wrap; text-decoration: underline=
+ !important; line-height: 21px !important; font-size: 12px !important;" =
+class=3D"underline">email us here</span></a><span style=3D"line-height: =
+21px !important; font-size: 12px; font-size: 12px !important; white-space: =
+pre-wrap;">.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" =
+style=3D"font-size:0px;padding:10px 25px;padding-top:24px;padding-right:0px=
+;padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:ui-sans-serif, sans-serif;font-size:12px;le=
+tter-spacing:0px;line-height:21px !important;text-align:left;color:#9ca3af;=
+"><span class=3D"opt-in-explanation" style=3D"color: #9ca3af !important; =
+font-size: 12px !important; line-height: 21px !important;">
+  You are receiving this email because you opted in to receive updates from=
+ Ollama<br>
+  Ollama, <a href class=3D"empty-link sh-preserve-font-size =
+sh-preserve-line-height" style=3D"color: inherit; text-decoration: none; =
+cursor: text; pointer-events: none;">744 High Street, Palo Alto, CA =
+94301</a><br>
+  <a style=3D"font-weight: 600; color: #9ca3af !important; text-decoration:=
+ none !important; font-size: 12px !important; line-height: 21px !=
+important;" href=3D"https://app.loops.so/unsubscribe/cmxx6uotxulso0175fc1j1=
+5q9/f6a6987fe89d8e572f12d5d3924da198df0da796776bec5b8d962bd0616c8db13644a1f=
+ed576f40f1e409fb07a5094d88304d928805626338bb33947" target=3D"_blank" =
+rel=3D"noopener noreferrer" class=3D"bold link-unsubscribe">
+  Unsubscribe
+  </a>
+  </span></div>
+   =20
+                </td>
+              </tr>
+           =20
+        </tbody>
+      </table>
+   =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+      </div>
+   =20
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table><![endif]-->
+   =20
+   =20
+      </div>
+      </body>
+   =20
+</html>
+ =20
+
+--6p86pjfpe3h--

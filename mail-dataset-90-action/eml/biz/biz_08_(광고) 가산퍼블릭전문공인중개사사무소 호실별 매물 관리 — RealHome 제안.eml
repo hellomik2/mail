@@ -1,0 +1,144 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:1923:b0:322:ee2d:99c3 with SMTP id v35csp1305301ltt;
+        Thu, 17 Dec 2026 17:13:02 -0800 (PST)
+X-Received: by 2002:a05:6871:10c:b0:4ad:91fe:e9fa with SMTP id 586e51a60fabf-50c9074d3d8mr3080106fac.62.1797556381962;
+        Thu, 17 Dec 2026 17:13:01 -0800 (PST)
+ARC-Seal: i=2; a=rsa-sha256; t=1797556381; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=b5lKsW4mdejjHQVCnPOX05TuEqkDp9FHQr7hhaXDrmxJRGH6NDQOCubFBNhz2r5LaG
+         dx1MUbvR5vz+jyTr1XDfswx79/WHnKaiBuDMKjXuNJu1sXPYNq0U5bHAGc+l+OMFaTBE
+         lDK7tULI34/dqSR4kFJlRyVls7yLlg/AxCQTZB03fyIsIzDIbI72LSwGV5oaHV9H+v3k
+         V07rnFsQz0yIAhZ1k33pYj74EWJAFkTuXOilFi9mybxC6w/IlOR3xPZ62OKFef5BBoS2
+         KHDjym3b2WD9ESqrjHUQNw3ipjuKzRSCmynZ7jXQTJ1O4W2fHASD98iVWgaLUQpxWvKz
+         p1Uw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:mime-version
+         :from:dkim-signature;
+        bh=tnbYRUJwzNL6lmf98fiEYRrihYg8F/RIymMQzEeZE/I=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=gasCV5icDWcb4DTX8k8ypsLbsBv7J/1lYyKkBLgt6BaCF2IxLkjE2YSpU8RsxagEXM
+         7fcLKOB22Zwaxjya4N2muHAMXLEM5+cCysYf2h7suzPU9CxOdDSnPWZQmmmTZYbG+3yc
+         bHFH6V6yAKDKcAuvTza+0MGJ3LXENxNtg5HrbAtHJZIMX3r3QDtZbz6jlru0rpRnLXA9
+         EAeaOGOHXmLYTWMci5t1ev73DYrG4Xtw2VHLIhn1jubFOnNkTHjFyEFSIMH/bPd0g/FU
+         a6oldvd/PRAWKVlsTaA6LBNAqhVLkK68aJReTl7sBXSdSFN0CH01bXshKY/81akag1ie
+         1n8g==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@renext-co-kr.20260707.gappssmtp.com header.s=20260707 header.b=PR1gHEvr;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of renext@renext.co.kr designates 209.85.220.41 as permitted sender) smtp.mailfrom=renext@renext.co.kr;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=runai.kr;
+       dara=neutral header.i=@publikgasan.com
+Return-Path: <renext@renext.co.kr>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 586e51a60fabf-50ca94e0515sor2184945fac.8.2026.12.17.17.13.01
+        for <biz@publikgasan.com>
+        (Google Transport Security);
+        Thu, 17 Dec 2026 17:13:01 -0800 (PST)
+Received-SPF: pass (google.com: domain of renext@renext.co.kr designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@renext-co-kr.20260707.gappssmtp.com header.s=20260707 header.b=PR1gHEvr;
+       arc=pass (i=1);
+       spf=pass (google.com: domain of renext@renext.co.kr designates 209.85.220.41 as permitted sender) smtp.mailfrom=renext@renext.co.kr;
+       dmarc=fail (p=NONE sp=NONE dis=NONE) header.from=runai.kr;
+       dara=neutral header.i=@publikgasan.com
+ARC-Seal: i=1; a=rsa-sha256; t=1797556381; cv=none;
+        d=google.com; s=arc-20260327;
+        b=TOZCT3RnL0sgz/av5eje4cTC5Lo1wyiGuksodwIjYP+PHpN79wdFLT7xoJMjvIQBF1
+         9PBitHuOOW88jYxJD5TlqH4WDT2QMIhlrihPqDAr2Mh24DmqDbAG2Cfx5KcIuXjVto83
+         MGXqp8i2BwSWntkJ9WYFu/bNN4ha7jIu7hYSORh4FRp4PPJZJSf/u1sPSMj6R3NV3ltR
+         yHYzMxFApO6wM9agM+vPg0nGo/EiRTgscvF5a1Il2MCkqv2IwFDzwy+0t/guUMFXXLz+
+         N2P6z3RJaPn5n4Rh4i7DNYLWzUPHIREUsMKEU5yfeisiBU+MzZ3GBg/5Y+i3SHbHcP6P
+         lFwg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:mime-version
+         :from:dkim-signature;
+        bh=tnbYRUJwzNL6lmf98fiEYRrihYg8F/RIymMQzEeZE/I=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=JazfsXlDs7JUvPhWWOIJJYnkPdfhshg/JEXNmbpUNSNI5sgL0kfZD+pA6pYsfBeW1t
+         +ntG1Y7Q6ToZ90YmDWSP2WweWg2F8VxiD/oIe6PzeMYlCfFXIfhvYSfY3h3MqUibCwjn
+         MY5w9np+NN3HeRmdF1hqsFphP0+lipmlzne48vb8x3M/HqKJXeqG/mUmIEpYqckrog6/
+         TL8ycSrRPBrcBW1GdIg56Ox+Kt70WHbEJ0AtL87kOpNYd+HBbhM1qmTRj+se0vOEzbUJ
+         R81KAPAkbvnyx8xDLyPvR9htyNAHFDaoYDAMNinVMM3Y5HFsLRmG+mfSN+e4PW1nwS/6
+         POcg==;
+        darn=publikgasan.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=renext-co-kr.20260707.gappssmtp.com; s=20260707; t=1797556381; x=1798161181; darn=publikgasan.com;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :mime-version:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tnbYRUJwzNL6lmf98fiEYRrihYg8F/RIymMQzEeZE/I=;
+        b=PR1gHEvrlAq8UK7zq7EFdmxcCHfTSQqufqUSrCVP/5oNce9Z8FNkKeIbHfb11zCKt9
+         cmUa15YMHU04E2fwSe0XzCJIUQwhOjleZKpfZddgc0TdWd0m7Ix1rOw/LhUSOasDMnLn
+         uTxSi59A/eksC0WBpL6MT43Smrp/ip7Cymk4KY7NhiGbY3XLvyUkKSBB/gmFmhvNjKVk
+         Va7zHmwDULVmY6Hb3/v3ozHQEbLC+OWhV3eA4eVfQFvCSlIrx5UBl8Kong8VO7lPm4VD
+         HU70p+y21yZyNSsLapKGoMuxbZuVLjoTjWSu69960vmPLJr3ZDGp319538qwFYtRMIV0
+         RVFQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797556381; x=1798161181;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :mime-version:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tnbYRUJwzNL6lmf98fiEYRrihYg8F/RIymMQzEeZE/I=;
+        b=acyHxLF0iXKEGZEy5d/ZvkWRUcOGgsNePgzbHJhRXWZa7hpUfbvKy1mSCoqv6HfLEW
+         G7OfEarkwydfyTm5gcIPpYFztUF/aGM/lVJUJkTYz8u2DoEqvfz7v8kRN8/21+XoBp6A
+         xalEisszFV9fioUvYQie4Eq4eKcAjTWr0+MQW+JUa8f1RbINnKJi8GEDS5qS8HxBphOa
+         FrOw3H/mH38MII1tTlVnPGNeK5C1VbwQEoCWz8LaZrWLyz8ugYnRNmeV9bkrlLYhYpV5
+         oF/L4G9jGQkltOxGCd2rBIZSo819DqN7KRQwRsAG9Cik6G3RvBvedcnRWAdFVVVEECa/
+         si3A==
+X-Gm-Message-State: AB4q+uFk0IWskK7YfWiJlh7qbHth2anaeFfnAcSbx8gSR5hL0bNYUoiU
+	L5h3W188Q+cUUaRAFTfKZHe45fZLfXRFdm4xwzyy2+2qCQUoE5is9iATcvQUvQuudH9Z3p19XHY
+	K3Gfqf+vmPDlZ7LTArlKe3IcyzSM7psnTTI5zDnc06QRr2ihhMEbA6jg=
+X-Gm-Gg: AZFdTZdd9ToZja1zft8DOhxKKWh9UxrpajKasJyC0J52Huzk930JcnROg/JODmGLyy/
+	exFflRCQ84PK507A1r97h3mBkPqtMSOxc6zCS3moONxHrVi5a6yDU0A/PNsBp36JU910BA2O1YL
+	4Bs3c9t94RxBAi+Ss1+ynwSMxc2/61GeCPU5rWlQreGWwrk+38u/1r0/XHoveDuqmHpMOmYSJBl
+	qYu2gWlKqN/9atil2ktXABYyhdPMydELLaNBSR6ZT3AEbmtHet1+EhN64/cpVg0CClIJP9eS3AA
+	zQtLlLP9xLgEpxTWDdxRCbyw46J/WdWvoR68+B275AUF2fQ6yEdqM20njxfku5A5oPn9l/JRdwy
+	/zxelLqU5tZGuPS+H3GJUT88m2h5qeOeZmn611DF5CNqx2ClxbbXBwZ8az0o8B4plY7Zbz6di/C
+	XfjTaPFK5mOtAyGvvTmsVPzl07Bxj53p26NDm46nO1QyZns8wSj79bxdxprL+nVWtfTSn9690r
+X-Received: by 2002:a05:6808:19a2:b0:539:ad19:d0cf with SMTP id
+ 5614622812f47-58270fb791amr2718287b6e.20.1797556381096; Thu, 17 Dec 2026
+ 17:13:01 -0800 (PST)
+Received: from 779715102257 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 17 Dec 2026 17:13:00 -0800
+From: =?UTF-8?B?6rCV64yA7KSR?= <master@runai.kr>
+MIME-Version: 1.0
+Date: Thu, 17 Dec 2026 17:13:00 -0800
+X-Gm-Features: Aa3M54qXK8AwJHJzfHLe3IVJMZsc_0RhrzoSjq_WCJZA31Rn-djjlg35p9vXcSk
+Message-ID: <CAG=pPsg6tZrJcZs2g280RCQARdtYTUUkGvJXCdi4D4_q9ThrZg@mail.gmail.com>
+Subject: =?UTF-8?B?KOq0keqzoCkg6rCA7IKw7Y2867iU66at7KCE66y46rO17J247KSR6rCc7IKs7IKs66y0?=
+	=?UTF-8?B?7IaMIO2YuOyLpOuzhCDrp6TrrLwg6rSA66asIOKAlCBSZWFsSG9tZSDsoJzslYg=?=
+To: biz@publikgasan.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+6rCA7IKw7Y2867iU66at7KCE66y46rO17J247KSR6rCc7IKs7IKs66y07IaMIOuLtOuLueyekOuL
+mOq7mA0KDQrslYjrhZXtlZjshLjsmpQsIOufsOyXkOydtOyVhOydtCBSZWFsSG9tZSDri7Tri7kg
+6rCV64yA7KSR7J6F64uI64ukLg0K6rCA7IKw7Y2867iU66atKO2YhOuMgOyngOyLneyCsOyXheyE
+vO2EsCDqsIDsgrApIOyViOyXkOyEnCDsgqzrrLTsi6TCt+yDgeqwgMK36riw7IiZ7IKsIO2YuOyL
+pCDrp6Trp6TsmYAg7J6E64yA66W8IOyghOusuOycvOuhnCDtlZjsi5zqs6AsIOunpOyjvCDsm5Ts
+mpTsnbwg6rGw656YIOqwgOuKpQ0K66ek66y87J2EIOyghOyImCDtmZXsnbjtlZjsi6Dri6TripQg
+6rKD7Jy866GcIOuztOyVmOyKteuLiOuLpC4NCg0K7Zi47IukIOunpOusvOydgCDrj5nCt+y4tcK3
+66m07KCBwrfqtIDrpqzruYTCt+yeheyjvCDsi5zsoJDsnbQg64KY656A7Z6IIOu5hOq1kOuQmOyW
+tOyVvCDtlanri4jri6QuIFJlYWxIb21l7JeQ7ISc64qUIOydtOufsCDqsJLrk6TsnYQg66ek66y8
+IO2VreuqqeycvOuhnCDrsJvqs6AsDQrsp4Drj4Tsl5DshJwg6rG066y8IOychOy5mOulvCDtlajq
+u5gg67O07Jes7KO866mwLCDqsbDrnpjqsIAg64Gd64KcIOunpOusvOydgCDrqqnroZ3sl5DshJwg
+64K066as66m0IO2ZiO2OmOydtOyngOyXkCDrgqjsp4Ag7JWK7Iq164uI64ukLiDrp6TrrLzrp4jr
+i6Qg65Ok7Ja07JioIOusuOydmOuKlCDqt7gNCuunpOusvOyXkCDrtpnslrQg7IOB64u0IOydtOug
+peycvOuhnCDrgqjsirXri4jri6QuDQoNCuq4sOuzuCDtmYjtjpjsnbTsp4Dsl5DshJwg66ek66y8
+IDEwMOqxtOq5jOyngCDquLDqsIQg7KCc7ZWcIOyXhuydtCDrrLTro4zroZwg7J207Jqp7ZWY7Iuk
+IOyImCDsnojsirXri4jri6QuIOycoOujjOuhnCDsoITtmZjtlZjsi5zrqbQg7LWc7LSIIOq1rOy2
+lSAxOTXrp4wg7JuQLA0K7JuUIOydtOyaqeujjOuKlCAxOSwwMDDsm5DrtoDthLDsnoXri4jri6Qu
+DQrsp4DquIgg7JOw6rOgIOqzhOyLoCDtmYjtjpjsnbTsp4DsnZgg66ek66y87J2AIOq3uOuMgOuh
+nCDsmK7qsqgg65Oc66as64uIIOyDiOuhnCDsnoXroKXtlZjsi6Qg7ZWE7JqU64qUIOyXhuyKteuL
+iOuLpC4NCg0K7Zi47Iuk67OEIOyhsOqxtOydhCDsp4DquIgg7Ja065akIO2ZlOuptOycvOuhnCDr
+uYTqtZDtlbQg67O07Jes7KO86rOgIOqzhOyLoOyngCDqtoHquIjtlanri4jri6QuDQoNCuyEnOu5
+hOyKpCDshozqsJw6IGh0dHBzOi8vd3d3LnJlYWxob21lLmtyLw0K66y066OMIOyLnOyekTogaHR0
+cHM6Ly93d3cucmVhbGhvbWUua3IvdHJpYWwNCg0K65+w7JeQ7J207JWE7J20IFJlYWxIb21lIMK3
+IOqwleuMgOykkQ0K7ISc7Jq47Yq567OE7IucIOq4iOyynOq1rCDrlJTsp4DthLjroZwgMTczIDEx
+MDItOe2YuA0KMTU2Ni0yMzk1IMK3IHJlbmV4dEByZW5leHQuY28ua3INCg0KKOq0keqzoCkg6rO1
+7IudIO2ZiO2OmOydtOyngOyXkCDqs7XqsJzrkJwg7JeF66y07JqpIOydtOuplOydvOuhnCDshJzr
+uYTsiqQg64+E7J6FIOygnOyViOydhCDrk5zrpr3ri4jri6QuIOybkOy5mCDslYrsnLzsi5zrqbQg
+7J20IOuplOydvOyXkCAn7IiY7Iug6rGw67aAJ+uhnCDtmozsi6DtlbQNCuyjvOyEuOyalC4g7J20
+7ZuEIO2ZjeuztOuplOydvOydhCDrs7TrgrTsp4Ag7JWK6rKg7Iq164uI64ukLg0K

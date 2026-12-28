@@ -1,0 +1,171 @@
+{
+  "dataset": "mail-dataset-2",
+  "version": "90",
+  "schema_version": "1.0",
+  "created_at": "2026-12-23T11:48:33+09:00",
+  "source_root": "D:/Downloads/mail-dataset",
+  "row_count": 90,
+  "batch_counts": {
+    "batch1": 30,
+    "batch2": 60
+  },
+  "account_counts": {
+    "worua19": 30,
+    "ollegim": 30,
+    "biz": 30
+  },
+  "draft_label_distribution": {
+    "답장 필요": 25,
+    "답장 필요한지 애매": 30,
+    "답장 불필요": 35
+  },
+  "category_group_distribution": {
+    "고객 문의·요청": 10,
+    "업무·계약 의뢰": 8,
+    "외주·협업 제안": 7,
+    "자료·사진 단순 전달": 4,
+    "B2B 영업·제휴 제안": 11,
+    "종결·감사 회신": 2,
+    "대회·행사·예약 알림": 6,
+    "결제·영수증·세금계산서": 6,
+    "광고·프로모션": 4,
+    "증빙·서류 제출 요청": 4,
+    "미팅·일정 조율": 4,
+    "보안·인증코드": 5,
+    "시스템·서비스·약관 공지": 6,
+    "고객지원·환불 진행": 5,
+    "개발·자동화 알림": 3,
+    "뉴스레터·콘텐츠": 3,
+    "피싱·사칭 스팸": 2
+  },
+  "labeling_status": {
+    "todo": 90
+  },
+  "id_set_hash": "b2f6d3ffb146dece3d8084e61c3dfff6acc6d072cc42ebc6ede97230e674de5f",
+  "masking_status": "raw_draft",
+  "sensitivity": "high",
+  "sensitive_scan": {
+    "api_key": {
+      "count": 1,
+      "ids": [
+        "ollegim_07"
+      ]
+    },
+    "phone_kr": {
+      "count": 31,
+      "ids": [
+        "worua19_01",
+        "worua19_02",
+        "worua19_03",
+        "worua19_04",
+        "worua19_05",
+        "worua19_07",
+        "worua19_08",
+        "worua19_10",
+        "worua19_15",
+        "worua19_16",
+        "worua19_22",
+        "worua19_28",
+        "worua19_30",
+        "ollegim_02",
+        "ollegim_05",
+        "ollegim_08",
+        "ollegim_20",
+        "ollegim_30",
+        "biz_01",
+        "biz_03",
+        "biz_04",
+        "biz_05",
+        "biz_06",
+        "biz_14",
+        "biz_15",
+        "biz_16",
+        "biz_19",
+        "biz_21",
+        "biz_23",
+        "biz_29",
+        "biz_30"
+      ]
+    },
+    "rrn": {
+      "count": 4,
+      "ids": [
+        "worua19_03",
+        "ollegim_02",
+        "biz_16",
+        "biz_30"
+      ]
+    },
+    "biz_no": {
+      "count": 6,
+      "ids": [
+        "worua19_01",
+        "worua19_07",
+        "worua19_08",
+        "worua19_09",
+        "worua19_27",
+        "worua19_30"
+      ]
+    },
+    "bank_like": {
+      "count": 33,
+      "ids": [
+        "worua19_01",
+        "worua19_02",
+        "worua19_04",
+        "worua19_07",
+        "worua19_08",
+        "worua19_09",
+        "worua19_10",
+        "worua19_12",
+        "worua19_13",
+        "worua19_15",
+        "worua19_16",
+        "worua19_24",
+        "worua19_27",
+        "worua19_28",
+        "worua19_30",
+        "ollegim_02",
+        "ollegim_05",
+        "ollegim_20",
+        "ollegim_21",
+        "ollegim_23",
+        "ollegim_30",
+        "biz_01",
+        "biz_03",
+        "biz_04",
+        "biz_05",
+        "biz_06",
+        "biz_13",
+        "biz_14",
+        "biz_15",
+        "biz_16",
+        "biz_19",
+        "biz_21",
+        "biz_23"
+      ]
+    },
+    "code_like": {
+      "count": 2,
+      "ids": [
+        "worua19_26",
+        "ollegim_24"
+      ]
+    }
+  },
+  "note": "2차 90통(1차 30 + 추가 60)이에요. 최종 라벨은 사용자 라벨링 대기이고, 공유 전 마스킹이 필요해요.",
+  "files": {
+    "jsonl": {
+      "path": "dataset2-90.jsonl",
+      "rows": 90,
+      "sha256": "4140613078a4a8c7167a6d1d72ae4815a04b8edcf6629606add276c27bed9fe9",
+      "bytes": 1463419
+    },
+    "csv": {
+      "path": "dataset2-90.csv",
+      "rows": 90,
+      "sha256": "514aed565341b7c2bbf3619b4a4b70460e40da3a151fede2858bb6ce4e8b7634",
+      "bytes": 64927
+    }
+  }
+}

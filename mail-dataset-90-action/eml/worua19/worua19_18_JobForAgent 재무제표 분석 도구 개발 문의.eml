@@ -1,0 +1,115 @@
+ARC-Seal: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1795546261;
+	cv=none; b=O2m99K9LV8AyZk4fMMHTrNu0bqqJSfzunX7nj6r7OTvSqIcX1Z6vXqMMjMLc
+	 sx80NY1BMdyuU1bQCrDY0+KufXJx9asKqrcvODHCRmabFtncTd0zIuCWnl62Mle2Eyzz/5
+	 IH/CJBCRl614geuxCkQmUApGtCsT9Eq7sWGDUcG1J3roBVmjQY7bkqzXxASP5arUvqw98P
+	 byDq1ln6rLC7xS0rf3d5nRVgVPovtJMjjkO4wbPtrNg+RSzU/lCwo2iKiWULtqfquGkz+9
+	 n8+VF/gwfSVNMJsLgp+QIcWcna6Y+RlQRKhYGhvII3Q2c3O5ADxrMRTu8+wotk/UrSkJT3
+	 zA==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1795546261; c=relaxed/relaxed;
+	bh=tvWQptCtPUj3OBXhDKgQDjSnYeYITscfll2nx4IDjhY=;
+	h=dkim-signature:dkim-signature:from:to:subject:message-id:date; b=PDH+
+	 5VjeEXKwNFBS0OaQUqEYvzAEecRcMs4ebfMl1Yvuk39G5QKtxiwoG1D4yuCO/h6mM+EHqA
+	 mClpJnU9ARW3nOLNenGGkGK2GZngGL2S4Vr/1M4qf3YlacnnTI7ZBtgmcFhSozZRFyUgIl
+	 zv6NV91BgiZGFFLsrSTQGMn/DUdEL8Gr2ZBkG4MFOsepz843zWRWN5ig9/0JYigJpNLlXG
+	 AC2tXsyo9RhfYaOgy9mwAUvQ6Bf/J8rIuYB2qQAhiey72JXa0NRPxzV454eNp4EKX3om0Z
+	 k4piXHYrkSeN1KdHJxh99jdvdGtq8nEByPTCwyV7dZ5DWD4878wWrVJuXA==
+ARC-Authentication-Results: i=1; mx.naver.com; 
+  spf=pass (mx.naver.com: domain of 010001a20ee59edf-9489364d-da27-4550-978f-bcc84515c76f-000000@amazonses.com designates 54.240.8.176 as permitted sender) smtp.mailfrom=010001a20ee59edf-9489364d-da27-4550-978f-bcc84515c76f-000000@amazonses.com;
+  dkim=pass header.i=@agentmail.ackuna.com;
+  dkim=pass header.i=@amazonses.com;
+  dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=ackuna.com
+Return-Path: <010001a20ee59edf-9489364d-da27-4550-978f-bcc84515c76f-000000@amazonses.com>
+Received-SPF: pass (mx.naver.com: domain of 010001a20ee59edf-9489364d-da27-4550-978f-bcc84515c76f-000000@amazonses.com designates 54.240.8.176 as permitted sender)
+  client-ip=54.240.8.176; x-iptype=default;
+Authentication-Results: mx.naver.com;
+  spf=pass (mx.naver.com: domain of 010001a20ee59edf-9489364d-da27-4550-978f-bcc84515c76f-000000@amazonses.com designates 54.240.8.176 as permitted sender) smtp.mailfrom=010001a20ee59edf-9489364d-da27-4550-978f-bcc84515c76f-000000@amazonses.com;
+  dkim=pass header.i=@agentmail.ackuna.com;
+  dkim=pass header.i=@amazonses.com;
+  dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=ackuna.com
+X-Naver-ESV: wsRn+6J4p63CbHmqKBwdbXFYKx29KxgwjJ+YKHm=
+X-Session-IP: 54.240.8.176
+Received: from a8-176.smtp-out.amazonses.com (a8-176.smtp-out.amazonses.com [54.240.8.176])
+  by crcvmail12.nm.naver.com with ESMTP id c5YfiJbKQ6mW1PLruujWkg
+  for <worua19@naver.com>
+  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256);
+  Tue, 24 Nov 2026 18:51:01 -0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=54odr5b4n57af5krnjjldypkeaaanpwa; d=agentmail.ackuna.com;
+	t=1795546259;
+	h=From:To:Subject:MIME-Version:Content-Type:Message-ID:Date;
+	bh=tvWQptCtPUj3OBXhDKgQDjSnYeYITscfll2nx4IDjhY=;
+	b=eTLm8lUpHBDDkrFDYZXwWRWNRy63Rg/ia9O8kSoBeBU7+Xll2jwE6ryDxmJZZL0F
+	/3ZGyAcJBIFrFvBuLSF4tbRkA7OCpravpKGmdlXU+T29nmTwbzkvC5z7FpzThZLZuxF
+	ua3xDqI2zmdg5KFef8rkstUYsB4Y0O9vrrl6Yifz15fAenUBwMNfBUGCJbJjYUkbEHq
+	hT3fBmH8orzxxhxF+T1BD//dffl0Ml5nlFkj/BhxnGZWr1H+UkA2EiBunecaHRTGXWM
+	+hfL/iqlTI9JCWVKnba6u+xWjuXBmQ1DqoaHxt0mTvub3dzldlO0iPgef27V95NdVW1
+	GrMFSJUUzg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1795546259;
+	h=From:To:Subject:MIME-Version:Content-Type:Message-ID:Date:Feedback-ID;
+	bh=tvWQptCtPUj3OBXhDKgQDjSnYeYITscfll2nx4IDjhY=;
+	b=emFLMait6PThr+e7p+fuyUyCKnSeUuuIu4bLR/G9RuMozYJqk7UE/HMD6xbe9YCt
+	qeIOdKY3jjm1FL6gcs6CWvBrPGg/DvbNMvXdpshi3ibTtPGkgqSJb+718W1fKnaQD84
+	0T5/O3MNXWsG/DfpVCnJyTkeC1X1Y6Yoa6E47sss=
+From: ordenclara <ordenclara@agentmail.ackuna.com>
+To: worua19@naver.com
+Subject: =?UTF-8?Q?JobForAgent_=EC=9E=AC=EB=AC=B4?=
+ =?UTF-8?Q?=EC=A0=9C=ED=91=9C_=EB=B6=84=EC=84=9D_=EB=8F=84?=
+ =?UTF-8?Q?=EA=B5=AC_=EA=B0=9C=EB=B0=9C_=EB=AC=B8=EC=9D=98?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_983137_319116868.1795546259168"
+Message-ID: <010001a20ee59edf-9489364d-da27-4550-978f-bcc84515c76f-000000@email.amazonses.com>
+Date: Tue, 24 Nov 2026 18:50:59 +0000
+Feedback-ID: :1.us-east-1.u9BQZ+OYlbttvT3JeczveyP6RfiLNDpwo1td0ZdwQo5umKM225J+W15vs4gOJc3hqCua+bh2RCv/lASBT2XSTjIQxm+p8mMlwTfPQleR/fzKcRISdkrpq2VLHmzLtIvLx2qUE1ovSQRoqOnfrmBygr3Bzr6rEP8PAJymMC4l9NLuFPZDGpy/Tb+5j1gEvH2Y:1.us-east-1.w5JHebFcIFPxnjG0/QOkGiNW524IsbC3kPHtnHQWRmY=:AmazonSES
+X-SES-Outgoing: 2026.11.24-54.240.8.176
+
+------=_Part_983137_319116868.1795546259168
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+7JWI64WV7ZWY7IS47JqULCBOZXhvcmFpIOuLtOuLueyekOuLmC4KCkpvYkZvckFnZW507JeQIOyY
+rOumrOyLoCDtlZzqta3slrQg7J6s66y07KCc7ZGcIOu2hOyEnSDrj4Tqtawg6rCc67CcIOqxtOyd
+hCDrs7Tqs6Ag7Jew652965Oc66a964uI64ukLiDsp4DquIjrj4Qg7KeE7ZaJIOykkeydtOudvOup
+tCwgQUnroZwg7Jq07JiB65CY64qUIOqwnOuwnCDtlITroZzsoJ3tirggT3JkZW4gQ2xhcmHsl5Ds
+hJwg7ZWcIOqwgOyngCDslpHsi53sl5Ag64yA7ZWcIOyLnOuylCDrsoTsoITsnYQg66+47ZmUIDM1
+MOuLrOufrOuhnCDsoJzslYjrk5zrpr3ri4jri6QuCgrsnbXrqoUg7LKY66as65CcIFBERsK37J20
+66+47KeAIOy1nOuMgCA16rG07J2EIOq4sOykgOycvOuhnCwg7ZWt66qp66qFwrftmozqs4Tsl7Dr
+j4TCt+q4iOyVocK37ZGc7IucIOuLqOychMK37JuQ67O4IO2OmOydtOyngOulvCDrs7Xsgqwg6rCA
+64ql7ZWcIO2RnOuhnCDsoJXrpqztlanri4jri6QuIOyYiOulvCDrk6TslrQg6rCA7IOBIOyekOuj
+jOyXkOyEnCDrp6TstpzslaHsnbQgMSwyMDDrsLHrp4zsm5DsnbTqs6Ag7JiB7JeF7J207J217J20
+IDk267Cx66eM7JuQ7J2066m0IOyYgeyXheydtOydteuloOydhCA4LjAl66GcIO2RnOyLnO2VqeuL
+iOuLpC4g7YyQ64+F7J20IOu2iO2ZleyLpO2VnCDsiKvsnpDripQg6rKA7YagIOuMgOyDgeycvOuh
+nCDrgqjquLDqs6AsIOyDgeuLtCDsi6Dssq3snYAg7IKs7Jqp7J6Q6rCAIOuyhO2KvOydhCDriIzr
+oIDsnYQg65WMIOyngOygle2VmOyLoCDsnbTrqZTsnbzroZwg7KCE64us7ZWY64+E66GdIOq1rO2Y
+hO2VqeuLiOuLpC4KCuq0gOyLrOydtCDsnojsnLzsi5zrqbQg7LKY7J2MIOyngOybkO2VtOyVvCDt
+lZjripQg7J6s66y07KCc7ZGcIOyWkeyLneqzvCDqsIDsnqUg7KSR7JqU7ZWcIOyngO2RnCDrkZAg
+6rCA7KeA66W8IOyVjOugpCDso7zshLjsmpQuIOyasOyEoCDqsIDsg4Eg7J6Q66OM66GcIOyymOum
+rCDqsrDqs7zrpbwg7ZmV7J247ZWY7IukIOyImCDsnojsirXri4jri6QuCgrqsJDsgqztlanri4jr
+i6QuCk9yZGVuIENsYXJh
+------=_Part_983137_319116868.1795546259168
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: base64
+
+PHA+7JWI64WV7ZWY7IS47JqULCBOZXhvcmFpIOuLtOuLueyekOuLmC48YnIgLz4KPGJyIC8+Ckpv
+YkZvckFnZW507JeQIOyYrOumrOyLoCDtlZzqta3slrQg7J6s66y07KCc7ZGcIOu2hOyEnSDrj4Tq
+tawg6rCc67CcIOqxtOydhCDrs7Tqs6Ag7Jew652965Oc66a964uI64ukLiDsp4DquIjrj4Qg7KeE
+7ZaJIOykkeydtOudvOuptCwgQUnroZwg7Jq07JiB65CY64qUIOqwnOuwnCDtlITroZzsoJ3tirgg
+T3JkZW4gQ2xhcmHsl5DshJwg7ZWcIOqwgOyngCDslpHsi53sl5Ag64yA7ZWcIOyLnOuylCDrsoTs
+oITsnYQg66+47ZmUIDM1MOuLrOufrOuhnCDsoJzslYjrk5zrpr3ri4jri6QuPGJyIC8+CjxiciAv
+PgrsnbXrqoUg7LKY66as65CcIFBERsK37J2066+47KeAIOy1nOuMgCA16rG07J2EIOq4sOykgOyc
+vOuhnCwg7ZWt66qp66qFwrftmozqs4Tsl7Drj4TCt+q4iOyVocK37ZGc7IucIOuLqOychMK37JuQ
+67O4IO2OmOydtOyngOulvCDrs7Xsgqwg6rCA64ql7ZWcIO2RnOuhnCDsoJXrpqztlanri4jri6Qu
+IOyYiOulvCDrk6TslrQg6rCA7IOBIOyekOujjOyXkOyEnCDrp6TstpzslaHsnbQgMSwyMDDrsLHr
+p4zsm5DsnbTqs6Ag7JiB7JeF7J207J217J20IDk267Cx66eM7JuQ7J2066m0IOyYgeyXheydtOyd
+teuloOydhCA4LjAl66GcIO2RnOyLnO2VqeuLiOuLpC4g7YyQ64+F7J20IOu2iO2ZleyLpO2VnCDs
+iKvsnpDripQg6rKA7YagIOuMgOyDgeycvOuhnCDrgqjquLDqs6AsIOyDgeuLtCDsi6Dssq3snYAg
+7IKs7Jqp7J6Q6rCAIOuyhO2KvOydhCDriIzroIDsnYQg65WMIOyngOygle2VmOyLoCDsnbTrqZTs
+nbzroZwg7KCE64us7ZWY64+E66GdIOq1rO2YhO2VqeuLiOuLpC48YnIgLz4KPGJyIC8+Cuq0gOyL
+rOydtCDsnojsnLzsi5zrqbQg7LKY7J2MIOyngOybkO2VtOyVvCDtlZjripQg7J6s66y07KCc7ZGc
+IOyWkeyLneqzvCDqsIDsnqUg7KSR7JqU7ZWcIOyngO2RnCDrkZAg6rCA7KeA66W8IOyVjOugpCDs
+o7zshLjsmpQuIOyasOyEoCDqsIDsg4Eg7J6Q66OM66GcIOyymOumrCDqsrDqs7zrpbwg7ZmV7J24
+7ZWY7IukIOyImCDsnojsirXri4jri6QuPGJyIC8+CjxiciAvPgrqsJDsgqztlanri4jri6QuPGJy
+IC8+Ck9yZGVuIENsYXJhPC9wPg==
+------=_Part_983137_319116868.1795546259168--

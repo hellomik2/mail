@@ -1,0 +1,205 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:ab3:1b15:0:b0:30f:a398:44e4 with SMTP id t21csp1387950lth;
+        Thu, 20 Aug 2026 00:20:13 -0700 (PDT)
+X-Forwarded-Encrypted: i=2; AHgh+Ron7/m8j7zylI5fCFeGEY3AYhxQ4LrjsM+tBbLveu8MwKll/DaI4pDvj5YMhyhef315dtk=@publikgasan.com
+X-Received: by 2002:a05:6a00:1bc8:b0:851:8bde:7873 with SMTP id d2e1a72fcca58-851d3846f63mr17627182b3a.8.1787210412821;
+        Thu, 20 Aug 2026 00:20:12 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1787210412; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p8mKLpLOID7W0nDCcJ6Lyh/z9d2vJ50J5reIBYlfz5iy+XBIG/l8PyF+9ifwHZ9tmC
+         +feVh+dzbMCK7D8bz5AT8M6cG1mpCw0I8jllv0U0xPyR05pwdiFXeY6ggmplfKDpHoLz
+         I4LD4BwuLYUy4PPWBDlI4ANlZyaJQXbK3pYkLhY4un/adL3uqrmLDUACRroAUrirbBhd
+         5sLOzgQf4YwXpj1KJCmIC8ycywB+FJZ8q2WWsUCuJitTyUW6uoRLH5ICXmNlom2hETZx
+         hNjd60piKOABqNa35jnIqxZ1FRArWXNiOEc1kI7LF+mi/d3aZ/t02aaKkOq+peknMWBI
+         P74Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=subject:to:importance:from:date:message-id:mime-version
+         :dkim-signature;
+        bh=NbA2w/xAnupIVEiK30s8PkiWzcRzYjAbw2XTEwfyCEs=;
+        fh=P8sRzwrr9k4j9TyatsM6AuwoND5nypdLKGm8jG1Mgb8=;
+        b=bv7GtmoLCLVnHD5ECTVT+fFrzbh6K8VxN1M1m7dKMHn0HdIgHrTwbI4YIUWjs393b8
+         e66Bri8a+JArnLy6X0BHrVw4nkNDQaAjuL5EgwK7noQwbBg9n70J4DW0TAJL1pFH8sJ+
+         MHI3tjEuV42NATcDgLu4VsVdk/MFS440UMpKaOWLyOuZFgHdJgfdBYhVY9F+89KrZQcU
+         jUcY1Fr9N5jaRPwn9h7+wG4yCb0uY/rbiZxITb/CFFwQS/QXAS5szM398PKNj14hUiRj
+         zGZqEgKdGz80/7KRjVdxHCKLPwtaUGc9x/lwiWbYUb/XL2iYYeU7P9yaxf6kOAy7a60W
+         Iqig==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@naver.com header.s=s20171208 header.b=nSDdcB8O;
+       spf=pass (google.com: domain of 0105824@naver.com designates 114.111.35.110 as permitted sender) smtp.mailfrom=0105824@naver.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=naver.com
+Return-Path: <0105824@naver.com>
+Received: from cvsmtppost22.nm.naver.com (cvsmtppost22.nm.naver.com. [114.111.35.110])
+        by mx.google.com with ESMTPS id d2e1a72fcca58-851d34d2f09si6462310b3a.164.2026.08.20.00.20.11
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 20 Aug 2026 00:20:12 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 0105824@naver.com designates 114.111.35.110 as permitted sender) client-ip=114.111.35.110;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@naver.com header.s=s20171208 header.b=nSDdcB8O;
+       spf=pass (google.com: domain of 0105824@naver.com designates 114.111.35.110 as permitted sender) smtp.mailfrom=0105824@naver.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=naver.com
+X-Originating-IP: 121.128.244.199
+X-Works-Smtp-Source: fdKXKxb/FqJCpNmmKxg/WHF0
+Received: from mvsendbo14.nm ([10.179.40.207])
+  by cvsmtppost22.nm.naver.com with ESMTP id p5nI5YMqSDa81zuhzYHAPg
+  for <biz@publikgasan.com>;
+  Thu, 20 Aug 2026 07:20:10 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
+	t=1787210410; bh=yafCWr0lXKpoxsUwqhA8LJhvvmJNQyHI5qvrNbnPWkw=;
+	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=nSDdcB8OLx7qj/CSsPl+tQM2O4kDf7kjKcMmppQvN6AysVGsvKiXXx9YdGtHvSvWy
+	 kulQ3V9M/7PmtZ+UZoAHWq0c2fr/yucYGtsEj3nQCMdFJR5492tXyrSmbsNCkLMhXA
+	 R1kplLUZvih6fh0CWk3h+FjXWIULH5VFDD8Jma5gKatqyXBl4d6JBNwjIPVxDAXzq8
+	 EcIZ7N0oKw9Wi5wVV6IgNW9pqk2Ey16x7OMg9Z5ExBsbNldBwb9JY7NoW1V5Jv8it5
+	 GB2d0vSy7wBHXrqPnWix/Qpa6Nq+HryBUleodoa42qJ8Ax57Px+k1s3WjuyNTJ6cqu
+	 e2Q6Zfb72ND2w==
+X-Session-ID: fa8a6e482536caa5d5ca0f6a100cf900956be19a5c5c68077ca32df814010f3e
+MIME-Version: 1.0
+Message-ID: <26e5957b1f3bd07f6c28ba6ca6256b0@cweb009.nm>
+Date: Thu, 20 Aug 2026 16:20:04 +0900
+From: =?utf-8?B?7ZmN7Iic7ISd?= <0105824@naver.com>
+Importance: normal
+To: =?utf-8?B?6rCA7IKw64+ZCQnqsIDsgrAgU0sJ6rmA66y47KO8CeuMgO2RnOuLmA==?= <mooon61@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCQnsm5DslaTsm5AJ7Iah7ISx66+8CeyGjOyepeuLmA==?= <smsong0202@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCUtNCey1nOyLoO2YnAnrjIDtkZzri5g=?= <sh6958595@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsCBESwnrgqjsg4Hrr7gJ64yA7ZGc64uY?= <nsm0601@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsOumrOymjOykkeqwnOuyleyduAnquYDquLDtmIQJ64yA7ZGc64uY?= <dasan33333@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsOuvuOyGjOyngOybgAnsnbTrjIDsnYAJ64yA7ZGc64uY?= <cplde@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsOyWtOuwmOybjO2BrAnrpZjsnYDtlZgJ64yA7ZGc64uY?= <uc2013@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsOyXreuTnOumvAnquYDsl7DsnbQJ64yA7ZGc64uY?= <yikyjc@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsOyYpO2UvOyKpOydtOydjAnssKjtmLjssqAJ64yA7ZGc64uY?= <lunacy1789@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsOyduO2UvOuLiO2KuAnrsJXsirnsmqkJ64yA7ZGc64uY?= <syparksh03@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsOy9lOyWtOykkeqwnOuyleyduAnsoITrs5HsmqkJ64yA7ZGc64uY?= <cby2220@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsO2FjOudvO2DgOybjAkJ64yA7ZGc64uY?= <ursuna0192@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsO2NvOu4lOumrQnsnKTsmIHslYQJ64yA7ZGc64uY?= <yya213@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsO2NvOu4lOumre2DkQnrsLDshozsmIEJ64yA7ZGc64uY?= <bae0493@hanmail.net>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsO2NvOyKpO2DgAnqsJXsiJjrr7wJ64yA7ZGc64uY?= <angel5761@hanmail.net>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOyCsO2YhOuMgO2NvOu4lOumrQnsnoTshJzsnbQJ64yA7ZGc64uY?= <biz@publikgasan.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqwgOydtOuTnAnrsJXsoJXtmLgJ64yA7ZGc64uY?= <resj3222@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeqyveyLoAnquYDrj4Tsl7AJ64yA7ZGc64uY?= <2jik71@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeq1rO2WiOyWtOyalOykkeqwnOuyleyduAnqsJXrrLTsp4QJ64yA7ZGc64uY?= <mjloan@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeq1rO2WiOyWtOyalOykkeqwnOuyleyduAnsi6DsirnssqAJ64yA7ZGc64uY?= <shim170511@gmail.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuCmOydtOyKpAnqsJXsl7DshJwJ64yA7ZGc64uY?= <shower_k@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuFuOu4lOugiOyKpAnstZzsp4TshJ0J64yA7ZGc64uY?= <184@nate.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuLpOuqqOyVhAnslYjshKAJ64yA7ZGc64uY?= <gasanfirst@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuMgOulrTIxCe2YhOyDgeyYpQnrjIDtkZzri5g=?= <narawooram@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuMgOyEseuUlO2PtOyyoOyduAnrpZjso7zsnYAJ64yA7ZGc64uY?= <ryuje41@gmail.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuPmeq0kQnsnbTtg5zsg4EJ64yA7ZGc64uY?= <lts12as@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeudvOydtOyYqOyKpAnquYDtmITsirkJ64yA7ZGc64uY?= <goodam3030@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuenOuTnOqzoOykkeqwnOuyleyduOuUlO2PtOumrOyKpAnsobDshLHsnpA=?=
+	=?utf-8?B?CeuMgO2RnOuLmA==?= <seoul6600@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeugm+y4oOqzoAnrsLHsi5ztmIQJ64yA7ZGc64uY?= <aram4333@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuhr+uNsOqwgOyCsAnrsLHshLHsm5QJ64yA7ZGc64uY?= <gasanhangari@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeumrOuNlOyKpO2DkQnqsJXrr7ztnawJ64yA7ZGc64uY?= <minhuik@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeumrOyKpAnquYDsooXtmIQJ64yA7ZGc64uY?= <resvalley@gmail.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuplO2DgOykkeqwnOuyleyduAnrsJXsnKDrprwJ64yA7ZGc64uY?= <iceo777@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuwmOuPhOyasOumrAnsnqXrqoXtnawJ64yA7ZGc64uY?= <lovejeehea@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeuwseyDgQnrsJXtmITrj4QJ64yA7ZGc64uY?= <phd075@hanmail.net>,
+	=?utf-8?B?6rCA7IKw64+ZCeuyveyCsOuUlOyngO2EuAnshpDshJ3sm5AJ64yA7ZGc64uY?= <red2052@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeu2gOuTnOumvOumrOyWvO2LsC3rs5Hsm5Dslb3qta3soITrrLgJCeuMgA==?=
+	=?utf-8?B?7ZGc64uY?= <autumnsky521@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyCvOu2gAnrsJXsg4HrspQJ64yA7ZGc64uY?= <snughome@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyCvOyEsQnsnbTstpjsnpAJ64yA7ZGc64uY?= <cnswk8900@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyCvOyEse2VtOunge2EtAnsnbTsnKTsoJUJ64yA7ZGc64uY?= <girlig33@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyEvO2KuOuftOu2gOyekAnsobDsnYAJ64yA7ZGc64uY?= <buja5888@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyFgOudvAnsnbTsnYDtnawJ64yA7ZGc64uY?= <unee7339@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyGjOunnQnsp4TtmITso7wJ64yA7ZGc64uY?= <deoslove1@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyVhOyKpO2BrOyngOyCsOyXkOydtOyKpAnsoJXtmJzsirkJ64yA7ZGc64uY?= <jisan_master@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyVhOydtOyXoAnquYDtmJzshKAJ64yA7ZGc64uY?= <imrealtor1004@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyVhOydtO2LsOumrOyKpAnquYDsooXtmIQJ64yA7ZGc64uY?= <itres@kakao.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyVhO2MjO2KuO2YleqzteyepTExNAnquYDsg4Htm4gJ64yA7ZGc64uY?= <kshonor@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyWtOuwmOuPhOq5qOu5hAnsnKDqsr3rprwJ64yA7ZGc64uY?= <budongsan96@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyWtOuwmOybjO2BrDExNAnquYDtlZnspIAJ7IaM7J6l64uY?= <kim19224@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyWtOuwmO2UhOudvOyehAnsoJXshozsp4QJ64yA7ZGc64uY?= <yeso1202@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyXkOydtOyKpAnsnbTsnqXrr7gJ64yA7ZGc64uY?= <ssrose11@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyXkOydtOyKpEsxCeygleuvuOyEoAnrjIDtkZzri5g=?= <punch103@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyYiOyKpAnsnqXsmIHsiJkJ64yA7ZGc64uY?= <cp707@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyYpOyVhOyLnOyKpAkJ7J207ISc7ZWYIOuMgO2RnOuLmA==?= <a120879@hanmail.net>,
+	=?utf-8?B?6rCA7IKw64+ZCeyYpO2UvOyKpDExOQnsnbTsp4TslYQJ64yA7ZGc64uY?= <office11900@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyasOumvOuvuOyGjAnsoITsoJXsnbwJ64yA7ZGc64uY?= <woomiso2077@gmail.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyasOumvOyLoOyEuOqzhAnquYDtmJXrj4QJ64yA7ZGc64uY?= <wnewworld4989@gmail.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeybkO2DkQnsnbTsirnqta0J64yA7ZGc64uY?= <gukclick@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeybkO2PrOyduO2KuAnqsJXsiJjsmIEJ64yA7ZGc64uY?= <onepoint0979@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeydtOycoAnrsJXrj5nsnYAJ64yA7ZGc64uY?= <eu-land@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyelOy5tOuTnOumvO2DgOybjAnshpDtnazqt6AJ64yA7ZGc64uY?= <737579@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyhsOydgOykkeqwnOuyleyduCAo7KO8KSDqtazroZzsp4DsoJAJ7KGw6rK9?=
+	=?utf-8?B?7IiYCeuMgO2RnOuLmA==?= <gurooffice@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyngOyasAnsi6DsiJjrr7wJ64yA7ZGc64uY?= <erica11@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeynhOyjvOykkeqwnOuyleyduAnrsLDsp4Tso7wJ64yA7ZGc64uY?= <jinjoo20108@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeywuAnquYDsm5Drr7gJ64yA7ZGc64uY?= <truecham@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCeyyoOyduOykkeqwnOuyleyduAntl4jsm5DshJ0J64yA7ZGc64uY?= <bbagllee@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2BtOuemOyLnQnquYDspIDtmJUJ64yA7ZGc64uY?= <classic0314@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2Cuey9qQnsoJXtlbTrj5kJ64yA7ZGc64uY?= <jjjhhd@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2GoOu4jAnsmKTsnqzsmIEJ64yA7ZGc64uY?= <tov2114@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2NvOyKpO2KuAnsnbTsoJXslpEJ64yA7ZGc64uY?= <mentor4915@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2VnOyYgQnsnbTrqoXroKgJ64yA7ZGc64uY?= <gksdud8944@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2VnO2ZlOu5hOymiAnsi6zsmIHsiJkJ64yA7ZGc64uY?= <8751356@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2VnO2ZlOychOuyhAntlZzsnKDtmIQJ64yA7ZGc64uY?= <bezeto@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2YhOuMgOqwgOyCsO2NvOu4lOumrQntmLjsp4Dsl7AJ64yA7ZGc64uY?= <hp5298@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZCe2ZiOufsAnsnbTrr7jsoJUJ64yA7ZGc64uY?= <jurist94@gmail.com>,
+	=?utf-8?B?6rCA7IKw64+ZICDqsIDsgrDrj5ntmITrjIAg6rmA67O17KO8IOuMgO2RnOuLmA==?= <bokjoo0139@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIE9L64yA66WtICDrsJXsm5TshLEg64yA7ZGc64uY?= <okseoul19@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIFcg7J2064+Z66qFIOuMgO2RnOuLmA==?= <givelive@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIHfspJHqsJzrspXsnbgg7J207KCV7ZmUIOyLpOyepeuLmA==?= <pufsthai98@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOqxtOq1rSDshqHsnbjshKAg64yA7ZGc64uY?= <km_y@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOuMgOyEsSDsobDshLHsnZgg64yA7ZGc64uY?= <cse119@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOuMgOyEseuUlO2PtOumrOyKpCDquYDsg4Hsp4Qg64yA7ZGc64uY?= <inhasj@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOuTnOumvOycjCDqs7Xsp4Ttnawg64yA7ZGc64uY?= <lovejj333@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOyCvOydtSDsnbTrrLjsiJwg64yA7ZGc64uY?= <btoyland@paran.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOyEseqztSDsnoTrr7jrnbwg64yA7ZGc64uY?= <lloolloomom@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOyKpOy5tOydtDLssKgg6rmA7JiB7J6EIOuMgO2RnOuLmA==?= <imy62@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOyKueumrAnsnqXshLHsm5AJ6rO87J6l64uY?= <biziboyz1206@gmail.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOyVhO2MjO2KuO2YleqzteyepTExNCDquYDsnqztnawg64yA7ZGc64uY?= <mizjjang9007@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOyasOumvAnquYDtmqjsiJkJ7Iuk7J6l64uY?= <july1109@nate.com>,
+	=?utf-8?B?6rCA7IKw64+ZIOykkeqwnOuyleyduOygleyEseyduCDsoITsoJXtmIQg64yA7ZGc64uY?= <jsinpn@hanmail.net>,
+	=?utf-8?B?6rCA7IKw64+ZIOy9lOumrOyVhAnshJzssL3rrLgJ64yA7ZGc64uY?= <seochangmun@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIO2RuOultOyngOyYpCDquYDshKDtnawg64yA7ZGc64uY?= <rsw13579@hanmail.net>,
+	=?utf-8?B?6rCA7IKw64+ZIO2UjOufrOyKpCDsnbTsoJXsnbwg64yA7ZGc64uY?= <factory2040@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZIO2Wh+yCtCDsnbTtl4zshJ0g64yA7ZGc64uY?= <kukukutu@daum.net>,
+	=?utf-8?B?6rCA7IKw64+ZU0og67Cp66+47ZicIOuMgO2RnOuLmA==?= <starred6@naver.com>,
+	=?utf-8?B?6rCA7IKw64+ZV+ykkeqwnOuyleyduCDquYDshozsoJUg64yA7ZGc64uY?= <msjumdo1@naver.com>,
+	=?utf-8?B?6rCA7IKw64+Z6rCA7IKw6raM7KCV66+4IOuMgO2RnOuLmA==?= <kasan0101@naver.com>,
+	=?utf-8?B?6rCA7IKw64+Z6rCA7IKw656c65Oc67Cw7Jyg6rK9IOuMgO2RnOuLmA==?= <bae_ed@naver.com>,
+	=?utf-8?B?6rCA7IKw64+Z6rCA7IKw7Iug7ISx66+47IaM7KeA7JuA7J2066qF6rWs?= <yobitta2001@naver.com>,
+	=?utf-8?B?6rCA7IKw64+Z64yA66Wt7YOA7Jq067CV7Zi47KCVIOuMgO2RnOuLmA==?= <hobog6263@naver.com>
+Subject: =?utf-8?B?7Ya16rG066y8IDE1MOyWteuMgCDssL7sirXri4jri6Qu?=
+X-Originating-IP: 121.128.244.199
+X-Works-Send-Opt: QZb9KAumjHwYKxCYFAU/Kx0YKxErFAMqKouZKNwkx0eFjAJYKg==
+Content-Type: multipart/alternative;
+	boundary="-----Boundary-WM=_7fa63be74700.1787210405974"
+
+-------Boundary-WM=_7fa63be74700.1787210405974
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+7Ya16rG066y8IDE1MOyWteuMgCDssL7sirXri4jri6QuCgrilrbsp4Dsl60gICAgIDog7ISc7Jq4
+7Iuc64K0CuKWtuunpOyImOqwgOyVoSA6IDE1MOyWtSDsoITtm4QK4pa26rWs67aEICAgICAgOiDt
+hrXqsbTrrLwgKOyjvO2DneyXhuuKlOqygykK4pa27IiY7J217JyoICAgIDogNCUg7J207IOBCuKW
+tuuCtOyXrSAgICAgIDog7IaQ64uYIOyngeygkeyalOunnSgy67aEKQoK4oC76riw7YOA66y47J2Y
+7IKs7ZWt7J2AICDimI4gMDEwLTIyMzktNjY5NiDsnoXri4jri6QuCgo=
+
+-------Boundary-WM=_7fa63be74700.1787210405974
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGhlYWQ+PHN0eWxlPnB7bWFyZ2luLXRvcDowcHg7bWFyZ2luLWJvdHRvbTowcHg7fTwv
+c3R5bGU+PC9oZWFkPjxib2R5PjxkaXYgc3R5bGU9ImZvbnQtc2l6ZToxNHB4OyBmb250LWZhbWls
+eTpHdWxpbSzqtbTrprwsc2Fucy1zZXJpZjsiPu2GteqxtOusvCAxNTDslrXrjIAg7LC+7Iq164uI
+64ukLjxkaXY+PGJyPjwvZGl2PjxkaXY+4pa27KeA7JetJm5ic3A7ICZuYnNwOyAmbmJzcDs6IOyE
+nOyauOyLnOuCtDxicj48L2Rpdj48ZGl2PuKWtuunpOyImOqwgOyVoSA6IDE1MOyWtSDsoITtm4Q8
+L2Rpdj48ZGl2PuKWtuq1rOu2hCZuYnNwOyAmbmJzcDsgJm5ic3A7IDog7Ya16rG066y8ICjso7zt
+g53sl4bripTqsoMpPC9kaXY+PGRpdj7ilrbsiJjsnbXsnKgmbmJzcDsgJm5ic3A7IDogNCUg7J20
+7IOBPC9kaXY+PGRpdj7ilrbrgrTsl60mbmJzcDsgJm5ic3A7ICZuYnNwOyA6IOyGkOuLmCDsp4Hs
+oJHsmpTrp50oMuu2hCk8L2Rpdj48ZGl2Pjxicj48L2Rpdj48ZGl2PuKAu+q4sO2DgOusuOydmOyC
+rO2VreydgCZuYnNwOyDimI4gMDEwLTIyMzktNjY5NiDsnoXri4jri6QuPGJyPjwvZGl2PjxkaXY+
+PGJyPgoKPC9kaXY+PC9kaXY+PC9ib2R5PjwvaHRtbD48dGFibGUgc3R5bGU9J2Rpc3BsYXk6bm9u
+ZSc+PHRyPjx0ZD48aW1nIHNyYz0iaHR0cHM6Ly9tYWlsLm5hdmVyLmNvbS9yZWFkUmVjZWlwdC9u
+b3RpZnkvP2ltZz1tZWJaYUFFbUt4ZzlweE1aaEFuZGF4RVhNb0o0S3JpdktBJTJCNEY0S1phemlD
+RjRGQ0ZvVTlGNFVtdHpGWHA2VW1LQXY1VzRkUWFyaUdEdkltJTJCNmluMTZSTk1CRkNXU2xvV3Jk
+JTNELmdpZiIgYm9yZGVyPSIwIi8+PC90ZD48L3RyPjwvdGFibGU+
+
+-------Boundary-WM=_7fa63be74700.1787210405974--

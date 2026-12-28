@@ -1,0 +1,168 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:57c2:b0:8e3:c53d:4a1b with SMTP id v2csp1793001mau;
+        Sat, 14 Nov 2026 09:39:19 -0800 (PST)
+X-Received: by 2002:a05:6214:4602:b0:91f:16c9:1005 with SMTP id 6a1803df08f44-91f241c1b04mr96984136d6.25.1794677959512;
+        Sat, 14 Nov 2026 09:39:19 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1794677959; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NPFeGLPCAGVsGjnzGQpzn1DspaOcEgvtHAgRQ0MeHo21M1qMh6ZJI/sYiXZRcwUth4
+         U8ErjuqO3VlnTJZy6RdNWghht252y6JXvr7vYhYxv2ciUJ3gyf8Bb26V1N5VhRHcm+7J
+         0qvNbaMt1mdA6iboLFjFZbrN1WdYBwfIoaukc9EXDDRH5m+WVEdgbj/zz4q7FK4lWBqm
+         xJA+lt9tezKWxpsa7nHj53+Jjk8dlPnUU4pR6Qw6lyJLj2Cd+YaxmOHtd47j5m+Ih+Cd
+         QpaLRZ2V1/qB4o83Fzw52hg5Z4JVLeoTf5xJP95UUkmGKGJM6xnpuP7xyweiSShpfwYI
+         M1nw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:thread-topic:references:subject:message-id:mime-version:from
+         :date:dkim-signature:dkim-signature;
+        bh=d8Ro4uy3Cfj+3POkuhwCr8dG2kqTJFXX4gpvUMNwP6A=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=qI8kVbB9g4V093sJCepOug0ojcMXjC8F2eKQnvHXtLQ+lIsxYyMACBqfM29Ufo8BD5
+         W3cQHmjLxskC8gKZIuvG9Tho4ayjYotkgfngtnMUO56wCkHdlMewV/ZJs00w3hfVsJTO
+         lysuoXXkKDi9xqolC/eLpGgdTy5sVSSqA4Lz36ggT7Xq2j9HRLzmR7QuOIvq7k/ef4Sp
+         KqO2LrRSyuxTS5uVAOsGnPKevjL9ah25x0CbT6HXBxJSVDDUQ/6IP6BFUZ9ovyFzki1J
+         es+LPU9wouElJ+W2EU9kvWsJ70oHa9h4t4GuoToKjTeiWoP1X/gWTs8p2RsIus26BaPg
+         H4wA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@openai.com header.s=s1 header.b=CZEm3aQ5;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=OziAPCHw;
+       spf=pass (google.com: domain of bounces+55753806-473a-ollegim=gmail.com@notify.openai.com designates 168.245.101.139 as permitted sender) smtp.mailfrom="bounces+55753806-473a-ollegim=gmail.com@notify.openai.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=openai.com
+Return-Path: <bounces+55753806-473a-ollegim=gmail.com@notify.openai.com>
+Received: from o39.ptr8192.openai.com (o39.ptr8192.openai.com. [168.245.101.139])
+        by mx.google.com with ESMTPS id 6a1803df08f44-91f23e17544si64398756d6.292.2026.11.14.09.39.19
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Sat, 14 Nov 2026 09:39:19 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+55753806-473a-ollegim=gmail.com@notify.openai.com designates 168.245.101.139 as permitted sender) client-ip=168.245.101.139;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@openai.com header.s=s1 header.b=CZEm3aQ5;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=OziAPCHw;
+       spf=pass (google.com: domain of bounces+55753806-473a-ollegim=gmail.com@notify.openai.com designates 168.245.101.139 as permitted sender) smtp.mailfrom="bounces+55753806-473a-ollegim=gmail.com@notify.openai.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=openai.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=openai.com;
+	h=content-type:date:from:mime-version:subject:references:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1794677958;
+	bh=d8Ro4uy3Cfj+3POkuhwCr8dG2kqTJFXX4gpvUMNwP6A=;
+	b=CZEm3aQ52+52aXOcVrsvgm2HN4OBiOQiozHavuaKZ5FXQGgXWB2JActYfmjCipGuhJel
+	4B8968hO60vufD1/t7e5PKdSRyNxSXoU1Y91X8VDSoXiO9ad4RTAxkKbewhzZVmp7XObSD
+	Z4DpNm49pHFZj/Ndl8rNzSBeH9kbt4cBi4z4oJWlVOOSvCxizrwVV2LC5AsD5FKggBy7z9
+	ZQ2pqOuHmyvooYWFlKtYNLdytJ1FD1FIr8PXfneQ89n0f1VoaBZZVHwq6ME4Mv3kQzQeVy
+	U6acTVqPK5TgONeFxUwgr20qF42KqH5ZGt5EdLew6L5NhzsDy6U6gVZspZ5tsSLQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:references:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1794677958;
+	bh=d8Ro4uy3Cfj+3POkuhwCr8dG2kqTJFXX4gpvUMNwP6A=;
+	b=OziAPCHw0n3xb/SzhU+QO+RpV4qLiFYvi/+HQhDD2QlUSdDZ7qf0inwJfwU3jOhS5DgS
+	wamb5kKMeu8dP1qllenzPn/530DJR1E+Ml28xnBhJmdzJMozLAO1SLDBYerMcsL4IRMrlf
+	7n3MMiX+IZiu6MRJEZyuu06rIlerAFnCA=
+Received: by recvd-5d966f9596-zkq2c with SMTP id recvd-5d966f9596-zkq2c-1-6AF89CC6-5
+	2026-11-14 17:39:18.087558926 +0000 UTC m=+754227.814373905
+Received: from NTU3NTM4MDY (unknown)
+	by geopod-ismtpd-15 (SG) with HTTP
+	id 5B9-PUc9Rr-vx6NDKVWtWQ
+	Sat, 14 Nov 2026 17:39:18.051 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=8714bedca3e46adae0440f73263ec078ea575f414297f229cfd5b2a2ceee
+Date: Sat, 14 Nov 2026 17:39:18 +0000 (UTC)
+From: Support <support@openai.com>
+Mime-Version: 1.0
+Message-ID: <42234c8fc7491abf69437e4ece72b47f@openai.com>
+Subject: New Case
+References: <0baaaf959b83bf6638007de23fd0aaf5@openai.com>
+Thread-Topic: New Case
+X-Case-Message-ID: <case-500VU00001GRKXDYA5@openai.com>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E4K19WqzT6dDZSGwo1GtRAzywzSPWzAo108NpoQnCsfGOxUV=2FCv=2FeuK1gj?=
+ =?us-ascii?Q?VbN+DSx5MAZo+xnLXjW5Y32P5G3eSh=2FlsOODZhj?=
+ =?us-ascii?Q?WuYf990fmMYA53VNg2pBVyZgxL0SqoqF5bW9Zdw?=
+ =?us-ascii?Q?e45lInfb=2FTej+oKxEUg0hOzw5AUBExmuZKhybVd?=
+ =?us-ascii?Q?T2IiuiB9eSh1b1+NVlTb5oyOqSGlzZyjuvnSu8R?=
+ =?us-ascii?Q?yV0ToURPS3GNXHfYd=2FFZdg=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprCFqBqYYrN2dPmXS?=
+ =?us-ascii?Q?QE4mtI8mNcdBQ0OhU+2XGdC2anGL3eQLRRxUFWG?=
+ =?us-ascii?Q?30ojOVRldhwpnIKPTGxm1qv7VqxSyJg94hKLpxn?=
+ =?us-ascii?Q?mPsBWTqx82Ooylw=3D=3D?=
+To: ollegim@gmail.com
+X-Entity-ID: u001.I64SaQBm3BSBEkg1+Yw9pw==
+
+--8714bedca3e46adae0440f73263ec078ea575f414297f229cfd5b2a2ceee
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+Case Number: 19851281
+
+=ED=99=98=EB=B6=88 =EC=9A=94=EC=B2=AD=EC=97=90 =EB=8C=80=ED=95=9C =EC=A0=95=
+=ED=99=95=ED=95=9C =EA=B2=B0=EC=A0=9C=EB=A5=BC =EC=8B=9D=EB=B3=84=ED=95=A0 =
+=EC=88=98 =EC=9E=88=EB=8F=84=EB=A1=9D =EA=B0=B1=EC=8B=A0 =EC=98=81=EC=88=98=
+=EC=A6=9D=EC=97=90 =ED=91=9C=EC=8B=9C=EB=90=9C =EC=86=A1=EC=9E=A5 =EB=B2=88=
+=ED=98=B8, =EA=B8=88=EC=95=A1, =EA=B7=B8=EB=A6=AC=EA=B3=A0 =ED=86=B5=ED=99=
+=94=EB=A5=BC =EB=B3=B4=EB=82=B4 =EC=A3=BC=EC=84=B8=EC=9A=94. =EB=8C=80=EC=
+=8B=A0 =EC=98=81=EC=88=98=EC=A6=9D=EC=9D=84 =EC=B2=A8=EB=B6=80=ED=95=98=EC=
+=85=94=EB=8F=84 =EB=90=98=EB=A9=B0, =EC=9D=B4 =EA=B2=BD=EC=9A=B0 =EC=B9=B4=
+=EB=93=9C =EB=B2=88=ED=98=B8 =EC=A0=84=EC=B2=B4 =EB=98=90=EB=8A=94 =EC=9D=
+=80=ED=96=89 =EA=B3=84=EC=A2=8C =EB=B2=88=ED=98=B8 =EC=A0=84=EC=B2=B4=EB=8A=
+=94 =EA=B0=80=EB=A0=A4 =EC=A3=BC=EC=84=B8=EC=9A=94.
+
+=EC=9D=B4 =EB=B0=A9=EB=B2=95=EC=9D=B4 =EB=AC=B8=EC=A0=9C =ED=95=B4=EA=B2=B0=
+=EC=97=90 =EB=8F=84=EC=9B=80=EC=9D=B4 =EB=90=98=EC=A7=80 =EC=95=8A=EB=8A=94=
+=EB=8B=A4=EB=A9=B4, =EC=9D=B4 =EB=A9=94=EC=8B=9C=EC=A7=80=EC=97=90 =EB=8B=
+=B5=EC=9E=A5=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=9A=94.
+
+=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.
+OpenAI AI Support Agent
+
+Please send the invoice number, amount, and currency shown on your renewal =
+receipt so we can identify the exact payment for your refund request. You c=
+an attach the receipt instead, with any full card or bank-account numbers h=
+idden.
+
+If this doesn't help with your issue, please respond to this message.
+
+Best,
+OpenAI AI Support Agent
+--8714bedca3e46adae0440f73263ec078ea575f414297f229cfd5b2a2ceee
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!--cx-email-context-start--><div data-cx-email-context=3D"true" style=3D"m=
+argin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #dfe1e5;font-=
+size:12px;color:#5f6368;"><p style=3D"margin:0;"><strong>Case Number:</stro=
+ng> 19851281</p></div><!--cx-email-context-end--><p><div>=ED=99=98=EB=B6=88=
+ =EC=9A=94=EC=B2=AD=EC=97=90 =EB=8C=80=ED=95=9C =EC=A0=95=ED=99=95=ED=95=9C=
+ =EA=B2=B0=EC=A0=9C=EB=A5=BC =EC=8B=9D=EB=B3=84=ED=95=A0 =EC=88=98 =EC=9E=
+=88=EB=8F=84=EB=A1=9D =EA=B0=B1=EC=8B=A0 =EC=98=81=EC=88=98=EC=A6=9D=EC=97=
+=90 =ED=91=9C=EC=8B=9C=EB=90=9C =EC=86=A1=EC=9E=A5 =EB=B2=88=ED=98=B8, =EA=
+=B8=88=EC=95=A1, =EA=B7=B8=EB=A6=AC=EA=B3=A0 =ED=86=B5=ED=99=94=EB=A5=BC =
+=EB=B3=B4=EB=82=B4 =EC=A3=BC=EC=84=B8=EC=9A=94. =EB=8C=80=EC=8B=A0 =EC=98=
+=81=EC=88=98=EC=A6=9D=EC=9D=84 =EC=B2=A8=EB=B6=80=ED=95=98=EC=85=94=EB=8F=
+=84 =EB=90=98=EB=A9=B0, =EC=9D=B4 =EA=B2=BD=EC=9A=B0 =EC=B9=B4=EB=93=9C =EB=
+=B2=88=ED=98=B8 =EC=A0=84=EC=B2=B4 =EB=98=90=EB=8A=94 =EC=9D=80=ED=96=89 =
+=EA=B3=84=EC=A2=8C =EB=B2=88=ED=98=B8 =EC=A0=84=EC=B2=B4=EB=8A=94 =EA=B0=80=
+=EB=A0=A4 =EC=A3=BC=EC=84=B8=EC=9A=94.</div><div>=EC=9D=B4 =EB=B0=A9=EB=B2=
+=95=EC=9D=B4 =EB=AC=B8=EC=A0=9C =ED=95=B4=EA=B2=B0=EC=97=90 =EB=8F=84=EC=9B=
+=80=EC=9D=B4 =EB=90=98=EC=A7=80 =EC=95=8A=EB=8A=94=EB=8B=A4=EB=A9=B4, =EC=
+=9D=B4 =EB=A9=94=EC=8B=9C=EC=A7=80=EC=97=90 =EB=8B=B5=EC=9E=A5=ED=95=B4 =EC=
+=A3=BC=EC=84=B8=EC=9A=94.</div><div>=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=
+=8B=A4.<br/>OpenAI AI Support Agent</div><div data-oa-paragraph-spacing=3D"=
+true"><br /></div><div data-oa-paragraph-spacing=3D"true"><br /></div><div>=
+Please send the invoice number, amount, and currency shown on your renewal =
+receipt so we can identify the exact payment for your refund request. You c=
+an attach the receipt instead, with any full card or bank-account numbers h=
+idden.</div><div>If this doesn't help with your issue, please respond to th=
+is message.</div><div>Best,<br/>OpenAI AI Support Agent</div></p><img src=
+=3D"http://url3243.email.openai.com/wf/open?upn=3Du001.X3WemBayTSwsiDrnKimh=
+dUNVIoM-2BAwdrrc7Uvih-2BrIusVbu-2Ff8HdupGiA0Jpf-2FC3d6mtJcvdsRU9XF2zB7K1wUT=
+5X-2BJUyXqMrcO1AR5TGDpkpqb-2F0tGuhr7ac3DOekwY4JlXudL8JZB3fPSA8pJnat3020GcBk=
+BnPuzcFDxV1HSEprrI5orrHez0fnokqCFG6okDadSUbDGIQDKdwI3S9lE-2FGbMyeOxSr0g0uhO=
+W3VQbD4WlCp4H4P-2BHWBIqfhCFpFaT4oBrN36UM2Z-2FBUIQartzlgVxaZzDm3c236h5q9R4FB=
+rNy2LQ9JHUqFRH7lwX" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D=
+"height:1px !important;width:1px !important;border-width:0 !important;margi=
+n-top:0 !important;margin-bottom:0 !important;margin-right:0 !important;mar=
+gin-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;=
+padding-right:0 !important;padding-left:0 !important;"/>
+--8714bedca3e46adae0440f73263ec078ea575f414297f229cfd5b2a2ceee--

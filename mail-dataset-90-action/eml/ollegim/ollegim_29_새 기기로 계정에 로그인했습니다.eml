@@ -1,0 +1,236 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:c817:b0:8a7:4ff8:43ee with SMTP id lz23csp146914mab;
+        Tue, 29 Sep 2026 21:18:41 -0700 (PDT)
+X-Received: by 2002:ac8:5c8e:0:b0:533:2139:9757 with SMTP id d75a77b69052e-533744cba40mr4813841cf.58.1790741921391;
+        Tue, 29 Sep 2026 21:18:41 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1790741921; cv=none;
+        d=google.com; s=arc-20260327;
+        b=FHsZeKDO0LDmVoMVqNiEU0PIwS6wIvdpkHLOfECarPRTI6AmrzLTZ3tmCNyRu0gVTA
+         y57PHvPlGscfjhSdzFcjVo5sneusINLYHHZgXwYR+oQHM+blhvvAy4XpEVGWdw/tuDJw
+         EIFYzcUzJbZITh8uRKROVx09pThbh0CUGCiHU2VAk6tE8fIqMVq9eJlk9YpRjacLg2jJ
+         RkbnHi+wb4IogbjpeSRITmc644swbSt8GDsHTJydujQ0j1OrTQIxlQJvWV+OQzVktiBQ
+         c1zbQywFsHpvsX8vVh+xrcoGE4dHlqfMTxRL3E/5Wz9zOoqe4f3MHlgGWhYb/gpIgbQm
+         WIuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:message-id:feedback-id:to:from:subject
+         :mime-version:date:sender:dkim-signature:dkim-signature;
+        bh=MVsokPzRr0chL3jS12T4AeKpDp5wxtU26Wz2KY4h6ZI=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=DCfNK6I59YXLH0j1oVvJJ970ojch1RHGbG7xyMS2a09b65gg38m40h+VChen8IL+hv
+         lr8qy1WMEM6cZEdDwMJV1DCTqOMfe+p1aouTyYvCkHHHpq+Uv1KEyxaozR0OMpsqteCa
+         XScR/IHqhE2ZOcs6DKjeLXK/z5y5hlyP7X/sUkYE9tO0aNCBUj8kDggLZ0mBawVOSWrX
+         MXfG0RBYliwHMdNvHbSfLgOEsR99dNfP7VbNKxvT0xL2ryusCsdyW2wR7zfzp1jGMJE3
+         AUmcLAtNTkjua5axrN4xVBWVqN2mNh7lHM/i5XtHpHjnOhjKq7ZobxI4eOns3fPuUXdS
+         f/xg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@updates.notion.so header.s=mx header.b=Bi1qcv03;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=SbvxEhTb;
+       spf=pass (google.com: domain of bounce+253397.2fc2747-ollegim=gmail.com@updates.notion.so designates 143.55.229.27 as permitted sender) smtp.mailfrom="bounce+253397.2fc2747-ollegim=gmail.com@updates.notion.so";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=updates.notion.so
+Return-Path: <bounce+253397.2fc2747-ollegim=gmail.com@updates.notion.so>
+Received: from outgoing1.mail.notion.so (outgoing1.mail.notion.so. [143.55.229.27])
+        by mx.google.com with UTF8SMTPS id 6a1803df08f44-917a0202ad1si1621726d6.306.2026.09.29.21.18.41
+        for <ollegim@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 29 Sep 2026 21:18:41 -0700 (PDT)
+Received-SPF: pass (google.com: domain of bounce+253397.2fc2747-ollegim=gmail.com@updates.notion.so designates 143.55.229.27 as permitted sender) client-ip=143.55.229.27;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@updates.notion.so header.s=mx header.b=Bi1qcv03;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=SbvxEhTb;
+       spf=pass (google.com: domain of bounce+253397.2fc2747-ollegim=gmail.com@updates.notion.so designates 143.55.229.27 as permitted sender) smtp.mailfrom="bounce+253397.2fc2747-ollegim=gmail.com@updates.notion.so";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=updates.notion.so
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=updates.notion.so; q=dns/txt; s=mx; t=1790741921; x=1790749121;
+ h=Content-Transfer-Encoding: Content-Type: Message-Id: To: To: From: From: Subject: Subject: Mime-Version: Date: Sender: Sender: X-Feedback-Id;
+ bh=MVsokPzRr0chL3jS12T4AeKpDp5wxtU26Wz2KY4h6ZI=;
+ b=Bi1qcv03+tHSpqhYURwkDZCU2x4w4H/xsHBGUJDI3z9Hh6rhV+eU+JwtWkJpfU5O2/voI74PChr5716G7rikJUd2DnwDDBCY2ZSP9wo9TQtbRIPofYLzMd8VaDtkGgTebBYczz7iGt9F147YZm/q9054rwF4XAgQZOqattuCe3DOc70LVtJpytiJQzwIFLJMBXPWaPrpwRBdzfpWotuaPtHOyhpQTG/SIIrwKV/wImK3tOTesTyOYPq/qEpnog6zlw+kJ4eMkrJLOXFodbz42hAFHAhPR0MwX54T6q37t5SoXCRaidTkhQHmUgHkmwRtWJ9fs07R2BhNPTmGB9bCUw==
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1790741921; x=1790749121;
+ h=Content-Transfer-Encoding: Content-Type: Message-Id: To: To: From: From: Subject: Subject: Mime-Version: Date: Sender: Sender: X-Feedback-Id;
+ bh=MVsokPzRr0chL3jS12T4AeKpDp5wxtU26Wz2KY4h6ZI=;
+ b=SbvxEhTbK6E4s8cMbmvslP7b4DlUEjzZ+vBFeNTM0Cl+rfPG0j6x3O2MBwYlBhDgKytu4lJCH2Wfd6nWlm56IoNxLTQLEF/BoZmn/iv295KFkBXNW0yUCSgOPAAaPFUTPpHsdMn28EaH+OcfDSsypbp8qxNkBjeK1iv5yI5LlDk=
+X-Feedback-Id: notify@updates.notion.so:email_type=newDeviceLoginEmail:66b15064c20f40a1210d2e36:mailgun
+Received: by 9f50bfa142f77dfb18ce71c08fa9e15971e99a6bbc7576a72c7a4e1c6ff5a721 with HTTP
+ id 6abc8da1861520eb7de76db2; Wed, 30 Sep 2026 04:18:41 GMT
+Sender: notify@updates.notion.so
+Date: Wed, 30 Sep 2026 04:18:41 +0000
+Mime-Version: 1.0
+Subject: =?UTF-8?b?7IOIIOq4sOq4sOuhnCDqs4TsoJXsl5Ag66Gc6re47J247ZaI7Iq164uI64uk?=
+ =?UTF-8?b?Lg==?=
+From: Notion Team <notify@updates.notion.so>
+To: ollegim@gmail.com
+Feedback-Id: newDeviceLoginEmail:42a66317-7eb7-47dd-8d9c-d0e99cb40b78:notion
+Message-Id: <20260930041841.27c89e94a4d5eec6@updates.notion.so>
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+      <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.=
+w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+      <html
+       =20
+        dir=3D"ltr"
+        xmlns=3D"http://www.w3.org/1999/xhtml"
+        xmlns:v=3D"urn:schemas-microsoft-com:vml"
+        xmlns:o=3D"urn:schemas-microsoft-com:office:office">
+        <head>
+          <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=
+=3Dutf-8" />
+          <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge" />
+          <meta name=3D"viewport" content=3D"width=3Ddevice-width"/>
+
+          <title> </title>
+
+          <style type=3D"text/css">
+            .notion-email,td{font-family:-apple-system,BlinkMacSystemFont,S=
+egoe UI,Roboto,Oxygen,Ubuntu,Cantarell,Fira Sans,Droid Sans,Helvetica Neue,=
+sans-serif;-webkit-font-smoothing:subpixel-antialiased}.notion-email{text-a=
+lign:left;line-height:1.5;max-width:600px;padding-top:32px;padding-left:64p=
+x;padding-right:64px}@media only screen and (max-device-width:480px){.notio=
+n-email{padding-top:0;padding-left:16px;padding-right:16px}}.notion-email-b=
+utton-hover{transition:background 140ms ease-in}.notion-email-button-hover:=
+hover{background:rgba(58,56,52,.08)}
+
+            #__bodyTable__ {
+              margin: 0;
+              padding: 0;
+              width: 100% !important;
+            }
+          </style>
+
+          <!--[if gte mso 9]>
+            <xml>
+              <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+              </o:OfficeDocumentSettings>
+            </xml>
+          <![endif]-->
+        </head>
+        <body bgcolor=3D"#FFFFFF" width=3D"100%" style=3D"-webkit-font-smoo=
+thing: antialiased; width: 100% !important; background: #FFFFFF; -webkit-te=
+xt-size-adjust: none; margin: 0; padding: 0; min-width: 100%; direction: lt=
+r">
+          <table bgcolor=3D"#FFFFFF" id=3D"__bodyTable__" width=3D"100%" st=
+yle=3D"-webkit-font-smoothing: antialiased; width: 100% !important; backgro=
+und: #FFFFFF; -webkit-text-size-adjust: none; margin: 0; padding: 0; min-wi=
+dth: 100%">
+            <tr>
+              <td align=3D"center">
+                <span style=3D"display: none !important; color: #FFFFFF; ma=
+rgin: 0; padding: 0; font-size: 1px; line-height: 1px"> </span>
+                <div class=3D"notion-email"><div style=3D"width: 400px; max=
+-width: 400px; border-bottom: 1px solid rgba(55,53,47,0.1); padding-bottom:=
+ 38px; color: #333333"><div style=3D"margin-top: 24px; font-size: 26px; lin=
+e-height: 32px"><b>=EC=83=88 =EA=B8=B0=EA=B8=B0=EC=9D=98 =EC=B5=9C=EA=B7=BC=
+ =EB=A1=9C=EA=B7=B8=EC=9D=B8 =EA=B2=80=ED=86=A0</b></div><div style=3D"font=
+-size: 17px; line-height: 22px; font-weight: 400; padding-top: 16px"><p sty=
+le=3D"margin-top: 1px; margin-bottom: 1px">=EC=B5=9C=EA=B7=BC=EC=97=90 Noti=
+on =EA=B3=84=EC=A0=95=EC=9C=BC=EB=A1=9C =EB=A1=9C=EA=B7=B8=EC=9D=B8=EB=90=
+=9C =EC=A0=81=EC=9D=B4 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.</p><p style=3D=
+"margin-top: 1px; margin-bottom: 1px">=EC=9E=90=EC=84=B8=ED=95=9C =EB=82=B4=
+=EC=9A=A9=EC=9D=84 =ED=99=95=EC=9D=B8=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=9A=94.=
+</p><table style=3D"margin-top: 27px; width: 100%; border: 1px solid rgba(2=
+40, 239, 237, 1); border-radius: 12px; border-collapse: separate; backgroun=
+d-color: rgba(249, 248, 247, 1)"><tr><td style=3D"border-bottom: 1px solid =
+rgba(240, 239, 237, 1); padding-left: 8px; vertical-align: middle; text-ali=
+gn: center"><img height=3D"16" width=3D"16" class=3D"new-device-login-email=
+-icon" src=3D"http://www.notion.so/images/icons/at.efc632d7.png"/></td><td =
+style=3D"border-bottom: 1px solid rgba(240, 239, 237, 1); padding: 12px 10p=
+x"><div style=3D"font-size: 14px"><b>=EA=B3=84=EC=A0=95</b></div><div style=
+=3D"font-weight: 400; font-size: 14px; line-height: 15px; text-decoration: =
+none" id=3D"NewDeviceLoginEmail.deviceDetails.deviceDetailValue.Account">ol=
+legim@gmail.com</div></td></tr><tr><td style=3D"border-bottom: 1px solid rg=
+ba(240, 239, 237, 1); padding-left: 8px; vertical-align: middle; text-align=
+: center"><img height=3D"16" width=3D"16" class=3D"new-device-login-email-i=
+con" src=3D"http://www.notion.so/images/icons/key.e5863bcb.png"/></td><td s=
+tyle=3D"border-bottom: 1px solid rgba(240, 239, 237, 1); padding: 12px 10px=
+"><div style=3D"font-size: 14px"><b>=EB=A1=9C=EA=B7=B8=EC=9D=B8 =EB=B0=A9=
+=EB=B2=95</b></div><div style=3D"font-weight: 400; font-size: 14px; line-he=
+ight: 15px; text-decoration: none" id=3D"NewDeviceLoginEmail.deviceDetails.=
+deviceDetailValue.Login method">Google =EA=B3=84=EC=A0=95=EC=9C=BC=EB=A1=9C=
+ =EB=A1=9C=EA=B7=B8=EC=9D=B8</div></td></tr><tr><td style=3D"border-bottom:=
+ 1px solid rgba(240, 239, 237, 1); padding-left: 8px; vertical-align: middl=
+e; text-align: center"><img height=3D"16" width=3D"16" class=3D"new-device-=
+login-email-icon" src=3D"http://www.notion.so/images/icons/location-arrow.2=
+a6b8799.png"/></td><td style=3D"border-bottom: 1px solid rgba(240, 239, 237=
+, 1); padding: 12px 10px"><div style=3D"font-size: 14px"><b>IP=EC=99=80 =EB=
+=8C=80=EB=9E=B5=EC=A0=81=EC=9D=B8 =EC=9C=84=EC=B9=98</b></div><div style=3D=
+"font-weight: 400; font-size: 14px; line-height: 15px; text-decoration: non=
+e" id=3D"NewDeviceLoginEmail.deviceDetails.deviceDetailValue.IP &amp; appro=
+ximate location">211.234.226.117 - KR-11, Korea, Republic of</div></td></tr=
+><tr><td style=3D"border-bottom: 1px solid rgba(240, 239, 237, 1); padding-=
+left: 8px; vertical-align: middle; text-align: center"><img height=3D"16" w=
+idth=3D"16" class=3D"new-device-login-email-icon" src=3D"http://www.notion.=
+so/images/icons/laptop.52144617.png"/></td><td style=3D"border-bottom: 1px =
+solid rgba(240, 239, 237, 1); padding: 12px 10px"><div style=3D"font-size: =
+14px"><b>=EA=B8=B0=EA=B8=B0 =EC=9C=A0=ED=98=95</b></div><div style=3D"font-=
+weight: 400; font-size: 14px; line-height: 15px; text-decoration: none" id=
+=3D"NewDeviceLoginEmail.deviceDetails.deviceDetailValue.Device type">iOS</d=
+iv></td></tr><tr><td style=3D"border-bottom: 1px solid rgba(240, 239, 237, =
+1); padding-left: 8px; vertical-align: middle; text-align: center"><img hei=
+ght=3D"16" width=3D"16" class=3D"new-device-login-email-icon" src=3D"http:/=
+/www.notion.so/images/icons/basic-clock.632b1b6e.png"/></td><td style=3D"bo=
+rder-bottom: 1px solid rgba(240, 239, 237, 1); padding: 12px 10px"><div sty=
+le=3D"font-size: 14px"><b>=EC=8B=9C=EA=B0=84</b></div><div style=3D"font-we=
+ight: 400; font-size: 14px; line-height: 15px; text-decoration: none" id=3D=
+"NewDeviceLoginEmail.deviceDetails.deviceDetailValue.Time">2026. 09. 30. =
+=EC=98=A4=EC=A0=84 04:18:40 GMT+0</div></td></tr><tr><td style=3D"padding-l=
+eft: 8px; vertical-align: middle; text-align: center"><img height=3D"16" wi=
+dth=3D"16" class=3D"new-device-login-email-icon" src=3D"http://www.notion.s=
+o/images/icons/globe-2.483430ea.png"/></td><td style=3D"padding: 12px 10px"=
+><div style=3D"font-size: 14px"><b>=EC=95=A0=ED=94=8C=EB=A6=AC=EC=BC=80=EC=
+=9D=B4=EC=85=98</b></div><div style=3D"font-weight: 400; font-size: 14px; l=
+ine-height: 15px; text-decoration: none" id=3D"NewDeviceLoginEmail.deviceDe=
+tails.deviceDetailValue.Application">iOS=EC=9A=A9 Notion</div></td></tr></t=
+able><br/>=EB=B3=B8=EC=9D=B8=EC=9D=B4 =EC=95=84=EB=8B=8C =EA=B2=BD=EC=9A=B0=
+, <b>=EC=A7=80=EA=B8=88 =EB=B9=84=EB=B0=80=EB=B2=88=ED=98=B8=EB=A5=BC =EC=
+=9E=AC=EC=84=A4=EC=A0=95</b>=ED=95=98=EC=97=AC =EA=B3=84=EC=A0=95=EC=9D=84 =
+=EB=B3=B4=ED=98=B8=ED=95=98=EA=B3=A0 &quot;=EC=84=A4=EC=A0=95&quot;=EC=9D=
+=98 &quot;=EB=82=B4 =EA=B3=84=EC=A0=95&quot; =ED=83=AD=EC=97=90=EC=84=9C =
+=EB=8B=A4=EB=8B=A8=EA=B3=84 =EC=9D=B8=EC=A6=9D=EC=9D=84 =EC=84=A4=EC=A0=95=
+=ED=95=98=EC=84=B8=EC=9A=94.<br/><br/>=EB=98=90=ED=95=9C =EC=A7=88=EB=AC=B8=
+=EC=9D=B4=EB=82=98 =EC=9A=B0=EB=A0=A4 =EC=82=AC=ED=95=AD=EC=9D=B4 =EC=9E=88=
+=EC=9C=BC=EB=A9=B4 <a href=3D"mailto:team@makenotion.com" style=3D"text-dec=
+oration: none">team@makenotion.com</a> =EC=9D=B4=EB=A9=94=EC=9D=BC=EB=A1=9C=
+ =EB=AC=B8=EC=9D=98=ED=95=B4 =EC=A3=BC=EC=84=B8=EC=9A=94.</div><div style=
+=3D"margin-top: 30px"><table style=3D"width: 100%; border-collapse: collaps=
+e"><tbody><tr><td style=3D"text-align: center; vertical-align: top"><a styl=
+e=3D"background-color: #2383E2; border-radius: 4px; color: #fff; text-decor=
+ation: none; padding: 12px 60px; text-align: center; border: 1px solid #308=
+bbf; display: inline-block; width: 280px" href=3D"https://email.updates.not=
+ion.so/c/eJxEj8FuwyAQRL8Gbo5g2Rpz4NDKzan_UAG7OEi2QQlJ1b-vnKrqdd6MNI885AQWrW=
+SvrVMWtQMteQtl_bzfC3lh3wTAfyAAhHkVAGk0CXU2A2SDA9ppGgJoGlQkilFrzIBH2c7y4kkZO=
+-aEAUykGB2OzlEYbUQi1MyyeFAwKmeUQj2hPoFNk2OHAemFOY0C1b1R6Hw77bWXup9uVa7-0nu7=
+PQ-dBZxDa3801U2Ycw_Xhbswc7vWXFaWG_dAoYenl53l1dd15aVsAtVySB5D2f2vcP9uLMy889f=
+Mj5L4oy5lfz-QfHj4CQAA__9iomDR"><b class=3D"contextual-invite-email-cta" sty=
+le=3D"font-size: 16px">=EB=82=B4 =EA=B3=84=EC=A0=95=EC=9C=BC=EB=A1=9C =EC=
+=9D=B4=EB=8F=99</b></a></td></tr></tbody></table></div></div><div style=3D"=
+font-size: 12px; margin-top: 26px; margin-bottom: 42px; color: #888; text-a=
+lign: left"><div style=3D"display: flex; margin-bottom: 16px"><img height=
+=3D"40" width=3D"40" class=3D"notion-email-logo" src=3D"https://www.notion.=
+so/images/logo-for-slack-integration.png" style=3D"display: block; margin-b=
+ottom: 8px"/><div style=3D"padding-left: 16px"><div style=3D"font-style: no=
+rmal; font-weight: 590; font-size: 14px; line-height: 18px; letter-spacing:=
+ -0.154px; color: black">Notion</div><div style=3D"font-style: normal; font=
+-weight: 400; font-size: 12px; line-height: 15px; color: #ACABA9; padding-t=
+op: 3px">=EB=AC=B8=EC=84=9C, =ED=94=84=EB=A1=9C=EC=A0=9D=ED=8A=B8, =EC=9C=
+=84=ED=82=A4=EB=A5=BC =EC=9C=84=ED=95=9C<br/>=EC=BB=A4=EB=84=A5=ED=8B=B0=EB=
+=93=9C =EC=9B=8C=ED=81=AC=EC=8A=A4=ED=8E=98=EC=9D=B4=EC=8A=A4 <a href=3D"ht=
+tps://email.updates.notion.so/c/eJxEkMGO6yAMRb_G7FKBcSAsWLynTFfzDxUF0yIlIWp=
+oq_n7UVqNur3HV-fKyWOOaMkK9so6aUk5VILnUKbT_V6SB_sfED8BIIL-B4jR6Egq6w6zpo7sMH=
+QBVerkOaXzWSnKSPuxHcXVp-SMis6gGjI5a13ue0IZe5W07BFF8SjRSKelJDWQOqCNg2NHgVLPH=
+A2QvK8pNN4OS22lLoetislfW1u316Aj4DGs6x-Ndd4zfVxAj-_5Cz9PiR8l8mmql7IAmg_MtTa-=
+AZr1sYEepZi5hRRaeH3AjuLm6zTxpcxA8rJXdoVo_l1vPyuDHhd-ji_D9y742pF4ePwNAAD__84=
+BbSQ" style=3D"color: inherit">Notion.com</a></div></div></div></div></div>
+              </td>
+            </tr>
+          </table>
+        <img width=3D"1" height=3D"1" alt=3D"" src=3D"https://email.updates=
+=2Enotion.so/o/eJxEzjFuhDAQheHT2B3IMx5s=
+XLhIRLrcITKegVgCvMqajXL7iKTY9r2_-Djikt=
+GT1xLBB-MJAoKWPZXt4zwLR-VfFeJzUIjKvijE7GwmWGyHi6WO_Dh2CYE7MzPPMwAtSFfsJ_0Zn=
+SBk7zM7QgEMQ04BWNwysMlgrC4RDToTrDEEI0GPPo9BAiXiQSQ7Rea8cWpy74_aSj36e9W7tMSp=
+pT-ln_RXrNsma9kVmfUi97nuusV_fvu5ibLTId-TPEqW97qW4-269CPibwAAAP__9NlPPQ"></b=
+ody>
+      </html>
+   =20

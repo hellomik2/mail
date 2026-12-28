@@ -1,0 +1,106 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:1b9b:b0:2d0:d144:eb0 with SMTP id e27csp286514lty;
+        Wed, 5 Nov 2025 21:30:38 -0800 (PST)
+X-Google-Smtp-Source: AGHT+IG7qKWqB53UticYBZAergFBq5YwPZJtYGg4t8rh8XwyDfrEWnELPwvMDloBfuqEcM99aDyT
+X-Received: by 2002:a05:6214:1302:b0:880:531a:e656 with SMTP id 6a1803df08f44-88071175d23mr73825286d6.29.1762407038361;
+        Wed, 05 Nov 2025 21:30:38 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1762407038; cv=none;
+        d=google.com; s=arc-20240605;
+        b=Vptt8vvyrZk50oblXETHaISpPw0wlnGC9i7EI+wKAkH6bZd8joQfxK6CjxJR2Nj72M
+         50SeHRsy/3J93BxzdW/viR1dbhf+U2lh7L3xjpLw/m3h/WHR/4evwtZJi2mxbFTn9ohE
+         PjfZhnivlFkqLVh1GIu6F48F8XXd+fexGUqbshlb2qbPtni4DQRwFvOR2sWnnumgpM9B
+         FTy/QKqseeRCmkTrC52dbEgaNvLizrOhlZ7dm1X5bxZI6oCyVatn2ECQpHU80H5hI1rf
+         /Xxq1leHauBw/iy3ndEZLAMxrdy85ljQJLzjlhhIwnm59z9n8awyF45I++5fazCWanm2
+         VXoQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:message-id:subject:date:mime-version:from
+         :content-transfer-encoding:dkim-signature;
+        bh=KuR/pSRKUX/hWFKQ+SeLI6xyqPgZe+wASASYgbF2FMY=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=ZAEFxcOMdy9qkKuJiA5KFmpUz0dQol7cG1ihtocqEz+pYVdaeLXH7WNWqt1tCaBk38
+         u2J7/0ClCd4ZhQltZ4P7Mx+vC4TktQfyrll3TNLaNAyAkUD4HDNVX+bBWhLVxDFbJMKf
+         utcot/rq188gwm2AuUcWThlRSO56tQNGrRlZHS7yCFcZWIwO1uI8ZBeNC/HRDLJUYXJN
+         6FGERkAYgGUaW7KLFednEugUGxWkZ69aARqe6pYFcXEutu+tj0avyhZsj9Db9IJmRSs5
+         fLr1chJEZ1/qGcibC9FEEFT7wPNsVCxA402ycXp0FbS3LWetBMiNtPiZnEtbUDft/D6B
+         Ze3Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@me.com header.s=1a1hai header.b="EzfJ5G/Y";
+       spf=pass (google.com: domain of o2holic@me.com designates 57.103.66.74 as permitted sender) smtp.mailfrom=o2holic@me.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=me.com
+Return-Path: <o2holic@me.com>
+Received: from outbound.pv.icloud.com (p-west1-cluster3-host4-snip4-1.eps.apple.com. [57.103.66.74])
+        by mx.google.com with ESMTPS id 6a1803df08f44-88082b9c5a9si4612976d6.1481.2025.11.05.21.30.37
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 05 Nov 2025 21:30:38 -0800 (PST)
+Received-SPF: pass (google.com: domain of o2holic@me.com designates 57.103.66.74 as permitted sender) client-ip=57.103.66.74;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@me.com header.s=1a1hai header.b="EzfJ5G/Y";
+       spf=pass (google.com: domain of o2holic@me.com designates 57.103.66.74 as permitted sender) smtp.mailfrom=o2holic@me.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=me.com
+Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-0 (Postfix) with ESMTPS id AED851800440
+	for <biz@publikgasan.com>; Thu,  6 Nov 2025 05:30:34 +0000 (UTC)
+Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=me.com; s=1a1hai; bh=KuR/pSRKUX/hWFKQ+SeLI6xyqPgZe+wASASYgbF2FMY=; h=Content-Type:From:Mime-Version:Date:Subject:Message-Id:To:x-icloud-hme; b=EzfJ5G/YuXSECwxpTFYlUW0/AXc7bfSHwING71bP2XMZWyzg74jPDmB+zrb2HlVO7705m46Wax9pkUtpm4P/50Ei8EDoBRIFxoM1OEoa4pOBkmIa423z98bPcGiim3Gf6jrdQzviRMSE6IO9fx0Gn9jvlFMM/dC9ZRcikynNyZ/I81z0X+8g47JxfayA+Vgrw4H5UTRBTxW1yliw8tWWGEQQ2oQdiQ97R80Jfm3nuHWz+elIglvQyuqP6h4uoa8/GwTDERr7QbzjyYZaeStcVhNRs4Q95v5xUNm4ucynpQMQeWtKhfrlFCflS1tdqTAiWFoZVcZ9TnSeezYK209tbQ==
+Received: from smtpclient.apple (unknown [17.56.9.36])
+	by p00-icloudmta-asmtp-us-west-1a-60-percent-0 (Postfix) with ESMTPSA id AEBB6180011F
+	for <biz@publikgasan.com>; Thu,  6 Nov 2025 05:30:33 +0000 (UTC)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+From: =?utf-8?B?7J207KeE7ISd?= <o2holic@me.com>
+Mime-Version: 1.0 (1.0)
+Date: Thu, 6 Nov 2025 14:30:21 +0900
+Subject: =?utf-8?B?64uk7J207IaMIOyZuCDrp6TsnqUg7J247YSw64S3IOyXsOqysCA=?=
+ =?utf-8?B?67aI6rCA?=
+Message-Id: <CE3A89A0-15ED-4920-A991-C5538C94995C@me.com>
+To: biz@publikgasan.com
+X-Mailer: iPhone Mail (23A355)
+X-Proofpoint-GUID: UvUeWjq2bl6KLtOZiVhnHt14ZxV7xwsb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjUxMTA2MDA0MiBTYWx0ZWRfX094EIKvLfXQT
+ LF/DpE9ZjN+Ed4h3vKC7VEyQZ4HVNq+oMB+EmH4spy+R9xa1tn+b8/RFGvdnAETtAE75X6f+LPk
+ i/by8aKglatw6VQBj6xQn5nYmX9QoROj79GVpYbH9EADqJeMTEQcYhRjojvBmCq43agVuePkVb8
+ kAXwFUkDxuIb86PbVtDtarQ7v88JN2C+BeuIGU0ELv+MnbxwJqga5J4zYRmraA03nOuoi8INWh7
+ 7JnySpfBX10k8bUkYBe8QaxZveZtkmCcGHDpihQ9cAe9Dg5+4KtREB4L3U/IP3vR3D6rWSnIKVE
+ JoEqMON8xQacTKc3Pat
+X-Authority-Info: v=2.4 cv=FKcWBuos c=1 sm=1 tr=0 ts=690c327a cx=c_apl:c_pps
+ a=azHRBMxVc17uSn+fyuI/eg==:117 a=azHRBMxVc17uSn+fyuI/eg==:17
+ a=IkcTkHD0fZMA:10 a=6UeiqGixMTsA:10 a=5KLPUuaC_9wA:10 a=M51BFTxLslgA:10
+ a=x7bEGLp0ZPQA:10 a=KF7sbNcvvt0A:10 a=3gqYuBd-gSf_uBIy7WoA:9
+ a=QEXdDO2ut3YA:10 a=P8gMff4ppgpy92pg1mm4:22
+X-Proofpoint-ORIG-GUID: UvUeWjq2bl6KLtOZiVhnHt14ZxV7xwsb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1121,Hydra:6.1.9,FMLib:17.12.100.49
+ definitions=2025-11-05_09,2025-11-03_03,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=notspam policy=default score=0 bulkscore=0
+ adultscore=0 spamscore=0 suspectscore=0 malwarescore=0 mlxscore=0
+ clxscore=1011 mlxlogscore=500 phishscore=0 classifier=spam authscore=0
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2509250000
+ definitions=main-2511060042
+X-JNJ: AAAAAAABqABkLyWlCMFOjwurxzJPZMFequluPhjeVEpUiauaD1sTv0A5zAuYcV2BR9I2r0S0p2PYu4lLjvb7UrC2MSF8X5zLWCxrzxst2SVo6ylNtaW/huBMsXf19Q11WHm1mx9GBEvPujZQQEenYhR/gMKaJhYr7vGQhSJi6asjX4PZDlgkuO+fCs3JdychqN9Bz5H0841GOqzrwJxmJYD8PJvFncbRW02EHJ0sjVbBpa4JlhJNivP03ILwFf8Qc1bliFmsIhFRaN/LcnODHJkjoRGxDR8Rrq4IgtjFTlTGXjYHvqzIoOkQAW42FijU2scg84X6glwrTS15M9aaUmgEArNh/VqhrwEBZpLOPOw08lUZI7ms4Obm5cDJ6k5Lv1tCKDSLtqLYT+8V2qjHarCXf9ZjBB2CmNyLoi9WdmwBauWohoozUabI9IMW+cv8GLkUB3ZHcmuZx3dw3KLS9ummWh90epqFXZn6QMb1LxmK6WMh83LJdrI9E0XPnc6MtWPjfxyJ0M1M1buYLkRj3ucEv+nFb5KhxsHCNaqCJrwsf/Jbzg61Igla0WPVVDRr6770+UmfMAhOue+09AoJMuOcaDDxZJhXRo9VK5D9YKqHLpNfLHoMvGib+/T0oRJqYCo1IkBPptexosI=
+
+7JWI64WV7ZWY7IS47JqUIO2NvOu4lOumreuCtCDrp6TsnqXsnYQg7J6Q7KO8IOydtOyaqe2VmOqz
+oCDsnojripQgMeyduOyeheuLiOuLpC4NCg0K64uk66aE7J20IOyVhOuLiOudvCwg7Y2867iU66at
+IOyViOyXkCDsnojripQg7Iud64u5IO2YueydgCDri6TsnbTshowg7J207Jqp7IucIOyduO2EsOuE
+tyDsl7DqsrDsnbQg7JmE7KCE7Z6IIOywqOuLqOydtCDrkJjripQg66y47KCc6rCAIOyekOyjvCDr
+sJzsg53rkJjslrQg6rCc7ISg7J2EIOyalOywveuTnOumrOqzoOyekCDrqZTsnbzsnYQg67O064OF
+64uI64ukLg0KDQrsnbTti4DsoIQg7Y2867iU66atIOyngO2VmOyXkCDsnojripQg7J2M7Iud7KCQ
+6rO8IOq4iOydvCDrlJTsnbTshozrpbwg67Cp66y47ZWY7JiA7Iq164uI64ukLg0KDQrrkZDsp4Ds
+oJDsl5DshJwg66qo65GQIOyduO2EsOuEtyDsl7DqsrDsnbQg67aI7JWI7KCV7ZWY7JesIOyLneyC
+rOulvCDquLDri6TrpqzripQg64+Z7JWIIOuplOydvCDtmZXsnbjsnbQg67aI6rCA64ql7ZWY7JiA
+7Jy866mwLCDri6TsnbTshowg66ek7J6lIOuCtOyXkOyEnCDsoJztkogg6rKA7IOJ7J20IOu2iOqw
+gOuKpe2VoCDsoJXrj4TroZwg7J247YSw64S3IOyXsOqysOydtCDri6jsoIjrkJjsl4jsirXri4jr
+i6QuDQoNCuyLneuLueuCtOyXkOyEnOuKlCDsmYDsnbTtjIzsnbTrpbwg7IKs7Jqp7ZWY66m0IOuQ
+mOuKlCDsg4HtmansnbTsp4Drp4wNCuuLpOydtOyGjCDrgrTsl5DripQg7JmA7J207YyM7J20IOyV
+iOuCtOqwgCDsoITtmIAg67O07J207KeAIOyViuyVhOyEnCDsl7DqsrAg7Iuc64+E7KGw7LCoIOu2
+iOqwgOuKpSDtlZjsmIDsirXri4jri6QuDQoNCuyngOuCnOuyiCDri6TsnbTshowg7JiGIOyLneuL
+ueydtOuCmCAx7Li1IOyLneuLueydhCDrsKnrrLjtlZjsmIDsnYTrlYzsl5Drj4Qg7J247YSw64S3
+IOyXsOqysOydgCDsoITtmIAg67aI6rCA64qlIO2VmOyYgOyKteuLiOuLpC4NCg0K7KCA64qUIOyV
+hOydtO2PsDEz66+464uI66W8IOyCrOyaqeykkeydtOupsCDsoIDsmYAg67mE7Iq37ZWcIOyCrOuh
+gOydmCDrrLjsnZjqsIAg7JeG7J2EIOyImOuPhCDsnojsp4Drp4wg67mE7Iq37ZWcIOusuOydmOqw
+gCDrsJjrs7XsoIHsnLzroZwg67Cc7IOd7ZWc64uk66m0IOqwnOyEoOydhCDtlZjripQg6rKD7J2E
+IOqxtOydmCDrk5zrpr3ri4jri6QuDQoNCuuRkOyEnOyXhuuKlCDquIAg7J297Ja07KO87IWU7ISc
+IOqwkOyCrOuTnOumrOupsCwg6rCc7ISg7Jyg666k66W8IOuWoOuCmCDtjbzruJTrpq3snbTrnbzr
+ipQg7KKL7J2AIOyepeyGjOuKlCDslrjsoJzrgpgg7J207Jqp7ZWgIOqyg+yeheuLiOuLpC4gDQoN
+CuqwkOyCrO2VqeuLiOuLpC4gDQrrgqjsnYAg7ZWY66Oo64+EIOuniOustOumrCDsnpgg7ZWY7Iuc
+6rOgIA0K7J286rWQ7LCo66GcIOyduO2VnCDqsJDquLAg7KGw7Ius7ZWY7Iut7Iuc7JikLiA=

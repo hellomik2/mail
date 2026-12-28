@@ -1,0 +1,21 @@
+id,file,sample_type,account,label_category,label_subtype,label_draft_eligible,is_core,status,note,label_detail
+1,smoke/work-request.eml,virtual_anonymous,biz,작업 필요,답변 필요(초안 대상),true,true,ready,홈페이지 제작 요청,
+2,smoke/quote-request.eml,virtual_anonymous,biz,작업 필요,답변 필요(초안 대상),false,true,ready,견적·가격 고위험,
+3,smoke/info-share.eml,virtual_anonymous,biz,확인 필요,정보 공유(확인만),false,true,ready,정보 공유만,
+4,smoke/personal.eml,virtual_anonymous,biz,일반(미처리),,false,false,ready,개인 메일,
+5,smoke/ad.eml,virtual_anonymous,biz,광고성·스팸,,false,false,ready,광고성,광고성
+6,TODO-06.eml,real_api,biz,TBD,TBD,,false,need_sample,실수집 1건,
+7,TODO-07.eml,real_api,biz,TBD,TBD,,false,need_sample,실수집 1건,
+8,TODO-08.eml,real_api,biz,TBD,TBD,,false,need_sample,실수집 1건,
+9,TODO-09.eml,real_api,biz,TBD,TBD,,false,need_sample,실수집 1건,
+10,TODO-10.eml,real_api,biz,TBD,TBD,,false,need_sample,실수집 1건,
+11,TODO-11.eml,real_api,biz,TBD,TBD,,false,need_sample,실수집 1건,
+12,TODO-12.eml,real_api,biz,TBD,TBD,,false,need_sample,실수집 1건,
+13,TODO-13.eml,real_api,worua19,TBD,TBD,,false,need_sample,실수집 1건,
+14,TODO-14.eml,real_api,worua19,TBD,TBD,,false,need_sample,실수집 1건,
+15,TODO-15.eml,real_api,worua19,TBD,TBD,,false,need_sample,실수집 1건,
+16,virtual/TODO-16.eml,virtual_anonymous,biz,광고성·스팸,,false,false,ready,스팸 예시,스팸
+17,virtual/TODO-17.eml,virtual_anonymous,biz,확인 필요,애매한 확인 필요,false,false,ready,애매 예시,
+18,virtual/TODO-18.eml,virtual_anonymous,worua19,확인 필요,첨부 확인 필요,false,false,ready,첨부 확인 필요 예시,
+19,virtual/TODO-19.eml,virtual_anonymous,worua19,답장 필요,일정 확인,false,false,ready,일정 확인 예시,
+20,virtual/TODO-20.eml,virtual_anonymous,ollegim,광고성·스팸,,false,false,ready,광고성 예시,광고성

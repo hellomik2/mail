@@ -1,0 +1,105 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:56c3:b0:314:5285:da7b with SMTP id v3csp9556749lty;
+        Tue, 22 Sep 2026 10:32:24 -0700 (PDT)
+X-Received: by 2002:a05:690e:4181:b0:671:2b2e:ca80 with SMTP id 956f58d0204a3-672d57a2727mr173245d50.29.1790098344133;
+        Tue, 22 Sep 2026 10:32:24 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1790098344; cv=none;
+        d=google.com; s=arc-20260327;
+        b=U2bJ/GWriazcYfO0JsW7393140JN11z91nfZKXBGy8WQo6zY8wEUZZ+mBeftm1T9Qx
+         RjAhWQqPId6t+AW4rpOIQiR7Q4Yu6C+0fuV/zUzkAM4Cx4pMBHtHKAfg47Gc7mlCOrUd
+         T5VfKR1AfvsOWS7usApIoYuu+DE1VPCcp1a8g5otJwmDyxHCH7H5m73+jRauEyOtznwe
+         PQM8mw7npEXQFLJ+8QfOZi4wuHmr+USHaogHR3CXIkqkfutz3lXcg+Z/8xzDiJGf+Bph
+         /MuOtPKKGBt+NPaPqtu0Lx4ptCWAPj3bpMmvanpLdlvFyypsBXl1PMBhQs3wTfzIWr4P
+         dF2A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:mime-version:references:message-id
+         :subject:from:to:date:dkim-signature;
+        bh=n2l0cPwWZZEIxFJi+PFxRxMO8aiYZf/NVejR4zbPSRg=;
+        fh=pqUIGZId2TKRa/mIXi/LPYCoxxkF6v3zN0nvqu5Z9Bg=;
+        b=B+sbDNOiNeKeUFKK11FYOEX/EpJJ8A/puqdqnUvYHKuKOQljyeOVmChjOBe2HM199/
+         9kvQrJB+HyNL0oTk51sTgj7sPkCJYR2K8LVIF970+DWi614lG4rfSX/sSJTP4WuVhsk5
+         T86zrkcopl247fKg1Z3ReYFA0cKe3DOTPw73X6nlVGyzEA1EWx21F9eEoWl4Jb3+tviQ
+         QBIVK1NKo78iv8PflZLZYITkQclJ1iCK29ycp/TdjTqhPJc9Ef0wfRqvVN0OFSANDNx6
+         /D9ypML3Vjjo6Hy4jddKVrEEKkv8C51sf4h071EBV9pNDiIi3fcXbS1fOJO0NNr04daO
+         jJ4g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@usetalentpopgrowthcare.com header.s=google header.b=CyHofM5n;
+       spf=pass (google.com: domain of alice@usetalentpopgrowthcare.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=alice@usetalentpopgrowthcare.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=usetalentpopgrowthcare.com;
+       dara=neutral header.i=@publikgasan.com
+Return-Path: <alice@usetalentpopgrowthcare.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 6a1803df08f44-9140c4d246asor1282456d6.10.2026.09.22.10.32.23
+        for <biz@publikgasan.com>
+        (Google Transport Security);
+        Tue, 22 Sep 2026 10:32:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of alice@usetalentpopgrowthcare.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@usetalentpopgrowthcare.com header.s=google header.b=CyHofM5n;
+       spf=pass (google.com: domain of alice@usetalentpopgrowthcare.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=alice@usetalentpopgrowthcare.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=usetalentpopgrowthcare.com;
+       dara=neutral header.i=@publikgasan.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=usetalentpopgrowthcare.com; s=google; t=1790098343; x=1790703143; darn=publikgasan.com;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :message-id:subject:from:to:date:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=n2l0cPwWZZEIxFJi+PFxRxMO8aiYZf/NVejR4zbPSRg=;
+        b=CyHofM5nePuqQYrLpySce/BwAPunf8eDRKPTqzehlzJaBple/yOpdWd1gjOa0KYqFD
+         dayVfi46//aajnK/AVLBKvqnocLGcXgHJIXoH3sluLuxmjyvcJyd7XaWOZaYWev4qfP7
+         FXSTHYMQS8FxK61g4fL1LZPm8eQ/wq7wf3mSZgVpqLa5pgLOh13w9AzjWcJzwqwY86hm
+         NuZoN9WQz0sd2INu1O98v0lQoxbTy1BbyEqEp3NU3ZoN2TKUExmnbMXTr7mCK1PlhNdS
+         WyNaaw1bx8IoDEaQh1YD/YX2cMmsgIfA0NZvo9uDmbrmiqNpMIMN///flC0kaffnQ/PN
+         B+Bg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1790098343; x=1790703143;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :message-id:subject:from:to:date:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=n2l0cPwWZZEIxFJi+PFxRxMO8aiYZf/NVejR4zbPSRg=;
+        b=T4cHR+gJI2AzMqC8o1DiBTXSoqHTXLsDwybqeJPc6D+fWfhbMRp/DqBOMF+57+IMgq
+         BzMJjRXX3HQ0eYAxVGVAi3TLGauEwwyaqpWIgnVoiKsQ0pKVifp404cbVB/DYPLK6XK7
+         1Ci+ruSR3MdYKmD8fvbLMHVapcFou/cJVMoH8ZgLBspcUlw6qmBhzg5XIwmDAa3wrUrW
+         MIpx84ndJk6E39QLEAlGtNYTChgv5VqmcyVzyAM3DDNtZHrBBKC1j3/uWJqbixuMg1fa
+         p1/SUwglBR1donQTC/Id+CAXUleq9PGJLqgL3LmC8l0BRfdU74OD3pqhziLQebhJmanw
+         XYQA==
+X-Gm-Message-State: AFuF++nIPFsjjR8Jt7f+fuGu5NjyPeg1+ZZbyt0ipivA4LVUtXUjK5aC
+	sfcaaOlXCcMDuknwjS88TqOaXWbRlVgtRGBSodroa8jugqYsgPUfm2eq21A2f+xEbzU6+flZDo1
+	Rl5H3eg==
+X-Gm-Gg: AYBFou1zI4fXKBE1NCVQAvGVoCHb1/ALdjf75oasqP0MEWkxRGevNAUNbkCDCC80QCf
+	JtLE5hWBSrvuS3X9yExaFh3IfWGujUeJDwWHlHbJU8+AUjmeOGgtDVc5ZW5MB036mUrR0jrv3qy
+	8s2fMFGZaLXO44PZs3MZo0GOdTlXdUmY1sngm+vLLIlpTPeD2nSV4ilDhcjtJDjFRtD2d0kP+DG
+	IwM4oFh6Kee+iK/ObISEZrfFFaf/sArDtvx4E4MbfZ2c8hrYVYb6+01EnaX7QJdQWPp97rffuPa
+	mb1iNo4+Li2/+me1R6mST/9IPYawKZadCQf8nuOK2zybCBA8lvhMcFmR5oSaTlBmMg5VG2dqxCX
+	0S1gAQ4VJDO+44cEXfTO+3uJKKBe//gny45tOL5ab8LWT4X0WoO2Cqfari48zymXBtQqzh1t5ML
+	ifdh67XEEwWMzSn50uNoVeh9o5jh/4jAw6Bsx5Q3pLQzgUoOV/Es3OV8hPMkAc8cWIj5pddcKik
+	HoH33njTEzekznMK74A5aynH2YWlhdRLttNTcbwdJWGSHxrv48=
+X-Received: by 2002:a05:6214:2c0a:b0:90e:98e7:4481 with SMTP id 6a1803df08f44-9140c3de827mr3570276d6.29.1790098342890;
+        Tue, 22 Sep 2026 10:32:22 -0700 (PDT)
+Return-Path: <alice@usetalentpopgrowthcare.com>
+Received: from B-1-S-74-208-73-144 (ip74-208-73-144.pbiaas.com. [74.208.73.144])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9140c2a7882sm2380946d6.7.2026.09.22.10.32.22
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 22 Sep 2026 10:32:22 -0700 (PDT)
+Date: Tue, 22 Sep 2026 13:32:21 -0400
+To: Publikgasan Team - <biz@publikgasan.com>
+From: Alice Nelson <alice@usetalentpopgrowthcare.com>
+Subject: customer service for Publikgasan
+Message-ID: <a2cd6ffb-7552-43d6-87f9-54ffaea94f18@usetalentpopgrowthcare.com>
+References: <a2cd6ffb-7552-43d6-87f9-54ffaea94f18@usetalentpopgrowthcare.com>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Hey Publikgasan Team,=0A=0AIs keeping customer service costs down getting h=
+arder as Publikgasan scales?=0A=0AAt TalentPop, we work with over 750 brand=
+s including Liquid I.V., CorePower Yoga, and Popl and can handle your custo=
+mer support starting at $8/hour.=0A=0AIf we could help Publikgasan spend le=
+ss on CS while converting 15% of support questions into sales, would that b=
+e worth 15 minutes?=0A=0ABest regards,=0A=0AAlice Nelson=0ACustomer Satisfa=
+ction Specialist=0ASuite 208, 1954 Placentia Ave, Costa Mesa, CA 92627 USA=
+=0AP.S. Our contracts are month-to-month and you're covered by a 30-day mon=
+ey-back guarantee if it's not a fit.=0APrefer not to get more emails? Just =
+inform me

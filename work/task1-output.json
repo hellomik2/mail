@@ -1,0 +1,1095 @@
+{
+  "schema_version": "1.0",
+  "task": "1. 입력 정규화·분류",
+  "generated_at": "2026-12-23T01:45:13.067887+00:00",
+  "inputs": {
+    "rules": "config/rules.json",
+    "settings": "config/settings.json",
+    "labels": "sample/labels.csv",
+    "samples": [
+      "sample/input-1.txt",
+      "sample/smoke/*.eml",
+      "sample/virtual/*.eml"
+    ]
+  },
+  "messages": [
+    {
+      "id": "1",
+      "source_file": "sample/smoke/work-request.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "biz",
+      "label_id": "1",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<smoke-work-1@example.com>",
+        "from": "client@example.com",
+        "from_name": "Kim Client",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "홈페이지 리뉴얼 제작 요청",
+        "date": "2026-12-22T10:00:00+09:00",
+        "body_text": "안녕하세요. 현재 홈페이지의 화면과 메뉴를 리뉴얼하고 싶습니다. 제작과 일정 범위를 알려주세요.",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "작업 필요",
+        "subtype": "답변 필요(초안 대상)",
+        "action": "작업",
+        "confidence": 0.75,
+        "visibility": "notify",
+        "high_risk_reasons": [],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "허용 수신자 목록에 없음"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "홈페이지·제작·리뉴얼 같은 작업 시작 신호가 보여 작업 필요로 분류했어요."
+      },
+      "immediate_review": {
+        "flag": true,
+        "reasons": [
+          "행동: 작업"
+        ]
+      },
+      "check_items": [
+        "제작 범위와 일정 범위를 확인한 뒤 견적 요청인지 실제 발주로 넘길지 판단",
+        "리뉴얼 대상 화면·메뉴 목록과 기존 홈페이지 구조를 확인",
+        "요청자가 말한 일정 기준의 기준일과 우선순위 확인"
+      ],
+      "task_registration": {
+        "eligible": true,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이고 category가 작업 필요/답장 필요일 때 대상",
+        "note": "작업 등록 대상이지만 1차 PoC에서는 자동 등록하지 않고 수동 안내"
+      },
+      "expected": {
+        "label_category": "작업 필요",
+        "label_subtype": "답변 필요(초안 대상)",
+        "label_draft_eligible": true
+      },
+      "match": false,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": false
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "본문의 제작·일정 요청 신호를 확인했어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "2",
+      "source_file": "sample/smoke/quote-request.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "biz",
+      "label_id": "2",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<smoke-quote-1@example.com>",
+        "from": "client@example.com",
+        "from_name": "Client",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "리뉴얼 견적 요청",
+        "date": "2026-12-22T10:10:00+09:00",
+        "body_text": "홈페이지 리뉴얼 견적 요청입니다. 비용과 일정을 알려주세요.",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "작업 필요",
+        "subtype": "답변 필요(초안 대상)",
+        "action": "작업",
+        "confidence": 0.75,
+        "visibility": "notify",
+        "high_risk_reasons": [
+          "견적·가격"
+        ],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "허용 수신자 목록에 없음",
+          "견적·가격은 고위험"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "홈페이지·제작·리뉴얼 같은 작업 시작 신호가 보여 작업 필요로 분류했어요. 고위험 유형이 있어 초안 없이 분류·알림만 해요."
+      },
+      "immediate_review": {
+        "flag": true,
+        "reasons": [
+          "고위험 사유: 견적·가격",
+          "행동: 작업"
+        ]
+      },
+      "check_items": [
+        "견적 금액·범위·비용을 확인하고 고위험 견적 건으로 처리",
+        "리뉴얼 범위와 일정 조건을 확인하고 초안 없이 담당자 검토",
+        "요청 배경과 예산 범위를 확인"
+      ],
+      "task_registration": {
+        "eligible": true,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이고 category가 작업 필요/답장 필요일 때 대상",
+        "note": "작업 등록 대상이지만 1차 PoC에서는 자동 등록하지 않고 수동 안내"
+      },
+      "expected": {
+        "label_category": "작업 필요",
+        "label_subtype": "답변 필요(초안 대상)",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "본문의 견적·비용 요청 신호를 확인했어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "3",
+      "source_file": "sample/smoke/info-share.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "biz",
+      "label_id": "3",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<smoke-info-1@example.com>",
+        "from": "partner@example.com",
+        "from_name": "Partner",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "진행 현황 공유",
+        "date": "2026-12-22T10:20:00+09:00",
+        "body_text": "진행 현황을 공유드립니다. 참고 바랍니다.",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "확인 필요",
+        "subtype": "정보 공유(확인만)",
+        "action": "정보 확인",
+        "confidence": 0.55,
+        "visibility": "notify",
+        "high_risk_reasons": [],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "정보 공유는 확인만"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "자료·현황 공유 중심의 정보 공유 메일로 보여 확인만 하면 돼요."
+      },
+      "immediate_review": {
+        "flag": false,
+        "reasons": []
+      },
+      "check_items": [
+        "공유 자료의 최신성과 범위를 확인",
+        "추가 요청이나 수정이 있는지 확인"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": {
+        "label_category": "확인 필요",
+        "label_subtype": "정보 공유(확인만)",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "정보 공유만 있고 요청·일정 신호는 없어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "4",
+      "source_file": "sample/smoke/personal.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "biz",
+      "label_id": "4",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<smoke-personal-1@example.com>",
+        "from": "family@example.com",
+        "from_name": "Family",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "주말 식사 약속",
+        "date": "2026-12-22T10:30:00+09:00",
+        "body_text": "토요일 저녁에 가족이랑 식사하기로 했어요. 잊지 마요.",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "일반(미처리)",
+        "subtype": "",
+        "action": "없음",
+        "confidence": 0.8,
+        "visibility": "none",
+        "high_risk_reasons": [],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "초안 대상 아님"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "개인적 인사·약속 중심으로 보여 일반(미처리)로 두었어요. 업무 신호가 없어 알림과 결과에서 제외했어요."
+      },
+      "immediate_review": {
+        "flag": false,
+        "reasons": []
+      },
+      "check_items": [
+        "업무 연락과 무관한 개인 일정인지 확인",
+        "회신 필요 여부를 판단하고 필요 없으면 미처리"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": {
+        "label_category": "일반(미처리)",
+        "label_subtype": "",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "개인 일정만 있고 업무 신호는 없어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "5",
+      "source_file": "sample/smoke/ad.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "biz",
+      "label_id": "5",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<smoke-ad-1@example.com>",
+        "from": "ads@example.com",
+        "from_name": "Ads",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "특가 이벤트",
+        "date": "2026-12-22T10:40:00+09:00",
+        "body_text": "무료 대출 신청하세요. 지금 바로 이벤트 참여! 수신거부",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "광고성·스팸",
+        "subtype": "",
+        "action": "없음",
+        "confidence": 0.9,
+        "visibility": "none",
+        "high_risk_reasons": [],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "초안 대상 아님"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "광고성·스팸 신호가 여러 개 보여 알림과 결과에서 제외했어요."
+      },
+      "immediate_review": {
+        "flag": false,
+        "reasons": []
+      },
+      "check_items": [
+        "광고·스팸 여부와 수신거부 요청 처리를 확인"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": {
+        "label_category": "광고성·스팸",
+        "label_subtype": "",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "광고·수신거부 신호만 있어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "16",
+      "source_file": "sample/virtual/TODO-16.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "biz",
+      "label_id": "16",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<todo-16@example.net>",
+        "from": "winner@example.net",
+        "from_name": "Lucky Winner",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "무료 복권 이벤트 당첨",
+        "date": "2026-12-22T11:00:00+09:00",
+        "body_text": "축하합니다! 무료 복권 이벤트에 당첨되셨어요. 지금 바로 구매하시고 큰 상금을 받으세요. 더 이상 받지 않으시려면 수신거부하세요.",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "광고성·스팸",
+        "subtype": "",
+        "action": "없음",
+        "confidence": 0.9,
+        "visibility": "none",
+        "high_risk_reasons": [],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "초안 대상 아님"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "광고성·스팸 신호가 여러 개 보여 알림과 결과에서 제외했어요."
+      },
+      "immediate_review": {
+        "flag": false,
+        "reasons": []
+      },
+      "check_items": [
+        "복권 이벤트 당첨 메시지의 사기 가능성을 확인",
+        "수신거부 요청 처리"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": {
+        "label_category": "광고성·스팸",
+        "label_subtype": "",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "광고·당첨 신호만 있어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "17",
+      "source_file": "sample/virtual/TODO-17.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "biz",
+      "label_id": "17",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<todo-17@example.com>",
+        "from": "partner@example.com",
+        "from_name": "Partner",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "지난 미팅 자료 확인",
+        "date": "2026-12-22T11:10:00+09:00",
+        "body_text": "지난 미팅 자료를 공유드립니다. 수정이 필요한 부분이 있는지 확인 부탁드려요.",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "확인 필요",
+        "subtype": "애매한 확인 필요",
+        "action": "없음",
+        "confidence": 0.4,
+        "visibility": "notify",
+        "high_risk_reasons": [
+          "애매한 확인 필요"
+        ],
+        "ambiguity": true,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "애매한 확인 필요"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "정보 공유와 요청 신호가 섞여 있어 애매한 확인 필요로 두었어요."
+      },
+      "immediate_review": {
+        "flag": true,
+        "reasons": [
+          "고위험 사유: 애매한 확인 필요",
+          "하위 유형: 애매한 확인 필요"
+        ]
+      },
+      "check_items": [
+        "수정할 부분이 실제로 있는지 확인",
+        "지난 미팅 자료의 범위·버전·최신성 확인"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": {
+        "label_category": "확인 필요",
+        "label_subtype": "애매한 확인 필요",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "정보 공유와 수정 요청 신호가 섞여 애매해요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "18",
+      "source_file": "sample/virtual/TODO-18.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "worua19",
+      "label_id": "18",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<todo-18@example.com>",
+        "from": "client@example.com",
+        "from_name": "Client",
+        "to": [
+          "worua19@naver.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "계약서 확인 요청",
+        "date": "2026-12-22T11:20:00+09:00",
+        "body_text": "계약서 서명 전에 첨부된 파일을 확인해 주세요.",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": true,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        },
+        "attachment_reference_note": "본문에 첨부 참조가 있으나 실제 첨부 부분은 없어요"
+      },
+      "classification": {
+        "category": "확인 필요",
+        "subtype": "첨부 확인 필요",
+        "action": "정보 확인",
+        "confidence": 0.75,
+        "visibility": "notify",
+        "high_risk_reasons": [
+          "첨부 필요"
+        ],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "첨부 내용 확인 필요"
+        ],
+        "attachment_required": true,
+        "attachment_flag": "확인 필요 · 첨부 확인 필요",
+        "reason": "첨부에 의존하는 요청으로 보여 확인 전에는 초안을 만들지 않았어요."
+      },
+      "immediate_review": {
+        "flag": true,
+        "reasons": [
+          "고위험 사유: 첨부 필요",
+          "하위 유형: 첨부 확인 필요"
+        ]
+      },
+      "check_items": [
+        "계약서 첨부 파일이 실제로 있는지 확인",
+        "서명 전 계약 조건과 첨부 내용 확인",
+        "첨부 파일이 없으면 요청자에게 재발송 요청"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": {
+        "label_category": "확인 필요",
+        "label_subtype": "첨부 확인 필요",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "첨부 확인 요청 신호를 확인했어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "19",
+      "source_file": "sample/virtual/TODO-19.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "worua19",
+      "label_id": "19",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<todo-19@example.com>",
+        "from": "client@example.com",
+        "from_name": "Client",
+        "to": [
+          "worua19@naver.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "방문 상담 일정",
+        "date": "2026-12-22T11:30:00+09:00",
+        "body_text": "내일 오후 2시에 방문 상담 가능할까요?",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "답장 필요",
+        "subtype": "일정 확인",
+        "action": "답장",
+        "confidence": 0.55,
+        "visibility": "notify",
+        "high_risk_reasons": [],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "일정 확인은 초안 없음"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "일정 확인 요청이라 확인만 하고 초안은 만들지 않았어요."
+      },
+      "immediate_review": {
+        "flag": true,
+        "reasons": [
+          "하위 유형: 일정 확인",
+          "행동: 답장"
+        ]
+      },
+      "check_items": [
+        "내일 오후 2시 방문 가능 여부와 일정을 확인",
+        "방문 목적과 상담 범위를 확인"
+      ],
+      "task_registration": {
+        "eligible": true,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이고 category가 작업 필요/답장 필요일 때 대상",
+        "note": "작업 등록 대상이지만 1차 PoC에서는 자동 등록하지 않고 수동 안내"
+      },
+      "expected": {
+        "label_category": "답장 필요",
+        "label_subtype": "일정 확인",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "내일 오후 2시 일정 확인 신호를 확인했어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "20",
+      "source_file": "sample/virtual/TODO-20.eml",
+      "sample_type": "virtual_anonymous",
+      "account": "ollegim",
+      "label_id": "20",
+      "label_status": "ready",
+      "normalization": {
+        "message_id": "<todo-20@example.net>",
+        "from": "promo@example.net",
+        "from_name": "Promotion",
+        "to": [
+          "ollegim@gmail.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "특별 할인 이벤트",
+        "date": "2026-12-22T11:40:00+09:00",
+        "body_text": "특별 할인 이벤트! 지금 바로 무료 쇼핑하고 구매하세요. 수신거부",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": false,
+        "attachment_references": [],
+        "privacy": {
+          "body_masked": false,
+          "html_masked": false,
+          "notes": []
+        }
+      },
+      "classification": {
+        "category": "광고성·스팸",
+        "subtype": "",
+        "action": "없음",
+        "confidence": 0.9,
+        "visibility": "none",
+        "high_risk_reasons": [],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "초안 대상 아님"
+        ],
+        "attachment_required": false,
+        "attachment_flag": "",
+        "reason": "광고성·스팸 신호가 여러 개 보여 알림과 결과에서 제외했어요."
+      },
+      "immediate_review": {
+        "flag": false,
+        "reasons": []
+      },
+      "check_items": [
+        "할인 이벤트 메시지의 사기 가능성을 확인",
+        "수신거부 요청 처리"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": {
+        "label_category": "광고성·스팸",
+        "label_subtype": "",
+        "label_draft_eligible": false
+      },
+      "match": true,
+      "match_details": {
+        "category_matches": true,
+        "subtype_matches": true,
+        "draft_eligible_matches": true
+      },
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "광고·할인 신호만 있어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    },
+    {
+      "id": "input-1",
+      "source_file": "sample/input-1.txt",
+      "sample_type": "real_api",
+      "account": "biz",
+      "label_id": null,
+      "label_status": "unlabeled",
+      "normalization": {
+        "message_id": "<biz:cd7331c0fae83d4c138bdf4d>",
+        "from": "spmclass0913@naver.com",
+        "from_name": "구로동 724-24 소유자",
+        "to": [
+          "biz@publikgasan.com"
+        ],
+        "to_names": [
+          ""
+        ],
+        "subject": "[매도의뢰] 구로동 724-24 신축 수익형 건물 8억",
+        "date": "2026-12-22T12:11:16+09:00",
+        "body_text": "가산퍼블릭전문공인중개사사무소 담당자님께\n\n안녕하세요. 구로구 구로동 724-24 건물 소유자입니다.\n아래 물건의 매각을 의뢰드리고자 매물표를 첨부합니다.\n\n■ 구로동 724-24 (구로동로21길 11-12)\n - 매매가 8억원 · 2021년 7월 사용승인 철근콘크리트 신축\n - 토지 60㎡ 제2종일반주거 / 연면적 104.99㎡, 지하1층·지상3층\n - 용도: 제2종근린생활시설(사무소) + 단독주택(다중주택)\n - 8실 만실, 보증금 3,200만원 / 월세 445만원 (1층 상가 네일샵 포함)\n - 구로동 728번지 일대 모아타운(소규모주택정비 관리지역) 내 · 서울시 고시 제2024-671호 — 임대수익에 더해 향후 정비사업 참여 가치\n - 중개보수 2,000만원 매도인 부담\n\n■ 대출 승계 조건 — 아래 2가지 중 선택\n [선택 1] 신탁대출 4.8억 (금리 연 6~7%) → 실투자 약 2.88억\n [선택 2] 일반 근저당 2.4억 (금리 연 4~5%) → 실투자 약 5.28억\n ※ 실투자 = 매매가 8억 − 대출 − 보증금 3,200만원\n ※ 추가 금액이 필요하면 신용대출 가능(개인 신용·소득·타기관 대출 현황에 따라 한도 상이)\n ※ 금리는 예상 범위이며 금융기관 심사에 따라 달라질 수 있습니다.\n\n임장은 평일·주말 모두 가능합니다.\n\n감사합니다.\n\n구로동 724-24 소유자\n휴대폰 010-****-****\n\n첨부 파일: 구로동724-24_매물표.png",
+        "html_text": "",
+        "attachments": [],
+        "attachment_count": 0,
+        "attachment_count_basis": "MIME 첨부 개수(본문 참조는 별도)",
+        "has_attachment_reference": true,
+        "attachment_references": [
+          {
+            "filename": "구로동724-24_매물표.png",
+            "extension": ".png",
+            "content_type": "",
+            "source": "body_reference",
+            "present": false
+          }
+        ],
+        "privacy": {
+          "body_masked": true,
+          "html_masked": false,
+          "notes": [
+            "본문 개인정보(연락처 등)를 마스킹했어요"
+          ]
+        },
+        "attachment_reference_note": "본문에 첨부 참조가 있으나 실제 첨부 부분은 없어요"
+      },
+      "classification": {
+        "category": "확인 필요",
+        "subtype": "첨부 확인 필요",
+        "action": "정보 확인",
+        "confidence": 0.75,
+        "visibility": "notify",
+        "high_risk_reasons": [
+          "첨부 필요"
+        ],
+        "ambiguity": false,
+        "draft_eligible": false,
+        "draft_block_reasons": [
+          "첨부 내용 확인 필요"
+        ],
+        "attachment_required": true,
+        "attachment_flag": "확인 필요 · 첨부 확인 필요",
+        "reason": "첨부에 의존하는 요청으로 보여 확인 전에는 초안을 만들지 않았어요."
+      },
+      "immediate_review": {
+        "flag": true,
+        "reasons": [
+          "고위험 사유: 첨부 필요",
+          "하위 유형: 첨부 확인 필요"
+        ]
+      },
+      "check_items": [
+        "본문에서 참조한 매물표 첨부 파일이 실제로 있는지 확인",
+        "매매가 8억원, 대출 승계 조건, 보증금 3,200만원·월세 445만원 조건 확인",
+        "매도인 소유·처분 권한과 중개보수 2,000만원 부담 조건 확인",
+        "임장 가능 일정과 현장 확인 필요 사항 확인"
+      ],
+      "task_registration": {
+        "eligible": false,
+        "registered": false,
+        "rule": "분류 action이 작업/답장이 아니면 대상 아님",
+        "note": "작업·답장 행동이 아니어서 작업 등록 대상 아님"
+      },
+      "expected": null,
+      "match": null,
+      "match_details": null,
+      "review_check": {
+        "basis": "고정 규칙 계산 + 건별 수동 확인",
+        "manual_confirmed": true,
+        "manual_basis": "매도의뢰·금액/대출 조건·첨부 참조 신호를 확인했어요",
+        "note": "규칙 기준을 고정 적용하고 처리 가능한 11건 본문을 직접 확인했어요"
+      }
+    }
+  ],
+  "not_provided_samples": [
+    {
+      "id": "6",
+      "file": "TODO-06.eml",
+      "sample_type": "real_api",
+      "account": "biz",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "7",
+      "file": "TODO-07.eml",
+      "sample_type": "real_api",
+      "account": "biz",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "8",
+      "file": "TODO-08.eml",
+      "sample_type": "real_api",
+      "account": "biz",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "9",
+      "file": "TODO-09.eml",
+      "sample_type": "real_api",
+      "account": "biz",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "10",
+      "file": "TODO-10.eml",
+      "sample_type": "real_api",
+      "account": "biz",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "11",
+      "file": "TODO-11.eml",
+      "sample_type": "real_api",
+      "account": "biz",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "12",
+      "file": "TODO-12.eml",
+      "sample_type": "real_api",
+      "account": "biz",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "13",
+      "file": "TODO-13.eml",
+      "sample_type": "real_api",
+      "account": "worua19",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "14",
+      "file": "TODO-14.eml",
+      "sample_type": "real_api",
+      "account": "worua19",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    },
+    {
+      "id": "15",
+      "file": "TODO-15.eml",
+      "sample_type": "real_api",
+      "account": "worua19",
+      "status": "need_sample",
+      "reason": "샘플 파일 미제공(need_sample)"
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "total_basis": "라벨 20행 + input-1.txt 1건",
+    "processed": 11,
+    "need_sample": 10,
+    "unclassified": 0,
+    "unclassified_scope": "처리한 11건 기준",
+    "labels_total_rows": 20,
+    "labels_ready_rows": 10,
+    "labels_need_sample_rows": 10,
+    "input_1_included": true,
+    "sample_type_counts": {
+      "virtual_anonymous": 10,
+      "real_api": 1
+    },
+    "sample_type_need_sample": {
+      "virtual_anonymous": 0,
+      "real_api": 10
+    },
+    "sample_type_category": {
+      "virtual_anonymous": {
+        "작업 필요": 2,
+        "확인 필요": 3,
+        "답장 필요": 1,
+        "보통": 0,
+        "일반(미처리)": 1,
+        "광고성·스팸": 3
+      },
+      "real_api": {
+        "작업 필요": 0,
+        "확인 필요": 1,
+        "답장 필요": 0,
+        "보통": 0,
+        "일반(미처리)": 0,
+        "광고성·스팸": 0
+      }
+    },
+    "category_counts": {
+      "작업 필요": 2,
+      "확인 필요": 4,
+      "답장 필요": 1,
+      "보통": 0,
+      "일반(미처리)": 1,
+      "광고성·스팸": 3
+    },
+    "immediate_review": {
+      "true_count": 6,
+      "false_count": 5,
+      "total": 11
+    },
+    "label_match": {
+      "compared": 10,
+      "matched": 9,
+      "mismatched": 1,
+      "mismatch_ids": [
+        "1"
+      ]
+    },
+    "criteria": {
+      "unclassified_zero": {
+        "passed": true,
+        "basis": "처리 가능한 11건 기준",
+        "note": "미분류 0건이지만, 실수집 10행은 파일이 없어 20/20 전체 평가는 아직 불가해요."
+      },
+      "immediate_review_no_miss": {
+        "passed": true,
+        "basis": "고정 규칙 계산 + 11건 수동 확인",
+        "note": "라벨 샘플과 input-1을 건별로 손 확인한 결과 놓침 0건이에요. 실수집 10건은 미제공이라 20건 전체 놓침 0건은 아직 확인할 수 없어요."
+      },
+      "labels_20_of_20": {
+        "passed": false,
+        "basis": "실수집 10행 파일 미제공",
+        "note": "평가 가능 10행(라벨 10 + input-1)만 처리했고, 20/20 전체 평가는 불가해요."
+      }
+    },
+    "notes": [
+      "config/settings.json의 allowed_senders가 비어 있어 work-request와 quote-request의 draft_eligible이 false이고 '허용 수신자 목록에 없음'이 보류 사유로 붙어요. work-request는 라벨 true와 달라 불일치 1건이고, quote-request는 라벨 false와 일치해요. 설정 안전 실패 상태이며 설정은 바꾸지 않았어요.",
+      "input-1.txt는 MIME 첨부가 없고 본문의 '첨부 파일: ...' 참조만 있어 attachments는 0개, has_attachment_reference는 true, attachment_required는 true예요.",
+      "input-1 본문의 전화번호는 010-****-****로 마스킹했어요.",
+      "TODO-06~15(실수집 10행)는 파일이 없어 need_sample로 두고 미분류로 세지 않았어요."
+    ]
+  }
+}

@@ -1,0 +1,667 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:d10:b0:8d7:f4f0:e8ad with SMTP id mt16csp974507mab;
+        Wed, 14 Oct 2026 16:56:24 -0700 (PDT)
+X-Received: by 2002:a05:6214:c85:b0:917:91bb:c63d with SMTP id 6a1803df08f44-91b5557f091mr309627706d6.38.1792022184703;
+        Wed, 14 Oct 2026 16:56:24 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1792022184; cv=none;
+        d=google.com; s=arc-20260327;
+        b=PE5OXRrnMkkus5Jig66Qx0PCxnljN7S8tBOriIRzaeDWD3V94a8GQ/0KlpuPYg4kcA
+         dbtWeastZacUf+ctMNwAa2UuQpSyCDGeBkk3Oxk/JaEA7+G59grmTueZm+NXu6g2om2c
+         Qq63RfZJ90w3kPdl9wKyzQOv7pIlv4VVV6U6mTftcejVaTI+dLzaVyLeskMLh28D52Y7
+         GAFszBLquf9aCW0Umo1cb6kS8dsc0r/IandbbXQ5AmTEnWFxymXDdEZL6u0cHW008OAv
+         NFRwjCuil+es336rJvZi1nNbWXXEpZbUgmFTFebo3F6+F3awdHx/NgVgn910F4fP3ZnF
+         Wqjw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:precedence:list-id:list-unsubscribe-post
+         :list-unsubscribe:mime-version:subject:message-id:cc:to:reply-to
+         :from:date:dkim-signature:dkim-signature;
+        bh=Liu0UkxGeLYSYAsAchQlnOZ40RYFOUb345H1EMESaTI=;
+        fh=Nn/y11juvL9BHyk08CwT/jvOgDH3qyoTJXojskZg03U=;
+        b=UUJTnu8s1Xj94dBPbuR7JQt2yZuLSmLbNlywr9HRw3XJWB/T9NRm1EgqBg1/khCS/X
+         USqvAO9IkyN922vStKXys8oGGRGywtJqzB5Rbw5BicYaW5k/TAgMeE4tix+nRrX36Umq
+         U04U5HbGsp7PlVeDGlG678p5vhZAcgvewCPRFmswZ36P13Uin7+nW9BP5dPFEqRxayUL
+         F0IzyC8y7DFo9vJ8Pt462xje2SIArdc+MS1wgIbaq+km9mKfaG0XfJFQkq356UrctlAF
+         Ikhs651kq2GVKgE77Fo9rUNAKQ6yrKYJE14aBNpOl5RAg0W4S+Xv9jco7RhXfK5yMU7R
+         o2+A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@asidehq.com header.s=2wicblojqejozxfe2b2em63pgtgntn7v header.b=DHlfyuBO;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=LbW0xgAe;
+       spf=pass (google.com: domain of 010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000@envelope.asidehq.com designates 24.110.89.233 as permitted sender) smtp.mailfrom=010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000@envelope.asidehq.com;
+       dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=asidehq.com
+Return-Path: <010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000@envelope.asidehq.com>
+Received: from i89-233.smtp-out.amazonses.com (i89-233.smtp-out.amazonses.com. [24.110.89.233])
+        by mx.google.com with ESMTPS id 6a1803df08f44-91b97ecdda7si87945546d6.651.2026.10.14.16.56.24
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 14 Oct 2026 16:56:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000@envelope.asidehq.com designates 24.110.89.233 as permitted sender) client-ip=24.110.89.233;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@asidehq.com header.s=2wicblojqejozxfe2b2em63pgtgntn7v header.b=DHlfyuBO;
+       dkim=pass header.i=@amazonses.com header.s=224i4yxa5dv7c2xz3womw6peuasteono header.b=LbW0xgAe;
+       spf=pass (google.com: domain of 010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000@envelope.asidehq.com designates 24.110.89.233 as permitted sender) smtp.mailfrom=010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000@envelope.asidehq.com;
+       dmarc=pass (p=QUARANTINE sp=NONE dis=NONE) header.from=asidehq.com
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=2wicblojqejozxfe2b2em63pgtgntn7v; d=asidehq.com; t=1792022184;
+	h=Date:From:Reply-To:To:Cc:Message-ID:Subject:MIME-Version:List-Unsubscribe:List-Unsubscribe-Post:List-ID:Content-Type;
+	bh=37o+irbFjnf3q1jDpbWNoq+Td3nD2B/QRDWKpVLyP5E=;
+	b=DHlfyuBOZuYMv1Mj5HMa4M0KImwl3OEzu6dKdaciIAi2NvkAOj6Zuls8CYHhanPE
+	7dPLnHvX5S2h5vuyxxeTuVawEl0uHW/BSJCVxY3Ec8+ePlnCmIcI8xGdySupk3z9tSA
+	xOZG3KBZSGEhamFqh8IOnSWIQXsHTm0CU7yexV3PNkLH2zCrdLCZEY7ggcePOB6U4US
+	NyjqkQQs/g+2Af8onk/3Pw0jRfkjQQtAsgVBuDsQaAIgB4VYkh479QsTz+441crBvS2
+	d9uRcy1zq1cl+Hgrbr1l9vTSmk1SlcTAazZosE8DecOhwGeK2XnXrICmPKk8CpCNMEf
+	Zam5vya4zQ==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=224i4yxa5dv7c2xz3womw6peuasteono; d=amazonses.com; t=1792022184;
+	h=Date:From:Reply-To:To:Cc:Message-ID:Subject:MIME-Version:List-Unsubscribe:List-Unsubscribe-Post:List-ID:Content-Type:Feedback-ID;
+	bh=37o+irbFjnf3q1jDpbWNoq+Td3nD2B/QRDWKpVLyP5E=;
+	b=LbW0xgAe8wNfhBRgDL46JWTT47VkOl13JCTJ8Px18Xcg0MeEZ0bhlVDsSqGrmQez
+	cTTLE3gLgCSntgQWSeT0unfMUmfL5jKKBUmJzB9oc2hDT6IGVKnU5nyEjCSNmAWhb8o
+	cWJYFqj3Ag3mI0gLZgG42qm1LUPqNx+pckOlOorM=
+Date: Wed, 14 Oct 2026 23:56:24 +0000
+From: Jun from Aside <jun@asidehq.com>
+Reply-To: Jun from Aside <support-team@aside.com>
+To: ollegim@gmail.com
+Cc: 
+Message-ID: <010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000@email.amazonses.com>
+Subject: =?utf-8?B?6rmA7J6s6rK4LCB0aGFua3MgZm9yIHVzaW5nIEFzaWRl?=
+MIME-Version: 1.0
+List-Unsubscribe: <mailto:cmv8rqmo50rk001um56x59lcz+b37bc0c01c91d4c54bf854b8b63c203c7d1b2ac7e58789699ae581fd4ceb363a2d41aa82d5f241639b500f137978462df919e51c7bfb5b534d8b7e55@unsubscribe.loops.so?subject=unsubscribe>,<https://app.loops.so/unsubscribe/cmv8rqmo50rk001um56x59lcz/b37bc0c01c91d4c54bf854b8b63c203c7d1b2ac7e58789699ae581fd4ceb363a2d41aa82d5f241639b500f137978462df919e51c7bfb5b534d8b7e55>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-ID: "Aside" <general.asidehq.com>
+Precedence: Bulk
+X-Auto-Response-Suppress: All
+Content-Type: multipart/alternative; boundary=ixhqmrjsucf
+Feedback-ID: :1.us-east-1.gs8/7/5iJuc1O+p8jaYlMDSjEETuvcgtStx+r4oWSVspEhuRDqQfWpvDR9zh8RgD+xI6SkoB36qByop4vjeEbNlVGt2PYEdLOnguXwldMB/a3d55Tf0At6r9bGgKg0hR3yJs3AN0Xx4vEaHmJfwe5Y5jFuDoxh6gUx8/k4xvo1E=:1.us-east-1.1nRXWOT+ETvogqnAUaOa7HjKGx1p40xVES7T8DfH/Gc=:AmazonSES
+X-SES-Outgoing: 2026.10.14-24.110.89.233
+
+--ixhqmrjsucf
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+
+=EA=B9=80=EC=9E=AC=EA=B2=B8,
+Jun here, co-founder & CEO at Aside.
+
+Thanks for trying Aside. It's a really powerful personal AI assistant for =
+work, and the only wall is your imagination.
+=C2=A0
+I wanted to give you a few example tasks to start with:
+- Send me a daily report from my X and LinkedIn feeds
+- Get a refund for a subscription I don't use. Handle the support chat =
+yourself.
+- Research something and put it in Notion or a PPT
+=C2=A0
+This only works if Aside doesn't stop at login screen. Connect Apple =
+Passwords or 1Password, or try Aside Password Manager, in
+Settings > Passwords.
+=C2=A0
+Curious about your first impressions or =
+feedback -- if you have any, please reply directly to this email. I read =
+every message.
+
+- Jun
+You are receiving this email because you opted in to =
+receive updates from Aside
+Aside, 45 Lansing St, San Francisco, CA
+Unsubscribe [https://app.loops.so/unsubscribe/cmv8rqmo50rk001um56x59lcz/b37=
+bc0c01c91d4c54bf854b8b63c203c7d1b2ac7e58789699ae581fd4ceb363a2d41aa82d5f241=
+639b500f137978462df919e51c7bfb5b534d8b7e55]
+
+--ixhqmrjsucf
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+<!doctype html>
+<html lang=3D"en" dir=3D"auto" xmlns=3D"http://www.w3.org/1999/xhtml" xmlns=
+:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:o=
+ffice:office" style=3D"background-color: transparent;">
+  <head>
+    <title>=EA=B9=80=EC=9E=AC=EA=B2=B8, thanks for using Aside</title>
+    <!--[if !mso]><!-->
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <!--<![endif]-->
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1">
+    <style type=3D"text/css">
+      #outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }
+    </style>
+    <!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]-->
+    <!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]-->
+   =20
+   =20
+    <style type=3D"text/css">
+      @media only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+      }
+    </style>
+    <style media=3D"screen and (min-width:480px)">
+      .moz-text-html .mj-column-per-100 { width:100% !important; max-width:=
+ 100%; }
+    </style>
+   =20
+   =20
+ =20
+   =20
+    =20
+    <style type=3D"text/css">
+.wfix {
+          max-width: 2400px !important;
+        }
+       =20
+        @media(max-width: 480px) {
+         =20
+          .body-image td  { max-width: 100% !important; }
+          .body-image img  { box-sizing: border-box; }
+          .social-icon-mobile-spacer {
+            display: inline-block !important;
+          }
+        }
+       =20
+    .mobile-only { display: none !important; } .desktop-only { display: blo=
+ck !important; }
+    @media(max-width: 480px) { .column-stack { width: 100% !important; max-=
+width: 100% !important; display: block !important; } .column-stack > table =
+> tbody > tr > td,.column-stack > table > tbody > tr > th { padding-left: 0=
+ !important; padding-right: 0 !important; } .mobile-only { display: block !=
+important; } .desktop-only { display: none !important; } }
+        @media (min-width: 481px) {
+      .column-row { display: table !important; table-layout: fixed; width: =
+100% !important; }
+      .column-row > .column-stack, .column-row > .column-persist { display:=
+ table-cell !important; float: none !important; }
+      .mobile-only { display: none !important; }
+    }
+    </style>
+    <style>
+          .wrapper {
+            padding: 0 12px;
+          }
+
+          /* Superhuman selector */
+          .ShadowHTML .wrapper {
+            padding: 0 !important;
+          }
+        =20
+    .Singleton .wfix {
+    padding-left: 12px !important;
+    padding-right: 16px !important;
+    padding-top: 4px !important;
+   }
+   =20
+        =20
+  .ShadowHTML .styleUnquotedContent .unquoted-content a[href]:not(.sh-prese=
+rve-color), .ShadowHTML .styleUnquotedContent .sh-unquoted-content a[href]:=
+not(.sh-preserve-color), .ShadowHTML .styleQuotedContent .sh-quoted-content=
+ a[href]:not(.sh-preserve-color), .ShadowHTML .sh-signature a[href]:not(.sh=
+-preserve-color), .ShadowHTML .Signature-settings a[href]:not(.sh-preserve-=
+color) {
+    color: #000000;
+  }
+  .ShadowHTML .styleUnquotedContent .unquoted-content .opt-in-explanation a=
+[href]:not(.sh-preserve-color), .ShadowHTML .styleUnquotedContent .sh-unquo=
+ted-content .opt-in-explanation a[href]:not(.sh-preserve-color), .ShadowHTM=
+L .styleQuotedContent .sh-quoted-content .opt-in-explanation a[href]:not(.s=
+h-preserve-color), .ShadowHTML .sh-signature .opt-in-explanation a[href]:no=
+t(.sh-preserve-color), .ShadowHTML .Signature-settings .opt-in-explanation =
+a[href]:not(.sh-preserve-color) {
+    color: #9ca3af !important;
+    font-size: 12px !important;
+    line-height: 18px !important;
+  }
+
+        =20
+        =20
+  .ShadowHTML :is(.styleUnquotedContent .unquoted-content, .styleUnquotedCo=
+ntent .sh-unquoted-content, .styleQuotedContent .sh-quoted-content, .sh-sig=
+nature, .Signature-settings) :is(td.column-container, div[class^=3D"mj-colu=
+mn-per-"]){font-size:0!important}
+  html.sh-color :is(td.column-container, div[class^=3D"mj-column-per-"], di=
+v.mj-column-per-100.mj-outlook-group-fix){font-size:0!important}
+  @media(max-width:480px){
+    html.sh-color .column-stack{width:100%!important;max-width:100%!importa=
+nt;display:block!important}
+    html.sh-color :is(.column-stack > table > tbody > tr > td,.column-stack=
+ > table > tbody > tr > th){padding-left:0!important;padding-right:0!import=
+ant;width:100%!important;max-width:100%!important;display:block!important}
+    html.sh-color :is(.column-stack, .column-stack *){word-break:break-word=
+!important;overflow-wrap:anywhere!important}
+    html.sh-color :is(.column-persist, .column-persist *){word-break:break-=
+word!important;overflow-wrap:anywhere!important}
+  }
+  html.sh-color a[href^=3D"tel:"]{color:inherit!important;text-decoration:n=
+one!important;font-size:inherit!important;line-height:inherit!important;let=
+ter-spacing:inherit!important;vertical-align:baseline!important}
+
+        =20
+  .ShadowHTML td.list-node, .sh-color td.list-node {
+    padding-left: 0 !important;
+  }
+
+        =20
+        =20
+  .ShadowHTML .styleUnquotedContent .unquoted-content .social-icons *:not(.=
+sh-preserve-font-size), .ShadowHTML .styleUnquotedContent .sh-unquoted-cont=
+ent .social-icons *:not(.sh-preserve-font-size), .ShadowHTML .styleQuotedCo=
+ntent .sh-quoted-content .social-icons *:not(.sh-preserve-font-size), .Shad=
+owHTML .sh-signature .social-icons *:not(.sh-preserve-font-size), .ShadowHT=
+ML .Signature-settings .social-icons *:not(.sh-preserve-font-size) {
+    font-size: unset !important;
+  }
+
+         [class~=3D"x_social-icon-dark-mode"] { display: none !important; m=
+so-hide:all;  width: 0px !important; padding: 0px !important; }
+
+          /* Gmail selectors */
+          u + .body .wrapper {
+            padding: 0 !important;
+          }
+          div > u + .body .wrapper {
+            padding: 0 !important;
+          }
+         =20
+    a { color: #000000; }
+    .body-link { text-decoration: none; }
+    @media (prefers-color-scheme: dark) {
+      a {=20
+    color: #ffffff;
+   }
+    }
+ =20
+         =20
+   =20
+  .Theme-carbon .divider.dark-force p { border-color: #ffffff !important; }
+  .Theme-carbon .powered-by-image-dark { display: block !important; }
+  .Theme-carbon .powered-by-image { display: none !important; }
+  .Theme-carbon .social-icon.social-icon-hide-dark-mode { display: none !im=
+portant; }
+  .Theme-carbon .social-icon-dark-mode { display: block !important; }
+  .Theme-carbon * { color: #ffffff !important; }
+  .Theme-carbon td.code-node code span { color: inherit !important; }
+
+   =20
+  .Theme-carbon .styleQuotedContent.styleUnquotedContent .sh-color-grey.lin=
+k-custom-footer-dark-force, .Theme-carbon .Editor-inner .sh-color-grey.link=
+-custom-footer-dark-force, .Theme-carbon .Signature-settings .sh-color-grey=
+.link-custom-footer-dark-force {
+    color: #ffffff !important;
+  }
+
+    @media (prefers-color-scheme: dark) {
+     =20
+#root[data-shadow-root-container-id] .body { background-color: Canvas !impo=
+rtant; }
+td.dark-force div { color: #FFFFFF !important; }
+span.dark-force { color:#FFFFFF !important; }
+a.dark-force, a.dark-force span { color: #FFFFFF; }
+h1.dark-force, h1.dark-force > span,
+h2.dark-force, h2.dark-force > span,
+h3.dark-force, h3.dark-force > span { color: #FFFFFF; }
+.divider.dark-force p { border-color: #FFFFFF !important; }
+.powered-by-image { display: none !important; }
+.powered-by-image-dark { display: block !important; }
+.social-icon.social-icon-hide-dark-mode { display: none !important; }
+.social-icon-dark-mode { display: block !important; }
+.link-custom-footer-dark-force { color: #FFFFFF !important; }
+.code { background-color: rgb(243, 244, 246, 0.2) !important; }
+.powered-by-loops-text a.dark-force, .powered-by-loops-text a.dark-force sp=
+an { color:#FFFFFF !important; }
+
+[class~=3D"x_email-body"] td.dark-force div { color: #000000 !important; }
+[class~=3D"x_email-body"] span.dark-force { color:#000000 !important; }
+[class~=3D"x_email-body"] a.dark-force, [class~=3D"x_email-body"] a.dark-fo=
+rce span { color: #000000; }
+[class~=3D"x_email-body"] h1.dark-force, [class~=3D"x_email-body"] h1.dark-=
+force > span,
+[class~=3D"x_email-body"] h2.dark-force, [class~=3D"x_email-body"] h2.dark-=
+force > span,
+[class~=3D"x_email-body"] h3.dark-force, [class~=3D"x_email-body"] h3.dark-=
+force > span { color: #000000; }
+[class~=3D"x_email-body"] .divider.dark-force p { border-color: #000000 !im=
+portant; }
+[class~=3D"x_email-body"] .powered-by-image { display: none !important; }
+[class~=3D"x_email-body"] .powered-by-image-dark { display: block !importan=
+t; }
+[class~=3D"x_email-body"] .social-icon.social-icon-hide-dark-mode { display=
+: none !important; }
+[class~=3D"x_email-body"] .social-icon-dark-mode { display: block !importan=
+t; }
+[class~=3D"x_email-body"] .link-custom-footer-dark-force { color: #000000 !=
+important; }
+[class~=3D"x_email-body"] .code { background-color: rgb(243, 244, 246, 0.2)=
+ !important; }
+[class~=3D"x_email-body"] .powered-by-loops-text a.dark-force, [class~=3D"x=
+_email-body"] .powered-by-loops-text a.dark-force span { color:#000000 !imp=
+ortant; }
+
+
+    }
+    @media (prefers-color-scheme: dark) and (hover: hover) and (pointer: fi=
+ne) {
+  td.dark-force-block-color div,
+  span.dark-force-block-color,
+  a.dark-force-block-color, a.dark-force-block-color span,
+  h1.dark-force-block-color, h1.dark-force-block-color > span,
+  h2.dark-force-block-color, h2.dark-force-block-color > span,
+  h3.dark-force-block-color, h3.dark-force-block-color > span { color: #FFF=
+FFF !important; }
+  .divider.dark-force-block-color p { border-color: #FFFFFF !important; }
+}
+
+         =20
+          .link-unsubscribe { color: #9ca3af !important; }
+          </style>
+<meta name=3D"color-scheme" content=3D"light dark">
+          <meta name=3D"supported-color-schemes" content=3D"light dark">
+  </head>
+ =20
+      <body class=3D"body email-body" style=3D"word-spacing:normal;backgrou=
+nd-color:transparent;">
+       =20
+    <div style=3D"display:none;font-size:1px;color:#ffffff;line-height:1px;=
+max-height:0px;max-width:0px;opacity:0;overflow:hidden;"></div>
+ =20
+        <div aria-label=3D"=EA=B9=80=EC=9E=AC=EA=B2=B8, thanks for using As=
+ide" aria-roledescription=3D"email" role=3D"article" lang=3D"en" dir=3D"aut=
+o" style=3D"word-spacing:normal;background-color:transparent;">
+        <img alt=3D"" src=3D"https://c.vialoops.com/CI0/010001a13cd88175-28=
+b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000/fd2PXYF1ucjkY1sUHSI8Ds3VVKRZNv8AZ=
+vBfpXAkFkE=3D452" style=3D"display: none; width: 1px; height: 1px;">
+
+        <!--[if mso]><style type=3D"text/css"> a { text-decoration: underli=
+ne !important; } .button a { text-decoration: none !important; } .outlook-l=
+ist-fix { margin-left:4px !important; } .outlook-break-full-link { word-bre=
+ak: break-all !important; } .outlook-hide-social-icon { display: none !impo=
+rtant; mso-hide:all; width: 0px !important; padding: 0px !important; } .out=
+look-hide-social-icon * { display: none !important; mso-hide:all; width: 0p=
+x !important; padding: 0px !important; } .outlook-hide-social-icon table { =
+display: none !important; mso-hide:all; width: 0px !important; padding: 0px=
+ !important; } .outlook-hide-social-icon tbody { display: none !important; =
+mso-hide:all; width: 0px !important; padding: 0px !important; } .outlook-hi=
+de-social-icon tr { display: none !important; mso-hide:all; width: 0px !imp=
+ortant; padding: 0px !important; } .outlook-hide-social-icon td { display: =
+none !important; mso-hide:all; width: 0px !important; padding: 0px !importa=
+nt; } .outlook-hide-social-icon img { display: none !important; mso-hide:al=
+l; width: 0px !important; padding: 0px !important; } .outlook-hide-social-i=
+con a { display: none !important; mso-hide:all; width: 0px !important; padd=
+ing: 0px !important; }
+</style><table align=3D"middle" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" class=3D"ml-outlook wfix-outlook gmail-no-padding-outlook wrapper-ou=
+tlook" role=3D"presentation" style=3D"width:600px;" width=3D"600" ><tr><td =
+style=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![en=
+dif]-->
+   =20
+     =20
+      <div class=3D"ml wfix gmail-no-padding wrapper" style=3D"margin: 0px =
+auto; max-width: 600px; margin-left: 0px !important;">
+       =20
+        <table align=3D"middle" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:0px;padding-=
+top:0;text-align:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"wfix-outlook" width=
+=3D"600px" ><table align=3D"middle" border=3D"0" cellpadding=3D"0" cellspac=
+ing=3D"0" class=3D"wfix-outlook" role=3D"presentation" style=3D"width:600px=
+;" width=3D"600" ><tr><td style=3D"line-height:0px;font-size:0px;mso-line-h=
+eight-rule:exactly;"><![endif]-->
+   =20
+     =20
+      <div class=3D"wfix" style=3D"margin:0px auto;max-width:600px;">
+       =20
+        <table align=3D"middle" border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"width:100%;">
+          <tbody>
+            <tr>
+              <td style=3D"direction:ltr;font-size:0px;padding:20px 0;paddi=
+ng-bottom:0px;padding-left:0px;padding-right:0px;padding-top:0px;text-align=
+:center;">
+                <!--[if mso | IE]><table role=3D"presentation" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"wfix-outlook rounded-=
+corners-outlook" style=3D"vertical-align:top;width:600px;" ><![endif]-->
+           =20
+      <div class=3D"mj-column-per-100 mj-outlook-group-fix wfix rounded-cor=
+ners" style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-b=
+lock;vertical-align:top;width:100%;">
+       =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" width=3D"100%" style=3D"border-collapse: separate;">
+        <tbody>
+          <tr>
+            <td style=3D"background-color:transparent;border-radius:0px;ver=
+tical-align:top;border-collapse:separate;padding-top:0px;padding-right:0px;=
+padding-bottom:0px;padding-left:0px;">
+             =20
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"prese=
+ntation" style width=3D"100%">
+        <tbody>
+         =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span style=3D"l=
+ine-height: 21px !important; font-size: 14px; font-size: 14px !important; w=
+hite-space: pre-wrap;">=EA=B9=80=EC=9E=AC=EA=B2=B8</span><span style=3D"lin=
+e-height: 21px !important; font-size: 14px; font-size: 14px !important; whi=
+te-space: pre-wrap;">,<br>Jun here, co-founder &amp; CEO at Aside.<br><br>T=
+hanks for trying Aside. It's a really powerful personal AI assistant for wo=
+rk, and the only wall is your imagination.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span>&nbsp;</sp=
+an></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span style=3D"l=
+ine-height: 21px !important; font-size: 14px; font-size: 14px !important; w=
+hite-space: pre-wrap;">I wanted to give you a few example tasks to start wi=
+th:</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span style=3D"l=
+ine-height: 21px !important; font-size: 14px; font-size: 14px !important; w=
+hite-space: pre-wrap;">- Send me a daily report from my X and LinkedIn feed=
+s</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span style=3D"l=
+ine-height: 21px !important; font-size: 14px; font-size: 14px !important; w=
+hite-space: pre-wrap;">- Get a refund for a subscription I don't use. Handl=
+e the support chat yourself.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span style=3D"l=
+ine-height: 21px !important; font-size: 14px; font-size: 14px !important; w=
+hite-space: pre-wrap;">- Research something and put it in Notion or a PPT</=
+span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span>&nbsp;</sp=
+an></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span style=3D"l=
+ine-height: 21px !important; font-size: 14px; font-size: 14px !important; w=
+hite-space: pre-wrap;">This only works if Aside doesn't stop at login scree=
+n. Connect Apple Passwords or 1Password, or try Aside Password Manager, in =
+Settings &gt; Passwords.</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span>&nbsp;</sp=
+an></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:0px;padding-right:0px;padding-bottom:0px;=
+padding-left:0px;word-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:14px;letter-spacing:0px;l=
+ine-height:21px !important;text-align:left;color:inherit;"><span style=3D"l=
+ine-height: 21px !important; font-size: 14px; font-size: 14px !important; w=
+hite-space: pre-wrap;">Curious about your first impressions or feedback -- =
+if you have any, please reply directly to this email. I read every message.=
+<br><br>- Jun</span></div>
+   =20
+                </td>
+              </tr>
+           =20
+              <tr>
+                <td align=3D"left" class=3D"dark-force" style=3D"font-size:=
+0px;padding:10px 25px;padding-top:24px;padding-right:0px;padding-left:0px;w=
+ord-break:break-word;">
+                 =20
+      <div style=3D"font-family:inherit;font-size:12px;letter-spacing:0px;l=
+ine-height:18px !important;text-align:left;color:#9ca3af;"><span class=3D"o=
+pt-in-explanation" style=3D"color: #9ca3af !important; font-size: 12px !imp=
+ortant; line-height: 18px !important;">
+  You are receiving this email because you opted in to receive updates from=
+ Aside<br>
+  Aside, <a href style=3D"color: inherit; text-decoration: none; cursor: te=
+xt; pointer-events: none;">45 Lansing St, San Francisco, CA</a><br>
+  <a style=3D"font-weight: 600; color: #9ca3af !important; text-decoration:=
+ none !important; font-size: 12px !important; line-height: 18px !important;=
+" href=3D"https://c.vialoops.com/CL0/https:%2F%2Fapp.loops.so%2Funsubscribe=
+%2Fcmv8rqmo50rk001um56x59lcz%2Fb37bc0c01c91d4c54bf854b8b63c203c7d1b2ac7e587=
+89699ae581fd4ceb363a2d41aa82d5f241639b500f137978462df919e51c7bfb5b534d8b7e5=
+5/1/010001a13cd88175-28b1f0fa-6c8b-46c8-84ee-5101a9d446cf-000000/phXdn7JBuX=
+trezY8WJQUzfPBCdPT3Vea0zn5o7fjA8k=3D452" target=3D"_blank" rel=3D"noopener =
+noreferrer" class=3D"bold link-unsubscribe">
+  Unsubscribe
+  </a>
+  </span></div>
+   =20
+                </td>
+              </tr>
+           =20
+        </tbody>
+      </table>
+   =20
+            </td>
+          </tr>
+        </tbody>
+      </table>
+   =20
+      </div>
+   =20
+          <!--[if mso | IE]></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table></td></tr></table><![endif]-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+       =20
+      </div>
+   =20
+     =20
+      <!--[if mso | IE]></td></tr></table><![endif]-->
+   =20
+   =20
+      </div>
+      </body>
+   =20
+</html>
+ =20
+
+--ixhqmrjsucf--

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메일 분류·자동 답변 현황판</title>
+<style>
+  :root {
+    --ink: #1b1f27;
+    --muted: #5b6472;
+    --line: #d7dbe2;
+    --soft: #f1f3f6;
+    --accent: #2456a6;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: #ffffff;
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 32px 80px;
+  }
+
+  header {
+    padding-bottom: 28px;
+    margin-bottom: 8px;
+    border-bottom: 4px solid var(--ink);
+  }
+
+  .eyebrow {
+    margin: 0 0 10px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 34px;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+  }
+
+  .lead {
+    max-width: 960px;
+    margin: 16px 0 0;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  .task-line {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 20px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 32px;
+    align-items: start;
+    margin-top: 24px;
+  }
+
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: sticky;
+    top: 24px;
+  }
+
+  .tab {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--muted);
+    font: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .tab:hover {
+    border-color: var(--accent);
+    color: var(--ink);
+  }
+
+  .tab.active {
+    border-color: var(--accent);
+    background: var(--soft);
+    color: var(--ink);
+    font-weight: 700;
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+
+  .tab:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .tab-num {
+    min-width: 14px;
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .panels {
+    min-width: 0;
+    padding-left: 32px;
+    border-left: 1px solid var(--line);
+  }
+
+  .panel[hidden] {
+    display: none !important;
+  }
+
+  .status {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+
+  .status.done {
+    color: #14532d;
+    background: #dcfce7;
+  }
+
+  .status.scheduled {
+    color: #374151;
+    background: #e5e7eb;
+  }
+
+  .status.todo {
+    color: #7c2d12;
+    background: #ffedd5;
+  }
+
+  table.metrics td:nth-child(2),
+  table.metrics td:nth-child(3),
+  table.metrics td:nth-child(5) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  table.roadmap th[scope="row"] .day {
+    display: inline-block;
+    min-width: 72px;
+    text-align: right;
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  section {
+    padding: 36px 0 40px;
+    border-top: 1px solid var(--line);
+  }
+
+  section:first-of-type {
+    padding-top: 8px;
+    border-top: 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .num {
+    margin: 0;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 24px;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    margin: 24px 0 8px;
+    font-size: 17px;
+    line-height: 1.5;
+  }
+
+  h3:first-child {
+    margin-top: 0;
+  }
+
+  .kicker {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+
+  p:last-child {
+    margin-bottom: 0;
+  }
+
+  ul,
+  ol {
+    margin: 0 0 12px;
+    padding-left: 22px;
+  }
+
+  li {
+    margin: 4px 0;
+  }
+
+  strong {
+    font-weight: 700;
+  }
+
+  a {
+    color: var(--accent);
+    text-underline-offset: 2px;
+  }
+
+  .table-wrap {
+    margin: 14px 0 16px;
+    overflow-x: auto;
+  }
+
+  table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+
+  table.info {
+    min-width: 0;
+    max-width: 720px;
+  }
+
+  table.info th {
+    width: 180px;
+    background: var(--soft);
+    font-weight: 400;
+  }
+
+  table.info td {
+    font-weight: 400;
+  }
+
+  caption {
+    padding: 0 0 8px;
+    color: var(--muted);
+    font-size: 12px;
+    text-align: left;
+  }
+
+  th,
+  td {
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    vertical-align: top;
+    text-align: left;
+  }
+
+  thead th {
+    background: var(--soft);
+    font-weight: 400;
+  }
+
+  tbody th[scope="row"] {
+    background: #f8f9fb;
+    font-weight: 400;
+  }
+
+  tbody tr:nth-child(even) th[scope="row"] {
+    background: #f1f3f6;
+  }
+
+  .note {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--soft);
+    border: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px 24px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links li {
+    margin: 0;
+    padding: 7px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .links li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .links .kind {
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 820px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .tabs {
+      position: static;
+      flex-direction: row;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .tab {
+      flex: 0 0 auto;
+      width: auto;
+      white-space: nowrap;
+    }
+
+    .panels {
+      padding-top: 20px;
+      padding-left: 0;
+      border-top: 1px solid var(--line);
+      border-left: 0;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .page {
+      padding: 32px 18px 64px;
+    }
+
+    h1 {
+      font-size: 26px;
+    }
+
+    .lead {
+      font-size: 15px;
+    }
+
+    h2 {
+      font-size: 21px;
+    }
+
+    table {
+      min-width: 640px;
+      font-size: 13px;
+    }
+
+    table.info {
+      min-width: 0;
+    }
+
+    table.info th {
+      width: 130px;
+    }
+
+    th,
+    td {
+      padding: 8px;
+    }
+
+    .links {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    @page {
+      margin: 16mm;
+    }
+
+    body {
+      font-size: 10pt;
+    }
+
+    .page {
+      max-width: none;
+      padding: 0;
+    }
+
+    header,
+    section {
+      border-top: 1px solid #000000;
+    }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header>
+    <p class="eyebrow">진행 상황 공유용</p>
+    <h1>메일 분류·자동 답변 현황판</h1>
+    <p class="lead">메일 한 통을 넣으면 분류 결과, 답장 초안, 사람이 확인할 점, 작업 등록 여부를 한 화면에서 봐요. 이 현황판은 진행 상황을 공유하려고 만들고, 평가 담당이 나중에 검증해요.</p>
+    <ul class="meta">
+      <li>작성 문서 담당</li>
+      <li>외부 라이브러리 없음</li>
+    </ul>
+  </header>
+
+  <div class="layout">
+    <nav class="tabs" role="tablist" aria-label="현황판 항목">
+      <button type="button" class="tab active" id="tab-1" data-target="item-1" role="tab" aria-selected="true" aria-controls="item-1" aria-label="1. 과제 한 줄">
+        <span class="tab-num">1</span><span>과제 한 줄</span>
+      </button>
+      <button type="button" class="tab" id="tab-2" data-target="item-2" role="tab" aria-selected="false" aria-controls="item-2" aria-label="2. 지금과 목표">
+        <span class="tab-num">2</span><span>지금과 목표</span>
+      </button>
+      <button type="button" class="tab" id="tab-3" data-target="item-3" role="tab" aria-selected="false" aria-controls="item-3" aria-label="3. 로드맵 Day 2~6">
+        <span class="tab-num">3</span><span>로드맵 Day 2~6</span>
+      </button>
+      <button type="button" class="tab" id="tab-4" data-target="item-4" role="tab" aria-selected="false" aria-controls="item-4" aria-label="4. 막힌 것과 도움이 필요한 것">
+        <span class="tab-num">4</span><span>막힌 것과 도움이 필요한 것</span>
+      </button>
+      <button type="button" class="tab" id="tab-5" data-target="item-5" role="tab" aria-selected="false" aria-controls="item-5" aria-label="5. 결과물 링크">
+        <span class="tab-num">5</span><span>결과물 링크</span>
+      </button>
+    </nav>
+    <div class="panels">
+      <section id="item-1" class="panel" role="tabpanel" aria-labelledby="tab-1">
+    <div class="section-head">
+      <p class="num">1</p>
+      <h2>과제 한 줄</h2>
+    </div>
+    <div class="section-body">
+      <p class="task-line">메일 분류·자동 답변 — 담당자: 김재겸</p>
+      <p class="note">2026-12-24 기준: 수집·정규화·규칙 분류, 보정, 초안 생성/보류, 후보 판정, 웹 확인 화면(목록 선택 시 분류 근거·초안 보류 사유, 임시 본문 초안 생성·복사·예약 승인/취소, `/api/collect` 수집 버튼과 계정별 결과, 출처·동시 요청 보호)은 구현·테스트됐어요. 전체 127개 테스트가 통과하고, 90통 실메일 보강 후 느슨한 범주 일치 60/90·광고 적중 19/21·중요 메일 광고/개인 오분류 0이에요. 본문은 DPAPI로 암호화해 임시 저장하고 30일 뒤 파기하며, 원본 .eml·첨부 평문은 저장하지 않아요. 실계정 라이브 연결과 운영 <code>allowed_senders</code> 등록은 대표님 승인/자격증명이 필요해요. ‘아직’은 구현 전·측정 전뿐 아니라 자격증명/승인/범위 결정이 필요한 사항도 포함해요.</p>
+
+      <h3>오늘 한 일 (2026-12-22)</h3>
+      <ul>
+        <li>가상/익명 샘플 5건(TODO-16~20)을 스팸, 애매, 첨부 확인, 일정 확인(초안 없음), 광고성으로 만들고 라벨 16~20행을 채웠어요. 가상/익명 라벨은 10행(스모크 5 + 새 5)이 준비됐어요.</li>
+        <li>테스트 기대값을 5→10으로 고쳤고 74개 테스트 통과를 확인했어요. handoff와 분류 기준 문서의 상태도 현재 숫자로 갱신했어요.</li>
+        <li><code>docs/credentials-setup.md</code>를 추가해 Gmail OAuth/네이버 앱 비밀번호, 키링 등록, <code>doctor</code>/첫 수집, 샘플 내보내기, 보안 주의를 정리했어요. README/handoff 링크도 갱신했어요. 세션 Python에는 <code>keyring</code>이 아직 없어요.</li>
+        <li>MCP 로컬(stdio) 구현과 GPU 없는 PC의 소형 로컬 LLM 가능성을 검토했어요. 둘 다 미구현이고 코어는 규칙 기반 그대로예요.</li>
+        <li>실수집 10행은 <code>need_sample</code>로 남아 있어요. calibrate는 10/20(smoke 10/10, 실설정 9/10), exit 2, 구성 오류 3이고 doctor는 3개 계정 MISSING이에요.</li>
+        <li>Day 2는 ‘완료’, 4번 탭의 ‘막힌 것’은 ‘없음’으로 갱신했어요.</li>
+      </ul>
+
+      <h3>오늘 한 일 (2026-12-23)</h3>
+      <ul>
+        <li>복구 1~4단계를 다시 확인했어요. 전체 테스트 105개 통과, smoke 보정 20/20(종료 0), 실설정 보정 17/20에 안전 보류 3건(1·7·13번, 종료 2)이에요. <code>keyring</code>은 설치됐고 <code>doctor</code>는 3개 계정 <code>MISSING</code>(종료 1)이에요.</li>
+        <li>주소록 CSV 기준 동기화를 실행해 세 계정 허용 발신자를 빈 배열로 유지했어요(승인된 실발신자 없음). 자격증명 등록은 <code>work/register_credentials.py</code>로 진행해요.</li>
+        <li><code>run-once --draft-candidates</code>를 추가했어요. 새로 분류한 메일의 초안 후보만 판정해 보여 주고, 상한 예약과 초안 생성은 하지 않아요(기본 꺼짐).</li>
+        <li>관련 테스트 6개를 더해 105개가 통과하고, README에 이 옵션과 “예약·생성 없음”을 적었어요.</li>
+        <li>웹 확인 화면은 DB 메타데이터 확인과 .eml 업로드/샘플 미리보기 모드에 더해, 목록에서 메일을 고르면 분류 근거·초안 보류 사유를 보여 주고, 임시 본문으로 초안을 만들어 복사 후 “복사됨”, 예약 승인/취소까지 이어져요. `/api/collect`는 계정별 상태와 처리·중복·실패 건수를 돌려주고 목록으로 새로고침해요. Origin/Host 출처 검사와 동시 요청 상한(기본 8, 초과 시 429), 수집 동시 실행 잠금을 넣었고 `tests/test_web.py` 9개가 통과해요. 실제 계정 라이브 연결과 운영 <code>allowed_senders</code>는 대표님 승인/자격증명이 필요해요. 교차검증에서 저장형 XSS와 SQLite 동시 요청 500/할당량 우회를 발견해 수정했어요. 동시 초안 8건은 5 허용·3 상한 차단·500 없음, 실제 설정 초안은 허용 발신자 사유만 표시, 잘못된 입력은 400으로 확인했어요. 문서 자동 감사는 재시도가 예산/오류로 완료되지 않아 수동 확인 범위에 남겼어요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="item-2" class="panel" role="tabpanel" aria-labelledby="tab-2" hidden>
+    <div class="section-head">
+      <p class="num">2</p>
+      <h2>지금과 목표</h2>
+    </div>
+    <div class="section-body">
+      <p class="kicker">샘플 메일 20건(API 수집·가상·익명 포함)을 기준으로 재는 항목이에요. 실제 계정 라이브 수집/웹 연동과 실사용 측정은 아직이라, 지금 값이 없는 항목과 일부 지표는 '아직' 또는 샘플/설계 기준이에요.</p>
+      <div class="table-wrap">
+        <table class="metrics">
+          <caption>지표별 지금 값·목표 값·재는 방법·점수예요.</caption>
+          <thead>
+            <tr>
+              <th scope="col">지표</th>
+              <th scope="col">지금 값</th>
+              <th scope="col">목표 값</th>
+              <th scope="col">재는 방법</th>
+              <th scope="col">점수</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">중요한 비즈니스 메일 분류 누락</th>
+              <td>0건(샘플 20건, smoke 기준)</td>
+              <td>누락 0건</td>
+              <td>샘플 20건에서 미분류된 건수</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">바로 확인 필요 메일 놓침</th>
+              <td><span class="status todo">아직</span></td>
+              <td>놓침 0건</td>
+              <td>샘플 20건 중 처리하지 않은 건수</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">보통 메일 답장 필요 여부 오판</th>
+              <td>0건(smoke 기준), 실설정은 안전 보류 3건</td>
+              <td>오판 0건</td>
+              <td>불필요한 초안과 필요한 초안 누락. 애매한 ‘확인 필요’는 제외</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">간단 초안 수정 시간</th>
+              <td><span class="status todo">아직</span></td>
+              <td>그대로 발송 또는 5분 안에 수정</td>
+              <td>초안이 있는 메일의 초안별 수정 시간</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">광고성 메일 처리</th>
+              <td>4/4 검출(샘플 기준)</td>
+              <td>광고성 95% 이상 걸러냄</td>
+              <td>광고성으로 분류한 비율</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">중요 메일의 광고성 오분류</th>
+              <td>0건(샘플 기준)</td>
+              <td>0건</td>
+              <td>중요 메일 샘플 중 광고성으로 분류된 건수</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">분류와 간단 초안의 일치</th>
+              <td>불일치 0(smoke 기준), 실설정은 안전 보류 3건</td>
+              <td>같은 내용 기반으로 서로 맞음</td>
+              <td>초안이 있는 메일의 분류와 초안 비교</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">메일 한 통 처리 시간</th>
+              <td><span class="status todo">아직</span></td>
+              <td>3분 이내</td>
+              <td>입력부터 결과 화면까지 걸린 시간</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">하루 총 소요 시간</th>
+              <td>약 1시간</td>
+              <td>40분 이하</td>
+              <td>수시 확인·읽기·답장 작성 포함</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">협업 메일 검수 시간</th>
+              <td><span class="status todo">아직</span></td>
+              <td>1분 이내</td>
+              <td>협업 메일 승인 요청부터 사용자 승인까지 걸린 시간</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">메일 적합도</th>
+              <td><span class="status todo">아직</span></td>
+              <td>고적합 기준 충족 시 초안을 그대로 쓰거나 5분 안에 고칠 수 있음</td>
+              <td>적합도 점수와 초안 확인·수정 기록 확인</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">자동 발송</th>
+              <td><span class="status done">없음(설계·코드)</span></td>
+              <td>자동 발송 없음, 모든 발송은 사용자 승인 뒤</td>
+              <td>승인 기록 없이 발송된 로그가 없는지 확인</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row">작업 등록 실패·허용되지 않은 수신자·위험 유형 발송 없음</th>
+              <td>부분(작업 등록은 범위 밖, 발송 없음은 설계)</td>
+              <td>작업 등록 실패나 허용되지 않은 수신자·위험 유형 발송 없음</td>
+              <td>작업 등록 결과와 발송 로그 확인</td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">점수는 아직 비어 있어요. 추정값은 계획 담당·개발 담당·평가 담당의 추천을 모아 중앙값을 쓰고, 안전 지표는 더 보수적인 값을 택해요. 자동 발송은 하지 않고 모든 초안은 사용자가 확인한 뒤 원래 계정에서 보내요. 협업·중요·금전/계약/법적 메일은 특히 사람이 확인해요. 광고성은 알림·화면에 0건을 목표로 하고, 95%는 중간 지표로만 봐요. 중요 메일 오분류 0건을 전제로만 적용해요. 평가는 평가 담당이 건별로 확인해요.</p>
+    </div>
+  </section>
+
+  <section id="item-3" class="panel" role="tabpanel" aria-labelledby="tab-3" hidden>
+    <div class="section-head">
+      <p class="num">3</p>
+      <h2>로드맵 Day 2~6</h2>
+    </div>
+    <div class="section-body">
+      <p class="kicker">Day 2~6의 확인할 것과 상태는 ‘아직’으로 통일했어요. 산출물이 확인되면 확인할 것에 근거와 날짜를 적고 완료로 바꿔요.</p>
+      <div class="table-wrap">
+        <table class="roadmap">
+          <caption>Day 2~6 목표와 확인할 것, 상태예요.</caption>
+          <thead>
+            <tr>
+              <th scope="col">목표</th>
+              <th scope="col">확인할 것</th>
+              <th scope="col">상태</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="day">Day 2</span> — 주제와 에이전트 팀</th>
+              <td>오늘 한 모든 작업.</td>
+              <td><span class="status done">완료</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="day">Day 3</span> — 검수 단위로 나눠 맡기기</th>
+              <td><span class="status todo">아직</span></td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="day">Day 4</span> — 채점하고 고치기</th>
+              <td><span class="status todo">아직</span></td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="day">Day 5</span> — GitHub에 올리고 발표 준비</th>
+              <td><span class="status todo">아직</span></td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="day">Day 6</span> — 발표</th>
+              <td><span class="status todo">아직</span></td>
+              <td><span class="status todo">아직</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="item-4" class="panel" role="tabpanel" aria-labelledby="tab-4" hidden>
+    <div class="section-head">
+      <p class="num">4</p>
+      <h2>막힌 것과 도움이 필요한 것</h2>
+    </div>
+    <div class="section-body">
+      <h3>막힌 것</h3>
+      <ul>
+        <li><code>keyring</code>은 설치됐지만 자격증명이 등록되지 않아 <code>MISSING</code>이에요. 실제 계정 라이브 수집/분류가 안 돼요.</li>
+        <li>실제 <code>allowed_senders</code>가 비어 있어 초안이 보류돼요. 주소록에도 승인된 실발신자가 없어요.</li>
+        <li>웹 목록의 임시 본문 초안 생성·복사·승인/취소와 `/api/collect` 수집 버튼은 묶음 2에서 구현됐어요. 실계정 라이브 연결과 운영 <code>allowed_senders</code> 승인은 대표님 입력/승인 후 진행해요.</li>
+        <li>Gmail 자동 갱신은 없고 수동 재발급 절차만 있어요.</li>
+      </ul>
+
+      <h3>도움이 필요한 것</h3>
+      <ul>
+        <li>자격증명 등록(<code>work/register_credentials.py</code>)과 실제 계정 읽기 전용 연결 승인</li>
+        <li>운영 <code>allowed_senders</code> 승인 목록/주소록 반영</li>
+        <li>묶음 2에서 `/api/collect` 웹 수집 버튼, 암호화 임시 저장·30일 파기, 목록에서 바로 초안 생성을 구현했어요. 웹-실제 수집 연동은 CLI 수집 후 웹 확인과 웹 수집 버튼을 병행하고, 본문은 암호화 임시 저장 후 30일 파기(원본 .eml·첨부 평문 보관 없음)로 정해요. 남은 결정은 실계정 연결 범위와 운영 발신자 승인이에요.</li>
+        <li>실라벨/성능 벤치마크 데이터(선택)와 <code>biz_06</code> 첨부 우선 여부 결정</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="item-5" class="panel" role="tabpanel" aria-labelledby="tab-5" hidden>
+    <div class="section-head">
+      <p class="num">5</p>
+      <h2>결과물 링크</h2>
+    </div>
+    <div class="section-body">
+      <p class="kicker">이 폴더에 있는 파일이에요.</p>
+      <ul class="links">
+        <li><a href="topic.html">topic.html</a> <span class="kind">— 주제 페이지</span></li>
+        <li><a href="agents-plan.md">agents-plan.md</a> <span class="kind">— 에이전트 계획표</span></li>
+        <li><a href="draft.md">draft.md</a> <span class="kind">— 요구사항 초안</span></li>
+        <li><a href="agents-memo.txt">agents-memo.txt</a> <span class="kind">— 일상 메모</span></li>
+        <li><a href="index.html">index.html</a> <span class="kind">— 이 현황판</span></li>
+      </ul>
+    </div>
+  </section>
+    </div>
+  </div>
+</main>
+<script>
+  const tabs = Array.from(document.querySelectorAll('.tab'));
+  const panels = tabs.map((tab) => document.getElementById(tab.dataset.target));
+
+  function activateTab(target, focusTab) {
+    tabs.forEach((tab, index) => {
+      const active = tab.dataset.target === target;
+      tab.classList.toggle('active', active);
+      tab.setAttribute('aria-selected', active ? 'true' : 'false');
+      tab.tabIndex = active ? 0 : -1;
+      if (active && focusTab) {
+        tab.focus();
+      }
+    });
+    panels.forEach((panel) => {
+      if (panel) {
+        panel.hidden = panel.id !== target;
+      }
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => activateTab(tab.dataset.target, false));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') {
+        return;
+      }
+      event.preventDefault();
+      const direction = event.key === 'ArrowRight' ? 1 : -1;
+      const nextIndex = (index + direction + tabs.length) % tabs.length;
+      activateTab(tabs[nextIndex].dataset.target, true);
+    });
+  });
+
+  activateTab('item-1', false);
+</script>
+</body>
+</html>

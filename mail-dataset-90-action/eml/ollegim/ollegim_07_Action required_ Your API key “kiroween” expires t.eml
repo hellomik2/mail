@@ -1,0 +1,452 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7108:8d86:b0:68e:eca1:d996 with SMTP id qs6csp6607gdb;
+        Mon, 21 Dec 2026 01:03:14 -0800 (PST)
+X-Received: by 2002:a05:6870:16e8:b0:518:97c1:4681 with SMTP id 586e51a60fabf-51897c14de0mr262517fac.42.1797843794296;
+        Mon, 21 Dec 2026 01:03:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797843794; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nZuulULaP1RZf0cNmtF3ulu2xNRz6stTT5Pe1CKxCtGpehzvtOAoiJcG4B+MgQWzsQ
+         kEFW84fvkABCC+Lvl+oia+o1sb5gu180YGHAZSIwI1WaIyZZ7g6RaROuafvXmejVXLYr
+         zxN0fdRZPhteOMTlNaRZbE5XqpOlf1TRN0bfV1oCQdorghzoM/r8xEBVTNyz4uSrLF7y
+         /gFHBd99Vv6HhNfJMY7StmVX49SumKRLlULiFmAxK1ReQsE9BZO5fTCySwgHu/uqBPin
+         2Q81vUGU9JmrDDrNfMvKEJHwhOf2jc92z7t+6HZAOVWaFT0y9i/5kN9vuq1FQgunhpAv
+         V4eg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:reply-to:subject:message-id:mime-version:from:date
+         :content-transfer-encoding:dkim-signature:dkim-signature;
+        bh=b7AWTAHryas5wSfhsYFvXaytiUZP1JeL9uvNjatcLo0=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=jw/W9THhH59qzWEUEItegNUp8UOIarFNQb537FtCEXFjJlbBwml/z7IQKwclgw0QaS
+         j+0TD+/trg+5JDkFoB+6YjkZ4fE1Qj8050/JvEscDpaQBeiETWc1tGCBmDgN2YpNhw24
+         WDuRUCckR3vkUAFQOsSTF7z+KAErdQRIC/STmRYJ8l9yGwL4wInAQASkOZvK5e/Q6phL
+         CutSOS1F4/JIsDbE/cvfw0kUlwiVLW6QGx4raZYM346C7LQYWVm1ytGAGuAFKFQ52wKJ
+         eWsyIIWZ+kMD8/pvj1mwiLEmCi5U88IY4wvC917cBYbcBP+OBwE7ZngT8agxdBQfY/cH
+         iNxA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@mail.anthropic.com header.s=s1 header.b=RgQigE5S;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=o1CWZ3j6;
+       spf=pass (google.com: domain of bounces+31859940-17f7-ollegim=gmail.com@em9672.mail.anthropic.com designates 168.245.101.31 as permitted sender) smtp.mailfrom="bounces+31859940-17f7-ollegim=gmail.com@em9672.mail.anthropic.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=mail.anthropic.com
+Return-Path: <bounces+31859940-17f7-ollegim=gmail.com@em9672.mail.anthropic.com>
+Received: from o8.ptr6101.mail.anthropic.com (o8.ptr6101.mail.anthropic.com. [168.245.101.31])
+        by mx.google.com with ESMTPS id 586e51a60fabf-5120dfb6966si8697167fac.265.2026.12.21.01.03.14
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 21 Dec 2026 01:03:14 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+31859940-17f7-ollegim=gmail.com@em9672.mail.anthropic.com designates 168.245.101.31 as permitted sender) client-ip=168.245.101.31;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@mail.anthropic.com header.s=s1 header.b=RgQigE5S;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=o1CWZ3j6;
+       spf=pass (google.com: domain of bounces+31859940-17f7-ollegim=gmail.com@em9672.mail.anthropic.com designates 168.245.101.31 as permitted sender) smtp.mailfrom="bounces+31859940-17f7-ollegim=gmail.com@em9672.mail.anthropic.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=mail.anthropic.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mail.anthropic.com;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	reply-to:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1797843793;
+	bh=b7AWTAHryas5wSfhsYFvXaytiUZP1JeL9uvNjatcLo0=;
+	b=RgQigE5SCT2gYixdBfBtvqnrh84YNIh2uQJ+zOxiGBCBw5Qb7dNmZOwypX+JUsmLMHU2
+	2kUCvKs/oKugpkgRDyPwmUP+lZo+1qKkyxr9z2x3a4MnOxjwHoVDO/VKNRcN67pSClJEL0
+	x7r7edDP5YYQJmOkd1xzvSqkH1uINAo7V1rWwVXiAPoW87HD79g6rNIepfK1O9GiTFYS1V
+	I5CoPNoO1jeLkwW+qg2bsehWXMsf1G3neQuRQALJSYYqIL4ZNXdnC24NhLtNXXXRwcS5ar
+	aqEGCzMx2uH1BElMSxDHnwyCMU8BGnyvUW6J3BkeB5uVJn7+oUXGf+mjsYut7+4Q==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	reply-to:to:cc:content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1797843793;
+	bh=b7AWTAHryas5wSfhsYFvXaytiUZP1JeL9uvNjatcLo0=;
+	b=o1CWZ3j61fOsZ6GsqXtclJqXBXbnUDPXOEbUPa8+D5nlCAoCKDoNPS3hUnPqlcpUlcIc
+	VYYhIxYwTeXYUmjwg8v1qW0Dkl9CRkfYXJ8AK+uO02H7pUSlwdZz/le8Axt3VDH+lr6ymD
+	VQer2Ri8z716SfFgQxWmNyW98xjpJ40ZM=
+Received: by recvd-8cf98b765-vmrqv with SMTP id recvd-8cf98b765-vmrqv-1-6B28EB51-1E
+	2026-12-21 09:03:13.672636888 +0000 UTC m=+391138.693614078
+Received: from MzE4NTk5NDA (unknown)
+	by geopod-ismtpd-100 (SG) with HTTP
+	id kWUxuTy8R56dH-Q2Zj_rlQ
+	Mon, 21 Dec 2026 09:03:13.661 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Date: Mon, 21 Dec 2026 09:03:13 +0000 (UTC)
+From: Anthropic <no-reply-gDG2jlvkd8n3fRmdKhKTiQ@mail.anthropic.com>
+Mime-Version: 1.0
+Message-ID: <kWUxuTy8R56dH-Q2Zj_rlQ@geopod-ismtpd-100>
+Subject: Action required: Your API key =?UTF-8?B?4oCca2lyb3dlZW7igJ0=?=
+ expires tomorrow
+Reply-To: Anthropic <no-reply-gDG2jlvkd8n3fRmdKhKTiQ@mail.anthropic.com>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2ER8FFSRQkMo5zcpY7gjGOtyufzMaiVzuQnPAa6i0Sb2YC6vr4a0QCpdYDf?=
+ =?us-ascii?Q?vd0slAcp3Rbq5nOhnHWozWSnWl1qeQFHDnCdIol?=
+ =?us-ascii?Q?Qf322QYIuxofRW7QiB72qD89I7oJvgSLrjNE2kZ?=
+ =?us-ascii?Q?9KdjznNOcaHVSZcH18QCGLKDFLV=2FEPa4+fnVvET?=
+ =?us-ascii?Q?ZiDJShQTxStxH7iseMsUtXkPwhyi9MasgQ=2FqYT0?=
+ =?us-ascii?Q?HJwwIf8uQnJmEVqLiL4CfRvg+oJ9gGAchfdPrt+?=
+ =?us-ascii?Q?y91nq4zvwHnnl2wS2UN9V=2Fds8g=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BqAFEhjr7L5hwr+=2FdKejwhJSIGom3KureJpcr?=
+ =?us-ascii?Q?Ve2sYRmbFkgCZ+bm56lgnimXoD+UqtJpIF7xrSM?=
+ =?us-ascii?Q?Klt4OrQ+LKmuk4Bt1btrvJO6Y79j+LZMXOAHItm?=
+ =?us-ascii?Q?CuAuH9aEXLWBNh8MIjVxtH529XmlJNmL2tvWxJO?=
+ =?us-ascii?Q?Wvx0p=2FibAWjzI82Nbm?=
+To: ollegim@gmail.com
+X-Entity-ID: u001.+hTscy7rO4MXV2fUis5gmA==
+
+
+
+<!doctype html><html lang=3D"en-US" dir=3D"auto" xmlns=3D"http://www.w3.org=
+/1999/xhtml" xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schem=
+as-microsoft-com:office:office"><head><title>Claude</title><!--[if !mso]><!=
+--><meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge"><!--<![endif]=
+--><meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8"=
+><meta name=3D"viewport" content=3D"width=3Ddevice-width,initial-scale=3D1"=
+><style type=3D"text/css">#outlook a { padding:0; }
+      body { margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size=
+-adjust:100%; }
+      table, td { border-collapse:collapse;mso-table-lspace:0pt;mso-table-r=
+space:0pt; }
+      img { border:0;height:auto;line-height:100%; outline:none;text-decora=
+tion:none;-ms-interpolation-mode:bicubic; }
+      p { display:block;margin:13px 0; }</style><!--[if mso]>
+    <noscript>
+    <xml>
+    <o:OfficeDocumentSettings>
+      <o:AllowPNG/>
+      <o:PixelsPerInch>96</o:PixelsPerInch>
+    </o:OfficeDocumentSettings>
+    </xml>
+    </noscript>
+    <![endif]--><!--[if lte mso 11]>
+    <style type=3D"text/css">
+      .mj-outlook-group-fix { width:100% !important; }
+    </style>
+    <![endif]--><!--[if !mso]><!--><link href=3D"https://fonts.googleapis.c=
+om/css?family=3DRoboto:300,400,500,700" rel=3D"stylesheet" type=3D"text/css=
+"><style type=3D"text/css">@import url(https://fonts.googleapis.com/css?fam=
+ily=3DRoboto:300,400,500,700);</style><!--<![endif]--><style type=3D"text/c=
+ss">@media only screen and (min-width:480px) {
+        .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.mj-column-per-65 { width:65% !important; max-width: 65%; }
+.mj-column-per-35 { width:35% !important; max-width: 35%; }
+      }</style><style media=3D"screen and (min-width:480px)">.moz-text-html=
+ .mj-column-per-100 { width:100% !important; max-width: 100%; }
+.moz-text-html .mj-column-per-65 { width:65% !important; max-width: 65%; }
+.moz-text-html .mj-column-per-35 { width:35% !important; max-width: 35%; }<=
+/style><style type=3D"text/css">@media only screen and (max-width:479px) {
+      table.mj-full-width-mobile { width: 100% !important; }
+      td.mj-full-width-mobile { width: auto !important; }
+    }</style><style type=3D"text/css">a[x-apple-data-detectors] {
+            color: inherit !important;
+            text-decoration: none !important;
+          }
+          .layout-content div {
+            text-wrap: balance;
+          }
+          .layout-body-left div,
+          .layout-header-left div,
+          .layout-content div ul,
+          .layout-content div ol,
+          .layout-content div table {
+            text-wrap: wrap;
+          }
+          @media only screen and (max-width: 480px) {
+            .layout-body {
+              padding-left: 32px !important;
+              padding-right: 32px !important;
+            }
+            .layout-btn a {
+              padding-left: 19px !important;
+              padding-right: 19px !important;
+            }
+            .footer-address div {
+              max-width: 13.2em;
+            }
+            .footer-social {
+              text-align: left !important;
+            }
+            .layout-feature-card {
+              max-width: 265px !important;
+              margin: 0 auto 16px !important;
+            }
+          }
+          @media only screen and (min-width: 480px) {
+            .footer-social {
+              padding-left: 0 !important;
+              text-align: right !important;
+            }
+          }</style><meta name=3D"color-scheme" content=3D"light"><meta name=
+=3D"supported-color-schemes" content=3D"light"><meta name=3D"format-detecti=
+on" content=3D"telephone=3Dno, date=3Dno, address=3Dno, email=3Dno"><!--[if=
+ !mso]><!--><style type=3D"text/css">@font-face {
+                font-family: 'Anthropic Sans';
+                src: url('https://assets.claude.ai/Fonts/AnthropicSans-Text=
+-Regular-Static.otf') format('opentype');
+                font-weight: 400;
+                font-style: normal;
+              }
+              @font-face {
+                font-family: 'Anthropic Sans';
+                src: url('https://assets.claude.ai/Fonts/AnthropicSans-Text=
+-Bold-Static.otf') format('opentype');
+                font-weight: 700;
+                font-style: normal;
+              }</style><!--<![endif]--></head><body style=3D"word-spacing:n=
+ormal;background-color:#FFFFFF;"><div style=3D"background-color:#FFFFFF;" l=
+ang=3D"en-US" dir=3D"auto"><!--[if mso | IE]><table align=3D"center" border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation"=
+ style=3D"width:640px;" width=3D"640" ><tr><td style=3D"line-height:0px;fon=
+t-size:0px;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:=
+0px auto;max-width:640px;"><table align=3D"center" border=3D"0" cellpadding=
+=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody=
+><tr><td style=3D"direction:ltr;font-size:0px;padding:20px 0;padding-bottom=
+:0;padding-top:40px;text-align:center;"><!--[if mso | IE]><table role=3D"pr=
+esentation" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=
+=3D"" style=3D"vertical-align:top;width:640px;" ><![endif]--><div class=3D"=
+mj-column-per-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:l=
+eft;direction:ltr;display:inline-block;vertical-align:top;width:100%;"><tab=
+le border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" s=
+tyle=3D"vertical-align:top;" width=3D"100%"><tbody><tr><td align=3D"center"=
+ style=3D"font-size:0px;padding:10px 25px;padding-top:0;padding-bottom:0;wo=
+rd-break:break-word;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" role=3D"presentation" style=3D"border-collapse:collapse;border-spacing:0=
+px;"><tbody><tr><td style=3D"width:196px;"><img alt=3D"Claude Console" src=
+=3D"https://platform.claude.com/images/claude_console_chip.png" style=3D"bo=
+rder:0;display:block;outline:none;text-decoration:none;height:32px;width:10=
+0%;font-size:13px;" width=3D"196" height=3D"32"></td></tr></tbody></table><=
+/td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><![endif=
+]--></td></tr></tbody></table></div><!--[if mso | IE]></td></tr></table><ta=
+ble align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=
+=3D"" role=3D"presentation" style=3D"width:640px;" width=3D"640" ><tr><td s=
+tyle=3D"line-height:0px;font-size:0px;mso-line-height-rule:exactly;"><![end=
+if]--><div style=3D"margin:0px auto;max-width:640px;"><table align=3D"cente=
+r" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" s=
+tyle=3D"width:100%;"><tbody><tr><td style=3D"direction:ltr;font-size:0px;pa=
+dding:20px 0;padding-bottom:0;padding-top:48px;text-align:center;"><!--[if =
+mso | IE]><table role=3D"presentation" border=3D"0" cellpadding=3D"0" cells=
+pacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;width:640px;" >=
+<![endif]--><div class=3D"mj-column-per-100 mj-outlook-group-fix" style=3D"=
+font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-a=
+lign:top;width:100%;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"=
+0" role=3D"presentation" style=3D"vertical-align:top;" width=3D"100%"><tbod=
+y><tr><td align=3D"left" style=3D"font-size:0px;padding:0;padding-left:32px=
+;word-break:break-word;"><div style=3D"font-family:Arial;font-size:13px;lin=
+e-height:1;text-align:left;color:#000000;"><div aria-hidden=3D"true" style=
+=3D"width:88px;height:88px;margin:0;background:url('https://claude.ai/image=
+s/email/object_key.gif') center / contain no-repeat, url('https://claude.ai=
+/images/email/object_key_poster.png') center / contain no-repeat;border-rad=
+ius:20px;overflow:hidden"></div></div></td></tr></tbody></table></div><!--[=
+if mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table></div>=
+<!--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D=
+"width:640px;" width=3D"640" ><tr><td style=3D"line-height:0px;font-size:0p=
+x;mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;=
+max-width:640px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td =
+style=3D"direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0;paddin=
+g-top:32px;text-align:center;"><!--[if mso | IE]><table role=3D"presentatio=
+n" border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" styl=
+e=3D"vertical-align:top;width:640px;" ><![endif]--><div class=3D"mj-column-=
+per-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;direct=
+ion:ltr;display:inline-block;vertical-align:top;width:100%;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"v=
+ertical-align:top;" width=3D"100%"><tbody><tr><td align=3D"left" style=3D"f=
+ont-size:0px;padding:10px 25px;padding-top:0;padding-bottom:12px;padding-le=
+ft:32px;word-break:break-word;"><div style=3D"font-family:Anthropic Sans, s=
+ystem-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:28px;fon=
+t-weight:bold;line-height:34px;text-align:left;color:#141413;">API key expi=
+ring soon</div></td></tr><tr><td align=3D"left" class=3D"layout-letter" sty=
+le=3D"font-size:0px;padding:10px 25px;padding-right:32px;padding-left:32px;=
+word-break:break-word;"><div style=3D"font-family:Anthropic Sans, system-ui=
+, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:16px;line-height=
+:24px;text-align:left;color:#3D3929;"><p style=3D"margin: 0 0 16px;">The AP=
+I key <strong>kiroween</strong> (<code>apikey_01PDUqTMRwQC9Xn7teNFwB8A</cod=
+e>) in your organization =E2=80=9C=EA=B9=80=EC=9E=AC=EA=B2=B8=E2=80=99s Ind=
+ividual Org=E2=80=9D expires tomorrow, December 23, 2026 (UTC).</p><p style=
+=3D"margin: 0 0 16px;">Once expired, all API requests using this key will b=
+e rejected with an authentication error. To avoid service interruption, cre=
+ate a new key and rotate any clients before this one expires.</p><p style=
+=3D"margin: 0;">For more on authentication, see the <a href=3D"https://url8=
+792.mail.anthropic.com/ls/click?upn=3Du001.rFcAmKXLOm9u6wLRWHIUYSyi8Ot2-2Fn=
+NyQVY4hpmDkiplXlMNN7mwJPfGqGaE9u1CR1LxhLnBl-2BKzLx2OYDQiJmuFLDBFkFBtIX26Hi2=
+D61k-3DCJva_IyoqhBUqKMKPvzad5NHcUhICIi5lfu-2BRUeLRhmPiZIifQbMyqBshvQbgFgNw4=
+XiJFZUrvjUwdW84Qi4KSUtdA-2BeC9jB4byuDD4rxKaEBLfua5p8YyxFU-2BjAGt5VqFZEo3MH5=
+Kw00gfAuYTCaUCGWoU0OJSeINU2wppUYfSXCcuLfMBgCDlDdZNdOU-2F-2BFPzSAV5cGACL1mTx=
+d3jovkwve5kk2yNaR3qO-2F7-2BBke2mIRlIihP6mtokPJxn1986uUBA8ls5mmbGftjOIPea71J=
+KB2MuPb-2FI8ltHQCIYUdyGV6cjn1cALO6bhh4rdTvK2XfdgVMd6rxXPo2kP-2FofACvYcmH0A-=
+2BHrtNUbuUdEMkNpJ8uRFaP9SMjBFIPjjJvxJ2DW-2B" style=3D"color: inherit;">docu=
+mentation</a>.</p></div></td></tr><tr><td align=3D"left" class=3D"layout-bt=
+n" style=3D"font-size:0px;padding:10px 25px;padding-top:8px;padding-bottom:=
+32px;padding-left:32px;word-break:break-word;"><table border=3D"0" cellpadd=
+ing=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"border-collapse:=
+separate;line-height:100%;"><tbody><tr><td align=3D"center" bgcolor=3D"#141=
+413" role=3D"presentation" style=3D"border:1px solid #141413;border-radius:=
+10px;cursor:auto;mso-padding-alt:13px 35px;background:#141413;" valign=3D"m=
+iddle"><p style=3D"display: inline-block; background: #141413; color: #ffff=
+ff; font-family: Anthropic Sans, system-ui, Segoe UI, Roboto, Helvetica, Ar=
+ial, sans-serif; font-size: 13px; font-weight: bold; line-height: 120%; mar=
+gin: 0; text-decoration: none; text-transform: none; mso-padding-alt: 0px; =
+border-radius: 10px; padding: 0;"><a href=3D"https://url8792.mail.anthropic=
+.com/ls/click?upn=3Du001.rFcAmKXLOm9u6wLRWHIUYSyi8Ot2-2FnNyQVY4hpmDkipjKXrs=
+9ofw-2BpfUyH4d3w8y99TNjj1HC1sENyAuXKy-2FrQ-3D-3DPKmZ_IyoqhBUqKMKPvzad5NHcUh=
+ICIi5lfu-2BRUeLRhmPiZIifQbMyqBshvQbgFgNw4XiJFZUrvjUwdW84Qi4KSUtdA-2BeC9jB4b=
+yuDD4rxKaEBLfua5p8YyxFU-2BjAGt5VqFZEo3MH5Kw00gfAuYTCaUCGWoZk6Vt1OiHUimevYLc=
+fykajNA7hdT4Ov78t0Ak8tw5TZbxRvJepNr0RrH776PLRxWxPCGo-2BHqe-2B4s4HamuXI-2FQ9=
+8Gij43ijLYInehPU4XiGt3vOtFJmSQg1x-2FZUIZwbwM6-2B48shWWc8QwnjNwkRMrHhpAaJ7bL=
+zcBAO6Nw256K9YfR4RV8K7r-2FGwdc0r74z-2BzF52OFfdva0-2FiQPYdRfPq8guZLqyXlbOYqw=
+1d-2FGajs-2Bj" style=3D"text-decoration: none; line-height: 20px; color: wh=
+ite; font-size: 18px; display: inline-block; padding: 13px 35px;">Manage ke=
+ys</a></p></td></tr></tbody></table></td></tr></tbody></table></div><!--[if=
+ mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><!=
+--[if mso | IE]></td></tr></table><table align=3D"center" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D"w=
+idth:640px;" width=3D"640" ><tr><td style=3D"line-height:0px;font-size:0px;=
+mso-line-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;ma=
+x-width:640px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cell=
+spacing=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td st=
+yle=3D"direction:ltr;font-size:0px;padding:20px 0;padding-bottom:0;padding-=
+top:48px;text-align:center;"><!--[if mso | IE]><table role=3D"presentation"=
+ border=3D"0" cellpadding=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=
+=3D"vertical-align:top;width:640px;" ><![endif]--><div class=3D"mj-column-p=
+er-100 mj-outlook-group-fix" style=3D"font-size:0px;text-align:left;directi=
+on:ltr;display:inline-block;vertical-align:top;width:100%;"><table border=
+=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"v=
+ertical-align:top;" width=3D"100%"><tbody><tr><td align=3D"center" style=3D=
+"font-size:0px;padding:0 32px;word-break:break-word;"><p style=3D"border-to=
+p:solid 1px #DDDDDD;font-size:1px;margin:0px auto;width:100%;"></p><!--[if =
+mso | IE]><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" style=3D"border-top:solid 1px #DDDDDD;font-size:1px;margin:0px auto=
+;width:576px;" role=3D"presentation" width=3D"576px" ><tr><td style=3D"heig=
+ht:0;line-height:0;"> =C2=A0
+</td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if mso |=
+ IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[if =
+mso | IE]></td></tr></table><table align=3D"center" border=3D"0" cellpaddin=
+g=3D"0" cellspacing=3D"0" class=3D"" role=3D"presentation" style=3D"width:6=
+40px;" width=3D"640" ><tr><td style=3D"line-height:0px;font-size:0px;mso-li=
+ne-height-rule:exactly;"><![endif]--><div style=3D"margin:0px auto;max-widt=
+h:640px;"><table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacin=
+g=3D"0" role=3D"presentation" style=3D"width:100%;"><tbody><tr><td style=3D=
+"direction:ltr;font-size:0px;padding:20px 0;padding-top:24px;text-align:cen=
+ter;"><!--[if mso | IE]><table role=3D"presentation" border=3D"0" cellpaddi=
+ng=3D"0" cellspacing=3D"0"><tr><td class=3D"" style=3D"vertical-align:top;w=
+idth:416px;" ><![endif]--><div class=3D"mj-column-per-65 mj-outlook-group-f=
+ix" style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-blo=
+ck;vertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=
+=3D"100%"><tbody><tr><td align=3D"left" style=3D"font-size:0px;padding:10px=
+ 25px;padding-bottom:4px;padding-left:32px;word-break:break-word;"><div sty=
+le=3D"font-family:Anthropic Sans, system-ui, Segoe UI, Roboto, Helvetica, A=
+rial, sans-serif;font-size:14px;line-height:24px;text-align:left;color:#737=
+163;">Anthropic, PBC</div></td></tr><tr><td align=3D"left" class=3D"footer-=
+address" style=3D"font-size:0px;padding:10px 25px;padding-top:0;padding-rig=
+ht:10px;padding-left:32px;word-break:break-word;"><div style=3D"font-family=
+:Anthropic Sans, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;=
+font-size:14px;line-height:24px;text-align:left;color:#737163;">548 Market =
+St, PMB 90375, San Francisco, CA 94104</div></td></tr><tr><td align=3D"left=
+" style=3D"font-size:0px;padding:10px 25px;padding-top:8px;padding-left:32p=
+x;word-break:break-word;"><div style=3D"font-family:Anthropic Sans, system-=
+ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;font-size:14px;line-heig=
+ht:24px;text-align:left;color:#737163;"><a href=3D"https://url8792.mail.ant=
+hropic.com/ls/click?upn=3Du001.rFcAmKXLOm9u6wLRWHIUYc0QkMTx61-2B0VNcZthi30m=
+yKv6o51Mmuf6-2Fasw4G-2FEWnb7e2_IyoqhBUqKMKPvzad5NHcUhICIi5lfu-2BRUeLRhmPiZI=
+ifQbMyqBshvQbgFgNw4XiJFZUrvjUwdW84Qi4KSUtdA-2BeC9jB4byuDD4rxKaEBLfua5p8YyxF=
+U-2BjAGt5VqFZEo3MH5Kw00gfAuYTCaUCGWoaRPG-2Bp-2FfLnMzHXBtoHsqcNqrqbudrSRdFig=
+hJ57kpBvvYsrHNHaq1VRVI0-2Fz-2FO02t6CCcTTXFfkjxSjk42Z77w5ARm3EgU7zdassq05vHi=
+unVgo6xGSRM2H5p3Rc0zUNlKWdbYZCHO-2F0RuPUxrhhvcO6pAl8xf5JBctWF1YzxMSXSelUNCD=
+j82PUIfK4jnDv4fR5JObZvrn-2F95vbUAwSEwws3Ki3OEfI6MVQ-2FQ4DnMZ" style=3D"colo=
+r: inherit;">Help</a> =C2=B7 <a href=3D"https://url8792.mail.anthropic.com/=
+ls/click?upn=3Du001.rFcAmKXLOm9u6wLRWHIUYb57odYuMXptiIvSnUIhs1OeXNnA7r2WnG1=
+nFhdZo1sfosm2LvANeU55RgTPXis-2BZg-3D-3DTE3B_IyoqhBUqKMKPvzad5NHcUhICIi5lfu-=
+2BRUeLRhmPiZIifQbMyqBshvQbgFgNw4XiJFZUrvjUwdW84Qi4KSUtdA-2BeC9jB4byuDD4rxKa=
+EBLfua5p8YyxFU-2BjAGt5VqFZEo3MH5Kw00gfAuYTCaUCGWoX-2FQZnKxFNE7wPNeF6-2Fr9ky=
+2Z21-2FgDa-2BwhhirzCMie1zVoP-2FL8-2FmCUMo8cgnj-2BkajZts7JfDi71o1ZuvNCDjpJmb=
+Lfa5oF6bdJRP8tni8zpUQkBBODyIFN-2BurjH2jh16fFhzA21MzewO6nUf8wUKbWMcKYZKi-2F5=
+eLUS1g4A-2FJS3X2krGX53F9qJKBt60Zim9if7Ymw9LBrumVwT4AzR3cNh-2FvBbNFWV3mIlRbf=
+F3MPfF" style=3D"color: inherit;">Privacy</a></div></td></tr></tbody></tabl=
+e></div><!--[if mso | IE]></td><td class=3D"" style=3D"vertical-align:top;w=
+idth:224px;" ><![endif]--><div class=3D"mj-column-per-35 mj-outlook-group-f=
+ix" style=3D"font-size:0px;text-align:left;direction:ltr;display:inline-blo=
+ck;vertical-align:top;width:100%;"><table border=3D"0" cellpadding=3D"0" ce=
+llspacing=3D"0" role=3D"presentation" style=3D"vertical-align:top;" width=
+=3D"100%"><tbody><tr><td align=3D"right" class=3D"footer-social" style=3D"f=
+ont-size:0px;padding:10px 25px;padding-right:26px;padding-left:26px;word-br=
+eak:break-word;"><!--[if mso | IE]><table align=3D"right" border=3D"0" cell=
+padding=3D"0" cellspacing=3D"0" role=3D"presentation" ><tr><td><![endif]-->=
+<table align=3D"right" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" rol=
+e=3D"presentation" style=3D"float:none;display:inline-table;"><tbody><tr><t=
+d style=3D"padding:0 6px;vertical-align:middle;"><table border=3D"0" cellpa=
+dding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"background:tra=
+nsparent;border-radius:3px;width:20px;"><tbody><tr><td style=3D"font-size:0=
+;height:20px;vertical-align:middle;width:20px;"><a href=3D"https://url8792.=
+mail.anthropic.com/ls/click?upn=3Du001.rFcAmKXLOm9u6wLRWHIUYTunkcA8snytEMgI=
+tdf1QK4-3DSyXe_IyoqhBUqKMKPvzad5NHcUhICIi5lfu-2BRUeLRhmPiZIifQbMyqBshvQbgFg=
+Nw4XiJFZUrvjUwdW84Qi4KSUtdA-2BeC9jB4byuDD4rxKaEBLfua5p8YyxFU-2BjAGt5VqFZEo3=
+MH5Kw00gfAuYTCaUCGWobFCwb99sEj1yMVt54VdVv-2BJ9oECtK2w9ILGvYYi36-2F3fcozVmgp=
+09zlEM-2Fbwu0x0Ul4PbOFpuKUP-2B1TKbofXsTmKBAACsM9AYy2HMAKUn62lRJ-2F-2B2qEs7L=
+6aeHUuHY-2BTnnvouwawdf5FuLcxydrXs6l-2BVmoDv1aB8shD-2BbXKVCRS5X4Zkcck-2FuDfH=
+pD5TfEQXfwXqggcjiMdo8-2FkaEJc3bc2PyJaR8IWSHhe3hB9rdk" target=3D"_blank" sty=
+le=3D"color: inherit;"><img alt=3D"X (Twitter)" height=3D"20" src=3D"https:=
+//claude.ai/images/email/social_x.png" style=3D"border-radius:3px;display:b=
+lock;" width=3D"20"></a></td></tr></tbody></table></td></tr></tbody></table=
+><!--[if mso | IE]></td><td><![endif]--><table align=3D"right" border=3D"0"=
+ cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"float:n=
+one;display:inline-table;"><tbody><tr><td style=3D"padding:0 6px;vertical-a=
+lign:middle;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=
+=3D"presentation" style=3D"background:transparent;border-radius:3px;width:2=
+0px;"><tbody><tr><td style=3D"font-size:0;height:20px;vertical-align:middle=
+;width:20px;"><a href=3D"https://url8792.mail.anthropic.com/ls/click?upn=3D=
+u001.rFcAmKXLOm9u6wLRWHIUYa6GzH-2BFtbEVfexYT4qRVAXTuvhFSvPPB6eXixMqcn0Qo8kB=
+aztZuTebdqRJgTAnKw-3D-3DfYHr_IyoqhBUqKMKPvzad5NHcUhICIi5lfu-2BRUeLRhmPiZIif=
+QbMyqBshvQbgFgNw4XiJFZUrvjUwdW84Qi4KSUtdA-2BeC9jB4byuDD4rxKaEBLfua5p8YyxFU-=
+2BjAGt5VqFZEo3MH5Kw00gfAuYTCaUCGWofgMtXzBwAduZiHqHRrgxy0jxcMmmB4-2BgXsbi1eo=
+hvQHd2vCbrNF1H8RGG5C3Okwke2jpAVVeiJf-2B7Wkj4wxBGGKx4D3cxvr-2BUeg7hK4b5H8FZN=
+phViyF061Hs4wysH-2FB8Qv1jVPjau1xUG9zGAS1DAQqmGVp5L0Xjly3cdKLkak3F8t5o8q9V3Z=
+Br2wck-2BIFHwzO-2FKV6UfHGgQagJjy8dqo7W3NvMUVBOvMwk-2Fx83VJ" target=3D"_blan=
+k" style=3D"color: inherit;"><img alt=3D"LinkedIn" height=3D"20" src=3D"htt=
+ps://claude.ai/images/email/social_linkedin.png" style=3D"border-radius:3px=
+;display:block;" width=3D"20"></a></td></tr></tbody></table></td></tr></tbo=
+dy></table><!--[if mso | IE]></td><td><![endif]--><table align=3D"right" bo=
+rder=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=
+=3D"float:none;display:inline-table;"><tbody><tr><td style=3D"padding:0 6px=
+;vertical-align:middle;"><table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" role=3D"presentation" style=3D"background:transparent;border-radius:=
+3px;width:20px;"><tbody><tr><td style=3D"font-size:0;height:20px;vertical-a=
+lign:middle;width:20px;"><a href=3D"https://url8792.mail.anthropic.com/ls/c=
+lick?upn=3Du001.rFcAmKXLOm9u6wLRWHIUYbSvu-2Fvdza4oBX08-2Bjz7HBUqHt0DkKo-2Fb=
+CEifuBIz5gsUsKK_IyoqhBUqKMKPvzad5NHcUhICIi5lfu-2BRUeLRhmPiZIifQbMyqBshvQbgF=
+gNw4XiJFZUrvjUwdW84Qi4KSUtdA-2BeC9jB4byuDD4rxKaEBLfua5p8YyxFU-2BjAGt5VqFZEo=
+3MH5Kw00gfAuYTCaUCGWof4kM5kpYu2j3TSaMEp-2B7vVMfwWIRMfq4eLm2-2F39bLlWlwWwc4q=
+CIkdb4YBxapt1XNvhpLVdTrHD4V31KNcUL3z56t0-2BoAM3-2B3jRXYRFWSPDrxk5RoPCx3c4mQ=
+gzJdhoro9uxUn6lINu-2BF-2FpBOkHolab4CuI56TXtnTwcNvNf5p8c3bmDpD93C2XR-2F2wWwd=
+fO4o0zboLOsZZHA0xMZpK-2Bptluflq21820h1S0BX17CoX" target=3D"_blank" style=3D=
+"color: inherit;"><img alt=3D"YouTube" height=3D"20" src=3D"https://claude.=
+ai/images/email/social_youtube.png" style=3D"border-radius:3px;display:bloc=
+k;" width=3D"20"></a></td></tr></tbody></table></td></tr></tbody></table><!=
+--[if mso | IE]></td><td><![endif]--><table align=3D"right" border=3D"0" ce=
+llpadding=3D"0" cellspacing=3D"0" role=3D"presentation" style=3D"float:none=
+;display:inline-table;"><tbody><tr><td style=3D"padding:0 6px;vertical-alig=
+n:middle;"><table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"=
+presentation" style=3D"background:transparent;border-radius:3px;width:20px;=
+"><tbody><tr><td style=3D"font-size:0;height:20px;vertical-align:middle;wid=
+th:20px;"><a href=3D"https://url8792.mail.anthropic.com/ls/click?upn=3Du001=
+.rFcAmKXLOm9u6wLRWHIUYcbdA57X7nEwgiji4np8wcPtocnqG72nQzEX5vg78MgLi7OL_Iyoqh=
+BUqKMKPvzad5NHcUhICIi5lfu-2BRUeLRhmPiZIifQbMyqBshvQbgFgNw4XiJFZUrvjUwdW84Qi=
+4KSUtdA-2BeC9jB4byuDD4rxKaEBLfua5p8YyxFU-2BjAGt5VqFZEo3MH5Kw00gfAuYTCaUCGWo=
+WVVKTm4cuWphA72-2FmtjfFoFHv1cIVJk46DJAz-2But853iDxE8QIMsA0timE-2BxTO7BOrL-2=
+FvJ8vv7Mw-2BXrSvp4qE-2BxmPIoszzNfsr3TeUAiRizmxNIC9PFRhXrIeI773NEjBw-2FbmWvb=
+QrKAsJlFLaFmnVac5ztujvtVCBINLTRTjoKvw-2BpxpG4K-2BFLdhQU5-2BJqYHlVH-2Bw6szQk=
+16Qsw16RqFx4QNU1zQWo7P7qV7SvHCdF" target=3D"_blank" style=3D"color: inherit=
+;"><img alt=3D"Instagram" height=3D"20" src=3D"https://claude.ai/images/ema=
+il/social_instagram.png" style=3D"border-radius:3px;display:block;" width=
+=3D"20"></a></td></tr></tbody></table></td></tr></tbody></table><!--[if mso=
+ | IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><!--[i=
+f mso | IE]></td></tr></table><![endif]--></td></tr></tbody></table></div><=
+!--[if mso | IE]></td></tr></table><![endif]--></div><img src=3D"https://ur=
+l8792.mail.anthropic.com/wf/open?upn=3Du001.X3WemBayTSwsiDrnKimhdUNVIoM-2BA=
+wdrrc7Uvih-2BrIvCsj9bOknXF-2Fpbz4pEPQiPnVkpMNuqA7fcQqin-2BbgJF5WYjR1ZOsKrI9=
+DEMak6bP3QQ-2BErs1PPpGNvHdrCsTXJyfhu0Xs6Oq5KzJDU7XHSjGwH-2BSms8HXEC3XLkXHl2=
+lj8w13XXTxpAg6owJZpfBmfSagIyU3ddxnlo52QNwW8H69h9ra-2BO9TV9mx-2BX-2F2ueas7Ly=
+5iEx5CVdGwBelFjdbzyZ-2BW1e051wPPRajkX52QMsHHjjD0zONKvHwpOd7DGquQCtXZjBnAOfD=
+fQJu29sL45FkSod-2BgsPx79D-2FgaRVgPm8Tdv-2FscIogfbTfoCij7SJXw6CxIeYe-2BT6Jyi=
+lcveWR" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D"height:1px =
+!important;width:1px !important;border-width:0 !important;margin-top:0 !imp=
+ortant;margin-bottom:0 !important;margin-right:0 !important;margin-left:0 !=
+important;padding-top:0 !important;padding-bottom:0 !important;padding-righ=
+t:0 !important;padding-left:0 !important;"/></body></html>

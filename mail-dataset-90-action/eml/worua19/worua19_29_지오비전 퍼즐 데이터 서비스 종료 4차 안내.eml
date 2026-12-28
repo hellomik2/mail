@@ -1,0 +1,167 @@
+ARC-Seal: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1797292914;
+	cv=none; b=RML/VZRlYxj0CQIc+YuuM5Zt82oH/yUKR0W2WlX8pv65plksn+RpvfDqWPre
+	 ZFm6Nl7hbOBlX7zrzPBHg/MBS/NjvnOC521jl5z7ezYMCUWNNml0rqaUw6VKbbrdgSgbVQ
+	 QgJXg+DtXATPBKlCqh8T24nbE4rUVvq8kVEKljLrzXFKGb5B8IvlvILcw9XXR6OP9LZPqn
+	 PCVG072CQ42jKMnTpvtll9iAWRnrn362GSVLoCUPoW8vqBNnWNsyuTmh7q14jnkDwDXMSl
+	 6Gp5q3/b2BUCK6mDoL2PZRK5UmlR2jo81evPhhuryBuakxxMEzpQEt+DQSoVlYHFw58yZv
+	 Hw==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1797292914; c=relaxed/relaxed;
+	bh=lPcSXZFiWUJPrcsDmOkDLjDoYQWZLKlFfXQx+zeRr8s=;
+	h=dkim-signature:dkim-signature:from:to:subject:message-id:date; b=p8ic
+	 x4QCwGdyh+bRU6FJAx0KffANZVAJzrd+gwwN/ZJYHj5GMGn8+DiD5y/XDDqrCJbqhGgWbE
+	 WRUtH7ZjJ9KT9MjfKhrh2kgr1AHXoxhzzudzj2rNuSeBuxvS6L61M/IXTvoJ3ATEjdnle6
+	 z1+8A+7hLJd7xlrRrQV5hsEOv21s228TikDJ90pxayb4Xv3J1jo5hOCybhLCz/sqrBgPQf
+	 tOiUBnUFwJ8xFbz3vvwRhyiYyR9xW1mlgkf2EX5jJJVFcNSI1ZkIpKNmC+NZ3bt0hRYH86
+	 jU9edun5oqTKmpOBKQyDAPbUT5YUKxLZtNxkjFRxiJSaMv0zmw9Bi/nT5Q==
+ARC-Authentication-Results: i=1; mx.naver.com; 
+  spf=pass (mx.naver.com: domain of 010c01a277017471-3502b69b-a59a-4b51-9f84-86c13993cd7a-000000@ap-northeast-2.amazonses.com designates 76.223.177.2 as permitted sender) smtp.mailfrom=010c01a277017471-3502b69b-a59a-4b51-9f84-86c13993cd7a-000000@ap-northeast-2.amazonses.com;
+  dkim=pass header.i=@skopenapi.com;
+  dkim=pass header.i=@amazonses.com
+Return-Path: <010c01a277017471-3502b69b-a59a-4b51-9f84-86c13993cd7a-000000@ap-northeast-2.amazonses.com>
+Received-SPF: pass (mx.naver.com: domain of 010c01a277017471-3502b69b-a59a-4b51-9f84-86c13993cd7a-000000@ap-northeast-2.amazonses.com designates 76.223.177.2 as permitted sender)
+  client-ip=76.223.177.2; x-iptype=default;
+Authentication-Results: mx.naver.com;
+  spf=pass (mx.naver.com: domain of 010c01a277017471-3502b69b-a59a-4b51-9f84-86c13993cd7a-000000@ap-northeast-2.amazonses.com designates 76.223.177.2 as permitted sender) smtp.mailfrom=010c01a277017471-3502b69b-a59a-4b51-9f84-86c13993cd7a-000000@ap-northeast-2.amazonses.com;
+  dkim=pass header.i=@skopenapi.com;
+  dkim=pass header.i=@amazonses.com
+X-Naver-ESV: wQ+n+6J4p63qMBIYKHwdbXmmKAgwFx3YkXm9jg==
+X-Session-IP: 76.223.177.2
+Received: from c177-2.smtp-out.ap-northeast-2.amazonses.com (c177-2.smtp-out.ap-northeast-2.amazonses.com [76.223.177.2])
+  by crcvmail15.nm.naver.com with ESMTP id Tyj9wb-sTjiYJl-Hhclhgw
+  for <worua19@naver.com>
+  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256);
+  Tue, 15 Dec 2026 00:01:54 -0000
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=3z3ab3jnzolfm5drznbw63ce5nspku3j; d=skopenapi.com; t=1797292913;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date;
+	bh=KvBWn1HPHNDaNf0xP674mZqaajO/mFclg24wAkK+7fc=;
+	b=hmCytMudUOEU7eFtB9rBmFa2mLC/7k3vKrfx5uVoOX3e9g05bmnfDhyVANjI42Co
+	aLxtJbspyCQhBWWMWClRFTEEn8I8jj8R/numer8xi3TbMEKXlc2a3eWYQKmr5G5LzMT
+	a/qaCJgVgbLBKSNCucw5ncl37/Y9nUTNZQ4CEam0=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=fjorytowieawoqs5yj2get7wp7ckelq7; d=amazonses.com; t=1797292913;
+	h=From:To:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:Message-ID:Date:Feedback-ID;
+	bh=KvBWn1HPHNDaNf0xP674mZqaajO/mFclg24wAkK+7fc=;
+	b=uvqbJJzB/usZkgYwLJFp3TQ0tg/FPyBoG0OG6Kxal1vnvV6GpZk/H+VBIlBtR86K
+	p6JW4vVhu455+fStZo8E8+MYnRZa2LdeDKC3iWnFAAu/bt5Nmrd+DnPiO6YGudY5kdF
+	Y4neB6BL+VBEBA0gJdWOO10FzZQ8XPywwOpDQPvQ=
+From: SK open API <skopenapi@skopenapi.com>
+To: worua19@naver.com
+Subject: =?UTF-8?B?7KeA7Jik67mE7KCEIO2NvOymkCDrjbDsnbTthLAg?=
+ =?UTF-8?B?7ISc67mE7IqkIOyiheujjCA07LCoIOyViOuCtA==?=
+MIME-Version: 1.0
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Message-ID: <010c01a277017471-3502b69b-a59a-4b51-9f84-86c13993cd7a-000000@ap-northeast-2.amazonses.com>
+Date: Tue, 15 Dec 2026 00:01:53 +0000
+Feedback-ID: ::1.ap-northeast-2.d7BDL53b0jt8AqlPzycnOG/nZR5uRPQNVt8IPimqe4A=:AmazonSES
+X-SES-Outgoing: 2026.12.15-76.223.177.2
+
+<table width=3D"100%" cellspacing=3D"0" cellpadding=3D"0">=20
+ <tbody>=20
+  <tr>=20
+   <td style=3D"text-align:center; border:1px">=20
+    <table cellpadding=3D"0" cellspacing=3D"0" border=3D"0" style=3D"width:=
+700px;position:relative;margin:auto;font-family:'=EB=8F=8B=EC=9B=80',Dotum;=
+line-height:1.8;vertical-align:middle;background-color:#fff;border-collapse=
+:collapse;">=20
+     <tbody>=20
+      <tr>=20
+       <td style=3D"border-top:2px solid #D72E36;padding:30px;text-align:le=
+ft;"> <a href=3D"https://openapi.sk.com/" target=3D"_blank" title=3D"=EC=83=
+=88=EC=B0=BD"> <img src=3D"https://openapi.sk.com/upload/editor/2023/05/02/=
+editor_1683012062877_0_1_ko.png" alt=3D"SK open API" border=3D"0"> </a> </t=
+d>=20
+      </tr>=20
+      <tr>=20
+       <td style=3D"padding:0 30px;"> <p style=3D"padding-bottom:20px;font-=
+size:24px;line-height:34px;color:#111;font-weight:bold;text-align:left;"> =
+=EC=A7=80=EC=98=A4=EB=B9=84=EC=A0=84 =ED=8D=BC=EC=A6=90 =EB=8D=B0=EC=9D=B4=
+=ED=84=B0 =EC=84=9C=EB=B9=84=EC=8A=A4 =EC=A2=85=EB=A3=8C 4=EC=B0=A8 =EC=95=
+=88=EB=82=B4 </p> <p style=3D"font-size:15px;line-height:23px;color:#111;te=
+xt-align:left;"> =EC=95=88=EB=85=95=ED=95=98=EC=84=B8=EC=9A=94. SK open API=
+=EC=9A=B4=EC=98=81=ED=8C=80 =EC=9E=85=EB=8B=88=EB=8B=A4.<br> =ED=95=AD=EC=
+=83=81 SK open API=EB=A5=BC =EC=9D=B4=EC=9A=A9=ED=95=B4 =EC=A3=BC=EC=85=94=
+=EC=84=9C =EA=B0=90=EC=82=AC=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.<br><br> S=
+K Open API =ED=8F=AC=ED=84=B8=EC=9D=84 =ED=86=B5=ED=95=B4 =EC=A0=9C=EA=B3=
+=B5=EB=90=98=EA=B3=A0 =EC=9E=88=EB=8A=94 <b>=EC=A7=80=EC=98=A4=EB=B9=84=EC=
+=A0=84 =ED=8D=BC=EC=A6=90 =EB=8D=B0=EC=9D=B4=ED=84=B0 =EC=84=9C=EB=B9=84=EC=
+=8A=A4=EA=B0=80<br> 2026=EB=85=84 12=EC=9B=94 31=EC=9D=BC 13:00=EB=B6=80=EB=
+=A1=9C =EC=A2=85=EB=A3=8C</b>=EB=90=A0 =EC=98=88=EC=A0=95=EC=9D=B4=EB=9D=BC=
+ =EC=A3=BC=EC=9A=94 =EA=B3=A0=EA=B0=9D=EC=82=AC =EC=97=AC=EB=9F=AC=EB=B6=84=
+=EA=BB=98 =EB=AF=B8=EB=A6=AC =EC=95=88=EB=82=B4=EB=93=9C=EB=A6=BD=EB=8B=88=
+=EB=8B=A4. </p> <p style=3D"font-size:15px;line-height:23px;color:#111;text=
+-align:left;font-weight:bold;padding-top:10px;">1. =EC=84=9C=EB=B9=84=EC=8A=
+=A4 =EC=A2=85=EB=A3=8C =EA=B0=9C=EC=9A=94</p> <p style=3D"font-size:15px;li=
+ne-height:23px;color:#111;text-align:left;"> =E2=80=A2 =EB=8C=80=EC=83=81 :=
+ =EC=A7=80=EC=98=A4=EB=B9=84=EC=A0=84 =ED=8D=BC=EC=A6=90 =EB=8D=B0=EC=9D=B4=
+=ED=84=B0 =EC=A0=84 =EC=83=81=ED=92=88<br> (=EA=B5=AD=EB=82=B4=EC=97=AC=ED=
+=96=89, =EC=A3=BC=EA=B1=B0=EC=83=9D=ED=99=9C, =EC=9D=8C=EC=8B=9D=EC=A0=90, =
+=ED=95=99=EC=9B=90, =EC=A7=80=ED=95=98=EC=B2=A0 =ED=98=BC=EC=9E=A1=EB=8F=84=
+, =EC=9E=A5=EC=86=8C =ED=98=BC=EC=9E=A1=EB=8F=84 =EB=93=B1)<br> =E2=80=A2 =
+=EC=A2=85=EB=A3=8C =EC=9D=BC=EC=9E=90 : <b>2026=EB=85=84 12=EC=9B=94 31=EC=
+=9D=BC 13:00 </b><br> =E2=80=A2 =EC=A2=85=EB=A3=8C =EC=9D=B4=ED=9B=84 : =EC=
+=A7=80=EC=98=A4=EB=B9=84=EC=A0=84 =ED=8D=BC=EC=A6=90 =EB=8D=B0=EC=9D=B4=ED=
+=84=B0 =EC=A1=B0=ED=9A=8C =EB=B0=8F =EC=9D=B4=EC=9A=A9 =EB=B6=88=EA=B0=80 <=
+/p> <p style=3D"font-size:15px;line-height:23px;color:#111;text-align:left;=
+font-weight:bold;padding-top:10px;">2. =EA=B3=A0=EA=B0=9D=EC=82=AC =EB=8C=
+=80=EC=9D=91 =EC=9A=94=EC=B2=AD</p> <p style=3D"font-size:15px;line-height:=
+23px;color:#111;text-align:left;"> =E2=80=A2 =ED=98=84=EC=9E=AC =EA=B7=80=
+=EC=82=AC =EC=84=9C=EB=B9=84=EC=8A=A4=EC=97=90=EC=84=9C =EC=A7=80=EC=98=A4=
+=EB=B9=84=EC=A0=84 =ED=8D=BC=EC=A6=90 =EB=8D=B0=EC=9D=B4=ED=84=B0=EB=A5=BC =
+=EC=97=B0=EB=8F=99=C2=B7=ED=99=9C=EC=9A=A9 =EC=A4=91=EC=9D=B8 =EA=B2=BD=EC=
+=9A=B0,<br> =EC=A2=85=EB=A3=8C =EC=9D=BC=EC=A0=95 =EC=9D=B4=EC=A0=84=EA=B9=
+=8C=EC=A7=80 <b>=EB=8C=80=EC=B2=B4 =EB=8D=B0=EC=9D=B4=ED=84=B0 =EA=B2=80=ED=
+=86=A0 =EB=B0=8F =EC=97=B0=EB=8F=99 =EA=B5=AC=EC=A1=B0 =EB=B3=80=EA=B2=BD</=
+b>=EC=9D=84 =EC=A7=84=ED=96=89=ED=95=B4 =EC=A3=BC=EC=8B=9C=EA=B8=B0 =EB=B0=
+=94=EB=9E=8D=EB=8B=88=EB=8B=A4.<br><br> =E2=80=A2 =EA=B4=80=EB=A0=A8 =EA=B8=
+=B0=EC=88=A0 =EA=B2=80=ED=86=A0=EB=82=98 =EC=A0=84=ED=99=98 =EC=9E=91=EC=97=
+=85=EC=97=90 =EB=8C=80=ED=95=B4 =ED=98=91=EC=9D=98=EA=B0=80 =ED=95=84=EC=9A=
+=94=ED=95=98=EC=8B=A0 =EA=B2=BD=EC=9A=B0,<br> SK Open API =ED=8F=AC=ED=84=
+=B8 =EB=82=B4 <a href=3D"https://openapi.sk.com/support/qna/qnaModifyView" =
+target=3D"_blank"><b>=EB=AC=B8=EC=9D=98=ED=95=98=EA=B8=B0</b></a> =EA=B8=B0=
+=EB=8A=A5=EC=9D=84 =ED=86=B5=ED=95=B4 =EB=AC=B8=EC=9D=98=EB=A5=BC =EB=82=A8=
+=EA=B2=A8=EC=A3=BC=EC=8B=9C=EB=A9=B4<br> =EA=B2=80=ED=86=A0 =ED=9B=84 =EB=
+=8B=B5=EB=B3=80=EC=9D=84 =EB=93=9C=EB=A6=AC=EA=B2=A0=EC=8A=B5=EB=8B=88=EB=
+=8B=A4. </p> <p style=3D"font-size:15px;line-height:23px;color:#111;text-al=
+ign:left;font-weight:bold;padding-top:10px;">3. =EB=AC=B8=EC=9D=98 =EC=95=
+=88=EB=82=B4</p> <p style=3D"font-size:15px;line-height:23px;color:#111;tex=
+t-align:left;"> =E2=80=A2 SK Open API =ED=8F=AC=ED=84=B8 =EC=A0=91=EC=86=8D=
+ =E2=86=92 <a href=3D"https://openapi.sk.com/support/qna/qnaModifyView" tar=
+get=3D"_blank"><b>=EB=AC=B8=EC=9D=98=ED=95=98=EA=B8=B0</b></a> =EB=A9=94=EB=
+=89=B4=EB=A5=BC =ED=86=B5=ED=95=B4 =EB=AC=B8=EC=9D=98 =EB=93=B1=EB=A1=9D </=
+p> <p style=3D"font-size:15px;line-height:23px;color:#111;text-align:left;p=
+adding-top:20px;"> =EC=A7=80=EC=98=A4=EB=B9=84=EC=A0=84 =ED=8D=BC=EC=A6=90 =
+=EB=8D=B0=EC=9D=B4=ED=84=B0=EB=A5=BC =EC=9D=B4=EC=9A=A9=ED=95=B4 =EC=A3=BC=
+=EC=8B=A0 =EB=8D=B0 =EB=8C=80=ED=95=B4 =EC=A7=84=EC=8B=AC=EC=9C=BC=EB=A1=9C=
+ =EA=B0=90=EC=82=AC=EB=93=9C=EB=A6=AC=EB=A9=B0<br> =EC=95=9E=EC=9C=BC=EB=A1=
+=9C=EB=8F=84 SK Open API =ED=8F=AC=ED=84=B8=EC=9D=98 =EB=8B=A4=EC=96=91=ED=
+=95=9C =EB=8D=B0=EC=9D=B4=ED=84=B0=EC=99=80 API =EC=84=9C=EB=B9=84=EC=8A=A4=
+=EB=A5=BC =ED=86=B5=ED=95=B4<br> =EB=8D=94 =EB=82=98=EC=9D=80 =EA=B0=80=EC=
+=B9=98=EB=A5=BC =EC=A0=9C=EA=B3=B5=ED=95=A0 =EC=88=98 =EC=9E=88=EB=8F=84=EB=
+=A1=9D =EB=85=B8=EB=A0=A5=ED=95=98=EA=B2=A0=EC=8A=B5=EB=8B=88=EB=8B=A4.<br>=
+<br> =EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4. </p> <p style=3D"font-s=
+ize:15px;line-height:23px;color:#111;text-align:left;padding-top:10px;"> SK=
+ Open API =ED=8F=AC=ED=84=B8 =EC=9A=B4=EC=98=81=ED=8C=80 =EB=93=9C=EB=A6=BC=
+ </p> </td>=20
+      </tr>=20
+      <tr>=20
+       <td style=3D"padding:40px 30px;font-size:0;line-height:0;">=20
+        <div style=3D"width:100%;height:1px;background:#e4e4e4;"></div> </t=
+d>=20
+      </tr>=20
+      <tr>=20
+       <td style=3D"padding:40px 0;">=20
+        <div style=3D"text-align:center;"> <a href=3D"https://openapi.sk.co=
+m/" target=3D"_blank" title=3D"=EC=83=88=EC=B0=BD"> <img src=3D"https://ope=
+napi.sk.com/upload/editor/2023/05/02/editor_1683011978484_0_1_ko.png" alt=
+=3D"SK open API =EB=B0=94=EB=A1=9C=EA=B0=80=EA=B8=B0" border=3D"0"> </a>=20
+        </div> </td>=20
+      </tr>=20
+     </tbody>=20
+    </table> </td>=20
+  </tr>=20
+ </tbody>=20
+</table>=20
+<p><br></p>

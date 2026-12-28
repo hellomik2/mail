@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사용자 입력→AI 작업→결과물 수준</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans TC', sans-serif; background: #f5f5f5; color: #2d3142; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.5rem; }
+.frame { max-width: 1200px; width: 100%; }
+.diagram-container { width: 100%; overflow-x: auto; }
+.eyebrow { font-family: 'Geist Mono', ui-monospace, 'Noto Sans KR', 'Apple SD Gothic Neo', 'Hiragino Sans', monospace; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; color: #4f5d75; margin-bottom: 0.5rem; }
+h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Serif KR', 'Noto Serif TC', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.01em; line-height: 1.2; margin-bottom: 1.25rem; }
+svg { display: block; margin-inline: auto; width: 100%; min-width: 1120px; max-width: 6410px; height: auto; }
+@media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="frame">
+<p class="eyebrow">swimlane</p>
+<h1>사용자 입력→AI 작업→결과물 수준</h1>
+<div class="diagram-container">
+<svg viewBox="-184 -40 5128 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="flow-role-split-title flow-role-split-desc" font-family="'Geist', 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans TC', sans-serif">
+<title id="flow-role-split-title">사용자 입력→AI 작업→결과물 수준</title>
+<desc id="flow-role-split-desc">사용자가 기준과 자료를 주면 AI가 검증·수집·보정·구현을 진행하고, 결과물 수준 L1~L7과 보류·보완 지점을 보여줘요.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 9 4, 0 8" fill="#4f5d75"/></marker><marker id="arrow-accent" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 9 4, 0 8" fill="#bf4520"/></marker><marker id="arrow-link" markerWidth="9" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0, 9 4, 0 8" fill="#2e5aa8"/></marker></defs>
+<rect x="-184" y="-40" width="5128" height="460" fill="#f5f5f5"/>
+<rect x="-144" y="0" width="5046.4" height="120" rx="0" fill="none" stroke="rgba(45,49,66,0.34)" stroke-width="1"/>
+<rect x="-144" y="0" width="116" height="120" rx="0" fill="rgba(45,49,66,0.04)" stroke="rgba(45,49,66,0.34)" stroke-width="1"/>
+<text x="-86" y="64.55" font-size="13" font-weight="600" fill="#2d3142" text-anchor="middle">사용자</text>
+<rect x="-144" y="120" width="5046.4" height="156" rx="0" fill="none" stroke="rgba(45,49,66,0.34)" stroke-width="1"/>
+<rect x="-144" y="120" width="116" height="156" rx="0" fill="rgba(45,49,66,0.04)" stroke="rgba(45,49,66,0.34)" stroke-width="1"/>
+<text x="-86" y="202.55" font-size="13" font-weight="600" fill="#2d3142" text-anchor="middle">AI</text>
+<rect x="-144" y="276" width="5046.4" height="104" rx="0" fill="none" stroke="rgba(45,49,66,0.34)" stroke-width="1"/>
+<rect x="-144" y="276" width="116" height="104" rx="0" fill="rgba(45,49,66,0.04)" stroke="rgba(45,49,66,0.34)" stroke-width="1"/>
+<text x="-86" y="332.55" font-size="13" font-weight="600" fill="#2d3142" text-anchor="middle">결과물·게이트</text>
+<path d="M180,198 L341.6,198 Q349.6,198 349.6,190 L349.6,68 Q349.6,60 357.6,60 L373.6,60" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M537.6,60 L612.8,60 Q620.8,60 620.8,68 L620.8,190 Q620.8,198 628.8,198 L644.8,198" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M792.8,198 L868,198 Q876,198 876,206 L876,320 Q876,328 884,328 L900,328" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1060,328 L1166.4,328 Q1174.4,328 1174.4,320 L1174.4,68 Q1174.4,60 1182.4,60 L1198.4,60" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1374.4,60 L1449.6,60 Q1457.6,60 1457.6,68 L1457.6,190 Q1457.6,198 1465.6,198 L1481.6,198" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M1653.6,198 L1815.2,198 Q1823.2,198 1823.2,206 L1823.2,320 Q1823.2,328 1831.2,328 L1847.2,328" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2011.2,328 L2117.6,328 Q2125.6,328 2125.6,320 L2125.6,68 Q2125.6,60 2133.6,60 L2149.6,60" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2333.6,52.6667 L2440,52.6667 Q2448,52.6667 2448,60.6667 L2448,190 Q2448,198 2456,198 L2472,198" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2652,198 L2758.4,198 Q2766.4,198 2766.4,206 L2766.4,314 Q2766.4,322 2774.4,322 L2790.4,322" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2790.4,334 L2757.4,334 Q2754.4,334 2754.4,331 L2754.4,331 Q2754.4,328 2751.4,328 L2660,328 Q2652,328 2644,328 L2480,328 Q2472,328 2464,328 L2444,328 Q2436,328 2436,320 L2436,75.3333 Q2436,67.3333 2428,67.3333 L2333.6,67.3333" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M2954.4,328 L3029.6,328 Q3037.6,328 3037.6,320 L3037.6,68 Q3037.6,60 3045.6,60 L3061.6,60" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M3209.6,60 L3284.8,60 Q3292.8,60 3292.8,68 L3292.8,190 Q3292.8,198 3300.8,198 L3316.8,198" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M3500.8,198 L3607.2,198 Q3615.2,198 3615.2,206 L3615.2,320 Q3615.2,328 3623.2,328 L3639.2,328" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M3823.2,328 L3936.8,328 Q3944.8,328 3944.8,320 L3944.8,68 Q3944.8,60 3952.8,60 L3968.8,60" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M4096.8,60 L4140.8,60 Q4148.8,60 4148.8,68 L4148.8,190 Q4148.8,198 4156.8,198 L4172.8,198" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M4308.8,198 L4396,198 Q4404,198 4404,206 L4404,320 Q4404,328 4412,328 L4428,328" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M4564,328 L4702.4,328" fill="none" stroke="#4f5d75" stroke-width="1.4" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="190" y="175" width="149.6" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="264.8" y="188.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">현재 상태에서 기준 선택</text>
+<rect x="547.6" y="37" width="63.2" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="579.2" y="50.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">선택·승인</text>
+<rect x="802.8" y="175" width="63.2" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="834.4" y="188.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">검토 결과</text>
+<rect x="1070" y="305" width="94.4" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="1117.2" y="318.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">다음 입력 제공</text>
+<rect x="1384.4" y="37" width="63.2" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="1416" y="50.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">제공·승인</text>
+<rect x="1663.6" y="175" width="149.6" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="1738.4" y="188.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">OK/MISSING, 수집/분류</text>
+<rect x="2021.2" y="305" width="94.4" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="2068.4" y="318.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">샘플/라벨 제공</text>
+<rect x="2339.6" y="29.6667" width="32" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="2355.6" y="42.8667" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">제공</text>
+<rect x="2671.6" y="175" width="75.2" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="2709.2" y="188.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">20/20 통과</text>
+<rect x="2662" y="305" width="82.4" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="2703.2" y="318.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">미달 시 보완</text>
+<rect x="2964.4" y="305" width="63.2" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="2996" y="318.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">다음 요구</text>
+<rect x="3219.6" y="37" width="63.2" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="3251.2" y="50.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">요구·일정</text>
+<rect x="3510.8" y="175" width="94.4" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="3558" y="188.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">동작/측정 결과</text>
+<rect x="3833.2" y="305" width="101.6" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="3884" y="318.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">배포 요구(나중)</text>
+<rect x="4106.8" y="37" width="32" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="4122.8" y="50.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">요구</text>
+<rect x="4318.8" y="175" width="75.2" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="4356.4" y="188.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">빌드/테스트</text>
+<rect x="4586" y="305" width="94.4" height="18" rx="2" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<text x="4633.2" y="318.2" font-size="12" font-weight="500" fill="#4f5d75" text-anchor="middle">배포/다음 단계</text>
+<rect x="0" y="140" width="180" height="116" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="0" y="140" width="180" height="116" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="90" y="166.5" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">현재 구현: 읽기 전용</text>
+<text x="90" y="184.7" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">수집/분류 코어, 26</text>
+<text x="90" y="202.9" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">테스트(합성/모의),</text>
+<text x="90" y="221.1" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">초안/Tasks/실계정/2</text>
+<text x="90" y="239.3" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">0건 라벨 미완</text>
+<rect x="373.6" y="28" width="164" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="373.6" y="28" width="164" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="455.6" y="55.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">기준 A·B·C 선택과</text>
+<text x="455.6" y="74" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">규칙 기준 승인</text>
+<rect x="644.8" y="166" width="148" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="644.8" y="166" width="148" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="718.8" y="193.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">규칙 검토표·설정</text>
+<text x="718.8" y="212" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">검증·문서 갱신</text>
+<rect x="900" y="296" width="160" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="900" y="296" width="160" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="980" y="323.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">L1 문서·규칙 검토</text>
+<text x="980" y="342" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">수준</text>
+<rect x="1198.4" y="20" width="176" height="80" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="1198.4" y="20" width="176" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1286.4" y="46.7" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">주소록 발신자·승인,</text>
+<text x="1286.4" y="64.9" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">자격증명을 키링/비밀</text>
+<text x="1286.4" y="83.1" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">관리 도구에 저장</text>
+<rect x="1481.6" y="148" width="172" height="100" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="1481.6" y="148" width="172" height="100" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1567.6" y="175.6" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">주소록 검증·동기화,</text>
+<text x="1567.6" y="193.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">doctor, 읽기 전용</text>
+<text x="1567.6" y="212" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">수집·분류(계정별</text>
+<text x="1567.6" y="230.2" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">실패/첨부 처리 후)</text>
+<rect x="1847.2" y="296" width="164" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="1847.2" y="296" width="164" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="1929.2" y="323.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">L2 준비/L3 실계정</text>
+<text x="1929.2" y="342" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">드라이런 수준</text>
+<rect x="2149.6" y="28" width="184" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="2149.6" y="28" width="184" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="2241.6" y="55.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">20건</text>
+<text x="2241.6" y="74" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">샘플·익명화·핵심 라벨</text>
+<rect x="2472" y="158" width="180" height="80" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="2472" y="158" width="180" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="2562" y="184.7" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">calibrate 20/20</text>
+<text x="2562" y="202.9" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">게이트, 불일치 보고,</text>
+<text x="2562" y="221.1" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">규칙 변경 제안</text>
+<rect x="2790.4" y="300" width="164" height="56" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="2790.4" y="300" width="164" height="56" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="2872.4" y="332.9" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">L4 20건 보정 수준</text>
+<rect x="3061.6" y="28" width="148" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="3061.6" y="28" width="148" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="3135.6" y="55.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">초안/화면/Tasks</text>
+<text x="3135.6" y="74" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">요구와 측정 일정</text>
+<rect x="3316.8" y="158" width="184" height="80" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="3316.8" y="158" width="184" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="3408.8" y="184.7" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">초안/화면/상한/Tasks</text>
+<text x="3408.8" y="202.9" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">구현, 시간</text>
+<text x="3408.8" y="221.1" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">측정·그림자</text>
+<rect x="3639.2" y="296" width="184" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="3639.2" y="296" width="184" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="3731.2" y="323.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">L5 초안·작업/L6 측정</text>
+<text x="3731.2" y="342" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">수준</text>
+<rect x="3968.8" y="28" width="128" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="3968.8" y="28" width="128" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="4032.8" y="55.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">Windows 배포</text>
+<text x="4032.8" y="74" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">요구(나중)</text>
+<rect x="4172.8" y="158" width="136" height="80" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="4172.8" y="158" width="136" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="4240.8" y="184.7" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">패키징: 폴더형</text>
+<text x="4240.8" y="202.9" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">exe·클린</text>
+<text x="4240.8" y="221.1" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">테스트(나중)</text>
+<rect x="4428" y="304" width="136" height="48" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="4428" y="304" width="136" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="4496" y="332.9" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">L7 패키징 수준</text>
+<rect x="4702.4" y="296" width="172" height="64" rx="6" fill="#f5f5f5" stroke="none" stroke-width="1"/>
+<rect x="4702.4" y="296" width="172" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="4788.4" y="323.8" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">사용자 승인 후 다음</text>
+<text x="4788.4" y="342" font-size="14" font-weight="600" fill="#2d3142" text-anchor="middle">단계</text>
+</svg>
+</div>
+</div>
+</body>
+</html>

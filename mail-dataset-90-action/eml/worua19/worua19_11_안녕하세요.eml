@@ -1,0 +1,50 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
+	t=1793674108; bh=dAtHY0JHj1vKiG0pFMz10VyvJkNsJ5pfQh3Pnr2Ff3g=;
+	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=NQzxcLRPRnd+V5Ub9B7CYB+M2OgdUen291Lmi+sxDzwC5H21j3KS0WVzXU56OAJqb
+	 hY2B1ZT83k5TrVg1By3eBARjquYnZxupH8pnvDZ+bQwG6qg1IeAknxfc4OoClq4ZQu
+	 NME1feYvfLasvf3URuImkhk2yqqzNZ1+Et6bxiLDPrbvQK1dOg1w6S2JmuulrwVObs
+	 hkYNP2XqzmsG150l7iS7kc+Xf9nEzhfKzrzNiMpiA3aZ73aUS7Jsz9aLolYmbrUUco
+	 dOtIb/Q3TNlJRzUPhC3Iuq2aSmec+Flv/QUhJpq7LIz/MrLvcFNP2kxirXK8JB/YBp
+	 YtTrcsd66drGw==
+X-Session-ID: 7b5e9a3e65b881fe05a6e0c6c562c5a3326301afe61eed5b275d82b06f0883b7
+MIME-Version: 1.0
+Message-ID: <aa2b2d4ab8917a32acbb123ce12a868@cweb001.nm>
+Date: Tue, 03 Nov 2026 11:48:28 +0900
+From: =?utf-8?B?KOyjvCnsnbjtmZTruYTspojtjIztirjrhIjsiqQ=?= <inhwa2023@naver.com>
+Importance: normal
+To: =?utf-8?B?6rmA7J6s6rK4?= <worua19@naver.com>
+Subject: =?utf-8?B?7JWI64WV7ZWY7IS47JqULg==?=
+X-Originating-IP: 210.179.29.155
+X-Works-Send-Opt: 5XeX1zlGjHmwjAKZKAiCjAIYKxbmKAgwFoUrFXwkx0eFjAJYKg==
+Content-Type: multipart/alternative;
+	boundary="-----Boundary-WM=_7f01885f5700.1793674108766"
+
+-------Boundary-WM=_7f01885f5700.1793674108766
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+7JWI64WV7ZWY7IS47JqULiDsnbjtmZTruYTspojtjIztirjrhIjsiqTsnoXri4jri6QuCuyggO2d
+rCDtmYjtjpjsnbTsp4Dsl5DshJwg67Cp66y47IiY66W8IO2ZleyduO2VoOyImCDsnojripQg67Cp
+67KVIOusuOydmCDrk5zrpr3ri4jri6QuCuqwkOyCrO2VqeuLiOuLpC4K
+
+-------Boundary-WM=_7f01885f5700.1793674108766
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGhlYWQ+PHN0eWxlPnB7bWFyZ2luLXRvcDowcHg7bWFyZ2luLWJvdHRvbTowcHg7fTwv
+c3R5bGU+PC9oZWFkPjxib2R5PjxkaXYgc3R5bGU9ImZvbnQtc2l6ZToxNHB4OyBmb250LWZhbWls
+eTpHdWxpbSzqtbTrprwsc2Fucy1zZXJpZjsiPuyViOuFle2VmOyEuOyalC4g7J247ZmU67mE7KaI
+7YyM7Yq464SI7Iqk7J6F64uI64ukLjxkaXY+7KCA7Z2sIO2ZiO2OmOydtOyngOyXkOyEnCDrsKnr
+rLjsiJjrpbwg7ZmV7J247ZWg7IiYIOyeiOuKlCDrsKnrspUg66y47J2YIOuTnOumveuLiOuLpC48
+L2Rpdj48ZGl2PuqwkOyCrO2VqeuLiOuLpC48L2Rpdj48L2Rpdj48L2JvZHk+PC9odG1sPjx0YWJs
+ZSBzdHlsZT0nZGlzcGxheTpub25lJz48dHI+PHRkPjxpbWcgc3JjPSJodHRwczovL21haWwubmF2
+ZXIuY29tL3JlYWRSZWNlaXB0L25vdGlmeS8/aW1nPWlZWVpNQiUyQmNXNDBDTXhtc0txVW1LNFVa
+cEEzQ01vMmxLeCUyQkNLcWlDTXJpU0t4VXFNckV3SzR1JTJGRm9DZ01YJTJCME1vZ21LTGw1V3gl
+MkZzJTJCcmVaJTJCNnV3YUVJNU1CcDBiU2xvV3JkJTNELmdpZiIgYm9yZGVyPSIwIi8+PC90ZD48
+L3RyPjwvdGFibGU+
+
+-------Boundary-WM=_7f01885f5700.1793674108766--

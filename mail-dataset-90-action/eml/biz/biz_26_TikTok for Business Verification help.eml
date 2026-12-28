@@ -1,0 +1,355 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:ab3:7f07:0:b0:322:ee2d:99c3 with SMTP id a7csp1257929ltm;
+        Fri, 4 Dec 2026 00:16:03 -0800 (PST)
+X-Received: by 2002:a05:6a21:e083:b0:3e2:b995:fcb with SMTP id adf61e73a8af0-413f6560947mr3712361637.1.1796372163077;
+        Fri, 04 Dec 2026 00:16:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796372163; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AjUAwLv+yugISS9pyGbGJNT0dPY9uSRA3d17EKPW4FVB9aWCEkzgrkOw5YNeBTX9wi
+         KERCp9RqSJYd/HbfRpg/1D7QtvC0O/rLNwvbiuFFCdmdFvVhWjgrK02E1uBw1tK+l48M
+         dHeW29+lN2meou0G+h/6bnbDYnZPsg8pYxt9JptWX4poE54L/xXfVxUozqpjxybjbH4X
+         bvpMv0z5O+C08zYDOmLgTG2JuSvMx/HdgiuohVCO2YAgK6plXZpfFOHV7aL2SrH+F0q6
+         ARfqGEiazGuXfC+YR1YiOL+1bSx29KMjnZ3E3sblJyxm+so0ZCSLM1ox87FOJvczH+cP
+         Bg3w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:reply-to:subject:message-id:mime-version:from:date
+         :content-transfer-encoding:dkim-signature;
+        bh=rpD3DQjf0/Sl4ewzwDzJpco21dEMBymJju/TdjU3Hpg=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=m0CrdroHhqtUx4OjyJIQtbS2USCv24FGixLCvMpYO4CA7ChX7RvvmDanpZjhB3J0uX
+         BXqUaRGVNwhMamnMab1Ev+w1fH6CxyP10kyEkcbJTpWzqYtnfZsgsFnZsnHGloAlm465
+         lAcW5vccCJOvf48oQXWwp/EFnANymCnoUM5Z9TfxBZ0DQElJ1AopVwBJy4TFDJQcPeen
+         hT8np39fHFtQSMVwF+fN0SZdgy2et+rN45e9X/VFfcBYGJ+UbPTv+7GqFYCaoZfRCh9t
+         SYLMKTzBh2QcftSq4DPUpq6umxaEGMREyREYyYMONBMnW8PSQITadzOjzrvXsEMfDWsa
+         0eag==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@ads-service.tiktok.com header.s=ust header.b="YAH/UO77";
+       spf=pass (google.com: domain of bounces+56276280-751c-biz=publikgasan.com@em4354.ads-service.tiktok.com designates 134.128.90.208 as permitted sender) smtp.mailfrom="bounces+56276280-751c-biz=publikgasan.com@em4354.ads-service.tiktok.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=ads-service.tiktok.com
+Return-Path: <bounces+56276280-751c-biz=publikgasan.com@em4354.ads-service.tiktok.com>
+Received: from o1.ptr8297.service.tiktok.com (o1.ptr8297.service.tiktok.com. [134.128.90.208])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-ce12384ca63si2164569a12.333.2026.12.04.00.16.02
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Fri, 04 Dec 2026 00:16:03 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+56276280-751c-biz=publikgasan.com@em4354.ads-service.tiktok.com designates 134.128.90.208 as permitted sender) client-ip=134.128.90.208;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@ads-service.tiktok.com header.s=ust header.b="YAH/UO77";
+       spf=pass (google.com: domain of bounces+56276280-751c-biz=publikgasan.com@em4354.ads-service.tiktok.com designates 134.128.90.208 as permitted sender) smtp.mailfrom="bounces+56276280-751c-biz=publikgasan.com@em4354.ads-service.tiktok.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=ads-service.tiktok.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ads-service.tiktok.com;
+	h=content-transfer-encoding:content-type:date:from:mime-version:subject:
+	reply-to:to:cc:content-type:date:from:subject:to;
+	s=ust; t=1796372162;
+	bh=rpD3DQjf0/Sl4ewzwDzJpco21dEMBymJju/TdjU3Hpg=;
+	b=YAH/UO777zIVOhQolEAL6Bbx8UO/9Z5NUvTm19duWxyqmaL9OC2hKPju6ioHaw3feDQ8
+	E2kv9jtgdtK2D185D0czy0q0/sJxpWWdbhXbjj1FLegiZj4o+G66ABbEL9lYpzxF8Wo2ca
+	u66SDCo8dhSe2g7n2HiUwt+QXRymwUiw6oQL5qpAwlzB+CtONU/cl7C+NSE+KhyVYfSv8G
+	4cHOzuP8BAWBjT6JkYIS43B/z+0LgQcNvfDECAXKeJeavdqkRKFijb8pTi/Pgu0LnB5QZG
+	DLFsexkeL4LSeAYutm0n28TcnioucictDTlX3uclTYqGVpsIQ/ksQQg9biUJY7zg==
+Received: by recvd-84c64c4fc5-8k65c with SMTP id recvd-84c64c4fc5-8k65c-1-6B1276C1-3C
+	2026-12-04 08:16:01.972297415 +0000 UTC m=+2448144.406920729
+Received: from NTYyNzYyODA (unknown)
+	by geopod-ismtpd-0 (SG) with HTTP
+	id 7aT-7_3xSq6WdkCx4aWmlA
+	Fri, 04 Dec 2026 08:16:01.914 +0000 (UTC)
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=iso-8859-1
+Date: Fri, 04 Dec 2026 08:16:02 +0000 (UTC)
+From: TikTok For Business <no-reply@ads-service.tiktok.com>
+Mime-Version: 1.0
+Message-ID: <e84981b8-8e35-4658-a07f-cc50594d54f0.no-reply@ads-service.tiktok.com>
+Subject: TikTok for Business Verification help
+Reply-To: noreply@usds.tiktok.com
+X-AliDM-Trace: eyJPcGVuVHJhY2UiOiIxIiwiVGFnTmFtZSI6Im9wZW50YWcifQ==
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EVzB+Q880WB1eQNP87TUuPBK5ZAuLX7I60HG05Tsp=2F22wSlYKKTVoLFqre?=
+ =?us-ascii?Q?gswErG=2FPJWs6h9apM7ctmtiiwPt8p98g0xO7+wh?=
+ =?us-ascii?Q?76oP7nafW5kQjK+aU0VKYLy1SUCgMDhNhSppWoN?=
+ =?us-ascii?Q?QoEhgonMT7uR9hOkSdhwDa+rRYdKkO+7l5AEYkY?=
+ =?us-ascii?Q?sDTbu3R=2ForPOfKEJKPs97GwW5HTZcnjEqhfdc7Z?=
+ =?us-ascii?Q?TVG67KMBVBOPdZQ16y5r6eYnwKfQ9EYwV8ArQn1?=
+ =?us-ascii?Q?TP2fwqUQ7HD0JnlhSPoSmWY0gw=3D=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprCwCFE4V+wi854pf?=
+ =?us-ascii?Q?mhqyXfmWK0ajwWk2YOY7FfXjsGzciOlOxemVsDI?=
+ =?us-ascii?Q?MOxY3bh1QXR6RAMlKl70s8fAnwD=2FYfqO8yD9cxI?=
+ =?us-ascii?Q?8kMPOmjvQ6DKCsyuOmrHFM=2F8Io2MIBlKe4dwyjq?=
+ =?us-ascii?Q?q5cuUx=2FMRerZpBeE685zuGP=2Ff1kGArrhF8vYzJt?=
+ =?us-ascii?Q?4y1XUuRj7H+lu5XLekm8IY=3D?=
+To: biz@publikgasan.com
+X-Entity-ID: u001.9kugdVh+E/SbKk5XR+OuAA==
+
+<!DOCTYPE html>
+
+<html xmlns=3D"http://www.w3.org/1999/xhtml" xmlns:v=3D"urn:schemas-microso=
+ft-com:vml" xmlns:o=3D"urn:schemas-microsoft-com:office:office"><head><meta=
+ http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8">
+   =20
+   =20
+    <meta http-equiv=3D"X-UA-Compatible" content=3D"IE=3Dedge">
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1">
+    <title>TikTok Ads</title>
+
+    <style type=3D"text/css">
+      p {
+        margin: 0;
+        padding: 0;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        display: block;
+        margin: 0;
+        padding: 0;
+      }
+
+      img,
+      a img {
+        border: 0;
+        height: auto;
+        outline: none;
+        text-decoration: none;
+      }
+
+      img {
+        -ms-interpolation-mode: bicubic;
+      }
+
+      a[href^=3D'tel'],
+      a[href^=3D'sms'] {
+        color: inherit;
+        cursor: default;
+        text-decoration: none;
+      }
+
+      p,
+      a,
+      li,
+      td,
+      body,
+      table,
+      blockquote {
+        -ms-text-size-adjust: 100%;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      a[x-apple-data-detectors] {
+        color: inherit !important;
+        text-decoration: none !important;
+        font-size: inherit !important;
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        line-height: inherit !important;
+      }
+
+      .templateContainer {
+        max-width: 600px !important;
+      }
+
+      #bodyTable {
+        margin: 0px auto 24px auto;
+        padding: 0;
+        background: #fff;
+        border-radius: 4px;
+      }
+    </style>
+  </head>
+
+  <body style=3D"height: 100%; margin: 0px; padding: 0px; width: 100%; back=
+ground: rgb(247, 249, 251); zoom: 1;">
+    <table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0=
+" width=3D"620" id=3D"bodyTable">
+     =20
+      <tbody><tr>
+        <td bgcolor=3D"#F7F9FB" height=3D"20px"></td>
+      </tr>
+      <tr>
+        <td align=3D"center" valign=3D"top">
+          <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=3D"=
+100%" class=3D"templateContainer">
+           =20
+            <tbody><tr>
+              <td style=3D"padding-top: 40px;" align=3D"center">
+                <table width=3D"500px">
+                  <tbody><tr>
+                    <td align=3D"left" valign=3D"middle">
+                      <img width=3D"276.42" height=3D"26" src=3D"http://s1.=
+ipstatp.com/tiktok_business_cdn/dist/email/tt4b_logo_new.png" alt=3D"TikTok=
+ Logo" style=3D"display: block;height: 26px;">
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+           =20
+            <tr>
+              <td align=3D"center">
+                <table width=3D"500px">
+                  <tbody><tr>
+                    <td style=3D"
+                        padding-top: 32px;
+                        font-size: 16px;
+                        line-height:24px;
+                        height:24px;
+                        color: rgba(51,51,51,1);
+                        font-weight:bold;
+                      " align=3D"left">
+                      Dear customer,
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+           =20
+            <tr>
+              <td align=3D"center">
+                <table width=3D"500px">
+                  <tbody><tr>
+                    <td style=3D"
+                        padding-top:4px;
+                        font-size:12px;
+                        color:rgba(70,77,98,1);
+                        line-height:22px;
+                      " align=3D"left">
+                      Here is the code you requested to access your TikTok =
+for Business Account
+                      <a title=3D"Go to Help Center" href=3D"http://tosv.by=
+ted.org/obj/email-template/%7B%7B%20.email_link%20%7D%7D" target=3D"_blank"=
+ style=3D"
+                          letter-spacing: normal;
+                          text-align: center;
+                          text-decoration:none;
+                          color: #8DABDC;
+                        ">
+                        biz@publikgasan.com
+                      </a>
+                      . Enter this code on the login verification page.=20
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+           =20
+            <tr>
+              <td align=3D"center">
+                <table width=3D"500px">
+                  <tbody><tr>
+                    <td style=3D"
+                        padding-top: 16px;
+                        height:24px;
+                        font-size:18px;
+                        font-weight:600;
+                        color:rgba(42,77,143,1);
+                        line-height:24px;
+                      " align=3D"left">
+                      ZUKT6G
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+
+           =20
+            <tr>
+              <td align=3D"center">
+                <table width=3D"500px">
+                  <tbody><tr>
+                    <td style=3D"
+                        padding-top: 16px;
+                        font-size:12px;
+                        font-weight:500;
+                        color:rgba(153,153,153,1);
+                        line-height:22px;
+                      " align=3D"left">
+                      Your verification code is valid for 10 minutes. If yo=
+u did not request this code, please reach out to TikTok for Business Suppor=
+t as soon as possible and report it as fraudulent activity.=20
+                      <span style=3D"color:rgba(70,77,98,1);">For your own =
+safety, do not share this code with others.</span>
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+
+           =20
+            <tr>
+              <td align=3D"center">
+                <table width=3D"500px">
+                  <tbody><tr>
+                    <td style=3D"
+                        padding-top:16px;
+                        padding-bottom:40px;
+                        height:22px;
+                        font-size:12px;
+                        font-weight:500;
+                        color:rgba(51,51,51,1);
+                        line-height:22px;
+                      " align=3D"left">
+                      <p>TikTok for Business</p>
+                    </td>
+                  </tr>
+                </tbody></table>
+              </td>
+            </tr>
+          </tbody></table>
+        </td>
+      </tr>
+     =20
+      <tr>
+        <td bgcolor=3D"#F7F9FB" align=3D"center">
+          <table width=3D"500px">
+            <tbody><tr>
+              <td style=3D"
+                  padding-top:32px;
+                  font-size: 12px;
+                  line-height:22px;
+                  color:rgba(153,153,153,1);
+                " align=3D"left">
+                <p>
+                  This email can&#39;t receive replies. For more informatio=
+n, visit the
+                  <a title=3D"Go to Help Center" href=3D"https://business.b=
+ytedance.com/help/" target=3D"_blank" style=3D"
+                      letter-spacing: normal;
+                      text-align: center;
+                      text-decoration:none;
+                      color: #8DABDC;
+                      -ms-text-size-adjust: 100%;
+                      -webkit-text-size-adjust:100%;
+                    ">
+                    TikTok for Business Help Center.
+                  </a>
+                </p>
+                <p>=A9 2026 TikTok</p>
+              </td>
+            </tr>
+          </tbody></table>
+        </td>
+      </tr>
+    </tbody></table>
+ =20
+
+<img src=3D"http://url7108.ads-service.tiktok.com/wf/open?upn=3Du001.vrlL9m=
+WcJIha-2FQFVt-2B3jZdj1WQ-2BzxC8lg3FYp9ZtfyLYwFSiysU5UFV7Ui-2FQV-2BBvCmHhVMQ=
+EmGHsjHRgIiA-2FJd0djFyDFTmYLX87ePrDnv6NKhXHM9bA35cEfxRZmC8SY0OcYGCxkfu0Z154=
+E-2ByB5v8jPOx72-2BPkpA0X4Aoaqv4UCrLkBrC1zgjUZopvErjcolZkVBTdgFjPzFB7f0AN1Au=
+H1kdMG4LDGsemCbbzN83VCF2OEzgHQZxcpCPqnvFcl6Y2JqgqGn3-2BdppXXmdXusRcIySREHXY=
+A4gd4hOYVQQ4N7UojOJam5ECd2CcRpQ3UxZT-2B8ofFD11KJPy5BkxFgZvmWVs7ILz-2BqKyDDh=
+bSOw-2BA8qOxYmRGQRY-2Bkta-2B1z8GRLi-2BwsRZykhxA8opM8YvA-3D-3D" alt=3D"" wid=
+th=3D"1" height=3D"1" border=3D"0" style=3D"height:1px !important;width:1px=
+ !important;border-width:0 !important;margin-top:0 !important;margin-bottom=
+:0 !important;margin-right:0 !important;margin-left:0 !important;padding-to=
+p:0 !important;padding-bottom:0 !important;padding-right:0 !important;paddi=
+ng-left:0 !important;"/></body></html>

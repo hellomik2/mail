@@ -1,0 +1,141 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:ab3:1b15:0:b0:30f:a398:44e4 with SMTP id t21csp1127285lth;
+        Wed, 19 Aug 2026 18:15:07 -0700 (PDT)
+X-Received: by 2002:a05:622a:1aa1:b0:517:6550:2a0 with SMTP id d75a77b69052e-52dd578f0c6mr81763071cf.19.1787188506861;
+        Wed, 19 Aug 2026 18:15:06 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1787188506; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XiHRMsTQkUwwHntWzuf22gPevfq4QT2j3nctXrgDw4hj82aHYRODkNHmsAdo7aouX3
+         eO5xqckcC8+byMuiLL57FYv5vfuz3QbINHMKgMOmG878KEGLLv4tNzd8R/o1mpI96GkV
+         k1j2F34LurcPqLZw2inyouUtzkKyEEbAU6qO7y3m8EwXWjdm//u7ezQvfY2KsCSU6LW4
+         DDEHun0segkR3h8czLEHOUB1nTiP+drCT7/aIIumQR6Nq0rrR4moAqk7OeXJkr86ulQC
+         tniCN0dfRwexHDzsBzquLcVyxVvRL2G4Z+59ZGKwoUAllxvz9zFbrAPx3gxnZPeBjPi5
+         /iog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:subject:message-id:date:from:mime-version;
+        bh=5WCa63CMOJ7U1CDvvVd8UtFDNuHzcE6UpvgkSHi63uU=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=OzGI1t9wzgB+A3nFSb7w1dfgQ8oxQiDaj5f4zA8VedsgxpXYO69KQgDSBPKmj5dttd
+         urVFfn7UBGud2y7ZeIwG8DioJUeHHms0TaRPmbxTLWD3x54J/NMyNLkDzuA+FNJRxJOM
+         9X/HxERfnKNks1qFcJeK1KrEDWRz0sZUw6gZ/pNVaogVLHUerueo4JOzqOJmUvN3BCPH
+         1YdHD0mAjV3E4VMyUhxQvvEUucC9brX4BHXOMwVMMDPPGz2wQHvi5ex17nAffN5gsiww
+         3R2cjs9yDgkmy/QP0H+bQzzqlzJK/AMR9TrVMR+iu8HJnklM3qlgKh7GlfIWLYEOCWir
+         wsAw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       spf=pass (google.com: domain of felixsamanthason@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=felixsamanthason@gmail.com
+Return-Path: <felixsamanthason@gmail.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id d75a77b69052e-52dd86e14aasor14156481cf.7.2026.08.19.18.15.06
+        for <biz@publikgasan.com>
+        (Google Transport Security);
+        Wed, 19 Aug 2026 18:15:06 -0700 (PDT)
+Received-SPF: pass (google.com: domain of felixsamanthason@gmail.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       spf=pass (google.com: domain of felixsamanthason@gmail.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=felixsamanthason@gmail.com
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20251104; t=1787188506; x=1787793306;
+        h=content-type:to:subject:message-id:date:from:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5WCa63CMOJ7U1CDvvVd8UtFDNuHzcE6UpvgkSHi63uU=;
+        b=sPese73n26BE/toAL0ivNiOC8hYhwdFexSpNmWnFWfZdtymCuB9ca2mYnFktyEG1E4
+         GY/pZAe7wUfIsPrTehfIk7kNX7JtzhBc5zF8hmEPXTG06YAABFYIDdvwKfrFIwjWpBAt
+         ieR2wR1RsE3VCed/iraumSKcJs0mV9YHphwRXtJTiE2Af52uUvnyhuY7HPg806Trztyh
+         Ka/Nv7Tf19BYHfqaDOG5/qPhHdzwUtth5SgpLQQMqAoiUUlWVDlMSNK/Gvvln/DSTCDp
+         mZacrDwO9HKe5U8PzrXTj7r8Ngbwab+W58DWtp8DLJgEejGSHw64CO8PX44WSDbDbNkm
+         AW5g==
+X-Gm-Message-State: AOJu0YwSV69/22QW9mHdypDWUCWPD+uQDh9v/7YLt1McLOAgkhiFk2YK
+	K2sPlgQQoMSNuRnyr6OZEuA2u3Gj3Zp+rQN8dIAhAHq+13qLbWrzm2ukCJJ5o8sQh50UFf5V
+X-Gm-Gg: AR+sD10UfpC4I/DEW4zAZilZ5iDxBOg00vs7MApYOHYGHhI5YrIEBDvJcCRWGJI3Uac
+	j1+pgS/5eQ5pqZ2m0KioDDMjp8an/roOuk+7yIX8z+klWHJ3RcnjTorZnus5v7aS43YxnaBCcjG
+	eEukiwAAnS5jTDkn0+gQ7Z4bek/U2WWkbMz+qPAQS6vzBCwDHsdXL8XbetTxbMNqkoe5e0kqWtl
+	D/0uHpjvrVvmoj65LmtOSxbxOIHzLV0PKPqbyc86MVWmotan1y7rdTmAJpUE9FLQg3+YHedbWjq
+	NHF0pdRA+YqxQkbry7KQabUCNEhzXJKxiYotW4JgsX9QOIE4k+XVxoxInOzuVLPTbIDNNUqIaBN
+	ciP/qrtcTHGu3TSFMMpn7Qra7NwRLgEn/KzpSfv9uX8TNJXk3dVcvWWJSQ7W86ZttgJMqgBdz9h
+	kjMDNDm7qEQNPkDgraJsPfW7TNS+adMzdgdHqCsfu+nxxM+zppSztm2WMnJkLl/OIHqIrekt7bH
+	9NdhRJJZRbzx25kUxSoYrXjd5/QbFxgjZeiDd5CBcg+wMPAf+Ay8slYTQwHfx9RB1QjAs8hOtfG
+	mNxSj9ZFohOWmy+zjL2nHV8PGJl8g1pNPOlUF34QBWfs8yhLCzlmoCB21pM=
+X-Received: by 2002:a05:622a:1a98:b0:51c:10e8:ac7 with SMTP id d75a77b69052e-52dd5c99855mr77240751cf.37.1787188505830;
+        Wed, 19 Aug 2026 18:15:05 -0700 (PDT)
+Return-Path: <felixsamanthason@gmail.com>
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com. [209.85.160.175])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-52dd8749329sm21109671cf.25.2026.08.19.18.15.05
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 19 Aug 2026 18:15:05 -0700 (PDT)
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-51c0ecfaee7so10823771cf.0
+        for <biz@publikgasan.com>; Wed, 19 Aug 2026 18:15:05 -0700 (PDT)
+X-Received: by 2002:a05:622a:4112:b0:51b:f25c:2896 with SMTP id
+ d75a77b69052e-52dd575b250mr92654601cf.11.1787188505372; Wed, 19 Aug 2026
+ 18:15:05 -0700 (PDT)
+MIME-Version: 1.0
+From: WIX <contact@securitydesk-wix.com>
+Date: Thu, 20 Aug 2026 02:14:53 +0100
+X-Gmail-Original-Message-ID: <CANAzqyzYWsjNqVHh6wgccZKhJaPXBKDS9P0inp5R-xmZmVEQ4Q@mail.gmail.com>
+X-Gm-Features: AcwNN1X0HLq8nosJrbmbeB8_v4hOS676Qv9LpExXGR2xSKjuRka2MbjVcOLObic
+Message-ID: <CANAzqyzYWsjNqVHh6wgccZKhJaPXBKDS9P0inp5R-xmZmVEQ4Q@mail.gmail.com>
+Subject: =?UTF-8?B?NDjsi5zqsIQg7J2064K0IOybueyCrOydtO2KuCDsoJXsp4Ag67Cp7KeA?=
+To: biz@publikgasan.com
+Content-Type: multipart/alternative; boundary="000000000000026dd406597040da"
+
+--000000000000026dd406597040da
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+7JWI64WV7ZWY7IS47JqULg0KDQrsnbTsoITsl5Ag7JWI64K065Oc66awICpBUEktODE0NjYqIOq0
+gOugqCDrr7jtlbTqsrAg6rec7KCVIOykgOyImCDsgqztla3sl5Ag64yA7ZW0LCDri7nsgqwg6riw
+66Gd7JeQIOuUsOultOuptCDtlYTsmpTtlZwg7Iuc7KCVIOyhsOy5mOqwgCDslYTsp4Eg7JmE66OM
+65CY7KeADQrslYrslZjsnLzrqbAg7ZW064u5IOusuOygnOqwgCDtmITsnqzquYzsp4Ag7ZW06rKw
+65CY7KeAIOyViuydgCDsg4Htg5zsnoTsnYQg7JWM66Ck65Oc66a964uI64ukLg0KDQrrs7gg66y4
+7KCc6rCAIO2Wpe2bhCAqNDjsi5zqsIQg7J2064K0KuyXkCDtlbTqsrDrkJjsp4Ag7JWK7J2EIOqy
+veyasCwg6reA7ZWY7J2YIOqzhOygleydgCDqtIDroKgg6rec7KCVIOuwjyDsoJXssYXsl5Ag65Sw
+66W4IOyhsOy5mOydmCDrjIDsg4HsnbQg65CgIOyImCDsnojsirXri4jri6QuDQrsg4Htmansl5Ag
+65Sw6528IOydtOufrO2VnCDsobDsuZjsl5DripQg7J287Iuc7KCB7J24IOqzhOyglSDsoJztlZws
+IO2VtOuLuSDsm7nsgqzsnbTtirjsnZgg7J207JqpIOygleyngCDrmJDripQg7ZWE7JqU7ZWcIOqy
+veyasCDqtIDroKgg7ISc67mE7Iqk7J2YIOu5hO2ZnOyEse2ZlOqwgCDtj6ztlajrkKAg7IiYDQrs
+nojsirXri4jri6QuDQoNCuybueyCrOydtO2KuCDrmJDripQg6rOE7KCVIOydtOyaqeyXkCDrsJzs
+g53tlaAg7IiYIOyeiOuKlCDsnqDsnqzsoIHsnbgg7KSR64uo7J2EIOuwqeyngO2VmOq4sCDsnITt
+lbQg6rCA64ql7ZWcIO2VnCDsi6Dsho3tlZjqsowg67O4IOuplOyLnOyngOyXkCDtmozsi6DtlbQg
+7KO87Iuc6riwIOuwlOuejeuLiOuLpC4NCu2ajOyLoOydhCDtmZXsnbjtlZjripQg7KaJ7IucIO2Y
+hOyerCDrr7jtlbTqsrDrkJwg7IKs7ZWt7JeQIOuMgO2VnCDstpTqsIAg7KCV67O066W8IOygnOqz
+te2VmOqzoCwg66y47KCc66W8IOqygO2GoO2VmOqzoCDtlbTqsrDtlZjquLAg7JyE7ZW0IO2VhOya
+lO2VnCDsoIjssKjrpbwg7JWI64K07ZW0IOuTnOumrOqyoOyKteuLiOuLpC4NCg0K67O4IOyCrOyV
+iOyXkCDsi6Dsho3tlZjqsowg6rSA7Ius7J2EIOqwgOyguOyjvOyFlOyEnCDqsJDsgqzrk5zrpr3r
+i4jri6QuIOq3gO2VmOydmCDtmJHsobDsl5Ag6rCQ7IKs65Oc66as66mwLCDrrLjsoJwg7ZW06rKw
+7J2EIOychO2VnCDsoIHsoIjtlZwg64uk7J2MIOuLqOqzhOuhnCDslYjrgrTtlbQg65Oc66a0IOyI
+mA0K7J6I64+E66GdIOu5oOuluCDtmozsi6DsnYQg67aA7YOB65Oc66a964uI64ukLg0KDQrqsJDs
+gqztlanri4jri6QuDQoq7Ju57IKs7J207Yq4IOq3nOyglSDspIDsiJgg67aA7IScKg0K
+--000000000000026dd406597040da
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+PGRpdiBkaXI9Imx0ciI+PGRpdj48YnIgY2xlYXI9ImFsbCI+PC9kaXY+PGRpdj48ZGl2IGRpcj0i
+bHRyIiBjbGFzcz0iZ21haWxfc2lnbmF0dXJlIiBkYXRhLXNtYXJ0bWFpbD0iZ21haWxfc2lnbmF0
+dXJlIj48ZGl2IGRpcj0ibHRyIj48cCBzdHlsZT0iY29sb3I6cmdiKDM0LDM0LDM0KSI+PC9wPjxw
+PuyViOuFle2VmOyEuOyalC48L3A+PHA+7J207KCE7JeQIOyViOuCtOuTnOumsCA8c3Ryb25nPkFQ
+SS04MTQ2Njwvc3Ryb25nPiDqtIDroKgg66+47ZW06rKwIOq3nOyglSDspIDsiJgg7IKs7ZWt7JeQ
+IOuMgO2VtCwg64u57IKsIOq4sOuhneyXkCDrlLDrpbTrqbQg7ZWE7JqU7ZWcIOyLnOyglSDsobDs
+uZjqsIAg7JWE7KeBIOyZhOujjOuQmOyngCDslYrslZjsnLzrqbAg7ZW064u5IOusuOygnOqwgCDt
+mITsnqzquYzsp4Ag7ZW06rKw65CY7KeAIOyViuydgCDsg4Htg5zsnoTsnYQg7JWM66Ck65Oc66a9
+64uI64ukLjwvcD48cD7rs7gg66y47KCc6rCAIO2Wpe2bhCA8c3Ryb25nPjQ47Iuc6rCEIOydtOuC
+tDwvc3Ryb25nPuyXkCDtlbTqsrDrkJjsp4Ag7JWK7J2EIOqyveyasCwg6reA7ZWY7J2YIOqzhOyg
+leydgCDqtIDroKgg6rec7KCVIOuwjyDsoJXssYXsl5Ag65Sw66W4IOyhsOy5mOydmCDrjIDsg4Hs
+nbQg65CgIOyImCDsnojsirXri4jri6QuIOyDge2ZqeyXkCDrlLDrnbwg7J2065+s7ZWcIOyhsOy5
+mOyXkOuKlCDsnbzsi5zsoIHsnbgg6rOE7KCVIOygnO2VnCwg7ZW064u5IOybueyCrOydtO2KuOyd
+mCDsnbTsmqkg7KCV7KeAIOuYkOuKlCDtlYTsmpTtlZwg6rK97JqwIOq0gOugqCDshJzruYTsiqTs
+nZgg67mE7Zmc7ISx7ZmU6rCAIO2PrO2VqOuQoCDsiJgg7J6I7Iq164uI64ukLjwvcD48cD7sm7ns
+gqzsnbTtirgg65iQ64qUIOqzhOyglSDsnbTsmqnsl5Ag67Cc7IOd7ZWgIOyImCDsnojripQg7J6g
+7J6s7KCB7J24IOykkeuLqOydhCDrsKnsp4DtlZjquLAg7JyE7ZW0IOqwgOuKpe2VnCDtlZwg7Iug
+7IaN7ZWY6rKMIOuzuCDrqZTsi5zsp4Dsl5Ag7ZqM7Iug7ZW0IOyjvOyLnOq4sCDrsJTrno3ri4jr
+i6QuIO2ajOyLoOydhCDtmZXsnbjtlZjripQg7KaJ7IucIO2YhOyerCDrr7jtlbTqsrDrkJwg7IKs
+7ZWt7JeQIOuMgO2VnCDstpTqsIAg7KCV67O066W8IOygnOqzte2VmOqzoCwg66y47KCc66W8IOqy
+gO2GoO2VmOqzoCDtlbTqsrDtlZjquLAg7JyE7ZW0IO2VhOyalO2VnCDsoIjssKjrpbwg7JWI64K0
+7ZW0IOuTnOumrOqyoOyKteuLiOuLpC48L3A+PHA+67O4IOyCrOyViOyXkCDsi6Dsho3tlZjqsowg
+6rSA7Ius7J2EIOqwgOyguOyjvOyFlOyEnCDqsJDsgqzrk5zrpr3ri4jri6QuIOq3gO2VmOydmCDt
+mJHsobDsl5Ag6rCQ7IKs65Oc66as66mwLCDrrLjsoJwg7ZW06rKw7J2EIOychO2VnCDsoIHsoIjt
+lZwg64uk7J2MIOuLqOqzhOuhnCDslYjrgrTtlbQg65Oc66a0IOyImCDsnojrj4TroZ0g67mg66W4
+IO2ajOyLoOydhCDrtoDtg4Hrk5zrpr3ri4jri6QuPC9wPjxwPuqwkOyCrO2VqeuLiOuLpC48YnI+
+PHN0cm9uZz7sm7nsgqzsnbTtirgg6rec7KCVIOykgOyImCDrtoDshJw8L3N0cm9uZz48L3A+PC9k
+aXY+PC9kaXY+PC9kaXY+PC9kaXY+DQo=
+--000000000000026dd406597040da--

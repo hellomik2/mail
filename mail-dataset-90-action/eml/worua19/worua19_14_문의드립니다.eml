@@ -1,0 +1,61 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
+	t=1790921319; bh=1LTmYSn1IUAdYStv5DD+f+vWKIDvrKauCzM6WhHEGrs=;
+	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=e9/IJFWdC/W7rR8EBDfh5461ILVqOvukAatfCPNanYFVQ6O0kgUO+KZ3eY/LRnpPT
+	 UYO8AQ49Av9ktNo3uG6SE/SbvY6mhnFp8wvRMMoTIoEktLlmUIbaiTqQtWwuK8NfiJ
+	 LLiPQay8SOfbDXH3hCG5k/Q8TbqqkpdcGS3tL+JwM51pZywNEhFTcxQnjIMFXWRi/+
+	 4cZFgeboLDzPbxAieS34KnjZuzuUkTBPMzm2nVWfubIowK+pxvMTKgM+rebdfT2I6r
+	 BANvkAUAnjyefAe06KPraBAaub26sd22v6GeI2NmDqXRmP+EYEr9CUe8CZhHDuMZsW
+	 XU0YfVg0onpsQ==
+X-Session-ID: 0173057166a48016523f5975620aa87d74545468c25641376e9c20de63aee7d6
+MIME-Version: 1.0
+Message-ID: <74b9ce735a9dde75d386ba33b6e17be@cweb008.nm>
+Date: Fri, 02 Oct 2026 15:08:39 +0900
+From: =?utf-8?B?KOyjvCnsnbjtmZTruYTspojtjIztirjrhIjsiqQ=?= <inhwa2023@naver.com>
+Importance: normal
+To: =?utf-8?B?6rmA7J6s6rK4?= <worua19@naver.com>
+Subject: =?utf-8?B?66y47J2Y65Oc66a964uI64ukLg==?=
+X-Originating-IP: 210.179.29.155
+X-Works-Send-Opt: 5XeX1zlGjHmwjAKZKAiCjAIYKxbmKAgwFoUrFXwkx0eFjAJYKg==
+Content-Type: multipart/alternative;
+	boundary="-----Boundary-WM=_7f2628bf6700.1790921319459"
+
+-------Boundary-WM=_7f2628bf6700.1790921319459
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+7JWI64WV7ZWY7IS47JqULiDsnbjtmZTruYTspojtjIztirjrhIjsiqQg7Iah7ISg7JiB7KO87J6E
+7J6F64uI64ukLgrtmYjtjpjsnbTsp4Ag7KCc7J6RIOq0gOugqO2VmOyXrCDrrLjsnZjrk5zrprQg
+7IKs7ZWt7J20IOyeiOyWtCDsl7Drnb3rk5zrpr3ri4jri6QuCuq4ie2VmOqyjCDtmYjtjpjsnbTs
+p4Ag7KO87IaM66W8IOq4sOyerO2VoCDqs7PsnbQg7J6I7Ja07IScIO2ZiO2OmOydtOyngCDso7zs
+howoVVJMKeqwgCDrgpjsmZTripTsp4Ag7ZmV7J2467aA7YOB65Oc66a964uI64ukLgrqt7jrpqzq
+s6Ag7ZmI7Y6Y7J207KeA64qUIOuMgOuetSDslrjsoJzsr6Qg7JmE66OM65CgIOyYiOygleyduOyn
+gCDsnbzsoJXrj4Qg7ZWo6ruYIOyViOuCtO2VtOyjvOyLnOuptCDqsJDsgqztlZjqsqDsirXri4jr
+i6QuCuqwkOyCrO2VqeuLiOuLpC4K
+
+-------Boundary-WM=_7f2628bf6700.1790921319459
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGhlYWQ+PHN0eWxlPnB7bWFyZ2luLXRvcDowcHg7bWFyZ2luLWJvdHRvbTowcHg7fTwv
+c3R5bGU+PC9oZWFkPjxib2R5PjxkaXYgc3R5bGU9ImZvbnQtc2l6ZToxNHB4OyBmb250LWZhbWls
+eTpHdWxpbSzqtbTrprwsc2Fucy1zZXJpZjsiPuyViOuFle2VmOyEuOyalC4g7J247ZmU67mE7KaI
+7YyM7Yq464SI7IqkIOyGoeyEoOyYgeyjvOyehOyeheuLiOuLpC48ZGl2Pu2ZiO2OmOydtOyngCDs
+oJzsnpEg6rSA66Co7ZWY7JesIOusuOydmOuTnOumtCDsgqztla3snbQg7J6I7Ja0IOyXsOudveuT
+nOumveuLiOuLpC48L2Rpdj48ZGl2PjxzcGFuIHN0eWxlPSJmb250LWZhbWlseTogR3VsaW0sIOq1
+tOumvCwgc2Fucy1zZXJpZjsgZm9udC1zaXplOiAxNHB4OyI+6riJ7ZWY6rKMIO2ZiO2OmOydtOyn
+gCDso7zshozrpbwg6riw7J6s7ZWgIOqzs+ydtCDsnojslrTshJwmbmJzcDs8L3NwYW4+7ZmI7Y6Y
+7J207KeAIOyjvOyGjChVUkwp6rCAIOuCmOyZlOuKlOyngCDtmZXsnbjrtoDtg4Hrk5zrpr3ri4jr
+i6QuPC9kaXY+PGRpdj7qt7jrpqzqs6Ag7ZmI7Y6Y7J207KeA64qUIOuMgOuetSDslrjsoJzsr6Qg
+7JmE66OM65CgIOyYiOygleyduOyngCDsnbzsoJXrj4Qg7ZWo6ruYIOyViOuCtO2VtOyjvOyLnOup
+tCDqsJDsgqztlZjqsqDsirXri4jri6QuPC9kaXY+PGRpdj7qsJDsgqztlanri4jri6QuPC9kaXY+
+PC9kaXY+PC9ib2R5PjwvaHRtbD48dGFibGUgc3R5bGU9J2Rpc3BsYXk6bm9uZSc+PHRyPjx0ZD48
+aW1nIHNyYz0iaHR0cHM6Ly9tYWlsLm5hdmVyLmNvbS9yZWFkUmVjZWlwdC9ub3RpZnkvP2ltZz1p
+JTJGblpNQiUyQmNXNHZkRnFtc0txVW1NbzBvcHhicUY2dWxwejMwRnFrdktxMnJNNHVxS3JVcnB4
+dVhNNGtnTVglMkIwTW9nbWFWbDVXeCUyRnMlMkJyZVolMkI2dXdhRUk1TUJwMGJTbG9XcmQlM0Qu
+Z2lmIiBib3JkZXI9IjAiLz48L3RkPjwvdHI+PC90YWJsZT4=
+
+-------Boundary-WM=_7f2628bf6700.1790921319459--

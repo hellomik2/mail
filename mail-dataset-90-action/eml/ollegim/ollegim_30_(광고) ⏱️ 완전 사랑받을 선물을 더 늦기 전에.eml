@@ -1,0 +1,2070 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:6504:1b47:b0:323:5b72:1ff5 with SMTP id u7csp4908377ltx;
+        Tue, 15 Dec 2026 15:14:13 -0800 (PST)
+X-Received: by 2002:a53:ac93:0:b0:67e:98f7:26b with SMTP id 956f58d0204a3-680a3e2f7d8mr325783d50.15.1797376453502;
+        Tue, 15 Dec 2026 15:14:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797376453; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gi7GB+xGJDr0Fon9Wo2JQu4Vbvja8YQJr15tT1it1gRGSFEnpSGUKoFIv/kIl44IQu
+         PTodDjILXiZl1pwnO1mL4TZbBMIJOrwqyUMQTsNGuXwmlUKFiMdmDDqvTsglOvnOSRvF
+         R522Eu0zC7lLGivx3F7QOghWh65bHa72i7gd1AYMwfTPrR4dhgJLVYjPJNOlQjijoQM1
+         Kxsz9pomScIDPEz4usf0oaZKoRacdqREWnW0g/YqxwzztCmkYZMQX3QVtAs1wc6paO+e
+         B8DMtXRHm7sLZUWE3lcp/80KxK+GulCULzmuQGutmxghQzTg6I48YmYi7F2xfJRnsad4
+         49zA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:list-unsubscribe:list-unsubscribe-post:mime-version
+         :subject:message-id:to:from:date:dkim-signature;
+        bh=Rzo2LTqBIgjLYKOwPAIhwxy96gcFgncVWriHZkbc458=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=VyznvcxJlSj5EhPwXa4nhRGDfzipifiZEfgJBm0Bo/y+F62WH/Uqy9Y3SQx4X9kMQj
+         5lYFurdC4pTprPA82mcU0QjoTFArR5Bp8l3Qfv1x548dE5Isv2K0rkaeUmXgJT6dcspk
+         Tjh81U1CIZDuTAebKyHaQpv/JgA7Kd7wEO4M2gjLycCSgO6hkI3zUBUSzNRQKPg/3XSa
+         Y+22AjdVEPedV7cCJ8iod7zP2oUNZMgeJ9kQg4jLMpfUm8wIQDfo6SLNXkq+e8LrRju3
+         oqdcK5ieSytMgqfSudIEwLPVurksTAgnRWu5wPNVlfpNBPTFa/p4nTxCkzsxP6r8ZmTn
+         dFLA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@insideapple.apple.com header.s=insideapple0517 header.b=UIpNmTes;
+       spf=pass (google.com: domain of n_i_bounces@insideapple.apple.com designates 17.32.227.237 as permitted sender) smtp.mailfrom=n_i_bounces@insideapple.apple.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=insideapple.apple.com
+Return-Path: <n_i_bounces@insideapple.apple.com>
+Received: from mdn-epsmtap-mkt-lsndr14102.apple.com (mdn-epsmtap-mkt-lsndr14102.apple.com. [17.32.227.237])
+        by mx.google.com with ESMTPS id 956f58d0204a3-680953fc43esi1431937d50.263.2026.12.15.15.14.13
+        for <ollegim@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 15 Dec 2026 15:14:13 -0800 (PST)
+Received-SPF: pass (google.com: domain of n_i_bounces@insideapple.apple.com designates 17.32.227.237 as permitted sender) client-ip=17.32.227.237;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@insideapple.apple.com header.s=insideapple0517 header.b=UIpNmTes;
+       spf=pass (google.com: domain of n_i_bounces@insideapple.apple.com designates 17.32.227.237 as permitted sender) smtp.mailfrom=n_i_bounces@insideapple.apple.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=insideapple.apple.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=insideapple.apple.com; s=insideapple0517; t=1797376452;
+	bh=Rzo2LTqBIgjLYKOwPAIhwxy96gcFgncVWriHZkbc458=;
+	h=Date:From:To:Message-ID:Subject:Content-Type:
+	 List-Unsubscribe-Post:List-Unsubscribe;
+	b=UIpNmTesgVGaxP37/WyuyKkEXHgGfuUlRC5lJ14GCzLG3AfH+mnKgDrxn9TeXnq6a
+	 htvzEvmjjS1r1BfQGtzuuJtpnUEhBbRAo+MhQExdRcwvJyqWZ8+AJC9NrOA0+d1KwJ
+	 JQlvPTjynsl3m6JaydSf1EarADzEInQOhWfln/USmxxSXYOfdMoGOZhY9Cz5d8SOP4
+	 Y5VhY9OJl4ClawCuwd6yNmOHHz6kCXnyPCGTZS9TEI+oP4POAqwvlnuw5eoYKsgoih
+	 w8nmonGKPq1mOd5oqe5L4algWqm18chlupuO7CvIxtIJcmGMvcbm7jsD+h/vcsLjMs
+	 5CeJvr8jIGzMQ==
+Date: Tue, 15 Dec 2026 23:14:11 +0000 (GMT)
+From: Apple <News@InsideApple.Apple.com>
+To: ollegim@gmail.com
+Message-ID: <1730742211.32554035.1797376451992@InsideApple.Apple.com>
+Subject: =?UTF-8?B?KOq0keqzoCkg4o+x77iPIOyZhOyghCDsgqzrnpHrsJs=?=
+ =?UTF-8?B?7J2EIOyEoOusvOydhCDrjZQg64qm6riwIOyghOyXkC4=?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_32554033_889307329.1797376451992"
+X-Attach-Flag: N
+X-Sent-To: ollegim@gmail.com,2,8w%2BvXLoOe%2FyPdV0vFeToEVngy8vcc%2Fk8ZIOS9q41EsUKG%2F5y%2BLwV8LeE1lV%2FrS96VMxyR5xl8sShGT7l%2Bpm7tICWGa%2Fm9RJU4gQ4%2F3eKMo%2BkimpK614n3XpCdZYIM9H8lx6bekxOoK%2FOq3ls8D1o%2BFAL8PTNRMxWgeaPeVb%2BeOXWrvlY3fBbgb7R0rfI2oxbCvS2LoJ%2FhpCxbFIR6eO9%2BAJWoA%2BA7oIZL0AcGZtMS2fgxOqY27N6Tdmq1KpEour3sORkkOlOBOTdVlW62ll3Cg%3D%3D
+X-TXN_ID: d81bfd9b-6ed6-4b4c-820a-1c0111b32182
+X-DKIM_SIGN_REQUIRED: YES
+x-evs: BYPASS
+X-EmailType-Id: 181667
+X-Business-Group: 1272023
+X-MSG-LINK: 227d1f2fe4752acf20db5064806bffb6
+X-rpcampaign: M00000~c02438~r0001~1278081~227d1f2fe4752acf20db5064806bffb6
+X-Broadcast-Id: 181667
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <https://unsub.apple.com/c/oKkWjKWWE2ptghzRH%2FvVebWwnDwG87dq1G6I0qjrO2kZjLLJfObH7bjlXKNmj6AgSd%2FZesAiYi%2BMtjvTXQ6V70AxC15uK9z4%2BQBk4tER1jzBanOb4Ndp1m4b%2FBJGJnDuyY0hqrOOIusnVRKL%2BdLeMCpK%2BPw97%2BDb4n1L5M9JXEOV0kFnOC2CZptj8un4GXAVyTnEUDNd9LRPc4O8Q%2F3sP2RBtd6c48L0F9C6NvvVU7DoxupxPaYdxo3KlKY3W8eIyQnI8nDIs68hoSLCHuQRHvepLxn3PmfEjYzc%2FM0GRgZDM%2F4TxX%2Bz%2Fo6j3UnpMFZniEJ6WLzu1aMNY48HqawWfcK4irC3IbDDRrBM6KYPWChtD0s5%2Bs8DFXsLSMktz6rvBR6ZcQA%2BG030W882wy016SlIJRrUH5nqL3XGHTuMcLIB46SN%2FjA1bGj0Q2iUGCz%2Fln89Zk5%2B71re%2B3XfR3Ib7en6fAtiv5FJOlq6D5wmT5si3dNlNFkRuV1AyTjqLMof/cf5c0035d6>
+Feedback-ID: M00000:c02438:News@InsideApple.Apple.com:7967215940
+X-BTPH: Reg
+X-mp: d
+
+------=_Part_32554033_889307329.1797376451992
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Disposition: inline
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DezlvpIC3%2FESdhXGCmpYaEc%3D
+
+=EC=84=A0=EB=AC=BC =EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DezlvpIC3%2FESdhXGCmpYaEc%3D
+
+=EC=99=84=EB=B2=BD=ED=95=9C =EC=84=A0=EB=AC=BC=EC=9D=84 =EC=99=84=EB=B2=BD=
+=ED=95=9C =ED=83=80=EC=9D=B4=EB=B0=8D=EC=97=90.
+
+=EB=A7=89=ED=8C=90 =EC=84=A0=EB=AC=BC=EC=9D=84 =EA=B5=AC=ED=95=A0 =EC=8B=9C=
+=EA=B0=84. =EC=9E=AC=EA=B3=A0=EA=B0=80 =EC=9E=88=EB=8A=94 =EC=A0=9C=ED=92=
+=88=EC=9D=84 =EB=AC=B4=EB=A3=8C=EB=A1=9C =EB=B0=B0=EC=86=A1=EB=B0=9B=EA=B1=
+=B0=EB=82=98 Apple=C2=A0Store=EC=97=90=EC=84=9C =ED=94=BD=EC=97=85 =EA=B0=
+=80=EB=8A=A5.
+
+=EC=84=A0=EB=AC=BC =EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0 =EC=84=A0=EB=AC=BC =
+=EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DSM8xwvZ84r%2B34DqmxDr4gM%3D
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DWifu2cd2pcke8sM2H1A2fw%3D
+
+iPhone Duo =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DWifu2cd2pcke8sM2H1A2fw%3D
+
+iPhone Duo =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=
+=81: =EC=8A=A4=ED=83=80 =ED=99=94=EC=9D=B4=ED=8A=B8, =EB=82=98=EC=9D=B4=ED=
+=8A=B8 =EC=8A=A4=EC=B9=B4=EC=9D=B4
+
+New
+
+iPhone=C2=A0Duo
+
+=E2=82=A93,290,000=EB=B6=80=ED=84=B0
+
+iPhone Duo =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=85=ED=95=98=
+=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DaU6l%2FE%2FoUngTIZEZwOFmpM%3D
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DRzQWeDjdJnvM9K6lnno%2BGI%3D
+
+iPhone 18 Pro =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DRzQWeDjdJnvM9K6lnno%2BGI%3D
+
+iPhone 18 Pro=EC=9D=98 =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=
+=83=89=EC=83=81: =EB=B2=84=EA=B1=B4=EB=94=94, =EA=B8=80=EB=A0=88=EC=9D=B4=
+=EC=85=94, =EC=8B=A4=EB=B2=84, =EB=B8=94=EB=9E=99
+
+New
+
+iPhone=C2=A018=C2=A0Pro
+
+=E2=82=A91,990,000=EB=B6=80=ED=84=B0
+
+iPhone 18 Pro =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=85=ED=95=
+=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DZvvoFXCqvlCmNUxVueJX7g%3D
+
+=EB=AC=B4=EB=A3=8C =EB=B0=B0=EC=86=A1 =EB=98=90=EB=8A=94 Apple=C2=A0Store=
+=EC=97=90=EC=84=9C =ED=94=BD=EC=97=85.
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8Dd56RMgRFw42k%2BFzaE%2FfvYI%3D
+
+iPad mini =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8Dd56RMgRFw42k%2BFzaE%2FfvYI%3D
+
+iPad mini =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81=
+: =EB=AF=B8=EB=93=9C=EB=82=98=EC=9D=B4=ED=8A=B8, =EC=8A=A4=ED=83=80=EB=9D=
+=BC=EC=9D=B4=ED=8A=B8
+
+New
+
+iPad=C2=A0mini
+
+=E2=82=A91,149,000=EB=B6=80=ED=84=B0
+
+iPad mini =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=85=ED=95=98=
+=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8Db9SFAjxVAea0YbjA95yG6M%3D
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DXbv7SUQeyd4HSBxS5pfQ0o%3D
+
+AirPods Pro 3 =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DXbv7SUQeyd4HSBxS5pfQ0o%3D
+
+=EB=AC=B4=EB=A3=8C =EA=B0=81=EC=9D=B8
+
+AirPods=C2=A0Pro=C2=A03
+
+=E2=82=A9369,000
+
+AirPods Pro 3 =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=85=ED=95=
+=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DW4UpFpt9cmWQsBDek7U1Rg%3D
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DSnTUgdjka2n%2FE927pMyRYw%3D
+
+MacBook Neo =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DSnTUgdjka2n%2FE927pMyRYw%3D
+
+MacBook Neo =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=
+=81: =EC=8B=A4=EB=B2=84, =EB=B8=94=EB=9F=AC=EC=8B=9C, =EC=8B=9C=ED=8A=B8=EB=
+=9F=AC=EC=8A=A4, =EC=9D=B8=EB=94=94=EA=B3=A0
+
+MacBook=C2=A0Neo
+
+=E2=82=A91,190,000=EB=B6=80=ED=84=B0
+
+MacBook Neo =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=85=ED=95=
+=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DfKVHcl4XR1WmEHsQgGTgXo%3D
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DfvH%2B55DHqshlPshBqgmHh8%3D
+
+MacBook Air =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DfvH%2B55DHqshlPshBqgmHh8%3D
+
+MacBook Air =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=
+=81: =EC=8A=A4=EC=B9=B4=EC=9D=B4 =EB=B8=94=EB=A3=A8, =EC=8B=A4=EB=B2=84, =
+=EC=8A=A4=ED=83=80=EB=9D=BC=EC=9D=B4=ED=8A=B8, =EB=AF=B8=EB=93=9C=EB=82=98=
+=EC=9D=B4=ED=8A=B8
+
+MacBook=C2=A0Air
+
+=E2=82=A92,190,000=EB=B6=80=ED=84=B0
+
+MacBook Air =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=85=ED=95=
+=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8Df%2BazXk5db%2FTayw6QWXNlfY%3D
+
+Apple Store =EC=95=B1 =EC=95=84=EC=9D=B4=EC=BD=98
+
+=EA=B0=81=EB=B3=84=ED=95=9C =EB=A7=88=EC=9D=8C=EA=B9=8C=EC=A7=80 =EB=8B=B4=
+=EC=95=84.
+
+=EB=B0=9B=EB=8A=94 =EC=9D=B4=EB=A7=8C=EC=9D=84 =EC=9C=84=ED=95=9C =EB=A7=9E=
+=EC=B6=A4=ED=98=95 =EB=A9=94=EC=8B=9C=EC=A7=80=EB=A1=9C =EB=8B=A8 =ED=95=98=
+=EB=82=98=EB=BF=90=EC=9D=B8 =EC=84=A0=EB=AC=BC=EC=9D=84 =EC=99=84=EC=84=B1=
+=ED=95=A0 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4. Apple=C2=A0Store =
+=EC=95=B1=EC=97=90=EC=84=9C =EC=8B=9C=EC=9E=91=ED=95=98=EC=84=B8=EC=9A=94.
+
+iPhone 18 Pro =EC=8B=A4=EB=B2=84 =EC=83=89=EC=83=81=EC=9D=98 =EC=95=9E=ED=
+=99=94=EB=A9=B4=EC=97=90=EC=84=9C =ED=8C=8C=EB=9E=80=EC=83=89=EA=B3=BC =EB=
+=B3=B4=EB=9D=BC=EC=83=89 =EC=A0=90 =EB=AC=B4=EB=8A=AC=EC=9D=98 =EC=84=A0=EB=
+=AC=BC =ED=8F=AC=EC=9E=A5=EC=A7=80=EA=B0=80 =EC=95=84=EB=9E=98=EB=A1=9C =EB=
+=B2=97=EA=B2=A8=EC=A7=80=EB=A9=B4=EC=84=9C =EC=B6=A9=EC=A0=84 =EC=BC=80=EC=
+=9D=B4=EC=8A=A4=EA=B0=80 =EC=97=B4=EB=A0=A4 =EC=9E=88=EB=8A=94 =ED=99=94=EC=
+=9D=B4=ED=8A=B8 =EC=83=89=EC=83=81 AirPods Pro 3 =EB=AC=B4=EC=84=A0 =ED=97=
+=A4=EB=93=9C=ED=8F=B0=EC=9D=B4 =EB=93=9C=EB=9F=AC=EB=82=A9=EB=8B=88=EB=8B=
+=A4. AirPods Pro 3=EC=9D=98 LED =ED=91=9C=EC=8B=9C=EB=93=B1=EC=9D=B4 =EB=85=
+=B9=EC=83=89=EC=9C=BC=EB=A1=9C =EC=BC=9C=EC=A0=B8 =EC=9E=88=EC=8A=B5=EB=8B=
+=88=EB=8B=A4.
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DX1YjVuKKfRDpfeH5gVdcbc%3D
+
+Apple Watch Series 12 =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DX1YjVuKKfRDpfeH5gVdcbc%3D
+
+Apple Watch Series 12 =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=
+=89=EC=83=81: =EB=8B=A4=ED=81=AC =EB=B8=8C=EB=A1=A0=EC=A6=88, =EB=9D=BC=EC=
+=9D=B4=ED=8A=B8 =EA=B3=A8=EB=93=9C, =EB=B8=94=EB=9E=99, =EC=8A=A4=ED=8E=98=
+=EC=9D=B4=EC=8A=A4 =EA=B7=B8=EB=A0=88=EC=9D=B4, =EB=9E=98=EB=94=94=EC=96=B8=
+=ED=8A=B8 =EA=B3=A8=EB=93=9C
+
+New
+
+Apple Watch Series 12
+
+=E2=82=A9599,000=EB=B6=80=ED=84=B0
+
+Apple Watch Series 12 =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=
+=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DThdCtUqG34LZEjYKnlxPjs%3D
+
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DVY%2FQvoZIceai8V%2BOEmb8Ls%3D
+
+Apple TV 4K =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DVY%2FQvoZIceai8V%2BOEmb8Ls%3D
+
+New
+
+Apple TV 4K
+
+=E2=82=A9449,000
+
+Apple TV 4K =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0 =EA=B5=AC=EC=9E=85=ED=95=
+=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DYphUtVYW3DQoiBiFFg%2BvBA%3D
+
+-------------------
+
+=EC=98=A8=EB=9D=BC=EC=9D=B8=EC=97=90=EC=84=9C =EC=87=BC=ED=95=91=ED=95=98=
+=EA=B8=B0, Apple =EC=98=A8=EB=9D=BC=EC=9D=B8=EC=97=90=EC=84=9C =EC=87=BC=ED=
+=95=91=ED=95=98=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DcBj3fMZJgHHZyGoABKKXaU%3D
+
+=EB=A7=A4=EC=9E=A5 =EC=B0=BE=EA=B8=B0, Apple =EB=A7=A4=EC=9E=A5 =EC=B0=BE=
+=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%=
+2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk2pSjNJje=
+r906QvhyLgTaemNW4aqolrlq61bf9OWXfCyJbIna5YefpAi%2FoL2UJXKpitb9jvFh2dm%2FUTF=
+DWkTGbg1P5olaqlCoHPxXaamJAZdr0O3yIviP3nvUsh9r6mrauBH%2BpNyjX%2FTFhH6SIEl8vV=
+cX2wxA7ezSGKdgVV4%2FtEHXL8U5wzDITR6AShMkou4sbjUF%2FLKXEwoeYgjyQAJQDGQ3%2BUi=
+b19gpj9GoYbpIj8DUOrwcHysoebr8GPwD0ZK%2BY%3D
+
+080-330-8877
+
+Apple Store =EC=95=B1 =EB=B0=9B=EA=B8=B0
+https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho%2Fi5hdWs=
+Yvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66ZgrhOB5etYHEWw682qp0Sb9KNVnbhc=
+N343cZUuv4jACTOQZD93itl7iQGqkQnqqP4XwUDOWZm%2FsW%2FH7UkBbffYQ160myHA3uNIrpq=
+X5PiEdX7O8PSCKrQkXvsYAP%2FIdorWmcY%2FQNrFLnkwZxgtIHZPraRfyl3h68NuBAuGITEVCh=
+yF5rZPZUHxsiv%2BhlaL%2BEgw%3D%3D
+
+TM=C2=A0=EB=B0=8F =C2=A9 2026 Apple=C2=A0Inc. Apple=C2=A0Korea=C2=A0Ltd. =
+=EC=84=9C=EC=9A=B8=ED=8A=B9=EB=B3=84=EC=8B=9C=C2=A0=EA=B0=95=EB=82=A8=EA=B5=
+=AC=C2=A0=EC=98=81=E2=80=8B=EB=8F=99=EB=8C=80=EB=A1=9C=C2=A0517,=C2=A006164=
+ =EC=A0=84=ED=99=94:=C2=A0(02)6712-670=E2=80=8B0 =EB=AA=A8=EB=93=A0=C2=A0=
+=EA=B6=8C=EB=A6=AC=C2=A0=EB=B3=B4=EC=9C=A0.
+
+=EA=B0=9C=EC=9D=B8=EC=A0=95=EB=B3=B4 =EC=B2=98=EB=A6=AC=EB=B0=A9=EC=B9=A8
+https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho%2Fi5hdWs=
+Yvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66ZgrhOB5etYHEWw682qp0Sb9KNVnbhc=
+N343cZUuv4jACTOQZD93itl7iQGqkQnqqP4XwUDOWZm%2FsW%2FH7UkBbffYQ160myHA3uNIrpq=
+X5PiEdX7O8PSCKrQkXvsYAP%2FIdorWmcY%2FQNrFLnkwZxgtIHZPraRfyl3h68NuBAuGITEVCh=
+upIy0GjGHdtJ64vGmypr1A%3D%3D
+
+=EB=82=98=EC=9D=98 Apple =EA=B3=84=EC=A0=95
+https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho%2Fi5hdWs=
+Yvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66ZgrhOB5etYHEWw682qp0Sb9KNVnbhc=
+N343cZUuv4jACTOQZD93itl7iQGqkQnqqP4XwUDOWZm%2FsW%2FH7UkBbffYQ160myHA3uNIrpq=
+X5PiEdX7O8PSCKrQkXvsYAP%2FIdorWmcY%2FQNrFLnkwZxgtIHZPraRfyl3h68NuBAuGITEVCh=
+lEmi5qvFKvmF1ZGC1j4Qnw%3D%3D
+
+=EB=B2=95=EC=A0=81 =EA=B3=A0=EC=A7=80
+https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho%2Fi5hdWs=
+Yvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66ZgrhOB5etYHEWw682qp0Sb9KNVnbhc=
+N343cZUuv4jACTOQZD93itl7iQGqkQnqqP4XwUDOWZm%2FsW%2FH7UkBbffYQ160myHA3uNIrpq=
+X5PiEdX7O8PSCKrQkXvsYAP%2FIdorWmcY%2FQNrFLnkwZxgtIHZPraRfyl3h68NuBAuGITEVCh=
+nboQBvOIv842lKflBboQyQ%3D%3D
+
+Apple=EC=97=90=EC=84=9C =EB=B3=B4=EB=82=B4=EB=8A=94 =EC=A0=9C=ED=92=88 =EC=
+=95=88=EB=82=B4 =EC=9D=B4=EB=A9=94=EC=9D=BC=EC=9D=84 =EC=9B=90=ED=95=98=EC=
+=A7=80 =EC=95=8A=EA=B1=B0=EB=82=98, =EC=9D=B4=EB=A9=94=EC=9D=BC =EC=A3=BC=
+=EC=86=8C=EB=A5=BC =EB=B3=80=EA=B2=BD=ED=95=9C =EA=B2=BD=EC=9A=B0=EC=97=90=
+=EB=8A=94 =EC=88=98=EC=8B=A0=EC=9D=84=C2=A0=EA=B1=B0=EB=B6=80=ED=95=A0 =EC=
+=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4. If you do not want commercial =
+emails from Apple or have changed your email address, you can unsubscribe.
+https://c.apple.com/r?v=3D2&a=3D8ps6Ok0qKWiF37xoxStPOmTNGs51zlivdjtcXTFjpLn=
+7orFxDDL%2FuGXDTMJP5BWy4K1cUak5T4abhj0EGqP3RzkVJWPjyBKSt3giZSChA7Euikx7N0xL=
+H%2FgffEeFV6puXpeSKUxGkgcLev8EkbHaTb52R5Ts6Z2rwEknmx0Yf7rrjHs4cynW58kpnlEUP=
+fc%2FYgbOj%2Ft8EXGvCr%2FCppQ858apU8NBFOEzymTY8T9w1Q%2FvKghmFmwyjAa3YjEHtjCE=
+orgllMywVQccDZ%2F04qlSpk4TEfJ44LXCBf0kBlDfn6bbRpXRRpAk5hvHDbtk8nJOVDSc3tZvv=
+B%2B940IRHctAc2II6weWrJMCzq0E4GGWitVSHaKLWDcXEuxXiAWRr4Nyd9fJwkiGg27NSB8V7T=
+ppzr8v7yLIsAr7gzHWaplfoZCFouNDI6f1tMmvaR29ZQcQdCubjzlTZskzFmVZ1khnVfDCSuPzi=
+Wq72K6N6bu66gk%3D
+https://mynews.apple.com/subscriptions/
+------=_Part_32554033_889307329.1797376451992
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Disposition: inline
+
+<!DOCTYPE html>
+<html xmlns:o=3D"urn:schemas-microsoft-com:office:office" xmlns:v=3D"urn:sc=
+hemas-microsoft-com:vml">
+<head>
+<meta content=3D"width=3Ddevice-width,initial-scale=3D1" name=3D"viewport">
+<meta content=3D"text/html;charset=3Dutf-8" http-equiv=3D"content-type">
+<meta content=3D"date=3Dno" name=3D"format-detection">
+<meta content=3D"address=3Dno" name=3D"format-detection">
+<meta content=3D"email=3Dno" name=3D"format-detection">
+<style type=3D"text/css">
+@media (prefers-color-scheme:light){:root{color:#213547;background-color:#f=
+ff}}
+u+div sup{line-height:normal !important;display:inline-block;}
+tbody{word-break:keep-all;}
+</style>
+<style type=3D"text/css">
+@media only screen and (max-device-width:480px){body{min-width:375px}}
+</style>
+<style type=3D"text/css">
+@media only screen and (max-width:374px){body{position:absolute;transform-o=
+rigin:0 0}}
+</style>
+<style type=3D"text/css">
+@media only screen and (min-width:481px){.m23.m16,.m24{display:none!importa=
+nt}.m25,.m26{font-size:17px;letter-spacing:normal;line-height:22px}.m26{fon=
+t-size:12px;line-height:16px}.m2 .m13{font-size:inherit!important;line-heig=
+ht:inherit;display:inline!important}}
+</style>
+<style type=3D"text/css">
+@media only screen and (max-width:480px){.card-row{display:table!important;=
+ table-layout:fixed!important; width:100%!important;}.m2 .m37,.m27,.m28 .m2=
+9,.m30,.m31,.m32,.m33,.m34,.m35 .m29,.m36,.m38,.m39,.m40,table{width:100%!i=
+mportant}.m32{max-width:480px!important}.m41.m42,.m43.m42,.m44.m42,.m45.m42=
+,.m46.m42,.m47.m42,.m48.m42,.m49.m42,.m50.m42,.m51.m42{display:inline-block=
+!important;width:100%!important;height:auto!important}.m52.m12 h1,.m52.m12 =
+li,.m52.m12 ol,.m52 strong{font-size:32px!important;line-height:38px!import=
+ant;font-weight:600!important}.m52.m12{padding-top:28px!important;padding-r=
+ight:7%!important;padding-left:7%!important}.m53.m12 li,.m53.m12 ol,.m53.m1=
+2 p{font-size:19px!important;line-height:29px!important;font-weight:400!imp=
+ortant}.m53.m12{padding-top:16px!important;padding-right:6%!important;paddi=
+ng-left:6%!important}.m11.m19{padding-top:28px!important}.m11.m54 a{padding=
+:9px 19px!important;font-size:14px!important}.m11.m54 a span{line-height:18=
+px!important}.m55,.m56,.m57,.m58,.m59,.m60{width:87.5%!important;max-width:=
+420px!important}.m61,.m61.m42,.m62,.m62.m42,.m63,.m63.m42,.m64,.m64.m42,.m6=
+5,.m65.m42,.m66,.m66.m42,.m67,.m67.m42,.m68,.m68.m42{max-width:204px!import=
+ant}.m61.m42,.m62.m42,.m63.m42,.m64.m42,.m65.m42,.m66.m42,.m67.m42,.m68.m42=
+{display:table-cell!important;width:48.5%!important;height:auto!important}.=
+m69.m12 li,.m69.m12 ol,.m69.m12 p,.m70.m12 li,.m70.m12 ol,.m70.m12 p,.m71.m=
+12 li,.m71.m12 ol,.m71.m12 p,.m72.m12 li,.m72.m12 ol,.m72.m12 p,.m73.m12 li=
+,.m73.m12 ol,.m73.m12 p,.zdUkClnJ.m12 li,.zdUkClnJ.m12 ol,.zdUkClnJ.m12 p,.=
+zdUkClnJ strong{font-size:12px!important;line-height:18px!important;font-we=
+ight:600!important}.m74.m12 h4,.m74.m12 li,.m74.m12 ol,.m75.m12 h2,.m75.m12=
+ li,.m75.m12 ol,.m76.m12 h4,.m76.m12 li,.m76.m12 ol,.m77.m12 h6,.m77.m12 li=
+,.m77.m12 ol,.m78.m12 h6,.m78.m12 li,.m78.m12 ol,.m79.m12 h4,.m79.m12 li,.m=
+79.m12 ol,.m80.m12 h2,.m80.m12 li,.m80.m12 ol,.m81.m12 h4,.m81.m12 li,.m81.=
+m12 ol{font-size:14px!important;line-height:22px!important;font-weight:600!=
+important}.m82.m12 li,.m82.m12 ol,.m82.m12 p,.m83.m12 li,.m83.m12 ol,.m83.m=
+12 p,.m84.m12 li,.m84.m12 ol,.m84.m12 p,.m85.m12 li,.m85.m12 ol,.m85.m12 p,=
+.m86.m12 li,.m86.m12 ol,.m86.m12 p{font-size:12px!important;line-height:18p=
+x!important;font-weight:400!important}.m10.m87 a,.m3.m87 a,.m4.m87 a,.m5.m8=
+7 a,.m6.m87 a,.m7.m87 a,.m8.m87 a,.m9.m87 a{padding:4px 12px!important;font=
+-size:12px!important}.m10.m87 a span,.m3.m87 a span,.m4.m87 a span,.m5.m87 =
+a span,.m6.m87 a span,.m7.m87 a span,.m8.m87 a span,.m9.m87 a span{line-hei=
+ght:16px!important}.m88.m42,.m89.m42,.m90.m42,.m91.m42{display:table-cell!i=
+mportant;width:3%!important;height:12px!important}.m92.m12 h3,.m92.m12 li,.=
+m92.m12 ol,.m92 strong{font-size:21px!important;line-height:27px!important;=
+font-weight:600!important}.m92.m12{padding-right:4%!important;padding-left:=
+4%!important}.m93.m12 li,.m93.m12 ol,.m93.m12 p,.m94.m12 li,.m94.m12 ol,.m9=
+4.m12 p,.m95.m12 li,.m95.m12 ol,.m95.m12 p{font-size:12px!important;line-he=
+ight:16px!important;font-weight:400!important}.m94.m12{padding-right:3%!imp=
+ortant;padding-left:3%!important}.m96.m42{display:inline-block!important;wi=
+dth:100%!important;height:auto!important;border-radius:16px 16px 0 0!import=
+ant}.m97.m42{display:block!important;width:auto!important;height:auto!impor=
+tant;padding-right:7%!important;padding-left:7%!important}.m98.m12 h5,.m98.=
+m12 li,.m98.m12 ol,.m98 strong{font-size:19px!important;line-height:25px!im=
+portant;font-weight:600!important}.brm,.m16 .n1,.m16 .n2,.m99.m12,.n1,.n3.m=
+16{display:none!important}.m99.m12 li,.m99.m12 ol,.m99.m12 p,.n4.m12 li,.n4=
+.m12 ol,.n4.m12 p{font-size:14px!important;line-height:22px!important;font-=
+weight:400!important}.m24 .m1{font-size:14px!important;line-height:20px!imp=
+ortant}.n5.m42{display:inline-block!important;width:100%!important;height:a=
+uto!important}.m23.m16 div,.m23.m16 img,.n3.m16 div,.n3.m16 img,.n5.m42{bor=
+der-radius:0 0 16px 16px!important}.m86.m12{padding-top:32px!important}.n6 =
+.m13{border-top-width:1px;border-top-style:solid}.m37,table{height:auto!imp=
+ortant}.m37{max-width:100%!important}.brs,.m15,.ms{display:inline!important=
+}.m12.m15,.m20.m15{display:block!important}.n7.m15{display:table-row!import=
+ant}.mh{display:none!important;visibility:hidden!important;line-height:0!im=
+portant;font-size:0!important}.m54{font-size:14px!important;letter-spacing:=
+normal!important;line-height:18px!important}.n8.m42{display:inline-block;bo=
+x-sizing:border-box;overflow:hidden}.n8 .n9,.n8 .n9 td,.n8 .n9 tr{display:b=
+lock;box-sizing:border-box}.m2 .n10 .m22{font-size:12px!important;line-heig=
+ht:39px!important}.m2 .n11{width:100%!important;padding:0 6.25%!important;f=
+ont-size:12px!important}.m2 .n12{text-align:left!important}.m2 .n13{text-al=
+ign:center!important}.m2 .n14{padding:0!important}.m2 .n15{border-width:0!i=
+mportant}.m2 .n16{line-height:20px!important}.m2 .m13{font-size:0!important=
+;line-height:0;display:block!important}.m2 .n10 .m21{display:inline-block;w=
+idth:100%}.m16 .m37{max-width:100%!important;height:auto!important;display:=
+inline-block}.m1 span img{font-size:0;display:inline-block;margin:0}}
+</style>
+<style type=3D"text/css">
+@media only screen and (min-width:481px){.m16 .m15,.m16 .n18{display:none!i=
+mportant}.m1 span img,.m16 .n2{display:inline-block}.m1 span img{font-size:=
+0;margin:0}}
+</style>
+<style type=3D"text/css">
+@media only screen and (max-width:480px){.n19 .n20,.n19 .n21{box-sizing:bor=
+der-box;margin:0 auto!important}.n19,.n19 .n20,.n19 .n21,tbody{display:bloc=
+k}.n19{box-sizing:border-box;margin:0 auto}.n19 .n20{float:none!important;f=
+ont-size:0}.n19 .n20 .n22{display:block;text-align:center}}
+</style>
+<style type=3D"text/css">
+a,a.m0,a.m1{word-spacing:0!important}.m0,.m2 .phone,.nowrap{white-space:now=
+rap}.m0.m10:hover,.m0.m11:hover,.m0.m3:hover,.m0.m4:hover,.m0.m5:hover,.m0.=
+m6:hover,.m0.m7:hover,.m0.m8:hover,.m0.m9:hover{color:#fff!important;backgr=
+ound-color:#0076df!important;text-decoration-line:none!important}.brm,.m12 =
+img,.m2 .m13{display:inline}.m0,.m14,a,h1,h2,h3,h4,h5,h6,p,span,td{font-fam=
+ily:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",=
+"=EB=A7=91=EC=9D=80 =EA=B3=A0=EB=94=95","Segoe UI",Dotum,=EB=8F=8B=EC=9B=80=
+,Helvetica,Arial,sans-serif!important}body{font-family:system-ui,-apple-sys=
+tem,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-ser=
+if,"SF Pro Icons";word-break:keep-all;margin:0!important;padding:0!importan=
+t;min-width:375px!important;z-index:1}*{margin:0;-webkit-font-smoothing:ant=
+ialiased;text-rendering:optimizelegibility}table{border-spacing:0!important=
+}a{text-decoration:none;color:#06c}a.inline-cta:focus,a.inline-cta:hover,a:=
+focus,a:hover,a[x-apple-data-detectors]:hover{text-decoration:underline!imp=
+ortant}a.inline-cta,a[x-apple-data-detectors]{text-decoration:none!importan=
+t}a.m0,a.m1{text-decoration:none}.m12 a,.m12 a:link{text-decoration:underli=
+ne;color:#06c}.m12 a.inline-cta,.m12 a:link.inline-cta{text-decoration:none=
+!important}.m12 a.inline-cta:focus,.m12 a.inline-cta:hover,.m12 a:link.inli=
+ne-cta:focus,.m12 a:link.inline-cta:hover{text-decoration:underline!importa=
+nt}.m12 .eyebrow-text a,.m12 .inline-address,.m12 .inline-address a,p .eyeb=
+row-text a,p .inline-address,p .inline-address a{color:inherit!important;te=
+xt-decoration:none!important}p a,p a:link{text-decoration:underline}p a.inl=
+ine-cta,p a:link.inline-cta{text-decoration:none!important}p a.inline-cta:f=
+ocus,p a.inline-cta:hover,p a:link.inline-cta:focus,p a:link.inline-cta:hov=
+er{text-decoration:underline!important}p a.inline-cta[x-apple-data-detector=
+s],p a:link.inline-cta[x-apple-data-detectors],p a:link[x-apple-data-detect=
+ors],p a[x-apple-data-detectors]{text-decoration:none!important}p a.inline-=
+cta[x-apple-data-detectors]:hover,p a:link.inline-cta[x-apple-data-detector=
+s]:hover,p a:link[x-apple-data-detectors]:hover,p a[x-apple-data-detectors]=
+:hover{text-decoration:underline!important}.brs,.m15,.m16 .m17{display:none=
+}.m14.m18{display:block;width:100%}.m12,.m19,.m20{text-align:initial}.m0{cu=
+rsor:pointer;display:inline-block;min-width:30px;padding-left:15px;padding-=
+right:15px;text-align:center;box-sizing:border-box}.m0:hover,.m2 a.m1:focus=
+,.m2 a.m1:hover,.m2 a[href^=3D"tel:"],.m2 p .m21 a,a.m0:focus,a.m0:hover{te=
+xt-decoration:none!important}.m0:active{outline:0}.m0:disabled{cursor:defau=
+lt}.m0 sup,.m12 sup{line-height:0;top:0;font-size:.65em;position:relative;v=
+ertical-align:super;letter-spacing:0}.m12 img{margin:0;font-size:0}.m12 a[x=
+-apple-data-detectors],.m12 a[x-apple-data-detectors]:hover,.m12 a[x-apple-=
+data-detectors]:link{color:inherit}.m2{letter-spacing:0;font-weight:400}.m2=
+ td{line-height:0;font-size:0}.m2 .m22{font-size:12px;line-height:16px}.m2 =
+a{font-weight:400}.m2 .m21,.m2 .m21 a{color:inherit!important}.m2 .inline-a=
+ddress,.m2 .inline-address a,.m2 a[href^=3D"tel:"],.m2 a[x-apple-data-detec=
+tors],.m2 a[x-apple-data-detectors]:hover,.m2 a[x-apple-data-detectors]:lin=
+k{color:inherit!important;font-size:inherit!important}.m2 a:focus,.m2 a:hov=
+er{text-decoration:underline!important}.m16{text-align:initial;line-height:=
+0!important}.m16 img{vertical-align:middle}.m16 .n17{display:block}td{borde=
+r:0;box-sizing:content-box}
+</style>
+<style type=3D"text/css">
+.m13{vertical-align:1px!important}strong{font-weight:700!important}
+</style>
+<!--[if gte mso 9]><style type=3Dtext/css>v\:* {behavior: url(#default#VML)=
+;display: inline-block;}table,td,tr,a,span,b,sup {line-height: normal !impo=
+rtant;mso-line-height-rule: exactly;}p {mso-line-height-rule: exactly;}sup =
+{font-size: 100% !important;}b,strong {line-height: inherit !important;font=
+-family:'Segoe UI SemiBold', 'Segoe UI', Arial, sans-serif !important;font-=
+weight: 400 !important;mso-line-height-rule: exactly;}h1,h2,h3,h4,h5,h6 {li=
+ne-height: inherit !important;font-family:'Segoe UI SemiBold', 'Segoe UI', =
+Arial, sans-serif !important;font-weight: 400 !important;mso-line-height-ru=
+le: exactly;mso-text-raise: 2px;}h1 sup,h2 sup,h3 sup,h4 sup,h5 sup,h6 sup =
+{font-size: 90% !important;}.m17 {display: block !important;}.n17,.m15 {dis=
+play: none !important;}li {margin-bottom: 9px;}ol {margin-left: 0 !importan=
+t;}</style><xml><o:OfficeDocumentSettings><o:AllowPNG /></o:OfficeDocumentS=
+ettings></xml><![endif]-->
+<!--[if gte mso 15]><style type=3Dtext/css>h1,h2,h3,h4,h5,h6 {mso-text-rais=
+e: 2px;}</style><![endif]-->
+<!--[if mso 15]><style type=3Dtext/css>h1 {mso-text-raise: 4px;}</style><![=
+endif]-->
+</head>
+<body>
+<div style=3Ddisplay:none;max-height:0px;overflow:hidden;>
+=EC=9E=AC=EA=B3=A0=EA=B0=80 =EC=9E=88=EB=8A=94 =EC=A0=9C=ED=92=88=EC=9D=84 =
+=EB=AC=B4=EB=A3=8C =EB=B0=B0=EC=86=A1=EC=9C=BC=EB=A1=9C.=E2=80=87=CD=8F
+</div>
+<!-- Adding spaces to prevent email copy from being visible -->
+<div style=3Ddisplay:none;max-height:0px;overflow:hidden;>
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=
+=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=
+=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=E2=A0=80=
+ =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =
+=EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=
+=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=
+=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=
+=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=
+=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=
+=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=
+=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=BB=BF=CD=8F=E2=80=8C  =EF=
+=BB=BF=CD=8F=E2=80=8C
+</div>
+<div class=3D"m14 m18">
+<div>
+</div>
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"x0" style=3D"word-break:keep-all;" width=3D"100%">
+<tr class=3D"n7 m35">
+<td align=3D"center" style=3D"background-color:#f5f5f7">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"m29" role=3D"presentation" style=3D"background-color:#fff9f4" width=
+=3D"712">
+<tr class=3D"n19 m32">
+<td align=3D"center" class=3D"n21" style=3D"padding-bottom:50px">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td align=3D"center" class=3D"m42 n8 m47" style=3D"vertical-align:top;backg=
+round-color:#fff9f4" width=3D"100%">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"n9 m47" role=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"text-align:center" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpCzqBttI%2BQy%2BFwQ2IfLKUOM%3D" style=3D"disp=
+lay:block;text-decoration:none;"><span class=3D"n1"><img alt=3D"=EC=84=A0=
+=EB=AC=BC =EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"297"=
+ src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_hero_medium_2x=
+.png" style=3D"margin:0;font-size:0px" width=3D"736"></span><span class=3D"=
+m15" style=3D"display:none;"><img alt=3D"=EC=84=A0=EB=AC=BC =EC=87=BC=ED=95=
+=91=ED=95=98=EA=B8=B0" height=3D"auto" src=3D"https://www.apple.com/kr/dm/2=
+6/CDM-M33305/i/hol26_dm_hero_small_2x.png" style=3D"margin:0;font-size:0px"=
+ width=3D"100%"></span></a>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m52" style=3D"padding-top:47px;padding-right:120px;padding=
+-left:120px" valign=3D"top">
+<h1 class=3D"m52" style=3D"font-size:40px;line-height:46px;font-weight:600;=
+text-align:center;color:#822704;letter-spacing:normal;margin:0;"> <strong s=
+tyle=3D"font-weight:700!important;">=EC=99=84=EB=B2=BD=ED=95=9C =EC=84=A0=
+=EB=AC=BC=EC=9D=84<br> =EC=99=84=EB=B2=BD=ED=95=9C =ED=83=80=EC=9D=B4=EB=B0=
+=8D=EC=97=90</strong>. </h1>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m53" style=3D"padding-top:20px;padding-right:80px;padding-=
+left:80px" valign=3D"top">
+<p class=3D"m53" style=3D"font-size:21px;line-height:31px;font-weight:400;t=
+ext-align:center;color:#822704;letter-spacing:normal;margin:0;"> =EB=A7=89=
+=ED=8C=90 =EC=84=A0=EB=AC=BC=EC=9D=84 =EA=B5=AC=ED=95=A0 =EC=8B=9C=EA=B0=84=
+. <br class=3D"brs" style=3D"display:none">=EC=9E=AC=EA=B3=A0=EA=B0=80 =EC=
+=9E=88=EB=8A=94 =EC=A0=9C=ED=92=88=EC=9D=84 =EB=AC=B4=EB=A3=8C=EB=A1=9C =EB=
+=B0=B0=EC=86=A1=EB=B0=9B=EA=B1=B0=EB=82=98 <br class=3D"brs" style=3D"displ=
+ay:none">Apple=C2=A0Store=EC=97=90=EC=84=9C =ED=94=BD=EC=97=85 =EA=B0=80=EB=
+=8A=A5. </p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m11 m25 m54" style=3D"padding-top:34px;te=
+xt-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpF5e=
+XNymt3GJem69YHElW%2Bk%3D" style=3D"height:44px;v-text-anchor:middle;width:1=
+41px;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anc=
+horlock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-f=
+amily:Arial,sans-serif;font-size:17px;line-height:22px;mso-line-height-rule=
+:exactly;">=EC=84=A0=EB=AC=BC =EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0</center>=
+</v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"=EC=84=A0=EB=AC=BC =EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0" c=
+lass=3D"m0 m11" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1=
+rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr2=
+1cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w=
+1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMu=
+SMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25=
+jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpF5eXNymt3GJem69YHElW%2Bk%3D" ro=
+le=3D"button" style=3D"color:#fff;border:medium;border-radius:980px;backgro=
+und-color:#0071e3;font-size:17px;font-weight:400;letter-spacing:normal;padd=
+ing:11px 24px;text-decoration:none;;display:inline-block;"><span style=3D"d=
+isplay:inline-block;line-height:22px">=EC=84=A0=EB=AC=BC =EC=87=BC=ED=95=91=
+=ED=95=98=EA=B8=B0</span></a>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class=3D"n7 m28">
+<td align=3D"center" style=3D"background-color:#f5f5f7">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"m29" role=3D"presentation" width=3D"712">
+<tr class=3D"n19 m59">
+<td align=3D"center" class=3D"n21" style=3D"padding-top:30px">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"660">
+<tr class=3D"n22 card-row">
+<td class=3D"m42 n8 m68" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m68" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpLAacPeKEso3CfZmnRsi0MU%3D" style=3D"display:=
+block;text-decoration:none;"><span class=3D"n1"><img alt=3D"iPhone Duo =EA=
+=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" src=3D"https=
+://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_iphoneduo_medi=
+um_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radius:16px;bord=
+er-top-right-radius:16px" width=3D"324"></span><span class=3D"m15" style=3D=
+"display:none;"><img alt=3D"iPhone Duo =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0=
+" class=3D"m37 n18" height=3D"100%" src=3D"https://www.apple.com/kr/dm/26/C=
+DM-M33305/i/hol26_dm_product_tile_iphoneduo_small_2x.png" style=3D"margin:0=
+;font-size:0px;border-top-left-radius:16px;border-top-right-radius:16px" wi=
+dth=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m31">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m43" style=3D"padding:12px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m43" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"padding-bottom:12px;text-align:center" valign=3D=
+"top">
+<span class=3D"m15" style=3D"display:none;"><img alt=3D"iPhone Duo =EC=84=
+=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EC=8A=A4=ED=
+=83=80 =ED=99=94=EC=9D=B4=ED=8A=B8, =EB=82=98=EC=9D=B4=ED=8A=B8 =EC=8A=A4=
+=EC=B9=B4=EC=9D=B4" height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM=
+-M33305/i/hol26_dm_product_swatch_iphoneduo_2x.png" style=3D"margin:0;font-=
+size:0px" width=3D"36"></span>
+<span class=3D"n1"><img alt=3D"iPhone Duo =EC=84=A0=ED=83=9D =EA=B0=80=EB=
+=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EC=8A=A4=ED=83=80 =ED=99=94=EC=9D=B4=
+=ED=8A=B8, =EB=82=98=EC=9D=B4=ED=8A=B8 =EC=8A=A4=EC=B9=B4=EC=9D=B4" class=
+=3D"m37" height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/h=
+ol26_dm_product_swatch_iphoneduo_2x.png" style=3D"margin:0;font-size:0px" w=
+idth=3D"36"></span>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m70" style=3D"padding-bottom:4px" valign=3D"top">
+<p class=3D"m70" style=3D"font-size:12px;line-height:18px;font-weight:600;t=
+ext-align:center;color:#b64400;letter-spacing:normal;margin:0;"> New </p>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m80" valign=3D"top">
+<h2 class=3D"m80" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> iPhone=C2=
+=A0Duo </h2>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m85" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m85" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;white-space:n=
+owrap;">=E2=82=A93,290,000=EB=B6=80=ED=84=B0</p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m8" style=3D"padding-top:19px;tex=
+t-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpJbA=
+8S3vH7Uob6zCiMsGwfI%3D" style=3D"height:24px;v-text-anchor:middle;width:66p=
+x;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anchor=
+lock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fami=
+ly:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</=
+center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"iPhone Duo =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"=
+m0 m8" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3=
+XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTN=
+DbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DF=
+yOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnix=
+UsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEc=
+JiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpJbA8S3vH7Uob6zCiMsGwfI%3D" role=3D"butto=
+n" style=3D"color:#fff;border:medium;border-radius:980px;background-color:#=
+0071e3;font-size:12px;font-weight:400;letter-spacing:normal;padding:4px 12p=
+x;text-decoration:none;;display:inline-block;"><span style=3D"display:inlin=
+e-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</span></a>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+<td class=3D"m42 n8 m89" width=3D"12">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m89" ro=
+le=3D"presentation" width=3D"12">
+</table>
+</td>
+<td class=3D"m42 n8 m62" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m62" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpIDNw5Zjk%2BScK2cInN5yb%2Fo%3D" style=3D"disp=
+lay:block;text-decoration:none;"><span class=3D"n1"><img alt=3D"iPhone 18 P=
+ro =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" src=3D=
+"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_iphone18=
+pro_medium_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radius:1=
+6px;border-top-right-radius:16px" width=3D"324"></span><span class=3D"m15" =
+style=3D"display:none;"><img alt=3D"iPhone 18 Pro =EA=B5=AC=EC=9E=85=ED=95=
+=98=EA=B8=B0" class=3D"m37 n18" height=3D"100%" src=3D"https://www.apple.co=
+m/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_iphone18pro_small_2x.png" sty=
+le=3D"margin:0;font-size:0px;border-top-left-radius:16px;border-top-right-r=
+adius:16px" width=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m38">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m51" style=3D"padding:12px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m51" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"padding-bottom:12px;text-align:center" valign=3D=
+"top">
+<span class=3D"m15" style=3D"display:none;"><img alt=3D"iPhone 18 Pro=EC=9D=
+=98 =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EB=
+=B2=84=EA=B1=B4=EB=94=94, =EA=B8=80=EB=A0=88=EC=9D=B4=EC=85=94, =EC=8B=A4=
+=EB=B2=84, =EB=B8=94=EB=9E=99" height=3D"18" src=3D"https://www.apple.com/k=
+r/dm/26/CDM-M33305/i/hol26_dm_product_swatch_iphone18pro_2x.png" style=3D"m=
+argin:0;font-size:0px" width=3D"72"></span>
+<span class=3D"n1"><img alt=3D"iPhone 18 Pro=EC=9D=98 =EC=84=A0=ED=83=9D =
+=EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EB=B2=84=EA=B1=B4=EB=94=94=
+, =EA=B8=80=EB=A0=88=EC=9D=B4=EC=85=94, =EC=8B=A4=EB=B2=84, =EB=B8=94=EB=9E=
+=99" class=3D"m37" height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM-=
+M33305/i/hol26_dm_product_swatch_iphone18pro_2x.png" style=3D"margin:0;font=
+-size:0px" width=3D"72"></span>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m72" style=3D"padding-bottom:4px" valign=3D"top">
+<p class=3D"m72" style=3D"font-size:12px;line-height:18px;font-weight:600;t=
+ext-align:center;color:#b64400;letter-spacing:normal;margin:0;"> New </p>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m75" valign=3D"top">
+<h2 class=3D"m75" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> iPhone=C2=
+=A018=C2=A0Pro </h2>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m82" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m82" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;white-space:n=
+owrap;">=E2=82=A91,990,000=EB=B6=80=ED=84=B0</p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m7" style=3D"padding-top:19px;tex=
+t-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpGq8=
+2Pypld5T5y5Bnw9nTy4%3D" style=3D"height:24px;v-text-anchor:middle;width:66p=
+x;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anchor=
+lock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fami=
+ly:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</=
+center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"iPhone 18 Pro =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=
+=3D"m0 m7" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlL=
+Y4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc=
+4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9=
+M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQy=
+AnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcF=
+APEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpGq82Pypld5T5y5Bnw9nTy4%3D" role=3D"b=
+utton" style=3D"color:#fff;border:medium;border-radius:980px;background-col=
+or:#0071e3;font-size:12px;font-weight:400;letter-spacing:normal;padding:4px=
+ 12px;text-decoration:none;;display:inline-block;"><span style=3D"display:i=
+nline-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</span></=
+a>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class=3D"n19 m60">
+<td align=3D"center" class=3D"n21" style=3D"padding-top:12px">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"660">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m45" style=3D"border-radius:16px;background-color:#fff"=
+ width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m45" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m12 m92" style=3D"padding-top:30px;padding-bottom:30px" valign=
+=3D"top">
+<h3 class=3D"m92" style=3D"font-size:21px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> <strong s=
+tyle=3D"font-weight:700!important;"><span style=3D"color:#06c">=EB=AC=B4=EB=
+=A3=8C =EB=B0=B0=EC=86=A1</span> =EB=98=90=EB=8A=94</strong><br class=3D"br=
+s" style=3D"display:none"> Apple=C2=A0Store<strong style=3D"font-weight:700=
+!important;">=EC=97=90=EC=84=9C =ED=94=BD=EC=97=85</strong>. </h3>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class=3D"n19 m55">
+<td align=3D"center" class=3D"n21" style=3D"padding-top:12px">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"660">
+<tr class=3D"n22 card-row">
+<td class=3D"m42 n8 m64" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m64" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpI6BKxEvSvFO4HW%2F6AbosAM%3D" style=3D"displa=
+y:block;text-decoration:none;"><span class=3D"n1"><img alt=3D"iPad mini =EA=
+=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" src=3D"https=
+://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_ipadmini_mediu=
+m_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radius:16px;borde=
+r-top-right-radius:16px" width=3D"324"></span><span class=3D"m15" style=3D"=
+display:none;"><img alt=3D"iPad mini =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" =
+class=3D"m37 n18" height=3D"100%" src=3D"https://www.apple.com/kr/dm/26/CDM=
+-M33305/i/hol26_dm_product_tile_ipadmini_small_2x.png" style=3D"margin:0;fo=
+nt-size:0px;border-top-left-radius:16px;border-top-right-radius:16px" width=
+=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m40">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m46" style=3D"padding:12px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m46" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"padding-bottom:12px;text-align:center" valign=3D=
+"top">
+<span class=3D"m15" style=3D"display:none;"><img alt=3D"iPad mini =EC=84=A0=
+=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EB=AF=B8=EB=93=
+=9C=EB=82=98=EC=9D=B4=ED=8A=B8, =EC=8A=A4=ED=83=80=EB=9D=BC=EC=9D=B4=ED=8A=
+=B8" height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26=
+_dm_product_swatch_ipadmini_2x.png" style=3D"margin:0;font-size:0px" width=
+=3D"36"></span>
+<span class=3D"n1"><img alt=3D"iPad mini =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=
+=A5=ED=95=9C =EC=83=89=EC=83=81: =EB=AF=B8=EB=93=9C=EB=82=98=EC=9D=B4=ED=8A=
+=B8, =EC=8A=A4=ED=83=80=EB=9D=BC=EC=9D=B4=ED=8A=B8" class=3D"m37" height=3D=
+"18" src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_sw=
+atch_ipadmini_2x.png" style=3D"margin:0;font-size:0px" width=3D"36"></span>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m73" style=3D"padding-bottom:4px" valign=3D"top">
+<p class=3D"m73" style=3D"font-size:12px;line-height:18px;font-weight:600;t=
+ext-align:center;color:#b64400;letter-spacing:normal;margin:0;"> New </p>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m79" valign=3D"top">
+<h4 class=3D"m79" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> iPad=C2=
+=A0mini </h4>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m84" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m84" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;white-space:n=
+owrap;">=E2=82=A91,149,000=EB=B6=80=ED=84=B0</p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m9" style=3D"padding-top:19px;tex=
+t-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpGCL=
+ZPNWakNAqqlSErKMOcU%3D" style=3D"height:24px;v-text-anchor:middle;width:66p=
+x;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anchor=
+lock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fami=
+ly:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</=
+center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"iPad mini =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"m=
+0 m9" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3X=
+P4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTND=
+bzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFy=
+Od8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixU=
+sOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJ=
+iVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpGCLZPNWakNAqqlSErKMOcU%3D" role=3D"button=
+" style=3D"color:#fff;border:medium;border-radius:980px;background-color:#0=
+071e3;font-size:12px;font-weight:400;letter-spacing:normal;padding:4px 12px=
+;text-decoration:none;;display:inline-block;"><span style=3D"display:inline=
+-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</span></a>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+<td class=3D"m42 n8 m90" width=3D"12">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m90" ro=
+le=3D"presentation" width=3D"12">
+</table>
+</td>
+<td class=3D"m42 n8 m66" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m66" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpNoMU7ipvaSyFW14vor5ICU%3D" style=3D"display:=
+block;text-decoration:none;"><span class=3D"n1"><img alt=3D"AirPods Pro 3 =
+=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" src=3D"ht=
+tps://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_airpodspro_=
+medium_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radius:16px;=
+border-top-right-radius:16px" width=3D"324"></span><span class=3D"m15" styl=
+e=3D"display:none;"><img alt=3D"AirPods Pro 3 =EA=B5=AC=EC=9E=85=ED=95=98=
+=EA=B8=B0" class=3D"m37 n18" height=3D"100%" src=3D"https://www.apple.com/k=
+r/dm/26/CDM-M33305/i/hol26_dm_product_tile_airpodspro_small_2x.png" style=
+=3D"margin:0;font-size:0px;border-top-left-radius:16px;border-top-right-rad=
+ius:16px" width=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m36">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m49" style=3D"padding:42px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m49" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m12 zdUkClnJ" style=3D"padding-bottom:4px" valign=3D"top">
+<p class=3D"zdUkClnJ" style=3D"font-size:12px;line-height:18px;font-weight:=
+600;text-align:center;color:#b64400;letter-spacing:normal;margin:0;"> <stro=
+ng style=3D"font-weight:700!important;">=EB=AC=B4=EB=A3=8C =EA=B0=81=EC=9D=
+=B8</strong> </p>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m74" valign=3D"top">
+<h4 class=3D"m74" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> AirPods=
+=C2=A0Pro=C2=A03 </h4>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m94" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m94" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> =E2=82=A93=
+69,000 </p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m6" style=3D"padding-top:19px;tex=
+t-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpAEO=
+Dn9R%2Bg7TsZlnspfOThg%3D" style=3D"height:24px;v-text-anchor:middle;width:6=
+6px;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anch=
+orlock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fa=
+mily:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0=
+</center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"AirPods Pro 3 =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=
+=3D"m0 m6" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlL=
+Y4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc=
+4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9=
+M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQy=
+AnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcF=
+APEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpAEODn9R%2Bg7TsZlnspfOThg%3D" role=3D=
+"button" style=3D"color:#fff;border:medium;border-radius:980px;background-c=
+olor:#0071e3;font-size:12px;font-weight:400;letter-spacing:normal;padding:4=
+px 12px;text-decoration:none;;display:inline-block;"><span style=3D"display=
+:inline-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</span>=
+</a>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class=3D"n19 m57">
+<td align=3D"center" class=3D"n21" style=3D"padding-top:12px">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"660">
+<tr class=3D"n22 card-row">
+<td class=3D"m42 n8 m65" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m65" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpO23OUD19%2FnqwQXBCrylMeo%3D" style=3D"displa=
+y:block;text-decoration:none;"><span class=3D"n1"><img alt=3D"MacBook Neo =
+=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" src=3D"ht=
+tps://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_macbookneo_=
+medium_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radius:16px;=
+border-top-right-radius:16px" width=3D"324"></span><span class=3D"m15" styl=
+e=3D"display:none;"><img alt=3D"MacBook Neo =EA=B5=AC=EC=9E=85=ED=95=98=EA=
+=B8=B0" class=3D"m37 n18" height=3D"100%" src=3D"https://www.apple.com/kr/d=
+m/26/CDM-M33305/i/hol26_dm_product_tile_macbookneo_small_2x.png" style=3D"m=
+argin:0;font-size:0px;border-top-left-radius:16px;border-top-right-radius:1=
+6px" width=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m33">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m44" style=3D"padding:12px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m44" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"padding-bottom:12px;text-align:center" valign=3D=
+"top">
+<span class=3D"m15" style=3D"display:none;"><img alt=3D"MacBook Neo =EC=84=
+=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EC=8B=A4=EB=
+=B2=84, =EB=B8=94=EB=9F=AC=EC=8B=9C, =EC=8B=9C=ED=8A=B8=EB=9F=AC=EC=8A=A4, =
+=EC=9D=B8=EB=94=94=EA=B3=A0" height=3D"18" src=3D"https://www.apple.com/kr/=
+dm/26/CDM-M33305/i/hol26_dm_product_swatch_macbookneo_2x.png" style=3D"marg=
+in:0;font-size:0px" width=3D"72"></span>
+<span class=3D"n1"><img alt=3D"MacBook Neo =EC=84=A0=ED=83=9D =EA=B0=80=EB=
+=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EC=8B=A4=EB=B2=84, =EB=B8=94=EB=9F=AC=
+=EC=8B=9C, =EC=8B=9C=ED=8A=B8=EB=9F=AC=EC=8A=A4, =EC=9D=B8=EB=94=94=EA=B3=
+=A0" class=3D"m37" height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM-=
+M33305/i/hol26_dm_product_swatch_macbookneo_2x.png" style=3D"margin:0;font-=
+size:0px" width=3D"72"></span>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m76" valign=3D"top">
+<h4 class=3D"m76" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> MacBook=
+=C2=A0Neo </h4>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m95" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m95" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;white-space:n=
+owrap;">=E2=82=A91,190,000=EB=B6=80=ED=84=B0</p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m5" style=3D"padding-top:19px;tex=
+t-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpEb8=
+2GaSV4laTAZjME56u0Q%3D" style=3D"height:24px;v-text-anchor:middle;width:66p=
+x;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anchor=
+lock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fami=
+ly:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</=
+center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"MacBook Neo =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D=
+"m0 m5" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S=
+3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qT=
+NDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6D=
+FyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAni=
+xUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPE=
+cJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpEb82GaSV4laTAZjME56u0Q%3D" role=3D"butt=
+on" style=3D"color:#fff;border:medium;border-radius:980px;background-color:=
+#0071e3;font-size:12px;font-weight:400;letter-spacing:normal;padding:4px 12=
+px;text-decoration:none;;display:inline-block;"><span style=3D"display:inli=
+ne-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</span></a>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+<td class=3D"m42 n8 m88" width=3D"12">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m88" ro=
+le=3D"presentation" width=3D"12">
+</table>
+</td>
+<td class=3D"m42 n8 m67" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m67" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpKzGGT8qkl91fC63EQ2C%2BJA%3D" style=3D"displa=
+y:block;text-decoration:none;"><span class=3D"n1"><img alt=3D"MacBook Air =
+=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" src=3D"ht=
+tps://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_macbookair_=
+medium_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radius:16px;=
+border-top-right-radius:16px" width=3D"324"></span><span class=3D"m15" styl=
+e=3D"display:none;"><img alt=3D"MacBook Air =EA=B5=AC=EC=9E=85=ED=95=98=EA=
+=B8=B0" class=3D"m37 n18" height=3D"100%" src=3D"https://www.apple.com/kr/d=
+m/26/CDM-M33305/i/hol26_dm_product_tile_macbookair_small_2x.png" style=3D"m=
+argin:0;font-size:0px;border-top-left-radius:16px;border-top-right-radius:1=
+6px" width=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m30">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m48" style=3D"padding:12px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m48" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"padding-bottom:12px;text-align:center" valign=3D=
+"top">
+<span class=3D"m15" style=3D"display:none;"><img alt=3D"MacBook Air =EC=84=
+=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EC=8A=A4=EC=
+=B9=B4=EC=9D=B4 =EB=B8=94=EB=A3=A8, =EC=8B=A4=EB=B2=84, =EC=8A=A4=ED=83=80=
+=EB=9D=BC=EC=9D=B4=ED=8A=B8, =EB=AF=B8=EB=93=9C=EB=82=98=EC=9D=B4=ED=8A=B8"=
+ height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_=
+product_swatch_macbookair_2x.png" style=3D"margin:0;font-size:0px" width=3D=
+"72"></span>
+<span class=3D"n1"><img alt=3D"MacBook Air =EC=84=A0=ED=83=9D =EA=B0=80=EB=
+=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EC=8A=A4=EC=B9=B4=EC=9D=B4 =EB=B8=94=
+=EB=A3=A8, =EC=8B=A4=EB=B2=84, =EC=8A=A4=ED=83=80=EB=9D=BC=EC=9D=B4=ED=8A=
+=B8, =EB=AF=B8=EB=93=9C=EB=82=98=EC=9D=B4=ED=8A=B8" class=3D"m37" height=3D=
+"18" src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_sw=
+atch_macbookair_2x.png" style=3D"margin:0;font-size:0px" width=3D"72"></spa=
+n>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m81" valign=3D"top">
+<h4 class=3D"m81" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> MacBook=
+=C2=A0Air </h4>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m93" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m93" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;white-space:n=
+owrap;">=E2=82=A92,190,000=EB=B6=80=ED=84=B0</p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m3" style=3D"padding-top:19px;tex=
+t-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpP21=
+dn35q%2Fu5i8np2Izp3HM%3D" style=3D"height:24px;v-text-anchor:middle;width:6=
+6px;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anch=
+orlock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fa=
+mily:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0=
+</center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"MacBook Air =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D=
+"m0 m3" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S=
+3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qT=
+NDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6D=
+FyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAni=
+xUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPE=
+cJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpP21dn35q%2Fu5i8np2Izp3HM%3D" role=3D"bu=
+tton" style=3D"color:#fff;border:medium;border-radius:980px;background-colo=
+r:#0071e3;font-size:12px;font-weight:400;letter-spacing:normal;padding:4px =
+12px;text-decoration:none;;display:inline-block;"><span style=3D"display:in=
+line-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</span></a=
+>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class=3D"n19 m56">
+<td align=3D"center" class=3D"n21" style=3D"padding-top:12px">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"660">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m96" style=3D"border-top-left-radius:16px;border-bottom=
+-left-radius:16px;vertical-align:middle;background-color:#fff" width=3D"330=
+">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m96" ro=
+le=3D"presentation" width=3D"330">
+<tr class=3D"n19 m39">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m97" style=3D"padding:30px 22px" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m97" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"padding-bottom:6px;text-align:center" valign=3D"=
+top">
+<span class=3D"m15" style=3D"display:none;"><img alt=3D"Apple Store =EC=95=
+=B1 =EC=95=84=EC=9D=B4=EC=BD=98" height=3D"56" src=3D"https://www.apple.com=
+/kr/dm/26/CDM-M33305/i/hol26_dm_viewport_agnostic_logo_2x.png" style=3D"mar=
+gin:0;font-size:0px" width=3D"36"></span>
+<span class=3D"n1"><img alt=3D"Apple Store =EC=95=B1 =EC=95=84=EC=9D=B4=EC=
+=BD=98" class=3D"m37" height=3D"56" src=3D"https://www.apple.com/kr/dm/26/C=
+DM-M33305/i/hol26_dm_viewport_agnostic_logo_2x.png" style=3D"margin:0;font-=
+size:0px" width=3D"36"></span>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m98" style=3D"padding-top:5px" valign=3D"top">
+<h5 class=3D"m98" style=3D"font-size:21px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> <strong s=
+tyle=3D"font-weight:700!important;">=EA=B0=81=EB=B3=84=ED=95=9C =EB=A7=88=
+=EC=9D=8C=EA=B9=8C=EC=A7=80 =EB=8B=B4=EC=95=84</strong>. </h5>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m99" style=3D"padding-top:11px" valign=3D"top">
+<p class=3D"m99" style=3D"font-size:14px;line-height:22px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> =EB=B0=9B=
+=EB=8A=94 =EC=9D=B4=EB=A7=8C=EC=9D=84 =EC=9C=84=ED=95=9C =EB=A7=9E=EC=B6=A4=
+=ED=98=95 =EB=A9=94=EC=8B=9C=EC=A7=80=EB=A1=9C =EB=8B=A8 =ED=95=98=EB=82=98=
+=EB=BF=90=EC=9D=B8 =EC=84=A0=EB=AC=BC=EC=9D=84 =EC=99=84=EC=84=B1=ED=95=A0 =
+=EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4. Apple=C2=A0Store =EC=95=B1=
+=EC=97=90=EC=84=9C =EC=8B=9C=EC=9E=91=ED=95=98=EC=84=B8=EC=9A=94. </p>
+</td>
+</tr>
+<tr class=3D"m15" style=3D"display:none;">
+<td class=3D"m12 n4" style=3D"padding-top:11px" valign=3D"top">
+<p class=3D"n4" style=3D"font-size:14px;line-height:20px;font-weight:400;te=
+xt-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> =EB=B0=9B=
+=EB=8A=94 =EC=9D=B4=EB=A7=8C=EC=9D=84 =EC=9C=84=ED=95=9C =EB=A7=9E=EC=B6=A4=
+=ED=98=95 =EB=A9=94=EC=8B=9C=EC=A7=80=EB=A1=9C =EB=8B=A8 =ED=95=98=EB=82=98=
+=EB=BF=90=EC=9D=B8 =EC=84=A0=EB=AC=BC=EC=9D=84 =EC=99=84=EC=84=B1=ED=95=A0 =
+=EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4. Apple=C2=A0Store =EC=95=B1=
+=EC=97=90=EC=84=9C =EC=8B=9C=EC=9E=91=ED=95=98=EC=84=B8=EC=9A=94. </p>
+</td>
+</tr>
+<tr>
+<td class=3D"m15 m20 m24" style=3D"padding-top:11px;text-align:center;displ=
+ay:none;" valign=3D"top">
+<a aria-label=3D"Apple Store =EC=95=B1=EC=97=90=EC=84=9C =EC=8B=9C=EC=9E=91=
+=ED=95=98=EA=B8=B0" class=3D"m1" href=3D"https://c.apple.com/r?v=3D2&a=3Do2=
+CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho%2Fi5hdWsYvey32D1Bfg09XYa0qqabzM0QzhF0y69F0=
+eK1ekV9Of66Zhv73d71onYkdNXFvry%2B3ICtTlCDsH7VzO9gpv6q2sCjIpstNPOSLbqd4iS38x=
+yPKq%2FhmNHHURSA0IPYN%2BxRkVg9p8pPLvxxsFhUbBNvf2Mat3JQ4sB4rGeHSV8JmtjtsVDZm=
+y9VIu1qQOL8%2FgN5x7yE4XOydpFr7Vt%2FquETktFqJAAKrFAtQNQvFDdvc0A%2BGA%3D%3D" =
+style=3D"font-size:14px;line-height:20px;color:#06c;font-weight:400;letter-=
+spacing:normal;text-decoration:none;">Apple Store =EC=95=B1=EC=97=90=EC=84=
+=9C <span class=3D"m1" style=3D"white-space:nowrap">=EC=8B=9C=EC=9E=91=ED=
+=95=98=EA=B8=B0<span class=3D"n1"><span><img alt=3D" " height=3D"8" src=3D"=
+https://www.apple.com/kr/dm/26/CDM-M33305/i/14_chevron_0066cc_2x.png" style=
+=3D"margin-bottom:1.6px" width=3D"12"></span></span><span class=3D"m15" sty=
+le=3D"display:none;"><span><img alt=3D" " height=3D"8" src=3D"https://www.a=
+pple.com/kr/dm/26/CDM-M33305/i/14_chevron_0066cc_2x.png" style=3D"margin-bo=
+ttom:1.6px" width=3D"12"></span></span></span></a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+<td class=3D"m42 n8 n5" style=3D"border-top-right-radius:16px;border-bottom=
+-right-radius:16px;background-color:#fff" width=3D"330">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 n5" rol=
+e=3D"presentation" width=3D"330">
+<tr>
+<td class=3D"m16 n3" valign=3D"top">
+<span class=3D"n1"><img alt=3D"iPhone 18 Pro =EC=8B=A4=EB=B2=84 =EC=83=89=
+=EC=83=81=EC=9D=98 =EC=95=9E=ED=99=94=EB=A9=B4=EC=97=90=EC=84=9C =ED=8C=8C=
+=EB=9E=80=EC=83=89=EA=B3=BC =EB=B3=B4=EB=9D=BC=EC=83=89 =EC=A0=90 =EB=AC=B4=
+=EB=8A=AC=EC=9D=98 =EC=84=A0=EB=AC=BC =ED=8F=AC=EC=9E=A5=EC=A7=80=EA=B0=80 =
+=EC=95=84=EB=9E=98=EB=A1=9C =EB=B2=97=EA=B2=A8=EC=A7=80=EB=A9=B4=EC=84=9C =
+=EC=B6=A9=EC=A0=84 =EC=BC=80=EC=9D=B4=EC=8A=A4=EA=B0=80 =EC=97=B4=EB=A0=A4 =
+=EC=9E=88=EB=8A=94 =ED=99=94=EC=9D=B4=ED=8A=B8 =EC=83=89=EC=83=81 AirPods P=
+ro 3 =EB=AC=B4=EC=84=A0 =ED=97=A4=EB=93=9C=ED=8F=B0=EC=9D=B4 =EB=93=9C=EB=
+=9F=AC=EB=82=A9=EB=8B=88=EB=8B=A4. AirPods Pro 3=EC=9D=98 LED =ED=91=9C=EC=
+=8B=9C=EB=93=B1=EC=9D=B4 =EB=85=B9=EC=83=89=EC=9C=BC=EB=A1=9C =EC=BC=9C=EC=
+=A0=B8 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4." class=3D"n2" height=3D"265" s=
+rc=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_marketing_tile_g=
+ifting_medium_2x.png" style=3D"margin:0;font-size:0px;border-top-right-radi=
+us:16px;border-bottom-right-radius:16px;vertical-align:top;" width=3D"330">=
+</span>
+</td>
+</tr>
+<tr>
+<td class=3D"m16 m23" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9=
+ho%2Fi5hdWsYvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66Zhv73d71onYkdNXFvry=
+%2B3ICtTlCDsH7VzO9gpv6q2sCjIpstNPOSLbqd4iS38xyPKq%2FhmNHHURSA0IPYN%2BxRkVg9=
+p8pPLvxxsFhUbBNvf2Mat3JQ4sB4rGeHSV8JmtjtsVDZmy9VIu1qQOL8%2FgN5x7yE4XOydpFr7=
+Vt%2FquETktFquRHxQHoVeg6XzkGLsgSPsA%3D%3D" style=3D"display:block;text-deco=
+ration:none;"><span class=3D"m15" style=3D"display:none;"><img alt=3D"iPhon=
+e 18 Pro =EC=8B=A4=EB=B2=84 =EC=83=89=EC=83=81=EC=9D=98 =EC=95=9E=ED=99=94=
+=EB=A9=B4=EC=97=90=EC=84=9C =ED=8C=8C=EB=9E=80=EC=83=89=EA=B3=BC =EB=B3=B4=
+=EB=9D=BC=EC=83=89 =EC=A0=90 =EB=AC=B4=EB=8A=AC=EC=9D=98 =EC=84=A0=EB=AC=BC=
+ =ED=8F=AC=EC=9E=A5=EC=A7=80=EA=B0=80 =EC=95=84=EB=9E=98=EB=A1=9C =EB=B2=97=
+=EA=B2=A8=EC=A7=80=EB=A9=B4=EC=84=9C =EC=B6=A9=EC=A0=84 =EC=BC=80=EC=9D=B4=
+=EC=8A=A4=EA=B0=80 =EC=97=B4=EB=A0=A4 =EC=9E=88=EB=8A=94 =ED=99=94=EC=9D=B4=
+=ED=8A=B8 =EC=83=89=EC=83=81 AirPods Pro 3 =EB=AC=B4=EC=84=A0 =ED=97=A4=EB=
+=93=9C=ED=8F=B0=EC=9D=B4 =EB=93=9C=EB=9F=AC=EB=82=A9=EB=8B=88=EB=8B=A4. Air=
+Pods Pro 3=EC=9D=98 LED =ED=91=9C=EC=8B=9C=EB=93=B1=EC=9D=B4 =EB=85=B9=EC=
+=83=89=EC=9C=BC=EB=A1=9C =EC=BC=9C=EC=A0=B8 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=
+=8B=A4." class=3D"m37 n18" height=3D"282" src=3D"https://www.apple.com/kr/d=
+m/26/CDM-M33305/i/hol26_dm_marketing_tile_gifting_small_2x.png" style=3D"ma=
+rgin:0;font-size:0px;border-top-right-radius:16px;border-bottom-right-radiu=
+s:16px" width=3D"100%"></span></a>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr class=3D"n19 m58">
+<td align=3D"center" class=3D"n21" style=3D"padding-top:12px">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"660">
+<tr class=3D"n22 card-row">
+<td class=3D"m42 n8 m61" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m61" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpGIh6QCACjn4%2BmZDAPy8K1A%3D" style=3D"displa=
+y:block;text-decoration:none;"><span class=3D"n1"><img alt=3D"Apple Watch S=
+eries 12 =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" =
+src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_ho=
+meview_medium_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radiu=
+s:16px;border-top-right-radius:16px" width=3D"324"></span><span class=3D"m1=
+5" style=3D"display:none;"><img alt=3D"Apple Watch Series 12 =EA=B5=AC=EC=
+=9E=85=ED=95=98=EA=B8=B0" class=3D"m37 n18" height=3D"100%" src=3D"https://=
+www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_homeview_small_2x=
+.png" style=3D"margin:0;font-size:0px;border-top-left-radius:16px;border-to=
+p-right-radius:16px" width=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m34">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m41" style=3D"padding:12px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m41" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m16" style=3D"padding-bottom:12px;text-align:center" valign=3D=
+"top">
+<span class=3D"m15" style=3D"display:none;"><img alt=3D"Apple Watch Series =
+12 =EC=84=A0=ED=83=9D =EA=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EB=
+=8B=A4=ED=81=AC =EB=B8=8C=EB=A1=A0=EC=A6=88, =EB=9D=BC=EC=9D=B4=ED=8A=B8 =
+=EA=B3=A8=EB=93=9C, =EB=B8=94=EB=9E=99, =EC=8A=A4=ED=8E=98=EC=9D=B4=EC=8A=
+=A4 =EA=B7=B8=EB=A0=88=EC=9D=B4, =EB=9E=98=EB=94=94=EC=96=B8=ED=8A=B8 =EA=
+=B3=A8=EB=93=9C" height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM-M3=
+3305/i/hol26_dm_product_swatch_homeview_2x.png" style=3D"margin:0;font-size=
+:0px" width=3D"90"></span>
+<span class=3D"n1"><img alt=3D"Apple Watch Series 12 =EC=84=A0=ED=83=9D =EA=
+=B0=80=EB=8A=A5=ED=95=9C =EC=83=89=EC=83=81: =EB=8B=A4=ED=81=AC =EB=B8=8C=
+=EB=A1=A0=EC=A6=88, =EB=9D=BC=EC=9D=B4=ED=8A=B8 =EA=B3=A8=EB=93=9C, =EB=B8=
+=94=EB=9E=99, =EC=8A=A4=ED=8E=98=EC=9D=B4=EC=8A=A4 =EA=B7=B8=EB=A0=88=EC=9D=
+=B4, =EB=9E=98=EB=94=94=EC=96=B8=ED=8A=B8 =EA=B3=A8=EB=93=9C" class=3D"m37"=
+ height=3D"18" src=3D"https://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_=
+product_swatch_homeview_2x.png" style=3D"margin:0;font-size:0px" width=3D"9=
+0"></span>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m71" style=3D"padding-bottom:4px" valign=3D"top">
+<p class=3D"m71" style=3D"font-size:12px;line-height:18px;font-weight:600;t=
+ext-align:center;color:#b64400;letter-spacing:normal;margin:0;"> New </p>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m78" valign=3D"top">
+<h6 class=3D"m78" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> Apple&nbs=
+p;Watch Series&nbsp;12 </h6>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m83" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m83" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;white-space:n=
+owrap;">=E2=82=A9599,000=EB=B6=80=ED=84=B0</p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m10" style=3D"padding-top:19px;te=
+xt-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpFtj=
+65B1AoKaCwaHIT7glK8%3D" style=3D"height:24px;v-text-anchor:middle;width:66p=
+x;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anchor=
+lock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fami=
+ly:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</=
+center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"Apple Watch Series 12 =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0=
+" class=3D"m0 m10" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9m=
+Vx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZF=
+Ir21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFo=
+J2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2=
+FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0=
+O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpFtj65B1AoKaCwaHIT7glK8%3D" r=
+ole=3D"button" style=3D"color:#fff;border:medium;border-radius:980px;backgr=
+ound-color:#0071e3;font-size:12px;font-weight:400;letter-spacing:normal;pad=
+ding:4px 12px;text-decoration:none;;display:inline-block;"><span style=3D"d=
+isplay:inline-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0<=
+/span></a>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+<td class=3D"m42 n8 m91" width=3D"12">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m91" ro=
+le=3D"presentation" width=3D"12">
+</table>
+</td>
+<td class=3D"m42 n8 m63" style=3D"border-radius:16px;vertical-align:top;bac=
+kground-color:#fff" width=3D"324">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m63" ro=
+le=3D"presentation" width=3D"324">
+<tr>
+<td class=3D"m16" valign=3D"top">
+<a href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4j=
+fdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbza=
+GBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8=
+ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH=
+5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy=
+5zSjSYm4XEDd5I9IntVqciQrFKNHlfpLnlXc5NUA1UfcHZEYU%2FLII%3D" style=3D"displa=
+y:block;text-decoration:none;"><span class=3D"n1"><img alt=3D"Apple TV 4K =
+=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D"n2" height=3D"216" src=3D"ht=
+tps://www.apple.com/kr/dm/26/CDM-M33305/i/hol26_dm_product_tile_homepodmini=
+_medium_2x.png" style=3D"margin:0;font-size:0px;border-top-left-radius:16px=
+;border-top-right-radius:16px" width=3D"324"></span><span class=3D"m15" sty=
+le=3D"display:none;"><img alt=3D"Apple TV 4K =EA=B5=AC=EC=9E=85=ED=95=98=EA=
+=B8=B0" class=3D"m37 n18" height=3D"100%" src=3D"https://www.apple.com/kr/d=
+m/26/CDM-M33305/i/hol26_dm_product_tile_homepodmini_small_2x.png" style=3D"=
+margin:0;font-size:0px;border-top-left-radius:16px;border-top-right-radius:=
+16px" width=3D"100%"></span></a>
+</td>
+</tr>
+<tr class=3D"n19 m27">
+<td align=3D"center" class=3D"n21">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n20" role=
+=3D"presentation" width=3D"100%">
+<tr class=3D"n22">
+<td class=3D"m42 n8 m50" style=3D"padding:42px 20px 30px;vertical-align:top=
+" width=3D"100%">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" class=3D"n9 m50" ro=
+le=3D"presentation" width=3D"100%">
+<tr>
+<td class=3D"m12 m69" style=3D"padding-bottom:4px" valign=3D"top">
+<p class=3D"m69" style=3D"font-size:12px;line-height:18px;font-weight:600;t=
+ext-align:center;color:#b64400;letter-spacing:normal;margin:0;"> New </p>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m77" valign=3D"top">
+<h6 class=3D"m77" style=3D"font-size:17px;line-height:27px;font-weight:600;=
+text-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> Apple&nbs=
+p;TV&nbsp;4K </h6>
+</td>
+</tr>
+<tr>
+<td class=3D"m12 m86" style=3D"padding-top:10px" valign=3D"top">
+<p class=3D"m86" style=3D"font-size:12px;line-height:18px;font-weight:400;t=
+ext-align:center;color:#1d1d1f;letter-spacing:normal;margin:0;"> =E2=82=A94=
+49,000 </p>
+</td>
+</tr>
+<tr>
+<td align=3D"center" class=3D"m19 m26 m87 m4" style=3D"padding-top:19px;tex=
+t-align:center" valign=3D"top">
+<!--[if mso]><v:roundrect xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:w=
+=3D"urn:schemas-microsoft-com:office:word" href=3D"https://c.apple.com/r?v=
+=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPx=
+k9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKx=
+kejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGT=
+EQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJ=
+RcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpMkL=
+oJZ%2BT0c8YBymYvmoOow%3D" style=3D"height:24px;v-text-anchor:middle;width:6=
+6px;" strokecolor=3D"#0071e3" arcsize=3D"50%" fillcolor=3D"#0071e3"><w:anch=
+orlock/><v:textbox inset=3D"0,0,0,0"><center style=3D"color:#ffffff;font-fa=
+mily:Arial,sans-serif;font-size:12px;">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0=
+</center></v:textbox></v:roundrect><![endif]-->
+<!--[if !mso]><!-->
+<a aria-label=3D"Apple TV 4K =EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0" class=3D=
+"m0 m4" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S=
+3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qT=
+NDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6D=
+FyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAni=
+xUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPE=
+cJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpMkLoJZ%2BT0c8YBymYvmoOow%3D" role=3D"bu=
+tton" style=3D"color:#fff;border:medium;border-radius:980px;background-colo=
+r:#0071e3;font-size:12px;font-weight:400;letter-spacing:normal;padding:4px =
+12px;text-decoration:none;;display:inline-block;"><span style=3D"display:in=
+line-block;line-height:16px">=EA=B5=AC=EC=9E=85=ED=95=98=EA=B8=B0</span></a=
+>
+<!--<![endif]-->
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+<tr>
+<td class=3D"m2" data-testid=3D"footer" style=3D"margin:0 auto;padding:0" w=
+idth=3D"100%">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"m37 n6" style=3D"margin:0 auto;background-color:#f5f5f7;color:#6e6e7=
+3" width=3D"100%">
+<tr>
+<td align=3D"center" class=3D"n11">
+<table align=3D"center" border=3D"0" cellpadding=3D"0" cellspacing=3D"0" cl=
+ass=3D"m37" style=3D"background-color:#f5f5f7" width=3D"660">
+<tr>
+<td align=3D"center" class=3D"n14 n15" style=3D"padding:16px 0;font-size:12=
+px;line-height:16px;border-top:0;border-bottom:1px solid #d2d2d7;color:#424=
+245;height:1px">
+<p class=3D"m22 n10" style=3D"color:#424245;margin:0 auto;font-size:12px;li=
+ne-height:16px"> <a aria-label=3D"=EC=98=A8=EB=9D=BC=EC=9D=B8=EC=97=90=EC=
+=84=9C =EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0, Apple" class=3D"m22 m21" href=
+=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY4S3XP4jfdSiAIA=
+8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4qTNDbzaGBk30ct=
+vxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M6DFyOd8ZxGigo5=
+Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyAnixUsOH5v%2Fio=
+ofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFAPEcJiVy5zSjSYm=
+4XEDd5I9IntVqciQrFKNHlfpKK2vRQOXLeeJP40Z6NxAf0%3D" style=3D"border:0;outlin=
+e:0;text-decoration:none;color:#424245">=EC=98=A8=EB=9D=BC=EC=9D=B8=EC=97=
+=90=EC=84=9C =EC=87=BC=ED=95=91=ED=95=98=EA=B8=B0</a><span class=3D"m13" st=
+yle=3D"color:#6e6e73;border-top-color:#d2d2d7">=C2=A0=C2=A0|=C2=A0=C2=A0</s=
+pan><a aria-label=3D"=EB=A7=A4=EC=9E=A5 =EC=B0=BE=EA=B8=B0, Apple" class=3D=
+"m22 m21" href=3D"https://c.apple.com/r?v=3D2&a=3D1zIdgxRYc2DtYV9mVx1rKVlLY=
+4S3XP4jfdSiAIA8JV%2BTiNWxh2qeKNkCr0ks8zPxk9mS%2BrrH0fG3bGf254N4ZZFIr21cYWc4=
+qTNDbzaGBk30ctvxCVSQO%2BZwhRmWlkTSMUnJBKxkejlr%2B9D0FDqcnkNVHnXgFoJ2w1%2B9M=
+6DFyOd8ZxGigo5Y%2BqWuIop7Q9Vv7FFn8yPm4NGTEQudldaZMS6swpTTC%2B4D3%2FMuSMzQyA=
+nixUsOH5v%2FioofbWWdAb9iN%2BAB1aNcFcISBXJRcjQ6doWyZ%2FGUDTrpK84Bw0O25jcYcFA=
+PEcJiVy5zSjSYm4XEDd5I9IntVqciQrFKNHlfpC3onbsSnyEt2Xs3oKOkXBk%3D" style=3D"b=
+order:0;outline:0;text-decoration:none;color:#424245">=EB=A7=A4=EC=9E=A5 =
+=EC=B0=BE=EA=B8=B0</a><span class=3D"m13" style=3D"color:#6e6e73;border-top=
+-color:#d2d2d7">=C2=A0=C2=A0|=C2=A0=C2=A0</span><span class=3D"m22 m21" sty=
+le=3D"border:0;outline:0;text-decoration:none;color:#424245">080-330-8877</=
+span><span class=3D"m13" style=3D"color:#6e6e73;border-top-color:#d2d2d7">=
+=C2=A0=C2=A0|=C2=A0=C2=A0</span><a class=3D"m22 m21" href=3D"https://c.appl=
+e.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho%2Fi5hdWsYvey32D1Bfg09X=
+Ya0qqabzM0QzhF0y69F0eK1ekV9Of66Zhv73d71onYkdNXFvry%2B3ICtTlCDsH7VzO9gpv6q2s=
+CjIpstNPOSLbqd4iS38xyPKq%2FhmNHHURSA0IPYN%2BxRkVg9p8pPLvxxsFhUbBNvf2Mat3JQ4=
+sB4rGeHSV8JmtjtsVDZmy9VIu1qQOL8%2FgN5x7yE4XOydpFr7Vt%2FquETktFqr3JWtFBgbbf%=
+2FUInMkk4mAw%3D%3D" style=3D"border:0;outline:0;text-decoration:none;color:=
+#424245">Apple Store =EC=95=B1 =EB=B0=9B=EA=B8=B0</a><span class=3D"m13" st=
+yle=3D"color:#6e6e73;border-top-color:#d2d2d7"></span> </p>
+</td>
+</tr>
+<tr>
+<td style=3D"padding:17px 0 9px;font-size:12px;line-height:16px;text-align:=
+left;height:1px">
+<p style=3D"margin:0;line-height:16px;color:#6e6e73"> TM=C2=A0=EB=B0=8F =C2=
+=A9 2026 Apple=C2=A0Inc. Apple=C2=A0Korea=C2=A0Ltd. <span class=3D"inline-a=
+ddress" style=3D"white-space:nowrap">=EC=84=9C=EC=9A=B8=ED=8A=B9=EB=B3=84=
+=EC=8B=9C=C2=A0=EA=B0=95=EB=82=A8=EA=B5=AC=C2=A0=EC=98=81=E2=80=8B=EB=8F=99=
+=EB=8C=80=EB=A1=9C=C2=A0517,=C2=A006164</span> <span class=3D"inline-addres=
+s" style=3D"white-space:nowrap">=EC=A0=84=ED=99=94:=C2=A0(02)6712-670=E2=80=
+=8B0</span><br> =EB=AA=A8=EB=93=A0=C2=A0=EA=B6=8C=EB=A6=AC=C2=A0=EB=B3=B4=
+=EC=9C=A0. </p>
+</td>
+</tr>
+<tr>
+<td style=3D"padding:0 0 9px;font-size:12px;line-height:16px;color:#424245;=
+text-align:left;height:1px">
+<p class=3D"n16" style=3D"margin:0;color:#424245;line-height:16px"> <a href=
+=3D"https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho%2Fi5=
+hdWsYvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66Zhv73d71onYkdNXFvry%2B3ICt=
+TlCDsH7VzO9gpv6q2sCjIpstNPOSLbqd4iS38xyPKq%2FhmNHHURSA0IPYN%2BxRkVg9p8pPLvx=
+xsFhUbBNvf2Mat3JQ4sB4rGeHSV8JmtjtsVDZmy9VIu1qQOL8%2FgN5x7yE4XOydpFr7Vt%2Fqu=
+ETktFq3HgUm14jD7IupwPtfewEvw%3D%3D" style=3D"border:0;outline:0;text-decora=
+tion:none;color:#424245">=EA=B0=9C=EC=9D=B8=EC=A0=95=EB=B3=B4 =EC=B2=98=EB=
+=A6=AC=EB=B0=A9=EC=B9=A8</a>=C2=A0=C2=A0<span style=3D"color:#6e6e73">|</sp=
+an>=C2=A0 <a href=3D"https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ=
+%2BVYUjur9ho%2Fi5hdWsYvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66Zhv73d71o=
+nYkdNXFvry%2B3ICtTlCDsH7VzO9gpv6q2sCjIpstNPOSLbqd4iS38xyPKq%2FhmNHHURSA0IPY=
+N%2BxRkVg9p8pPLvxxsFhUbBNvf2Mat3JQ4sB4rGeHSV8JmtjtsVDZmy9VIu1qQOL8%2FgN5x7y=
+E4XOydpFr7Vt%2FquETktFqzyzQwNn9xAkp%2FoRl8GSyDg%3D%3D" style=3D"border:0;ou=
+tline:0;text-decoration:none;color:#424245">=EB=82=98=EC=9D=98 Apple =EA=B3=
+=84=EC=A0=95</a>=C2=A0=C2=A0<span style=3D"color:#6e6e73">|</span>=C2=A0 <a=
+ href=3D"https://c.apple.com/r?v=3D2&a=3Do2CKfLM8dAL7lynfnyn7UJ%2BVYUjur9ho=
+%2Fi5hdWsYvey32D1Bfg09XYa0qqabzM0QzhF0y69F0eK1ekV9Of66Zhv73d71onYkdNXFvry%2=
+B3ICtTlCDsH7VzO9gpv6q2sCjIpstNPOSLbqd4iS38xyPKq%2FhmNHHURSA0IPYN%2BxRkVg9p8=
+pPLvxxsFhUbBNvf2Mat3JQ4sB4rGeHSV8JmtjtsVDZmy9VIu1qQOL8%2FgN5x7yE4XOydpFr7Vt=
+%2FquETktFqM0WB1bC2%2F9awSb2L1bdstw%3D%3D" style=3D"border:0;outline:0;text=
+-decoration:none;color:#424245">=EB=B2=95=EC=A0=81 =EA=B3=A0=EC=A7=80</a> <=
+/p>
+</td>
+</tr>
+<tr>
+<td style=3D"padding:0 0 56px;font-size:12px;line-height:16px;text-align:le=
+ft;height:1px">
+<p style=3D"margin:0;line-height:16px;color:#6e6e73"> Apple=EC=97=90=EC=84=
+=9C =EB=B3=B4=EB=82=B4=EB=8A=94 =EC=A0=9C=ED=92=88 =EC=95=88=EB=82=B4 =EC=
+=9D=B4=EB=A9=94=EC=9D=BC=EC=9D=84 =EC=9B=90=ED=95=98=EC=A7=80 =EC=95=8A=EA=
+=B1=B0=EB=82=98, =EC=9D=B4=EB=A9=94=EC=9D=BC =EC=A3=BC=EC=86=8C=EB=A5=BC =
+=EB=B3=80=EA=B2=BD=ED=95=9C =EA=B2=BD=EC=9A=B0=EC=97=90=EB=8A=94 <span clas=
+s=3D"nowrap"><a href=3D"https://c.apple.com/r?v=3D2&a=3D8ps6Ok0qKWiF37xoxSt=
+POmTNGs51zlivdjtcXTFjpLn7orFxDDL%2FuGXDTMJP5BWy4K1cUak5T4abhj0EGqP3RzkVJWPj=
+yBKSt3giZSChA7Euikx7N0xLH%2FgffEeFV6puXpeSKUxGkgcLev8EkbHaTb52R5Ts6Z2rwEknm=
+x0Yf7rrjHs4cynW58kpnlEUPfc%2FYgbOj%2Ft8EXGvCr%2FCppQ858apU8NBFOEzymTY8T9w1Q=
+%2FvKghmFmwyjAa3YjEHtjCEorgllMywVQccDZ%2F04qlSpk4TEfJ44LXCBf0kBlDfn6bbRpXRR=
+pAk5hvHDbtk8nJOVDSc3tZvvB%2B940IRHctAc2II6weWrJMCzq0E4GGWitVSHaKLWDcXEuxXiA=
+WRr4Nyd9fJwkiGg27NSB8V7Tppzr8v7yLIsAr7gzHWaplfoZCFouNDI6f1tMmvaR29ZQcQdCubj=
+zlTZskzFmVZ1khnVfDCSuPziWq72K6N6bu66gk%3D" style=3D"border:0;outline:0;colo=
+r:#424245">=EC=88=98=EC=8B=A0=EC=9D=84=C2=A0=EA=B1=B0=EB=B6=80</a>=ED=95=A0=
+ =EC=88=98</span> =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.<br> If you do not w=
+ant commercial emails from Apple or have changed your email address, you ca=
+n <span class=3D"nowrap"><a href=3D"https://mynews.apple.com/subscriptions/=
+" style=3D"color:#424245">unsubscribe</a>.</span> </p>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+</div>
+</body>
+</html>
+------=_Part_32554033_889307329.1797376451992--

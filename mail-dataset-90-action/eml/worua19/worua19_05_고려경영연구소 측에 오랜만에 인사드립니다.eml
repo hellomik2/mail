@@ -1,0 +1,231 @@
+ARC-Seal: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730; t=1795132844;
+	cv=none; b=e0bI7HXB+L+5aWyqgmh+ZzQiegmkhnESIiYVDpL/PcC33IUW0HYfnQeQv4tW
+	 GddkhsiJMYC+xUoOD0w341K2IFggre8vbh/xupfZcklvyWIbxjgTnFPYHgzpw1RvSRS2Xn
+	 VkRDkvIaJvT2IWD2U3bvTRyuKU7Ti5M1Ct2jN8EcfJy7FW49OfpXB+ftxgpsKofawSBi8Q
+	 oI99NnksKcw/lQ97h67GwHThXls8+Qy224eqeRrpZRnHjWM+hQpoiLDV5Wi+AWXXB+uefd
+	 WQeRrlEYpjm5kSPsZXxfP1wdodsYaFr/ZPn2K6EXRAEvhLKW0mM8YkfrsTO8MpChDmUwig
+	 jg==
+ARC-Message-Signature: i=1; a=rsa-sha256; d=naver.com; s=arc-20180730;
+	t=1795132844; c=relaxed/relaxed;
+	bh=1UDJqKQiPPmJ6P1cuBTBQ4sYtZC1Twoegve5vNco9u0=;
+	h=dkim-signature:date:from:message-id:subject:to; b=rQZSXDr/INc4gS3eZR0
+	 vUdI51TH6TDYRQxVXaEp5Zlo/XEQCnk8VOlC8yYz72OEREUCbaANBXafcvGadfwc3ADi8z
+	 V7pC4HF1R9jrjl9DJOO4TAp1RYx/pzxv1L/OkPLSnzO4d5Xj1jGjhLYiise7kV5RwVt+n8
+	 jcDsfl4beA/PGKhAwl6hdMTFLwbdvYIQ4G41saCIHcfd48Hpw05nQN02CfZU41kH6Zdg9U
+	 SfKfr1+L+3a2hs85XjMThvUsvJxKf8HTcj5mzY/YNSQDu+u0nr2bKwHAxoRAWBR7KdCeXR
+	 GloyKBrsd5bDOHyQbZJ9tBRBDvnTgwDoJXPyGxuVUNA==
+ARC-Authentication-Results: i=1; mx.naver.com; 
+  spf=pass (mx.naver.com: domain of bounces+41328341-05eb-worua19=naver.com@em3718.dalpha.kr designates 167.89.97.213 as permitted sender) smtp.mailfrom=bounces+41328341-05eb-worua19=naver.com@em3718.dalpha.kr;
+  dkim=pass header.i=@dalpha.kr;
+  dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dalpha.kr
+Return-Path: <bounces+41328341-05eb-worua19=naver.com@em3718.dalpha.kr>
+Received-SPF: pass (mx.naver.com: domain of bounces+41328341-05eb-worua19=naver.com@em3718.dalpha.kr designates 167.89.97.213 as permitted sender)
+  client-ip=167.89.97.213; x-iptype=default;
+Authentication-Results: mx.naver.com;
+  spf=pass (mx.naver.com: domain of bounces+41328341-05eb-worua19=naver.com@em3718.dalpha.kr designates 167.89.97.213 as permitted sender) smtp.mailfrom=bounces+41328341-05eb-worua19=naver.com@em3718.dalpha.kr;
+  dkim=pass header.i=@dalpha.kr;
+  dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=dalpha.kr
+X-Naver-ESV: wlRn+6J4p63CbHmqKBwdbXFYKAgmKAtdjJ+YKHm=
+X-Session-IP: 167.89.97.213
+Received: from xtrwskdr.outbound-mail.sendgrid.net (xtrwskdr.outbound-mail.sendgrid.net [167.89.97.213])
+  by mrcvmail302.nm.naver.com with ESMTP id FknArsFuSs2mhAr9uV57XQ
+  for <worua19@naver.com>
+  (version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256);
+  Fri, 20 Nov 2026 00:00:44 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dalpha.kr;
+	h=content-type:date:from:mime-version:subject:reply-to:list-unsubscribe:
+	list-unsubscribe-post:to:cc:content-type:date:from:subject:to;
+	s=s1; t=1795132838;
+	bh=1UDJqKQiPPmJ6P1cuBTBQ4sYtZC1Twoegve5vNco9u0=;
+	b=dowNfhEF0FDbXq/B9BR53lJeh+Wh6KHiehsKTUrCJZsEmAvDnB+DCTIczQshfRRlnlc9
+	xL9s0zW53Hm5vNz1qAWXtw5TMFvM/SrDGBm08xacgpsZYf1ah+w6sD9Wg/7rL9vf8CfR2e
+	Wt+auJnmjDS3sgFbTbMvzAqW7Gje7PR8a6xm/S9R3aLVcHRqI6Upbdy0PV7OsgmhDGVL53
+	r1QE5yaakMmbZrwYCuK8IuDU2a7kG/aDRAwUja6kVUkU2kf0OlP5zcHrmS9jTaSUsyzJCG
+	igK0D7ZSkSNWzKuumoWgRisWHmCG/i1duXch3y5rWwb66bHsv5NY73QaPAto0/VA==
+Received: by recvd-bdb7b5c68-w682w with SMTP id recvd-bdb7b5c68-w682w-1-6AFF8DA4-109
+	2026-11-20 00:00:36.844430049 +0000 UTC m=+781623.603579722
+Received: from NDEzMjgzNDE (unknown)
+	by geopod-ismtpd-50 (SG) with HTTP
+	id mlPWO24PReWrBrJKzKl3zg
+	Fri, 20 Nov 2026 00:00:36.809 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=d44d1c862e4ba460213ddf6dd8ec579c2f232421dad149aa534d756abcd0
+Date: Fri, 20 Nov 2026 00:00:38 +0000 (UTC)
+From: Dalpha =?UTF-8?b?67CV7Jqp7LCs?= <yongchan.park@dalpha.kr>
+Mime-Version: 1.0
+Message-ID: <mlPWO24PReWrBrJKzKl3zg@geopod-ismtpd-50>
+Subject: =?UTF-8?B?6rOg66Ck6rK97JiB7Jew6rWs7IaMIOy4oeyXkA==?=
+ =?UTF-8?B?IOyYpOuenOunjOyXkCDsnbjsgqzrk5zrpr3ri4jri6Q=?=
+Reply-To: yongchan.park@dalpha.kr
+List-Unsubscribe:
+ <https://u41328341.ct.sendgrid.net/u/0/u001.k7q9dGvlzG8R9P-bzrRvIOTkRi0v_obc-M4cbYzSGdkOXbQ24l1t63sUPFzd4PTF99aLw8PrED_o-wt2GYpqoyUl4C3Vkt1v5lrFHusovhss2-H-nyVfKTIbaMFGna5uFRkksOmgxQVN6siaXbtG1PgRPAovHblCSiQ5dy4LpHZ6yajoZCUgSeCOctdq14PiEbCo6xxOSpQPI2M7EP-1zLTZHx0CuPLmTcDYwvqlt0Q.lTqtzcCHIIfv-1wZiOLuy8tS-NVqVBd_WiV0zP_RvlGdmjkaHdnjCdRkspnJtzsIdRU83NYBvu0_1RZ48SpPMFtMF-Hd6DedlkSMDBFFc1sgnf4B3mThIHR5_QV0Z_nZmX3d7AkWN9bfVWn4LCuhPxkJnjOxfKbiS-mip0ksdpjwpELDZc6ovcLEH7RKSakC5VKqGk_lPMAtshEc_k5cE7pKorCr2lb05-5MONd0d6JHHP2gIZG7-9yq5wHmn7JCFmbDGvkqldJAxSzQGNHjMFP2gX8mbAHh3yfIo_lU7rGDxpisNFLvp5CHtcPMyTCq00YPrRf633pZwxltPOVdCfHtIeXfSw3zZRmxwMQWXkll59pzQIAWUsIa3Iw6mZW6V7fb-NFh_Ez6sqGeb4Kal3KI8vx15nEX22vxFqkjf79Wr_KU_8LIRB0Djn5KnJNFVnwTIqQmGFqDFFdB5KCfimPAPZD7ubwXQAUZrLVsENFi2x9n20oGpi_fn8SuKc3t6VqM_IFRASJEQdHsOddz2RdJSAzsGUbM4AyxeaG4ziyOdjYh6f7H66mYg6gFrbrjh6nGS88S47R4jvV91zRrOIH95qm-bUmzZnbefciUH4oY7j20JA1Cr12AWAIW1rjkw-C4fRjy6Fx_K6teF2cGkeUwELwaDXg2NFnFx_ombm323SbwsFDSEWdvI39w1krX>,
+ <mailto:unsubscribe@em3718.dalpha.kr?subject=https://u41328341.ct.sendgrid.net/mt/u/u001.bAlS3dUKLp7LkbmM6-h78War7zdPRDDILCCuP2DiS9c/4vw/u001.gZkwfTaW>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-SG-EID: 
+ =?us-ascii?Q?u001=2EOEHrd=2Ft=2F1xc6GczpynAyiEjl+78WoXZ6S+Z2CT9tpeQfAD2Muo+7GNUV+?=
+ =?us-ascii?Q?VGvp9X3tTQ9dcuW4MwPp9sp57UoUhQQIL=2FSeSN+?=
+ =?us-ascii?Q?mowIHJnIWmrvcUDyGUKgdZ5NXK5TJq8ZAEvCXiY?=
+ =?us-ascii?Q?F4vm4qYR7l4kfjbQ50BJmfQGiBKZ3UlEY1kjDel?=
+ =?us-ascii?Q?dIu+UuV0nGUwPyU7=2FmujKCXNAiSSoVaDaQXMA8H?=
+ =?us-ascii?Q?hK2szkBDhqbkNJ+XoKuDOAh=2FNebMGhnPoYhdxiG?= =?us-ascii?Q?I94c?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2EXwhBPNhCejkv4+fVosb2QVfR16Qxp9CrA7PjDe5zzeI=2F0IZCBsPXtgHbA?=
+ =?us-ascii?Q?oGIj+RskLxA4N2rJjSWrHfgX07tLOm0v5BUQcd6?=
+ =?us-ascii?Q?w3knjorGi7Hwu0WCOA5AFSvy0=2FwlG32=2F+4bt1KD?=
+ =?us-ascii?Q?IGLpfNvUf4bakRqUB141yFn7ieCebpnVxEQY5hQ?=
+ =?us-ascii?Q?6gaAfLD4QzNUIqyD4tyu2bYLWb2K0Ue7E6Uvppi?=
+ =?us-ascii?Q?dUmEauLNWi+ZquvQBfgRPp6dun16OIPHzM+3vlv?=
+ =?us-ascii?Q?=2F9HePmUIdPVsCpquvUAu7kypA3hQ0bgS4++Ez4V?=
+ =?us-ascii?Q?wMqSyqBojZtGlNizI6ZuCDUcBLbThySWqYAh4=2F1?=
+ =?us-ascii?Q?3Pn91VX7c1m+EpOKpwfEdZT6Saer7U6HtngxPQc?=
+ =?us-ascii?Q?O2xC7HDvArf1UJK76iTRQ1wpuhUWJNec5G2ZqTf?=
+ =?us-ascii?Q?AnfPviOh7XNZaK4SwV9AzV4Ex3R1WmfcCVcS3Nv?=
+ =?us-ascii?Q?=2FJC7fiWrxG1aZHo=2FVoCLbAFa3yS2jzEHtUhDOKK?=
+ =?us-ascii?Q?bZDd=2FkF1EJMA1gR3ANcxW4iqlqHWtuCj3dq7=2FAw?=
+ =?us-ascii?Q?nc6Bt=2F0K=2FOgzrwWbrY3HdxWN7s=2FZ98g=2FfSVAaZm?=
+ =?us-ascii?Q?m7wZmPIkeJFuyzMNn2FVZ8WHZCiU6RQncQBL26D?=
+ =?us-ascii?Q?FHmYCMNT8hBb4NBUteLoGYa4ky3+XRMdJhnte6K?=
+ =?us-ascii?Q?oLiUYwbcWYmVUSIX+scdc=2FfY19=2FXMtW6Q8VPBci?=
+ =?us-ascii?Q?+1N7Y3wXYSM9cdYXOcWIX9+IrprS1HlHHb9zn91?=
+ =?us-ascii?Q?LgGGtg=3D=3D?=
+To: worua19@naver.com
+X-Entity-ID: u001.kDSbqTqgd1TeFqU0sdt02g==
+
+--d44d1c862e4ba460213ddf6dd8ec579c2f232421dad149aa534d756abcd0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=EC=9A=94 =EA=B9=80=EC=9E=AC=EA=B2=B8 =
+=ED=8C=80=EC=9E=A5=EB=8B=98,
+=EB=8B=AC=ED=8C=8C =EB=B0=95=EC=9A=A9=EC=B0=AC=EC=9E=85=EB=8B=88=EB=8B=A4.
+2024=EB=85=84 3=EC=9B=94=EC=97=90 =EC=9E=AC=EB=AC=B4=EC=A0=9C=ED=91=9C =EB=
+=B6=84=EC=84=9D AI =EB=AC=B8=EC=9D=98=EB=A5=BC =EC=A3=BC=EC=85=A8=EC=97=88=
+=EB=8A=94=EB=8D=B0, =EC=98=A4=EB=9E=9C=EB=A7=8C=EC=97=90 =EC=97=B0=EB=9D=BD=
+=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.
+=EC=9A=94=EC=83=88 AI Scene=EC=9D=B4 =EB=B9=A0=EB=A5=B4=EA=B2=8C =EB=B0=94=
+=EB=80=8C=EB=8A=94=EB=A7=8C=ED=81=BC =EC=A0=80=ED=9D=AC=EC=9D=98 =EC=8B=9C=
+=EA=B0=81=EA=B3=BC =EC=A0=91=EA=B7=BC=EB=B0=A9=EC=8B=9D=EB=8F=84 =EB=8B=AC=
+=EB=9D=BC=EC=A1=8C=EC=8A=B5=EB=8B=88=EB=8B=A4.
+=EB=8B=AC=ED=8C=8C=EC=9D=98 =EC=83=9D=EA=B0=81=EC=97=94 *=EC=97=AC=EB=9F=AC=
+ LLM=EC=9D=84 =ED=95=9C =EA=B3=B3=EC=97=90=EC=84=9C =EC=93=B0=EB=8A=94 =ED=
+=94=8C=EB=9E=AB=ED=8F=BC=EC=97=90, =EC=93=B8=EC=88=98=EB=A1=9D =EC=8A=A4=EC=
+=8A=A4=EB=A1=9C =EB=82=98=EC=95=84=EC=A7=80=EB=8A=94 Agent=EB=A5=BC =EB=B6=
+=99=EC=9D=B4=EB=8A=94 =EA=B2=83* =EC=9D=B4 =EC=95=9E=EC=9C=BC=EB=A1=9C=EC=
+=9D=98 =ED=9D=90=EB=A6=84=EC=9D=B4=EA=B3=A0,
+=EA=B3=A0=EB=A0=A4=EA=B2=BD=EC=98=81=EC=97=B0=EA=B5=AC=EC=86=8C=EC=97=90=EA=
+=B2=8C=EB=8F=84 *=EA=B8=B0=EC=97=85 =EC=A0=95=EB=B3=B4 =EC=88=98=EC=A7=91 =
+=EB=B0=8F =EB=B3=B4=EA=B3=A0=EC=84=9C =EC=9E=91=EC=84=B1 Agent* =EB=93=B1 =
+=EB=A7=9E=EB=8A=94 =EB=B6=80=EB=B6=84=EC=9D=B4 =EC=9E=88=EC=96=B4 =EB=85=BC=
+=EC=9D=98=ED=95=A0 =EB=B6=80=EB=B6=84=EB=93=A4=EC=9D=B4 =EA=BD=A4 =EC=9E=88=
+=EC=96=B4=EB=B3=B4=EC=9E=85=EB=8B=88=EB=8B=A4.
+=EC=A7=A7=EA=B2=8C 30=EB=B6=84 =EC=A0=95=EB=8F=84 =EB=AF=B8=ED=8C=85 =EC=96=
+=B4=EB=96=A0=EC=8B=A4=EA=B9=8C=EC=9A=94?
+=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4
+=EB=B0=95=EC=9A=A9=EC=B0=AC =EB=93=9C=EB=A6=BC
+
+=EB=B0=95=EC=9A=A9=EC=B0=AC Yongchan Park =EC=82=AC=EC=97=85 =EC=B4=9D=EA=
+=B4=84 / Director of Business *Tel* 010.4949.7609
+*Email* yongchan.park@dalpha.kr
+*Office* =EC=84=9C=EC=9A=B8 =EA=B4=80=EC=95=85=EA=B5=AC =EB=82=A8=EB=B6=80=
+=EC=88=9C=ED=99=98=EB=A1=9C 1836, =ED=98=B8=EC=82=B0=EB=B9=8C=EB=94=A9 5=EC=
+=B8=B5
+
+=EC=88=98=EC=8B=A0=EC=9D=84 =EC=9B=90=EC=B9=98 =EC=95=8A=EC=9C=BC=EC=8B=9C=
+=EB=A9=B4 =EC=9D=B4 =EB=A9=94=EC=9D=BC=EC=97=90 =ED=9A=8C=EC=8B=A0=EC=9C=BC=
+=EB=A1=9C =EC=95=8C=EB=A0=A4=EC=A3=BC=EC=84=B8=EC=9A=94. =EC=9D=B4=ED=9B=84=
+ =EB=8B=A4=EC=8B=9C =EC=97=B0=EB=9D=BD=EB=93=9C=EB=A6=AC=EC=A7=80 =EC=95=8A=
+=EA=B2=A0=EC=8A=B5=EB=8B=88=EB=8B=A4.
+--d44d1c862e4ba460213ddf6dd8ec579c2f232421dad149aa534d756abcd0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!DOCTYPE html>
+<html lang=3D"ko">
+  <head><meta charset=3D"UTF-8" /><title>=EB=8B=AC=ED=8C=8C</title></head>
+  <body style=3D"margin: 0; padding: 20px; background-color: #ffffff;"><img=
+ src=3D"https://u41328341.ct.sendgrid.net/wf/open?upn=3Du001.bY2vTE9lRUGwMd=
+VJuVPBgeLhg-2FPeUyrG6uXx8uRbNgMnXlHbTPbaDHFPknz-2F7Ay1JqU6meL7ZIxP1SSvEnaVG=
+Mz2xsymrx5IdkbV1sVM0KoqkCIr9iHR-2BdAPHTC1ufApfaOkcY6iO5RbxmrMamZoBwbf-2BIna=
+mcUCk5Spwpuyv4FBnqLAkt7YelMVYMbr4OV6yIQ35h8OcEPr7fLdG8icsyVozD1Zp2sWRbJpPji=
+79bYjmvdNPjajTaGepzw0PRPRay1GQ4JNFlazw15dmEmRi2Wte1vPWqmJ6GO7hzop-2FGk7TECI=
+gaeV8xtRZY19XHHqiODGQPFN6yAFIDSr8Jcq-2BEJCqkQRQsWyuVBXu9Ddln1pnzpUsfWFyLopk=
+dhytEFnEzB5Zw5J12RlmA7HIo8uRlo-2FFrHjN3ZJOqbWAIsAXDOehFKEBGkdgKXyVGJ8ICy5V-=
+2FVgWH0VhCk7iN89-2BQbQs1gTAKb-2Bp-2BWw9gPNiQICQQ7fZKzvVlhwn57CjRO6qlvcUtDSC=
+rAwC-2BQWwWHPNxhT-2FY4WATkkOmLLyMjCiedXRlFB2AQ5ZfnpmZneSiqyowSO6zAMKzisMzBA=
+kixJiHiWvbOB491Ee4i8G98gAfZMW-2FxtDTgHDe69k04s1WsvJEpdBrWjgc8j3KqWKYHfIdNTZ=
+PPxP0BZnG1OtvdHhEVL-2BdCJsVyRepjBo3B0e9gAb8HFs9KXxrlay-2FmBTAtLWgfbqsZ7Eitz=
+P4zlc0GpczinXo7V6ZDeAhYhJ2DwH02JyGo1a9ZxKVlAHCzXSZRVMGThQ91YOxalxKca2aMhMN-=
+2FFCMe59FVqRI9Br8JZ8jUYC0BZml8QIovV0eynwQ4JrPHEOplIBZahmbH0IeTOycUEhjKVsHl7=
+XpoMMAMbLPx85f7Q" alt=3D"" width=3D"1" height=3D"1" border=3D"0" style=3D"h=
+eight:1px !important;width:1px !important;border-width:0 !important;margin-=
+top:0 !important;margin-bottom:0 !important;margin-right:0 !important;margi=
+n-left:0 !important;padding-top:0 !important;padding-bottom:0 !important;pa=
+dding-right:0 !important;padding-left:0 !important;"/>
+    <div style=3D"max-width: 620px; font-family: 'Apple SD Gothic Neo', 'Ma=
+lgun Gothic', Arial, sans-serif; font-size: 14px; color: #333333; line-heig=
+ht: 1.7;">
+<div style=3D"margin: 0 0 18px 0;">=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=EC=
+=9A=94 =EA=B9=80=EC=9E=AC=EA=B2=B8 =ED=8C=80=EC=9E=A5=EB=8B=98,<br />=EB=8B=
+=AC=ED=8C=8C =EB=B0=95=EC=9A=A9=EC=B0=AC=EC=9E=85=EB=8B=88=EB=8B=A4.</div>
+<div style=3D"margin: 0 0 18px 0;">2024=EB=85=84 3=EC=9B=94=EC=97=90 =EC=9E=
+=AC=EB=AC=B4=EC=A0=9C=ED=91=9C =EB=B6=84=EC=84=9D AI =EB=AC=B8=EC=9D=98=EB=
+=A5=BC =EC=A3=BC=EC=85=A8=EC=97=88=EB=8A=94=EB=8D=B0, =EC=98=A4=EB=9E=9C=EB=
+=A7=8C=EC=97=90 =EC=97=B0=EB=9D=BD=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.</di=
+v>
+<div style=3D"margin: 0 0 18px 0;">=EC=9A=94=EC=83=88 AI Scene=EC=9D=B4 =EB=
+=B9=A0=EB=A5=B4=EA=B2=8C =EB=B0=94=EB=80=8C=EB=8A=94=EB=A7=8C=ED=81=BC =EC=
+=A0=80=ED=9D=AC=EC=9D=98 =EC=8B=9C=EA=B0=81=EA=B3=BC =EC=A0=91=EA=B7=BC=EB=
+=B0=A9=EC=8B=9D=EB=8F=84 =EB=8B=AC=EB=9D=BC=EC=A1=8C=EC=8A=B5=EB=8B=88=EB=
+=8B=A4.</div>
+<div style=3D"margin: 0 0 18px 0;">=EB=8B=AC=ED=8C=8C=EC=9D=98 =EC=83=9D=EA=
+=B0=81=EC=97=94 <b>=EC=97=AC=EB=9F=AC LLM=EC=9D=84 =ED=95=9C =EA=B3=B3=EC=
+=97=90=EC=84=9C =EC=93=B0=EB=8A=94 =ED=94=8C=EB=9E=AB=ED=8F=BC=EC=97=90, =
+=EC=93=B8=EC=88=98=EB=A1=9D =EC=8A=A4=EC=8A=A4=EB=A1=9C =EB=82=98=EC=95=84=
+=EC=A7=80=EB=8A=94 Agent=EB=A5=BC =EB=B6=99=EC=9D=B4=EB=8A=94 =EA=B2=83</b>=
+=EC=9D=B4 =EC=95=9E=EC=9C=BC=EB=A1=9C=EC=9D=98 =ED=9D=90=EB=A6=84=EC=9D=B4=
+=EA=B3=A0,<br />=EA=B3=A0=EB=A0=A4=EA=B2=BD=EC=98=81=EC=97=B0=EA=B5=AC=EC=
+=86=8C=EC=97=90=EA=B2=8C=EB=8F=84 <b>=EA=B8=B0=EC=97=85 =EC=A0=95=EB=B3=B4 =
+=EC=88=98=EC=A7=91 =EB=B0=8F =EB=B3=B4=EA=B3=A0=EC=84=9C =EC=9E=91=EC=84=B1=
+ Agent</b> =EB=93=B1 =EB=A7=9E=EB=8A=94 =EB=B6=80=EB=B6=84=EC=9D=B4 =EC=9E=
+=88=EC=96=B4 =EB=85=BC=EC=9D=98=ED=95=A0 =EB=B6=80=EB=B6=84=EB=93=A4=EC=9D=
+=B4 =EA=BD=A4 =EC=9E=88=EC=96=B4=EB=B3=B4=EC=9E=85=EB=8B=88=EB=8B=A4.</div>
+<div style=3D"margin: 0 0 18px 0;">=EC=A7=A7=EA=B2=8C 30=EB=B6=84 =EC=A0=95=
+=EB=8F=84 =EB=AF=B8=ED=8C=85 =EC=96=B4=EB=96=A0=EC=8B=A4=EA=B9=8C=EC=9A=94?=
+</div>
+<div style=3D"margin-bottom: 24px;">=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=
+=8B=A4<br />=EB=B0=95=EC=9A=A9=EC=B0=AC =EB=93=9C=EB=A6=BC</div>
+      <table style=3D"margin-top: 10px; font-size: 13px; line-height: 1.5; =
+border-collapse: collapse;">
+        <tr><td style=3D"font-weight: bold;">=EB=B0=95=EC=9A=A9=EC=B0=AC Yo=
+ngchan Park</td></tr>
+        <tr><td style=3D"color: #777777;">=EC=82=AC=EC=97=85 =EC=B4=9D=EA=
+=B4=84 / Director of Business</td></tr>
+        <tr><td style=3D"padding-top: 10px;">
+            <strong>Tel</strong> 010.4949.7609<br />
+            <strong>Email</strong> <a href=3D"mailto:yongchan.park@dalpha.k=
+r" style=3D"color: #333333; text-decoration: none;">yongchan.park@dalpha.kr=
+</a><br />
+            <strong>Office</strong> =EC=84=9C=EC=9A=B8 =EA=B4=80=EC=95=85=
+=EA=B5=AC =EB=82=A8=EB=B6=80=EC=88=9C=ED=99=98=EB=A1=9C 1836, =ED=98=B8=EC=
+=82=B0=EB=B9=8C=EB=94=A9 5=EC=B8=B5
+        </td></tr>
+        <tr><td style=3D"padding-top: 15px;"><img src=3D"https://ci3.google=
+usercontent.com/mail-sig/AIorK4z_rR3TES40RSUBNtlUjJH-vz07rTYtLHEVVs2Fo5jBWu=
+bO8FMUYkl_4Mi3ieiH2YJM-Q2p0kgWlyIz" alt=3D"Dalpha =EB=A1=9C=EA=B3=A0" width=
+=3D"300" style=3D"max-width: 300px; height: auto; display: block;" /></td><=
+/tr>
+      </table>
+      <div style=3D"margin-top: 24px; padding-top: 12px; border-top: 1px so=
+lid #eeeeee; font-size: 11px; color: #999999; line-height: 1.6;">
+        =EC=88=98=EC=8B=A0=EC=9D=84 =EC=9B=90=EC=B9=98 =EC=95=8A=EC=9C=BC=
+=EC=8B=9C=EB=A9=B4 =EC=9D=B4 =EB=A9=94=EC=9D=BC=EC=97=90 =ED=9A=8C=EC=8B=A0=
+=EC=9C=BC=EB=A1=9C =EC=95=8C=EB=A0=A4=EC=A3=BC=EC=84=B8=EC=9A=94. =EC=9D=B4=
+=ED=9B=84 =EB=8B=A4=EC=8B=9C =EC=97=B0=EB=9D=BD=EB=93=9C=EB=A6=AC=EC=A7=80 =
+=EC=95=8A=EA=B2=A0=EC=8A=B5=EB=8B=88=EB=8B=A4.
+      </div>
+    </div>
+  </body>
+</html>
+
+--d44d1c862e4ba460213ddf6dd8ec579c2f232421dad149aa534d756abcd0--

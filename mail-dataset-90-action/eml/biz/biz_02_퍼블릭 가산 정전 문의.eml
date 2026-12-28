@@ -1,0 +1,102 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:1923:b0:322:ee2d:99c3 with SMTP id v35csp49315ltt;
+        Wed, 16 Dec 2026 21:14:52 -0800 (PST)
+X-Received: by 2002:a17:903:18c:b0:2ed:2c40:6273 with SMTP id d9443c01a7336-2f549021364mr7345935ad.40.1797484491967;
+        Wed, 16 Dec 2026 21:14:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797484491; cv=none;
+        d=google.com; s=arc-20260327;
+        b=hZsOLrGUf5PJosLOnTJlJ5Ml46wrwdUXtoqRmPaGpAzELxk7GQGEmTVpPoMc5/1T8U
+         oXc7yT2qnZreNUNNp1osADlEXxplffGwKFbyhWuXHSWa0jsYYU6mL9ZQaMMhcaEq8qr9
+         hjqmlw9pmERM5M0Ep2N1xCxT4hIPY/ZjSTv7RcTFUP4qpTbPxdXsNn3aL7IWtO1iSfn+
+         Q7rMsQmbraEuA91JJb91saGPL7TaGhcfyLCLpSGp6rnzXKZlePGDngvDu8Evd0yvuQWT
+         PnSzyG7DUn2XjeoUkkT3pkDgGwcdUanw44O6tKWcOEDak/fXiGU3tl0eD5pQFVItZulK
+         bYww==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=subject:to:importance:from:date:message-id:mime-version
+         :dkim-signature;
+        bh=oXDtyW7Sgp/jAyoOZ3BniKJ1Twaakg2aBdrMa2KvOns=;
+        fh=gcphHO9mEJvL9JCdcWPzvpanxVc1LKexIr4wi/moqJI=;
+        b=gRyYkx2nkwAoStOvxe6GtTYNj9AeEVNFEdbbUvlKfUuf0n7fmHOdJrWphCOwGGgTDN
+         5szEb2sXoUCkKlzeaWbUC2Ejzz0WN1gmOHekZpBL7YBRel29V6DQ69qDWLx/KCxf559e
+         PwooJX5SN1arlc0lg9eGHd5uM2D8rDF7HMsjS0FXLWV7jv6OiB1zyaR7H7b1moE8VHut
+         oenHNjuTkX8bneiFmgJi4Y9hKp+RVMPDgB63gYq2XJXLu7wEG07N9mRsR4psL/eCE8c0
+         k16PKZIoT58M6RKETgnPp9llAeln+3HAafzBC1yXh4ZAHMapw9E7yvVq56g4EymTuRKH
+         GsnA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@worksmobile.com header.s=s20171120 header.b=cqKPv1Rj;
+       spf=pass (google.com: domain of kkkk7159@4dsolution.co.kr designates 125.209.209.16 as permitted sender) smtp.mailfrom=kkkk7159@4dsolution.co.kr
+Return-Path: <kkkk7159@4dsolution.co.kr>
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com. [125.209.209.16])
+        by mx.google.com with ESMTPS id d9443c01a7336-2f5095e862bsi178657595ad.8.2026.12.16.21.14.50
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 21:14:51 -0800 (PST)
+Received-SPF: pass (google.com: domain of kkkk7159@4dsolution.co.kr designates 125.209.209.16 as permitted sender) client-ip=125.209.209.16;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@worksmobile.com header.s=s20171120 header.b=cqKPv1Rj;
+       spf=pass (google.com: domain of kkkk7159@4dsolution.co.kr designates 125.209.209.16 as permitted sender) smtp.mailfrom=kkkk7159@4dsolution.co.kr
+X-Originating-IP: 211.54.64.24
+X-Works-Smtp-Source: Irn9FAblFqJCpNmlaAgZWHF0
+Received: from kr1-hmac-real-3 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id WxApcoB4RnSrZ5CBpeIWuw
+  for <biz@publikgasan.com>;
+  Thu, 17 Dec 2026 05:14:49 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797484489;
+	bh=rDtRISZaCNGZw6vBlTs0aFNNtYIa8hoYPPC7qx3Zh+o=;
+	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=cqKPv1RjlA/mVy/l62DQnr8CwINaJ8Porc9PfFF7SiKi5+J0NFgBtC360iJ4vGWJI
+	 fzKpu9kFnMmiWc9eP5UWHuFnxkHaNnwqVFjQEETDejSOKdTyXVTFGJsuJhpLLT9WYL
+	 X95VsSnSD1gshi1Ib1cZmtOA/0Oqjx9nr85liBKn5D07U7KhVM2TNpz1uA5yDIJZBC
+	 9hFDr+7Xds4kcZtGjJ9Ay+iRf6gl9I2FvwGEffKcK6rh1nUjnNCnRbc/5MP0LQkDXR
+	 nVUgkBW9jEm4FoFGarc7tETNvX5d3AvhMJuxdnooalKU8JPBpJCTulmI+9CJN8DYwd
+	 jZkeSu7XGY3ig==
+X-Session-ID: 6754c25c64377aa0c490fb8dcca7c155f8e2bb64062333c43e7583652f19f418
+MIME-Version: 1.0
+Message-ID: <41ad1ca4b3578b7e40d0d7f4537deee@real-web-kr1-7f66d79b56-dvpzg>
+Date: Thu, 17 Dec 2026 14:14:49 +0900
+From: =?utf-8?B?6rmA7KKF66eM?= <kkkk7159@4dsolution.co.kr>
+Importance: normal
+To: <biz@publikgasan.com>
+Subject: =?utf-8?B?7Y2867iU66atIOqwgOyCsCDsoJXsoIQg66y47J2Y?=
+X-Originating-IP: 211.54.64.24
+X-Works-Send-Opt: VQeYFqg9FxEwjAbmFxE9KAgmKAu9KAt9FAgmFAiYKHmwjAuXKq29FAM9Fo0YjHmm
+Content-Type: multipart/alternative;
+	boundary="-----Boundary-WM=_7f495c3ff700.1797484489757"
+
+-------Boundary-WM=_7f495c3ff700.1797484489757
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+7JWI64WV7ZWY7IS47JqUIO2NvOu4lOumrSDqsIDsgrDsl5DshJwgQuuPmeyXkOyEnCDqt7zrrLTt
+lZjqs6Ag7J6I64qUIOq3vOustOyekOyeheuLiOuLpC4K64uk66aE7J20IOyVhOuLjCAyMDI264WE
+IDEy7JuUIDI37J28IOygleyghOyXkCDqtIDtlZjsl6wg7Jes7K2k67O06rOgIOyLtuydgCDqsowg
+7J6I7Iq164uI64ukLgoK7Zi57IucIOygleyghOydgCDrqofsi5zrtoDthLAg66qH7Iuc6rmM7KeA
+IOynhO2WieuQmOuKlOyngCDslYwg7IiYIOyeiOydhOq5jOyalD8gCgrtlZnsnbjtlbTso7zsi5zr
+qbQg6rCQ7IKs65Oc66as6rKg7Iq164uI64ukLgo=
+
+-------Boundary-WM=_7f495c3ff700.1797484489757
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGhlYWQ+PHN0eWxlPnB7bWFyZ2luLXRvcDowcHg7bWFyZ2luLWJvdHRvbTowcHg7fTwv
+c3R5bGU+PC9oZWFkPjxib2R5PjxkaXYgc3R5bGU9ImZvbnQtZmFtaWx5OiAmcXVvdDtNYWxndW4g
+R290aGljJnF1b3Q7LCAmcXVvdDvrp5HsnYAg6rOg65SVJnF1b3Q7LCBzYW5zLXNlcmlmOyBmb250
+LXNpemU6IDE0cHg7Ij7slYjrhZXtlZjshLjsmpQg7Y2867iU66atIOqwgOyCsOyXkOyEnCBC64+Z
+7JeQ7IScIOq3vOustO2VmOqzoCDsnojripQg6re866y07J6Q7J6F64uI64ukLjxicj7ri6TrpoTs
+nbQg7JWE64uMIDIwMjbrhYQgMTLsm5QgMjfsnbwg7KCV7KCE7JeQIOq0gO2VmOyXrCDsl6zsraTr
+s7Tqs6Ag7Iu27J2AIOqyjCDsnojsirXri4jri6QuPGRpdj48YnI+PC9kaXY+PGRpdj7tmLnsi5wg
+7KCV7KCE7J2AIOuqh+yLnOu2gO2EsCDrqofsi5zquYzsp4Ag7KeE7ZaJ65CY64qU7KeAIOyVjCDs
+iJgg7J6I7J2E6rmM7JqUPyZuYnNwOzxicj48YnI+PC9kaXY+PGRpdj7tlZnsnbjtlbTso7zsi5zr
+qbQg6rCQ7IKs65Oc66as6rKg7Iq164uI64ukLjwvZGl2PjwvZGl2PjwvYm9keT48L2h0bWw+PHRh
+YmxlIHN0eWxlPSdkaXNwbGF5Om5vbmUnPjx0cj48dGQ+PGltZyBzcmM9Imh0dHBzOi8va3IxLW1h
+aWwud29ya3Ntb2JpbGUuY29tL3JlYWRSZWNlaXB0L25vdGlmeS8/aW1nPVNYYndLQWdtS0F1bUtB
+dDlGQWc5RkFVc2hBdHdNNnR3TXJ1ZE1vSzlGcUNTRnJFZEt6dG1wQSUyQjRGQUVxRnIzMHA2a2di
+NGtDV1Y5WHA2VVIxWFV3N3glMkI0Rm9wdkZxMFNGeE1ScEhwbUQ0YlFhcmlHRHZJbSUyQjZpbjE2
+Uk5NQkZDV1Nsb1dyZCUzRC5naWYiIGJvcmRlcj0iMCIvPjwvdGQ+PC90cj48L3RhYmxlPg==
+
+-------Boundary-WM=_7f495c3ff700.1797484489757--

@@ -1,0 +1,277 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7001:2e30:b0:8e3:c53d:4a1b with SMTP id ry48csp295122mab;
+        Thu, 12 Nov 2026 06:52:12 -0800 (PST)
+X-Received: by 2002:ac8:5e4e:0:b0:549:c911:1cb with SMTP id d75a77b69052e-556bd708f5cmr101327461cf.5.1794495132324;
+        Thu, 12 Nov 2026 06:52:12 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1794495132; cv=none;
+        d=google.com; s=arc-20260327;
+        b=jBsH1qptlSVRbLlOiAm+zCxzmlvTjszgvoUNPsVxpED4ti+DEPW4DM54P7bjtK3gcr
+         6aGRyR/4YRsMrCE7ekJc4e1B5iJzoEhOT2M6MJq4zbUl98qiJooUF9bKjxEZE/ga4EH5
+         3hz2MWQKclptSgby9ruzzay5Xnmr0TFkcZizofQpnnoHjJLx60yf9aRaQWWb7EbzxG3p
+         UgOTi1TWgFtGMA7PXw85CC2v6/mxYb8W36HhP3hnO3X4qCgBmEfHUUaz1xp6iOl3jUC+
+         wIZriNowQVGNIt6Ossyg8sy3oZOs26WlAj5mA+QfLWj1hcTItbp5n9wOeP4geo8XDJyT
+         qPBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:thread-topic:references:subject:message-id:mime-version:from
+         :date:dkim-signature:dkim-signature;
+        bh=EbzUByPLzlACoxwg/a2vE8bZgu18q4dPtkWw8nxJ4mc=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=ltoXfH+XD1mKi8Hzhivy/+Q8trD/sYuSvKUAAF3OxreBba8yGa7NDSgcvf323Y58VA
+         PPcgbNYXAgMrWfJWBvmmtiXECLiOCnpieSAdF+NBUc1cjkXnpfl0bGzlpkIlnY6zIUPq
+         OUph+xvR/aFJkW6NN9l+K9P7JqRw+Ktfb5pCn4uK0NWyEzlYT1do2rAkfPW6ZtiqTh3W
+         bTgt9HvHE042ZP1TUv/x55Dt0KWyvYkhDcPebPHYMZK3QVj64NphC/I4FNSgcV0aN/4N
+         ecIJa/SJSC5wQx/IlHa4PDBzZD8vR4PJvXB5xcIH16hitDhs7Kcn37n6mqFmVZLwlASc
+         jO6w==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@openai.com header.s=s1 header.b=gBaKpP4S;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=ud97Ub2H;
+       spf=pass (google.com: domain of bounces+55753806-473a-ollegim=gmail.com@notify.openai.com designates 168.245.101.139 as permitted sender) smtp.mailfrom="bounces+55753806-473a-ollegim=gmail.com@notify.openai.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=openai.com
+Return-Path: <bounces+55753806-473a-ollegim=gmail.com@notify.openai.com>
+Received: from o39.ptr8192.openai.com (o39.ptr8192.openai.com. [168.245.101.139])
+        by mx.google.com with ESMTPS id d75a77b69052e-5550eb47237si92170701cf.404.2026.11.12.06.52.11
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 12 Nov 2026 06:52:12 -0800 (PST)
+Received-SPF: pass (google.com: domain of bounces+55753806-473a-ollegim=gmail.com@notify.openai.com designates 168.245.101.139 as permitted sender) client-ip=168.245.101.139;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@openai.com header.s=s1 header.b=gBaKpP4S;
+       dkim=pass header.i=@sendgrid.info header.s=smtpapi header.b=ud97Ub2H;
+       spf=pass (google.com: domain of bounces+55753806-473a-ollegim=gmail.com@notify.openai.com designates 168.245.101.139 as permitted sender) smtp.mailfrom="bounces+55753806-473a-ollegim=gmail.com@notify.openai.com";
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=openai.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=openai.com;
+	h=content-type:date:from:mime-version:subject:references:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=s1; t=1794495130;
+	bh=EbzUByPLzlACoxwg/a2vE8bZgu18q4dPtkWw8nxJ4mc=;
+	b=gBaKpP4SLUt+P5ukhrZUxmyOrcDl/Ofulw/jn/TgGSXJQ3yYm8m0igmH36u2799m5YFp
+	BxR2URP5X5G755ePwzxDrNhcxg+/tBqf3k547sL5KE6dUp4vdwKrI2MWmPLJ4SzkQW9ST9
+	PTP8baVnjAvkTWBnc4Y5eekKBYyoK0otGEk40tv5anpsPgcFKRrHsRJroxGspq0H4s7ZH9
+	jl93XGVtGZxVUN1Q+Oi5w1sLmOtvxU1SRtth31izVR4GpKbIEGxbIwTqG9fe0IjNU4GqSv
+	EHt35p47ScsC2PZUEY61pd4WIfkxUo7KzkyQcdWkhJsph/F89I7wBie/UlIA6xsg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sendgrid.info;
+	h=content-type:date:from:mime-version:subject:references:to:cc:
+	content-type:date:feedback-id:from:subject:to;
+	s=smtpapi; t=1794495130;
+	bh=EbzUByPLzlACoxwg/a2vE8bZgu18q4dPtkWw8nxJ4mc=;
+	b=ud97Ub2HXoY/Ufat88JpZAxGKS2R0UrT+R4i8WXESaYkO5JkUwpvOLVH4y4MyNaRvN1m
+	Fm8QGroHn2G3SS6mQCUcHB8F/YQ5NdeuMZlJHe0yAxitrjHF4UAU02W5AQ9EC2+wTyJOWm
+	pwbCHeCx1XAURe85b5jgZUvW1InicKdmE=
+Received: by recvd-747ff8fd4d-2d2nm with SMTP id recvd-747ff8fd4d-2d2nm-1-6AF5D29A-3C
+	2026-11-12 14:52:10.681439337 +0000 UTC m=+571420.461840980
+Received: from NTU3NTM4MDY (unknown)
+	by geopod-ismtpd-3 (SG) with HTTP
+	id 6bhZERwNQAe-7QUDO3xmLQ
+	Thu, 12 Nov 2026 14:52:10.632 +0000 (UTC)
+Content-Type: multipart/alternative; boundary=5955a66e813d9268a635512b57ac13ee9e0e300b44e93bf392f5e202de7e
+Date: Thu, 12 Nov 2026 14:52:10 +0000 (UTC)
+From: Support <support@openai.com>
+Mime-Version: 1.0
+Message-ID: <d42db9dd0a2a9710e3c00a32885e8e8a@openai.com>
+Subject: New Case
+References: <0baaaf959b83bf6638007de23fd0aaf5@openai.com>
+Thread-Topic: New Case
+X-Case-Message-ID: <case-500VU00001GRKXDYA5@openai.com>
+X-SG-EID: 
+ =?us-ascii?Q?u001=2E4K19WqzT6dDZSGwo1GtRAzywzSPWzAo108NpoQnCsfGOxUV=2FCv=2FeuK1gj?=
+ =?us-ascii?Q?VbN+DSxvsNRjc2S18=2FoQ665N1JUoBJ7V+7O+MM3?=
+ =?us-ascii?Q?ceTPgZ2QRsp4v7s8j=2Fcny+eWUJ8h2RSQkayE0iy?=
+ =?us-ascii?Q?B=2FQAv96yCSpmu4Q9kQI76856o7fDU3Lm+ja4H9m?=
+ =?us-ascii?Q?K86+J1HPQ4DdoMI1kybNubUF3c=2FHLGJQ3auuUNe?=
+ =?us-ascii?Q?z48g29KRLVoKOqzm9=2FGQaU=3D?=
+X-SG-ID: 
+ =?us-ascii?Q?u001=2ESdBcvi+Evd=2FbQef8eZF3BpTL9BgbK5wfSJMJGMsmprCFqBqYYrN2dPmXS?=
+ =?us-ascii?Q?QE4mtI8mNcdBQ0OhU+2XGdC2anGL3eQLRRxUFWG?=
+ =?us-ascii?Q?30ojOVRldhwpnIKPTGxm1qv7VqxSyJg94hKLpxn?=
+ =?us-ascii?Q?mPsBWTqx82Ooylw=3D=3D?=
+To: ollegim@gmail.com
+X-Entity-ID: u001.I64SaQBm3BSBEkg1+Yw9pw==
+
+--5955a66e813d9268a635512b57ac13ee9e0e300b44e93bf392f5e202de7e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Mime-Version: 1.0
+
+Case Number: 19851281
+
+=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=EC=9A=94,
+
+=EC=B7=A8=EC=86=8C=EB=A5=BC =EC=8B=9C=EB=8F=84=ED=95=98=EC=8B=9C=EB=8A=94 =
+=EB=8F=99=EC=95=88 =EA=B5=AC=EB=8F=85=EC=9D=B4 =EA=B0=B1=EC=8B=A0=EB=90=9C =
+=EC=A0=90=EA=B3=BC =EC=A7=80=EC=9B=90 =EB=8B=B4=EB=8B=B9=EC=9E=90=EC=99=80 =
+=ED=86=B5=ED=99=94=ED=95=98=EA=B3=A0 =EC=8B=B6=EB=8B=A4=EB=8A=94 =EC=9A=94=
+=EC=B2=AD=EC=97=90 =EB=8C=80=ED=95=9C =EC=9A=B0=EB=A0=A4=EB=A5=BC =EC=9D=B4=
+=ED=95=B4=ED=95=A9=EB=8B=88=EB=8B=A4.
+
+=EA=B7=80=ED=95=98=EC=9D=98 =EC=9A=94=EC=B2=AD=EC=9D=80 =EA=B2=80=ED=86=A0=
+=EB=A5=BC =EC=9C=84=ED=95=B4 =EC=A7=80=EC=9B=90=ED=8C=80=EC=97=90 =EC=A0=84=
+=EB=8B=AC=EB=90=98=EC=97=88=EC=8A=B5=EB=8B=88=EB=8B=A4. =EB=8F=84=EC=9B=80=
+=EC=9D=84 =EB=93=9C=EB=A6=B4 =EC=A4=80=EB=B9=84=EA=B0=80 =EB=90=98=EC=96=B4=
+ =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.
+
+=EA=B3=84=EC=A0=95=EC=9D=84 =EA=B2=80=ED=86=A0=ED=95=9C =EA=B2=B0=EA=B3=BC,=
+ =EA=B5=AC=EB=8F=85=EC=9D=B4 =EC=B7=A8=EC=86=8C=EB=90=9C =EA=B2=83=EC=9D=84=
+ =ED=99=95=EC=9D=B8=ED=95=A0 =EC=88=98 =EC=9E=88=EC=97=88=EC=8A=B5=EB=8B=88=
+=EB=8B=A4. =ED=98=84=EC=9E=AC =EC=B2=AD=EA=B5=AC =EA=B8=B0=EA=B0=84=EC=9D=
+=B4 =EB=81=9D=EB=82=A0 =EB=95=8C=EA=B9=8C=EC=A7=80=EB=8A=94 =EA=B5=AC=EB=8F=
+=85 =ED=98=9C=ED=83=9D=EC=9D=84 =EA=B3=84=EC=86=8D =EC=9D=B4=EC=9A=A9=ED=95=
+=98=EC=8B=A4 =EC=88=98 =EC=9E=88=EC=9C=BC=EB=A9=B0, =EC=B6=94=EA=B0=80 =EA=
+=B0=B1=EC=8B=A0=EC=9D=80 =EC=9D=B4=EB=A3=A8=EC=96=B4=EC=A7=80=EC=A7=80 =EC=
+=95=8A=EC=8A=B5=EB=8B=88=EB=8B=A4.
+
+=EC=B5=9C=EA=B7=BC =EA=B0=B1=EC=8B=A0 =EC=9A=94=EA=B8=88=EC=97=90 =EB=8C=80=
+=ED=95=B4=EC=84=9C=EB=8A=94, =EC=9D=B4=EB=A5=BC =EA=B2=80=ED=86=A0=ED=95=B4=
+ =EB=93=9C=EB=A6=AC=EA=B3=A0 =ED=95=84=EC=9A=94=EC=97=90 =EB=94=B0=EB=9D=BC=
+ =EC=B6=94=EA=B0=80 =EC=A7=80=EC=9B=90=EC=9D=84 =EC=A0=9C=EA=B3=B5=ED=95=B4=
+ =EB=93=9C=EB=A6=B4 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4.
+
+=EA=B8=B0=EB=8B=A4=EB=A0=A4 =EC=A3=BC=EC=8B=9C=EA=B3=A0 =EC=9D=B4=ED=95=B4=
+=ED=95=B4 =EC=A3=BC=EC=85=94=EC=84=9C =EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=
+=EB=8B=A4.
+
+=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4,
+
+Precious
+
+OpenAI Support
+
+ (Original): Hello,
+
+We understand your concern about your subscription renewing while you were =
+attempting to cancel it, as well as your request to speak with a support re=
+presentative.
+
+Your request has been forwarded to our support team for review. We're here =
+to assist you.
+
+After reviewing your account, we can confirm that your subscription has bee=
+n canceled. You'll continue to have access to your subscription benefits un=
+til the end of your current billing period, and no further renewals will oc=
+cur.
+
+Regarding the recent renewal charge, we can review this for you and provide=
+ further assistance as needed.
+
+Thank you for your patience and understanding.
+
+Best,
+
+Precious
+
+OpenAI Support
+
+---
+=EC=84=A4=EC=A0=95=EC=97=90=EC=84=9C =ED=95=99=EC=8A=B5 =EA=B8=B0=EB=8A=A5=
+=EC=9D=B4 =ED=99=9C=EC=84=B1=ED=99=94=EB=90=9C =EA=B2=BD=EC=9A=B0, =EC=A7=
+=80=EC=9B=90 =EB=8C=80=ED=99=94 =EB=82=B4=EC=9A=A9=EC=9D=B4 OpenAI =EC=84=
+=9C=EB=B9=84=EC=8A=A4 =EB=B0=8F =EB=AA=A8=EB=8D=B8 =EA=B0=9C=EC=84=A0=EC=97=
+=90 =EC=82=AC=EC=9A=A9=EB=90=A0 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=
+=A4. [=EC=9E=90=EC=84=B8=ED=9E=88 =EC=95=8C=EC=95=84=EB=B3=B4=EA=B8=B0](htt=
+p://url3243.email.openai.com/ls/click?upn=3Du001.8ZyOmif-2FIpYBS6a8Vzw9nnU0=
+Qbh2CG2cEuWZv-2FFcraf-2BYwJ6i9GBKig0rRdreSakYTE-2Ffcm-2BpX25Xe-2Fyil-2BF3Rx=
+6Nr0kcy4ZIpCq2zd9yDPZZ8mdS-2Fgt-2BPpK83Zz3tfrjr7Kv2bP39HNB4A0zwBbQw-3D-3DBP=
+vv_IyoqhBUqKMKPvzad5NHcUhICIi5lfu-2BRUeLRhmPiZIhdUOr2EYsKkVFqE2nz4Ers5dQ88N=
+-2FZeC5DtjRPWtk1fAHv1GhK1CWTny3ZxzZNbfif9JmqY-2Bcwo-2BVGo0IvTVJOjekbko8i375=
+DjG362FNes9u4jAhvvmRnIKUzAyGL-2B2JeBRPc5G3hvp63RbMaaVXZoHZwvD6E-2BNMMxNFjxU=
+AAfF9srOdTeX-2B6Mzp4RRaNhWL7KY8xup6-2FfMcTlzZEhDtyhbjKzwhx6b4-2BC0qTapv5Oug=
+hvc-2F2wgDep6bRBvVhIfwwWR0000Lt02lCx8kRbBfr
+--5955a66e813d9268a635512b57ac13ee9e0e300b44e93bf392f5e202de7e
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+Mime-Version: 1.0
+
+<!--cx-email-context-start--><div data-cx-email-context=3D"true" style=3D"m=
+argin-bottom:16px;padding-bottom:12px;border-bottom:1px solid #dfe1e5;font-=
+size:12px;color:#5f6368;"><p style=3D"margin:0;"><strong>Case Number:</stro=
+ng> 19851281</p></div><!--cx-email-context-end--><!doctype html><html><head=
+><meta charset=3D"UTF-8"></head><body><p data-oa-paragraph-spacing=3D"true"=
+ style=3D"margin:0;line-height:1.5;">=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=
+=EC=9A=94,</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-=
+height:1.5;"><br></p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:=
+0;line-height:1.5;">=EC=B7=A8=EC=86=8C=EB=A5=BC =EC=8B=9C=EB=8F=84=ED=95=98=
+=EC=8B=9C=EB=8A=94 =EB=8F=99=EC=95=88 =EA=B5=AC=EB=8F=85=EC=9D=B4 =EA=B0=B1=
+=EC=8B=A0=EB=90=9C =EC=A0=90=EA=B3=BC =EC=A7=80=EC=9B=90 =EB=8B=B4=EB=8B=B9=
+=EC=9E=90=EC=99=80 =ED=86=B5=ED=99=94=ED=95=98=EA=B3=A0 =EC=8B=B6=EB=8B=A4=
+=EB=8A=94 =EC=9A=94=EC=B2=AD=EC=97=90 =EB=8C=80=ED=95=9C =EC=9A=B0=EB=A0=A4=
+=EB=A5=BC =EC=9D=B4=ED=95=B4=ED=95=A9=EB=8B=88=EB=8B=A4.</p><p data-oa-para=
+graph-spacing=3D"true" style=3D"margin:0;line-height:1.5;"><br></p><p data-=
+oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height:1.5;">=EA=B7=80=
+=ED=95=98=EC=9D=98 =EC=9A=94=EC=B2=AD=EC=9D=80 =EA=B2=80=ED=86=A0=EB=A5=BC =
+=EC=9C=84=ED=95=B4 =EC=A7=80=EC=9B=90=ED=8C=80=EC=97=90 =EC=A0=84=EB=8B=AC=
+=EB=90=98=EC=97=88=EC=8A=B5=EB=8B=88=EB=8B=A4. =EB=8F=84=EC=9B=80=EC=9D=84 =
+=EB=93=9C=EB=A6=B4 =EC=A4=80=EB=B9=84=EA=B0=80 =EB=90=98=EC=96=B4 =EC=9E=88=
+=EC=8A=B5=EB=8B=88=EB=8B=A4.</p><p data-oa-paragraph-spacing=3D"true" style=
+=3D"margin:0;line-height:1.5;"><br></p><p data-oa-paragraph-spacing=3D"true=
+" style=3D"margin:0;line-height:1.5;">=EA=B3=84=EC=A0=95=EC=9D=84 =EA=B2=80=
+=ED=86=A0=ED=95=9C =EA=B2=B0=EA=B3=BC, =EA=B5=AC=EB=8F=85=EC=9D=B4 =EC=B7=
+=A8=EC=86=8C=EB=90=9C =EA=B2=83=EC=9D=84 =ED=99=95=EC=9D=B8=ED=95=A0 =EC=88=
+=98 =EC=9E=88=EC=97=88=EC=8A=B5=EB=8B=88=EB=8B=A4. =ED=98=84=EC=9E=AC =EC=
+=B2=AD=EA=B5=AC =EA=B8=B0=EA=B0=84=EC=9D=B4 =EB=81=9D=EB=82=A0 =EB=95=8C=EA=
+=B9=8C=EC=A7=80=EB=8A=94 =EA=B5=AC=EB=8F=85 =ED=98=9C=ED=83=9D=EC=9D=84 =EA=
+=B3=84=EC=86=8D =EC=9D=B4=EC=9A=A9=ED=95=98=EC=8B=A4 =EC=88=98 =EC=9E=88=EC=
+=9C=BC=EB=A9=B0, =EC=B6=94=EA=B0=80 =EA=B0=B1=EC=8B=A0=EC=9D=80 =EC=9D=B4=
+=EB=A3=A8=EC=96=B4=EC=A7=80=EC=A7=80 =EC=95=8A=EC=8A=B5=EB=8B=88=EB=8B=A4.<=
+/p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height:1.5;=
+"><br></p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-heig=
+ht:1.5;">=EC=B5=9C=EA=B7=BC =EA=B0=B1=EC=8B=A0 =EC=9A=94=EA=B8=88=EC=97=90 =
+=EB=8C=80=ED=95=B4=EC=84=9C=EB=8A=94, =EC=9D=B4=EB=A5=BC =EA=B2=80=ED=86=A0=
+=ED=95=B4 =EB=93=9C=EB=A6=AC=EA=B3=A0 =ED=95=84=EC=9A=94=EC=97=90 =EB=94=B0=
+=EB=9D=BC =EC=B6=94=EA=B0=80 =EC=A7=80=EC=9B=90=EC=9D=84 =EC=A0=9C=EA=B3=B5=
+=ED=95=B4 =EB=93=9C=EB=A6=B4 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=A4=
+.</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height:1.=
+5;"><br></p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-he=
+ight:1.5;">=EA=B8=B0=EB=8B=A4=EB=A0=A4 =EC=A3=BC=EC=8B=9C=EA=B3=A0 =EC=9D=
+=B4=ED=95=B4=ED=95=B4 =EC=A3=BC=EC=85=94=EC=84=9C =EA=B0=90=EC=82=AC=ED=95=
+=A9=EB=8B=88=EB=8B=A4.</p><p data-oa-paragraph-spacing=3D"true" style=3D"ma=
+rgin:0;line-height:1.5;"><br></p><p data-oa-paragraph-spacing=3D"true" styl=
+e=3D"margin:0;line-height:1.5;">=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=
+=A4,</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height=
+:1.5;">Precious</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;=
+line-height:1.5;">OpenAI Support</p> (Original): <p data-oa-paragraph-spaci=
+ng=3D"true" style=3D"margin:0;line-height:1.5;">Hello,</p><p data-oa-paragr=
+aph-spacing=3D"true" style=3D"margin:0;line-height:1.5;"><br></p><p data-oa=
+-paragraph-spacing=3D"true" style=3D"margin:0;line-height:1.5;">We understa=
+nd your concern about your subscription renewing while you were attempting =
+to cancel it, as well as your request to speak with a support representativ=
+e.</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height:1=
+.5;"><br></p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-h=
+eight:1.5;">Your request has been forwarded to our support team for review.=
+ We're here to assist you.</p><p data-oa-paragraph-spacing=3D"true" style=
+=3D"margin:0;line-height:1.5;"><br></p><p data-oa-paragraph-spacing=3D"true=
+" style=3D"margin:0;line-height:1.5;">After reviewing your account, we can =
+confirm that your subscription has been canceled. You'll continue to have a=
+ccess to your subscription benefits until the end of your current billing p=
+eriod, and no further renewals will occur.</p><p data-oa-paragraph-spacing=
+=3D"true" style=3D"margin:0;line-height:1.5;"><br></p><p data-oa-paragraph-=
+spacing=3D"true" style=3D"margin:0;line-height:1.5;">Regarding the recent r=
+enewal charge, we can review this for you and provide further assistance as=
+ needed.</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-he=
+ight:1.5;"><br></p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;=
+line-height:1.5;">Thank you for your patience and understanding.</p><p data=
+-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height:1.5;"><br></p>=
+<p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height:1.5;">B=
+est,</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;line-height=
+:1.5;">Precious</p><p data-oa-paragraph-spacing=3D"true" style=3D"margin:0;=
+line-height:1.5;">OpenAI Support</p>
+
+---
+=EC=84=A4=EC=A0=95=EC=97=90=EC=84=9C =ED=95=99=EC=8A=B5 =EA=B8=B0=EB=8A=A5=
+=EC=9D=B4 =ED=99=9C=EC=84=B1=ED=99=94=EB=90=9C =EA=B2=BD=EC=9A=B0, =EC=A7=
+=80=EC=9B=90 =EB=8C=80=ED=99=94 =EB=82=B4=EC=9A=A9=EC=9D=B4 OpenAI =EC=84=
+=9C=EB=B9=84=EC=8A=A4 =EB=B0=8F =EB=AA=A8=EB=8D=B8 =EA=B0=9C=EC=84=A0=EC=97=
+=90 =EC=82=AC=EC=9A=A9=EB=90=A0 =EC=88=98 =EC=9E=88=EC=8A=B5=EB=8B=88=EB=8B=
+=A4. [=EC=9E=90=EC=84=B8=ED=9E=88 =EC=95=8C=EC=95=84=EB=B3=B4=EA=B8=B0](htt=
+ps://help.openai.com/articles/5722486-how-your-data-is-used-to-improve-mode=
+l-performance)<img src=3D"http://url3243.email.openai.com/wf/open?upn=3Du00=
+1.X3WemBayTSwsiDrnKimhdUNVIoM-2BAwdrrc7Uvih-2BrIusVbu-2Ff8HdupGiA0Jpf-2FC3d=
+6mtJcvdsRU9XF2zB7K1wUT5X-2BJUyXqMrcO1AR5TGDpkpqb-2F0tGuhr7ac3DOekwY4JlXudL8=
+JZB3fPSA8pJnatJiMxeISW37buFZz-2BS-2FznC8dx9Flg8WCsxcocv3yggzz9qcKuS6nmOZIou=
+o5IhNFzjAUOM1mK0mbqH6dA5PicetOB1lOafktQhAV-2F4CywbLMcN1ncHWAFaJwLDfXkWJsCSx=
+yzZabfw8McuLs4qFprcXu-2FIKRkTzD5tIfjVYZOPa" alt=3D"" width=3D"1" height=3D"=
+1" border=3D"0" style=3D"height:1px !important;width:1px !important;border-=
+width:0 !important;margin-top:0 !important;margin-bottom:0 !important;margi=
+n-right:0 !important;margin-left:0 !important;padding-top:0 !important;padd=
+ing-bottom:0 !important;padding-right:0 !important;padding-left:0 !importan=
+t;"/></body></html>
+--5955a66e813d9268a635512b57ac13ee9e0e300b44e93bf392f5e202de7e--

@@ -1,0 +1,137 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:625a:20b0:322:ee2d:99c3 with SMTP id m26-n2csp10053174lta;
+        Fri, 27 Nov 2026 20:12:05 -0800 (PST)
+X-Received: by 2002:a17:903:1ac8:b0:2f0:a586:81d9 with SMTP id d9443c01a7336-2f0a58682a8mr194888545ad.50.1795839125480;
+        Fri, 27 Nov 2026 20:12:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1795839125; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gimsI6oLAhabiErBnVXBuseXJ5Pj0KCFI06Y+CwX4rqIdyn8Fvzt1g1P5IsUE79wVJ
+         zMsL0xWCPfLLk4mwhoWc2NWG5LZzkfI0UoXHQUDlgdMnvWJIgR9yQGo+ZUhFnDN240oe
+         TV3sziaTTQ6N7FnqIMXF01AbFZuOoKC/9sD0Hj/a1TwA5ADqgjDdO20GnLDBAnrTRmrk
+         bQPZmk68GjGyumMg0MEGKt9wOgjSdwPDglPjcUkT7SOtFtYn8vZCgoKlNqb16goTxe3J
+         vqkA+aAqMBQlTegrPl+IyzsR4NK/jRYO7SaqamuVCCh7OYFCl+hF8uDXswW2mUKcayJ/
+         MgYQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:content-transfer-encoding:message-id:date:subject:to
+         :from:dkim-signature;
+        bh=iDAzAzs+2EGLuVZ1ceOqr/Mg92yohcPsSAR7nM+Redo=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=Fo2DQTEOyndkIVRooYdB8dWd0gTn5xJL79qftktdqviaL0oU+BFi3Y7G1b+p4VYEK8
+         DYt6jusod8/eBJdZd7+IvygthIhBAnB/shZbKe/NTD5ukNU5Cv15DPjzZXvi2K98VtXl
+         hc1r3i2d6Ug/O4zxSWvhAbem+2f954M38p1Z0GXb5XDFjsE6I9T8C0YDb4uI6z0kJBpe
+         LyGPF3bUTH4IsTB6Lu+WphPufi0IsDgHuP6Dh6QKTzrQF7LbOQABlNFwcD2/4bc15oKh
+         e7C+OC04Rb5mTvRor5rtfWR2B8++0vaxZFtcDBhKPUf2P7HuDD7zmxQSPnUdrV9Zpe67
+         VmFg==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@naver.com header.s=s20171208 header.b=cpyh3oGv;
+       spf=pass (google.com: domain of iuuime@naver.com designates 114.111.35.158 as permitted sender) smtp.mailfrom=iuuime@naver.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=naver.com
+Return-Path: <iuuime@naver.com>
+Received: from cvsmtppost15.nm.naver.com (cvsmtppost15.nm.naver.com. [114.111.35.158])
+        by mx.google.com with ESMTPS id d9443c01a7336-2f03ef268f8si571925335ad.2.2026.11.27.20.12.04
+        for <biz@publikgasan.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Fri, 27 Nov 2026 20:12:05 -0800 (PST)
+Received-SPF: pass (google.com: domain of iuuime@naver.com designates 114.111.35.158 as permitted sender) client-ip=114.111.35.158;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@naver.com header.s=s20171208 header.b=cpyh3oGv;
+       spf=pass (google.com: domain of iuuime@naver.com designates 114.111.35.158 as permitted sender) smtp.mailfrom=iuuime@naver.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=naver.com
+X-Originating-IP: 54.191.1.131
+Received: from nv1m-hmac-real-24 ([10.174.201.121])
+  by cvsmtppost15.nm.naver.com with ESMTP id WLBUZ-O7SCW3O4jhF7jBsw
+  for <biz@publikgasan.com>;
+  Sat, 28 Nov 2026 04:12:03 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
+	t=1795839123; bh=iDAzAzs+2EGLuVZ1ceOqr/Mg92yohcPsSAR7nM+Redo=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=cpyh3oGvsT4jtcLJl9W5jZZrXe5O3lwQd042x7o+UiYoVtaJ0jx62IJmwQrZU0MGF
+	 TcanQhvbDZHzpS3Zsi0ouUSb/R1g1K1v8JzdCd/yc22mJ+heRry/lBgrBIbVdjNc18
+	 sDWwzv8yuVLeKOaMrLFJ7yaLu8yzoe6nXktxYNR0J8xLH9cn1OLGmWDfXbW51j0+aR
+	 BCEXA+a5uqC1o7qw6jgn/r3LmCvF8BNUbXJAFG4a6/S0MKkRq9dRwdIUw0BSaNJfIk
+	 P2nC80+1XXFGvIH0VBbZbI7jUaIeD7cjwfksmo8SJvxJvfn8MQerg7Yi5oqBFdbxuu
+	 L3Mj2EDbI42qQ==
+X-Session-ID: -BV0qzw-R8m76ByllHhzkw
+X-Originating-IP: 54.191.1.131
+X-Works-Send-Opt: dmFG+BkGjHwYKBmmjzkRKxUraAbdaAKdaBwiEu0ajAJYKg==
+X-Works-Smtp-Source: QqnmaAElFqJZ+HmqKobr+6E=
+Received: from pickle.com ([54.191.1.131])
+  by cvnsmtp009.nm.naver.com with ESMTP id -BV0qzw-R8m76ByllHhzkw
+  for <biz@publikgasan.com>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Sat, 28 Nov 2026 04:12:03 -0000
+From: iuuime@naver.com
+To: biz@publikgasan.com
+Subject: =?utf-8?b?W+q4ieunpC/rp6TqsIHslYjrgrRdIOqwgOyCsCDslYTsnbTsl5DsiqQ=?=
+ =?utf-8?b?67mE7KaI7YOA7JuMIDbsuLUgNeqwnCDsl7DsoJEg7Zi47IukKOyghOyaqSA2NQ==?=
+ =?utf-8?b?7Y+JKSA57Ja1IOybkCDshKAg4oCUIOyLnOyEuCDrjIDruYQg7KCA6rCAwrcxMDAl?=
+ =?utf-8?b?IOyehOuMgCDspJE=?=
+Date: Sat, 28 Nov 2026 03:57:33 +0000
+Message-ID: <179583825338.876.723496228610052168@pickle.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+7JWI64WV7ZWY7IS47JqULiDqsIDsgrDrlJTsp4DthLjri6jsp4Ag7KeA7Iud7IKw7JeF7IS87YSw
+IOunpOuPhOyduCDrsJXshLHssKzsnoXri4jri6QuDQoNCuyngOyLneyCsOyXheyEvO2EsMK37IOB
+7JeF7JqpIOu2gOuPmeyCsOydhCDsoITrrLjsnLzroZwg64uk66Oo7Iuc64qUIOqzs+ycvOuhnCDs
+lYzqs6Ag7Jew652965Oc66a964uI64ukLiDquInrp6TroZwg7KCV66asIOykkeyduCDrrLzqsbTs
+nbQg7J6I7Ja0IOyViOuCtOuTnOumrOuLiCwg66ek7IiYIOyImOyalOqwgCDsnojsnLzsi5zqsbDr
+gpgg6rO164+Z7KSR6rCc6rCAIOqwgOuKpe2VmOyLnOuptCDtjrjtnogg7ZqM7IugIOu2gO2DgeuT
+nOumveuLiOuLpC4NCg0K4pagIOunpOusvCDqsJzsmpQNCi0g7IaM7J6s7KeAOiDshJzsmrgg6riI
+7LKc6rWsIOqwgOyCsOuPmSAzNDUtMjQo6rCA7IKw65SU7KeA7YS4MeuhnCA3NS0yNCkg6rCA7IKw
+IOyVhOydtOyXkOyKpOu5hOymiO2DgOybjCA27Li1DQotIOuMgOyDgTogNjEw7Zi4wrc2MTHtmLjC
+tzYxMu2YuMK3NjEz7Zi4wrc2MTTtmLgsIOy0nSA16rCcIO2YuOyLpCDsnbzroKwg7Jew7KCRDQot
+IOyghOyaqeuptOyggTogMjE0Ljg2446hKOyVvSA2Ne2PiSkgLyAyMDIx64WEIDHsm5Qg7KSA6rO1
+IC8g7KeA7ZWYIDTsuLV+7KeA7IOBIDE27Li1LCAyNzDtmLjsi6QsIOyjvOywqCAxODDrjIANCi0g
+7J6F7KeAOiDrj4XsgrDsl60g64+E67O0IOyVvSAxMeu2hCwg6rCA7IKw65SU7KeA7YS464uo7KeA
+IOyXheustOq2jA0KDQrilqAg66ek6rCBIOyhsOqxtA0KLSDrp6Trp6TqsIA6IDnslrUg7JuQIOyE
+oCAo7KCE7JqpIO2PieuLuSDslb0gMSwzODXrp4wg7JuQLCDrtoDqsIDshLgg67OE64+ELCDsobDq
+sbQg7ZiR7J2YIOqwgOuKpSkNCi0g7J6E64yAIO2YhO2ZqTogNeqwnCDtmLjsi6QgMTAwJSDsnoTr
+jIAg7KSRIC8g67O07Kad6riIIO2VqeqzhCAyLDkwMOunjCDsm5AgLyDsm5Qg7J6E64yA66OMIO2V
+qeqzhCAzMTXrp4wg7JuQDQotIOyXsCDsnoTrjIDsiJjsnbUg7JW9IDMsNzgw66eMIOybkCwg66ek
+66ek6rCAIDnslrUg7JuQIOq4sOykgCDtkZzrqbTsiJjsnbXrpaAg7JW9IDQuMiUNCi0g6riw7KG0
+IOuMgOy2nCDsm5DquIggOOyWtSA4LDUwMOunjCDsm5AoS0Lqta3rr7zsnYDtlokpIOyKueqzhCDq
+sIDriqUNCiAg4oaSIOuMgOy2nMK367O07Kad6riI7J2EIO2VqOq7mCDsirnqs4TtlaAg6rK97Jqw
+IOyLpO2IrOyekOq4iCDslb0gNCw0MDDrp4wg7JuQIOyEoCAo7Leo65Od7IS4wrfspJHqsJzrs7Ts
+iJgg65OxIOu2gOuMgOu5hOyaqSDrs4Trj4QsIOyKueqzhCDsl6zrtoDCt+q4iOumrMK37ZWc64+E
+64qUIOq4iOycteq4sOq0gCDsi6zsgqzsl5Ag65Sw66aF64uI64ukKQ0KLSDsnpTquIgg7J287KCV
+IOuwjyDshLjrtoAg7KGw6rG0IO2YkeydmCDqsIDriqUNCg0K4pagIO2YhOyLnOyEuCDruYTqtZAg
+KOyghOyaqSAx7Y+JIOq4sOykgCkNCi0g67O4IOunpOusvDogMSwzODXrp4wg7JuQICg57Ja1IOyb
+kCAvIDY17Y+JKQ0KLSDslYTsnbTsl5DsiqTruYTspojtg4Dsm4wg66ek66ekIO2YuOqwgCDspJHs
+lZnqsJI6IDEsNDYz66eMIOybkCAoMjAyNi4xMS4yMCDquLDspIAsIO2RnOuzuCAxMuqxtCwg67KU
+7JyEIDEsMTIwfjEsNzk266eMIOybkCkNCi0g7JWE7J207JeQ7Iqk67mE7KaI7YOA7JuMIOq1re2G
+oOu2gCDsi6TqsbDrnpgg7KSR7JWZ6rCSOiAxLDQxNuunjCDsm5AgKDIwMjQuMX4yMDI2Ljgg7Iug
+6rOg67aEIDfqsbQpDQotIOqwgOyCsOuUlOyngO2EuOuLqOyngCDsp4Dsi53sgrDsl4XshLzthLAg
+66ek66ekIOykkeyVmeqwkjogMSw0OTHrp4wg7JuQICgyMDI2LjExLjIwIOq4sOykgCwgODfqsJwg
+6rG066y8KQ0K4oC7IOy2nOyymDog67aA64+Z7IKw7KSR6rCc67KV7J247L2U66as7JWEKGJkc2tv
+cmVhLmNvbSkg7Iuc7IS4IOumrOyEnOy5mCDrsI8g6rWt7Yag6rWQ7Ya167aAIOyLpOqxsOuemOqw
+gCDqs7XqsJzsi5zsiqTthZwNCg0K4oaSIOuPmeydvCDqsbTrrLwg7Zi46rCAIOykkeyVmeqwkiDr
+jIDruYQg7JW9IDUlLCDqsIDsgrAg7KeA7Iud7IKw7JeF7IS87YSwIOyghOyytCDspJHslZnqsJIg
+64yA67mEIOyVvSA3JSDrgq7snYAg7IiY7KSA7J6F64uI64ukLiA2Ne2PiSDsl7DsoJEg64yA7ZiV
+IOuptOyggeydhCDsnbQg6rCA6rKp64yA7JeQIO2ZleuztO2VoCDsiJgg7J6I64qUIOunpOusvOyd
+gCDrk5zrrYXri4jri6QuDQoNCuKWoCDrp6TrrLwg6rCV7KCQDQoxKSA16rCcIO2YuOyLpOydtCDs
+pJHri6gg7JeG7J20IOydvOugrCDsl7DsoJEgLSDqsIDrsr0g7LKg6rGwIOyLnCDslb0gNjXtj4kg
+64uo7J28IOyYpO2UvOyKpOuhnCDsgqzsmqkg6rCA64qlDQoyKSAxMDAlIOyehOuMgCDspJEgLSDs
+nbjsiJgg7KaJ7IucIOyehOuMgOyImOydtSDrsJzsg50sIOqzteyLpCDrpqzsiqTtgawg7JeG7J2M
+DQozKSAyMDIx64WEIOykgOqztSDsi6DstpXquIkgLSDrs4Trj4Qg64yA7IiY7ISgIOyXhuydtCDs
+gqzsmqkg6rCA64qlLCDso7zssKggMTgw64yADQo0KSDrp6Trj4Tsnbgg66ek6rCBIOydmOyCrCDt
+mZXsi6QgLSA37JuUIDEw7Ja1IDUsNjAw66eMIOybkCDsoJzsi5wg7ZuEIDnslrUg7JuQIOyEoOyc
+vOuhnCDqsIDqsqkg7KGw7KCVLCDsobDqsbQg7ZiR7J2YIO2PrSDrhJPsnYwNCjUpIOuMgOy2nCDs
+irnqs4TroZwg7LSI6riwIO2YhOq4iCDrtoDri7Qg7LWc7IaM7ZmUDQoNCuKWoCDssLjqs6AgKOyC
+rOyLpOq0gOqzhCkNCu2YhOyerCAxMDAlIOyehOuMgCDspJHsnbTrr4DroZwg7KaJ7IucIOqzteyL
+pCDsnoXso7zqsIAg6rCA64ql7ZWcIOusvOqxtOydgCDslYTri5nri4jri6QuIOyehOuMgOywqOul
+vCDsirnqs4TtlZjsi6Ag65KkIOunjOq4sCDsi5zsoJDsl5Ag7Iuk7J6F7KO866GcIOyghO2ZmO2V
+mOuKlCDrsKnsi53snLzroZwg7ZiR7J2Y6rCAIOqwgOuKpe2VmOqzoCwg7J6E7LCo7J24IOunjOq4
+sCDsnbzsoJUg7ZmV7J246rO8IOyhsOqxtCDsobDsnKjrj4Qg7ZWo6ruYIOuPhOyZgOuTnOumrOqy
+oOyKteuLiOuLpC4NCg0K4pagIOusuOydmA0K67CV7ISx7LCsIC8gMDEwLTM2NzMtMDIyOCAvIGl1
+dWltZUBuYXZlci5jb20NCu2YhOyepSDsnoTsnqUg67CPIOyehOuMgOywqCDqs4Tslb3shJwsIOuT
+seq4sOyCrO2VreymneuqheyEnCDsl7Trnowg6rCA64ql7ZWp64uI64ukLg0K66ek7IiY7J6QIOyG
+jOqwnCDrsI8g6rO164+Z7KSR6rCcIO2ZmOyYge2VmOupsCwg7KSR6rCc67O07IiY64qUIO2Ykeyd
+mO2VmOqyoOyKteuLiOuLpC4NCg0K4oC7IOuzuCDslYjrgrTripQg7KeA7Iud7IKw7JeF7IS87YSw
+wrfsg4Hsl4Xsmqkg67aA64+Z7IKwIOykkeqwnOyXheustOulvCDtlZjsi5zripQg6rOz7JeQIOuz
+tOuCtOuTnOumsCDrp6TrrLwg7JWI64K07J6F64uI64ukLiDslZ7snLzroZwg7J2065+wIOyViOuC
+tOulvCDrsJvsp4Ag7JWK7Jy87Iuc66Ck66m0IO2ajOyLoOycvOuhnCDslYzroKQg7KO87Iuc66m0
+IOuwlOuhnCDrsJzshqHsnYQg7KSR64uo7ZWY6rKg7Iq164uI64ukLg0K

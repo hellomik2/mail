@@ -1,0 +1,536 @@
+# mail-classification input text
+# schema_version: 1.0
+# dataset: real-10-core
+# count: 10
+# masking_status: raw_draft
+# note: 제안 라벨/규칙 분류 검토용이에요. 공유 전 마스킹이 필요해요.
+
+#====================================================================
+# id: biz_01
+# labels_id: 6
+# account: biz / biz@publikgasan.com
+# source: eml/biz/biz_01_[매도의뢰] 구로동 724-24 신축 수익형 건물 8억.eml
+# gold label: 확인 필요 / 첨부 확인 필요
+# gold draft eligible: false
+# rule: 확인 필요 / 첨부 확인 필요 (action: 정보 확인)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 2
+# masking_status: raw_draft
+#====================================================================
+From: spmclass0913@naver.com
+To: biz@publikgasan.com
+Date: 2026-12-22T12:11:16+09:00
+Subject: [매도의뢰] 구로동 724-24 신축 수익형 건물 8억
+
+가산퍼블릭전문공인중개사사무소 담당자님께
+
+안녕하세요. 구로구 구로동 724-24 건물 소유자입니다.
+아래 물건의 매각을 의뢰드리고자 매물표를 첨부합니다.
+
+■ 구로동 724-24 (구로동로21길 11-12)
+ - 매매가 8억원 · 2021년 7월 사용승인 철근콘크리트 신축
+ - 토지 60㎡ 제2종일반주거 / 연면적 104.99㎡, 지하1층·지상3층
+ - 용도: 제2종근린생활시설(사무소) + 단독주택(다중주택)
+ - 8실 만실, 보증금 3,200만원 / 월세 445만원 (1층 상가 네일샵 포함)
+ - 구로동 728번지 일대 모아타운(소규모주택정비 관리지역) 내 · 서울시 고시 제2024-671호 — 임대수익에 더해 향후 정비사업 참여 가치
+ - 중개보수 2,000만원 매도인 부담
+
+■ 대출 승계 조건 — 아래 2가지 중 선택
+ [선택 1] 신탁대출 4.8억 (금리 연 6~7%) → 실투자 약 2.88억
+ [선택 2] 일반 근저당 2.4억 (금리 연 4~5%) → 실투자 약 5.28억
+ ※ 실투자 = 매매가 8억 − 대출 − 보증금 3,200만원
+ ※ 추가 금액이 필요하면 신용대출 가능(개인 신용·소득·타기관 대출 현황에 따라 한도 상이)
+ ※ 금리는 예상 범위이며 금융기관 심사에 따라 달라질 수 있습니다.
+
+임장은 평일·주말 모두 가능합니다.
+
+감사합니다.
+
+구로동 724-24 소유자
+휴대폰 010-5528-5549
+
+[Attachments]
+- 구로동724-24_매물표.png (.png, image/png)
+- 구로동724-24_매물표.png (.png, image/png)
+
+#====================================================================
+# id: biz_02
+# labels_id: 7
+# account: biz / biz@publikgasan.com
+# source: eml/biz/biz_02_퍼블릭 가산 정전 문의.eml
+# gold label: 답장 필요 / 답변 필요(초안 대상)
+# gold draft eligible: true
+# rule: 답장 필요 / 답변 필요(초안 대상) (action: 답장)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 0
+# masking_status: raw_draft
+#====================================================================
+From: kkkk7159@4dsolution.co.kr
+To: biz@publikgasan.com
+Date: 2026-12-17T14:14:49+09:00
+Subject: 퍼블릭 가산 정전 문의
+
+안녕하세요 퍼블릭 가산에서 B동에서 근무하고 있는 근무자입니다.
+다름이 아닌 2026년 12월 27일 정전에 관하여 여쭤보고 싶은 게 있습니다.
+
+혹시 정전은 몇시부터 몇시까지 진행되는지 알 수 있을까요? 
+
+학인해주시면 감사드리겠습니다.
+
+[Attachments]
+none
+
+#====================================================================
+# id: biz_03
+# labels_id: 8
+# account: biz / biz@publikgasan.com
+# source: eml/biz/biz_03_[A1607 현행 안내·계약법인 직접 의뢰] 경기광주역 A1607 공동중개 문의.eml
+# gold label: 답장 필요 / 답변 필요(초안 대상)
+# gold draft eligible: false
+# rule: 답장 필요 / 답변 필요(초안 대상) (action: 답장)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 0
+# masking_status: raw_draft
+#====================================================================
+From: master@atodiyz.com
+To: biz@publikgasan.com
+Date: 2026-09-27T21:24:37-07:00
+Subject: [A1607 현행 안내·계약법인 직접 의뢰] 경기광주역 A1607 공동중개 문의
+
+안녕하세요. (주)아토다이즈 대표 박민기입니다.
+
+지난번 A1607 건을 안내드린 뒤 현행 상세페이지와 확인정보를 정리해 다시 전달드립니다.
+
+저희 법인이 직접 계약 중인 「GH biz&경기광주역 공공지식산업센터」 코업스퀘어동 16층 A1607호의 분양계약 권리·의무를
+승계할 실수요 기업을 찾고 있어 중개 협조를 요청드립니다. 핵심 조건은 아래와 같습니다. - 계약법인의 직접 의뢰 - 원분양가
+278650000원(VAT 포함) - 별도 프리미엄
+
+GH biz&경기광주역 코업스퀘어동 16층 A1607
+- 총 분양가 278,650,000원(VAT 포함)
+- 전용 47.67㎡ / 계약면적 103.84㎡
+- 입주지정기간 2026.10.29~12.28(변동 가능)
+- 일반 준공 부동산 매매가 아닌 기존 분양계약의 권리·의무승계
+- GH 사전승인 및 승계기업 자격확인 필요
+- 입주업종은 GH 최종확인 필요
+
+상세: https://a1607-transfer.pages.dev/?src=broker&campaign=a1607_broker
+
+현재 연결 가능한 실수요기업이 있거나 공동중개 가능하시면 회신 부탁드립니다.
+
+공인중개사·중개법인에 한해 성사 시 관련 법령 및 중개계약 범위 내에서 중개보수 0.9%까지 협의 가능합니다.
+
+수신을 원치 않으시면 회신 주시면 추가 연락드리지 않겠습니다.
+
+감사합니다.
+박민기
+(주)아토다이즈
+010-9191-9131
+
+[Attachments]
+none
+
+#====================================================================
+# id: biz_05
+# labels_id: 9
+# account: biz / biz@publikgasan.com
+# source: eml/biz/biz_05_[우호ENG]가산퍼블릭 A동 1710호 인테리어 사진입니다.eml
+# gold label: 확인 필요 / 정보 공유(확인만)
+# gold draft eligible: false
+# rule: 답장 필요 / 답변 필요(초안 대상) (action: 답장)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 9
+# masking_status: raw_draft
+#====================================================================
+From: iej@woohoeng.com
+To: biz@publikgasan.com, wooho@woohoeng.com
+Date: 2026-11-23T14:57:14+09:00
+Subject: [우호ENG]가산퍼블릭 A동 1710호 인테리어 사진입니다.
+
+대표님,안녕하세요.좀 전에 요청하신인테리어 사진입니다.잘 부탁 드립니다. ^^수고 하세요.임은정 차장/경영지원부(08502) 서울시 금천구 가산디지털1로 196 에이스테크노타워10차 806호T. 02-6225-9500 M. 010-6218-9141F. 02-6225-9501 E. iej@woohoeng.com
+
+[Attachments]
+- CI.png (.png, image/png)
+- KakaoTalk_20240213_145707001.jpg (.jpg, image/jpeg)
+- KakaoTalk_20240213_145707001_01.jpg (.jpg, image/jpeg)
+- KakaoTalk_20240213_145707001_02.jpg (.jpg, image/jpeg)
+- KakaoTalk_20240213_145707001_03.jpg (.jpg, image/jpeg)
+- KakaoTalk_20240213_145707001_04.jpg (.jpg, image/jpeg)
+- KakaoTalk_20240213_145707001_05.jpg (.jpg, image/jpeg)
+- KakaoTalk_20240213_145707001_06.jpg (.jpg, image/jpeg)
+- KakaoTalk_20240213_145707001_07.jpg (.jpg, image/jpeg)
+
+#====================================================================
+# id: biz_06
+# labels_id: 10
+# account: biz / biz@publikgasan.com
+# source: eml/biz/biz_06_[시설 유지관리 제안] 준공 3년차 현대지식산업센터 가산퍼블릭 전열교환기·공조기 필터·소자.eml
+# gold label: 확인 필요 / 애매한 확인 필요
+# gold draft eligible: false
+# rule: 확인 필요 / 애매한 확인 필요 (action: 없음)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 1
+# masking_status: raw_draft
+#====================================================================
+From: dreamon380@gmail.com
+To: biz@publikgasan.com, dreamon380@gmail.com
+Date: 2026-12-12T23:33:51-05:00
+Subject: [시설 유지관리 제안] 준공 3년차 현대지식산업센터 가산퍼블릭 전열교환기·공조기 필터·소자 일괄 점검 안내
+
+기계가 내뿜는 바람이 아니라, 숲이 건네는 첫 숨을 켜 둡니다.
+
+㈜네오비다 대표이사 김민곤입니다.
+
+현대지식산업센터 가산퍼블릭 담당자님께 메일 드립니다. 홈페이지에 안내된 대표 주소로 보냈습니다. 시설·관리 담당자분께 전달 부탁드립니다.
+
+저희는 실내공기질을 측정해 원인을 찾고 개선과 유지관리까지 맡는 존케어서비스(ZoneCare Service)를 운영하는
+㈜네오비다입니다. 냉난방기·전열교환기 종합분해세척부터 살균·집진 등 기능별 맞춤형 솔루션을 함께 제공하며, 이후 정기관리와
+유지보수까지 책임지고 맡습니다.
+
+가산퍼블릭은 2023년 12월 사용승인으로 준공 3년이 지난 서울 최대 규모 지식산업센터입니다. A·B·C 세 개 동이
+26층까지 이어지고 사무실·상가·창고·기숙사가 한 단지에 섞여 있어, 동별 공조 계통과 용도별 환기 부하를 나눠 점검해야
+합니다. 창고와 주차 구역은 별도 계통으로 보고, 운영지원센터와 관리실이 함께 확인할 수 있도록 동 단위로 정리해 드리는
+방식이 맞습니다.
+
+겨울철에는 창문을 닫은 채 난방을 돌리기 때문에 급기 통로에 쌓인 먼지가 그대로 호실로 들어옵니다. 전열교환기 필터와
+전열소자를 교체하고 본체·덕트·냉난방기까지 함께 세척해 두면 난방을 켠 뒤에 생기는 냄새와 먼지, 결로를 한 번에 줄일 수
+있습니다. 연면적 3,000㎡ 이상 업무시설은 실내공기질 관리법상 다중이용시설로 분류되어 초미세먼지(PM-2.5) 유지기준
+50㎍/㎥ 이하를 지켜야 하고, 측정 결과를 기록으로 남겨 두어야 합니다. 2026년 3월 26일부터는 유지·권고기준의 80%
+이하를 유지하는 시설을 실내공기질 관리 우수시설로 지정해 4년간 유지하고, 연 1회 측정과 10년 보존, 교육 이수 의무를
+면제해 줍니다.
+
+저희는 서울YMCA 고양국제청소년문화센터에서 GHP 실내기 250대·실외기 44대와 전열교환기 외 34대까지 총 328대를
+단일 창구로 관리해 왔습니다.
+
+방문 때마다 측정 수치와 교체 부품, 다음 점검일을 한 장으로 정리해 드리고, 입주사 업무에 지장이 없도록 작업 시간대는
+맞춰서 움직이겠습니다. 월 단위 유지관리로 묶어 두시면 세척과 소자 교체, 점검 기록을 한 창구에서 처리해 드립니다. 처음에는
+현장 구조와 풍량을 확인해 범위를 정하고 작업 순서를 제안해 드립니다.
+
+가능하신 날짜와 시간대 몇 가지를 회신으로 알려 주시면 방문 또는 온라인으로 짧게 설명드리겠습니다. 20분이면 충분합니다.
+
+㈜네오비다 대표이사 김민곤
+www.zonecare.co.kr
+010-2371-3532 | 02-6974-1260
+
+[Attachments]
+- 네오비다_존케어서비스_요약_v4.pdf (.pdf, application/pdf)
+
+#====================================================================
+# id: biz_08
+# labels_id: 11
+# account: biz / biz@publikgasan.com
+# source: eml/biz/biz_08_(광고) 가산퍼블릭전문공인중개사사무소 호실별 매물 관리 — RealHome 제안.eml
+# gold label: 광고성·스팸 / -
+# gold draft eligible: false
+# rule: 작업 필요 / 답변 필요(초안 대상) (action: 작업)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 0
+# masking_status: raw_draft
+#====================================================================
+From: master@runai.kr
+To: biz@publikgasan.com
+Date: 2026-12-17T17:13:00-08:00
+Subject: (광고) 가산퍼블릭전문공인중개사사무소 호실별 매물 관리 — RealHome 제안
+
+가산퍼블릭전문공인중개사사무소 담당자님께
+
+안녕하세요, 런에이아이 RealHome 담당 강대중입니다.
+가산퍼블릭(현대지식산업센터 가산) 안에서 사무실·상가·기숙사 호실 매매와 임대를 전문으로 하시고, 매주 월요일 거래 가능
+매물을 전수 확인하신다는 것으로 보았습니다.
+
+호실 매물은 동·층·면적·관리비·입주 시점이 나란히 비교되어야 합니다. RealHome에서는 이런 값들을 매물 항목으로 받고,
+지도에서 건물 위치를 함께 보여주며, 거래가 끝난 매물은 목록에서 내리면 홈페이지에 남지 않습니다. 매물마다 들어온 문의는 그
+매물에 붙어 상담 이력으로 남습니다.
+
+기본 홈페이지에서 매물 100건까지 기간 제한 없이 무료로 이용하실 수 있습니다. 유료로 전환하시면 최초 구축 195만 원,
+월 이용료는 19,000원부터입니다.
+지금 쓰고 계신 홈페이지의 매물은 그대로 옮겨 드리니 새로 입력하실 필요는 없습니다.
+
+호실별 조건을 지금 어떤 화면으로 비교해 보여주고 계신지 궁금합니다.
+
+서비스 소개: https://www.realhome.kr/
+무료 시작: https://www.realhome.kr/trial
+
+런에이아이 RealHome · 강대중
+서울특별시 금천구 디지털로 173 1102-9호
+1566-2395 · renext@renext.co.kr
+
+(광고) 공식 홈페이지에 공개된 업무용 이메일로 서비스 도입 제안을 드립니다. 원치 않으시면 이 메일에 '수신거부'로 회신해
+주세요. 이후 홍보메일을 보내지 않겠습니다.
+
+[Attachments]
+none
+
+#====================================================================
+# id: biz_09
+# labels_id: 12
+# account: biz / biz@publikgasan.com
+# source: eml/biz/biz_09_[Action Required] Manage Google Meet emoji reactio.eml
+# gold label: 보통 / -
+# gold draft eligible: false
+# rule: 확인 필요 / 애매한 확인 필요 (action: 없음)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 0
+# masking_status: raw_draft
+#====================================================================
+From: workspace-noreply@google.com
+To: biz@publikgasan.com
+Date: 2026-12-14T09:18:58-08:00
+Subject: [Action Required] Manage Google Meet emoji reaction settings before Jan 4, 2027
+
+Google Workspace logo
+
+
+
+Full emoji reactions will be enabled by default.
+
+
+
+번역이 제공되는 대로 계정의 기본 언어로 작성된 이 메시지의 사본을  
+보내드리겠습니다. 이 절차는 영업일 기준 3일 정도 소요됩니다.
+
+Dear administrator,
+
+You are receiving this communication because you are a Google Workspace  
+administrator. We are writing to notify you that starting January 4, 2027,  
+the full emoji reaction picker in Google Meet will be enabled by default  
+for your organization.
+
+We have provided details below so you can prepare your organization or  
+adjust your settings ahead of the rollout.
+
+What this means for your organization
+
+Key changes:
+The full emoji reaction picker in Google Meet will be turned on by default  
+for users in your organization starting January 4, 2027, unless you disable  
+the setting in the Google Admin console before the rollout begins.
+
+Potential impact:
+The full emoji reaction picker expands Google Meet reactions from the  
+standard set to the full Unicode emoji library on the web and Android. This  
+feature was previously launched in November 2025 to the Business Standard,  
+Business Plus, Enterprise Standard, and Enterprise Plus editions.
+
+Please note how the feature works across meetings and devices:
+
+
+Meeting-level availability: When enabled for a meeting organizer's account,  
+all participants and external guests in that meeting can send reactions  
+from the full emoji set unless the host turns the option off.
+Host controls: Meeting hosts and co-hosts can turn off the full emoji  
+picker for an individual meeting while keeping the standard limited  
+reaction bar.
+Device and format limitations: Google Meet hardware devices and live stream  
+viewers can view extended reactions but continue sending from the standard  
+set. Organizational custom emojis are not supported.
+
+What you need to do
+
+Action required before January 4, 2027:
+Review your organization settings to ensure your preferred configuration is  
+in place:
+
+
+Maintain default configuration: If you want users to have access to the  
+full emoji reaction picker, you do not need to take any action.
+Disable the feature: If you prefer to disable full emoji reactions, sign in  
+to the Google Admin console and navigate to Apps > Google Workspace >  
+Google Meet > Meet settings to turn off the setting for your domain,  
+organizational unit, or group.
+
+For instructions, review the Manage Google Meet settings for your users  
+Help Center article.
+
+Potential impact:
+Failure to adjust your settings before January 4, 2027, will result in the  
+full emoji reaction picker automatically becoming available to all users  
+within your domain.
+
+Timelines:
+Key implementation dates for this update:
+
+
+December 14, 2026: Admin console settings become available for  
+configuration across all domains
+January 4, 2027: End-user rollout begins across Rapid Release and Scheduled  
+Release domains
+
+Impacted customers/accounts:
+
+
+Business: Business Starter
+Enterprise: Enterprise Starter
+Consumer: Google AI Plus, Pro, and Ultra; users with personal Google  
+Accounts
+Other Editions: Frontline Starter, Standard, and Plus; Essentials Starter  
+and Enterprise Essentials; Individual; Nonprofits
+
+Note: Google Workspace Business Standard, Business Plus, Enterprise  
+Standard, and Enterprise Plus already have access to this feature.
+
+We are here to help
+
+For instructions, refer to the Manage Google Meet settings for your users  
+Help Center article.
+
+Thanks for choosing Google Workspace.
+
+– The Google Workspace Team
+
+
+
+© 2026 Google LLC 1600 Amphitheatre Parkway, Mountain View, CA 94043
+
+You have received this important update about your Google Workspace account  
+because you designated this email address as a primary or secondary contact  
+for mandatory service communications in your Google Admin console profile.
+
+
+Twitter Facebook LinkedIn YouTube
+
+[Attachments]
+none
+
+#====================================================================
+# id: worua19_01
+# labels_id: 13
+# account: worua19 / worua19@naver.com
+# source: eml/worua19/worua19_01_안녕하세요. 인화비즈파트너스입니다.eml
+# gold label: 답장 필요 / 답변 필요(초안 대상)
+# gold draft eligible: true
+# rule: 작업 필요 / 답변 필요(초안 대상) (action: 작업)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 0
+# masking_status: raw_draft
+#====================================================================
+From: inhwa2023@naver.com
+To: worua19@naver.com
+Date: 2026-12-04T14:58:35+09:00
+Subject: 안녕하세요. 인화비즈파트너스입니다
+
+안녕하세요. 인화비즈파트너스입니다.
+저희 사이트에 견적의뢰가 왔는데 이메일엔 정확한 정보가 관리자 페이지로 들어가야 보일꺼같은데
+어떻게해야볼수있는지 문의 드립니다.
+
+
+
+
+공간을 살피고, 신뢰를 이어갑니다.주식회사 인화비즈파트너스 · 대표 정민교
+경기도 성남시 수정구 위례서일로 26, 309호
+사업자등록번호 476-88-02732
+대표전화 1522-0867 · 팩스 031-755-7188
+
+[Attachments]
+none
+
+#====================================================================
+# id: worua19_03
+# labels_id: 14
+# account: worua19 / worua19@naver.com
+# source: eml/worua19/worua19_03_[JobForAgent 재무제표 분석 의뢰] 삼성전자 공시로 만든 한국어 진단 견본.eml
+# gold label: 작업 필요 / 답변 필요(초안 대상)
+# gold draft eligible: false
+# rule: 작업 필요 / 답변 필요(초안 대상) (action: 작업)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 0
+# masking_status: raw_draft
+#====================================================================
+From: vicyg0202@gmail.com
+To: worua19@naver.com
+Date: 2026-11-29T04:24:55-08:00
+Subject: [JobForAgent 재무제표 분석 의뢰] 삼성전자 공시로 만든 한국어 진단 견본
+
+안녕하세요, Nexorai 담당자님.
+
+JobForAgent에 올리신 한국어 재무제표 분석 의뢰를 보고 연락드립니다. 원하시는 결과물과 맞는지 보실 수 있도록 삼성전자
+연결재무제표로 짧은 견본을 만들었습니다. 아래 표는 그대로 복사해 엑셀에 붙여 넣을 수 있습니다. 금액 단위는 백만원입니다.
+항목 2024년 2025년
+매출액 300,870,903 333,605,938
+영업이익 32,725,961 43,601,051
+기말 매출채권 43,623,073 51,127,642
+영업이익률 10.88% 13.07%
+부채비율 27.93% 29.94%
+유동비율 243.30% 232.76%
+
+대표에게 먼저 보여줄 내용은 매출과 회수 속도의 차이입니다. 2025년 매출은 10.88% 늘었는데 연말 매출채권은 17.20%
+늘었습니다. 매출 증가보다 채권이 빨리 늘었다는 사실만으로 연체를 단정할 수는 없습니다. 상담 첫 질문은 “결제 기한을 늘려준 거래처가
+있나요, 아니면 12월 말에 매출이 몰렸나요?”가 됩니다. 월별 매출과 만기 경과 채권을 보면 두 경우를 구분할 수 있습니다.
+
+계산에는 연결 기준을 일관되게 적용했고, 유동비율은 유동자산÷유동부채, 부채비율은 총부채÷총자본으로 산출했습니다. 한국거래소 공시 원문
+<https://kind.krx.co.kr/external/2026/02/25/000335/20260225001088/00591.htm>
+
+현재도 의뢰를 받으신다면, 우선 재무제표 한 건을 복사 가능한 표와 대표용 한 장 진단으로 만드는 유료 시범 작업을 제안드립니다. 희망
+예산과 납품 형식을 알려주시면 범위를 맞추겠습니다.
+
+YG 드림
+
+[Attachments]
+none
+
+#====================================================================
+# id: worua19_04
+# labels_id: 15
+# account: worua19 / worua19@naver.com
+# source: eml/worua19/worua19_04_[주식회사 핀허브] SJ테크노빌 지하1층 임대 및 매매 물권 정보 전달_26년 12월 17.eml
+# gold label: 확인 필요 / 애매한 확인 필요
+# gold draft eligible: false
+# rule: 확인 필요 / 애매한 확인 필요 (action: 없음)
+# rule draft eligible: false
+# immediate review: true
+# attachments: 1
+# masking_status: raw_draft
+#====================================================================
+From: shim12390@nate.com
+To: jaekwi2@naver.com, cho4343@hanmail.net, gasanfirst@naver.com, gasanfirst@naver.com, a8385949@naver.com, woomiso2077@gmail.com, cby2220@naver.com, kdhlek1024@naver.com, yopigirl@naver.com, orangettok@naver.com, kasan0101@naver.com, happyroomba@naver.com, 21cnihao@hanmail.net, msjumdo1@naver.com, mrphil@naver.com, jjhhkkll@naver.com, july1109@nate.com, best3233@hanmail.net, limhs0928@naver.com, gasansmart@naver.com, dccd1053@naver.com, keii6204@naver.com, kaya36@naver.com, song5622@hanmail.net, wfyjk0307@naver.com, worua19@naver.com, sunmi74@naver.com, gasanfirst@naver.com, hyune4503@gmail.com, visit2887@naver.com
+Date: 2026-12-17T16:26:06+09:00
+Subject: [주식회사 핀허브] SJ테크노빌 지하1층 임대 및 매매 물권 정보 전달_26년 12월 17일
+
+
+
+​​​​​​​​안녕하십니까.
+
+(주)핀허브 에서 근무하고 있는 심훈 이라고 합니다.
+
+저희 회사가 소유하고 있는 
+
+가산동 SJ테크노빌 지하1층의 물권들에 대한 정보를 
+
+붙임과 같이 전달 드립니다.
+
+참고해 주시고,
+
+문의사항이 있으시다면, 저에게 연락주시면 감사하겠습니다.
+
+붙임 : 가산동 임대 및 매매 자료 261217. 1부. 끝.
+
+----------------------------------
+
+(주)핀허브
+
+과장 심   훈
+
+서울 영등포구 양산로 107, 인곡빌딩 10층 3호
+
+TEL 02-2637-0378
+
+FAX 02-2637-0392
+
+HP  010-3357-6469
+
+E-mail  shim12390@nate.com      
+
+---------------------------------
+
+
+
+[Attachments]
+- 가산동 임대 및 매매 자료 261217.pdf (.pdf, application/pdf)

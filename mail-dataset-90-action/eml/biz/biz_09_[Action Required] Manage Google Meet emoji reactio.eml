@@ -1,0 +1,563 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:2396:b0:322:ee2d:99c3 with SMTP id h22csp4290963lty;
+        Mon, 14 Dec 2026 09:18:59 -0800 (PST)
+X-Received: by 2002:a17:90b:4987:b0:3ac:9e76:aa97 with SMTP id 98e67ed59e1d1-3b8e9d2be69mr5537573a91.6.1797268739139;
+        Mon, 14 Dec 2026 09:18:59 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797268739; cv=none;
+        d=google.com; s=arc-20260327;
+        b=WWBhCzsRZXkkwzAqj5LMMRBp4oB9/PlDqVkkkZ80mU7MvRNwcbQMd28NwsVgkJBC8z
+         k6QcwBWP/L6fQ1dQUuGMW9Hn/Bq5940ppJc5JMNBmSghbUVVJARkpTYqc+H44QsfUMK+
+         OPCJPg+GibV3t2AGmk3le/dO37xtH16S7OTuFXvAJdOWUtivdTNyLCncHGQ67ONnaY20
+         6h83FXD1dkx2SMKhXafSuiRzUj66Yb0wWCSXG3W8jxcocjM14HEX9MJowQTc8XEE7zok
+         uZ0sMgfQHFGq/HHobnnviTdLu0R+dhEsnW0LMFzBiex670H678nq9H7l7h1jMt8gYEPl
+         uTTw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:gmsai:feedback-id:reply-to:date
+         :mime-version:dkim-signature;
+        bh=7olO2o5TKKRNlDcUwDX0cqcaSXMy0sQWEg4ErJOGxZk=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=Rc/XJ0hV0FjzdHwmvE7SQ3PFv/FaciaOp5izhVvHlxBDDtpo26ZT0nAQahYkLUC24t
+         fN7v+Qf7LXnZfVlnn5clPMgr2qbquKoXcLOpLfe2a+weuu0vReIIn8w1A2x5s2Gbl3Zb
+         ZExXOoSR9AM/R2ImT+l2kheb54fd2A49tnZhkNDPQcNmGu/Oi5OB2oXbUam56OZddZZU
+         K9YeT1Si4ujhD1/iqryMUtYa6mQtKCmHEyIP3bQxxGacKbPXXD2DohkH5ZKmlZbaiyaz
+         zfMMCrAowYJ4F4ak0zHDjBF8o1oZwxzQaCCbiQ6tlGYL0nZazOS4UHKBuypebig2fuvp
+         8p+A==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20260707 header.b=Ewdxn0vb;
+       spf=pass (google.com: domain of 3aiugaxekay0fxatbyjln-wxanyuhpxxpun.lxvkriydkurtpjbjw.lxv@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3AiUgaxEKAy0fXaTbYJLN-WXaNYUhPXXPUN.LXVKRiYdKURTPJbJW.LXV@scoutcamp.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=neutral header.i=@publikgasan.com
+Return-Path: <3AiUgaxEKAy0fXaTbYJLN-WXaNYUhPXXPUN.LXVKRiYdKURTPJbJW.LXV@scoutcamp.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id d2e1a72fcca58-8ea4507b165sor2924047b3a.8.2026.12.14.09.18.58
+        for <biz@publikgasan.com>
+        (Google Transport Security);
+        Mon, 14 Dec 2026 09:18:59 -0800 (PST)
+Received-SPF: pass (google.com: domain of 3aiugaxekay0fxatbyjln-wxanyuhpxxpun.lxvkriydkurtpjbjw.lxv@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20260707 header.b=Ewdxn0vb;
+       spf=pass (google.com: domain of 3aiugaxekay0fxatbyjln-wxanyuhpxxpun.lxvkriydkurtpjbjw.lxv@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3AiUgaxEKAy0fXaTbYJLN-WXaNYUhPXXPUN.LXVKRiYdKURTPJbJW.LXV@scoutcamp.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=neutral header.i=@publikgasan.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797268738; x=1797873538; darn=publikgasan.com;
+        h=content-type:to:from:subject:message-id:gmsai:feedback-id:reply-to
+         :date:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7olO2o5TKKRNlDcUwDX0cqcaSXMy0sQWEg4ErJOGxZk=;
+        b=Ewdxn0vbP+dn/cP+ZVUjfkP2cZnfZ1P5RRMAWuhRqNlrQRa4ACthaOrtOPDTzdFyO0
+         w3Gk5qx33MLyxitwuCqEc39wjvA90havL1H9hn5Hd9I9u0V4c+QU+oa7/T0jvR6PHo5E
+         DQc3iGyWCe1ESwkQnO9NbyHZ/SBYK+ujO395r9PjmFiJ/FkvzxptZWbGFhFB63UKxr60
+         R+9Tln3yRTFbRkUoR8l5N6EMS+mX9cpCav+ZC4/0poEQzCW1E4ez9Ab/LG1Mv6ETeIMX
+         zVISd6Y8kyosInXF2CiY8CaD1BsOha5hYuQJn3FNYeAX8Cs31ho/xzENUkmn4lDcjGCh
+         74zg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797268738; x=1797873538;
+        h=content-type:to:from:subject:message-id:gmsai:feedback-id:reply-to
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7olO2o5TKKRNlDcUwDX0cqcaSXMy0sQWEg4ErJOGxZk=;
+        b=XXh9ZJ42jsUnTeiw2Z4sBzF62WKUtL7PFM1V/uQU52jzDCPfvOFla1sUXJ00174LTw
+         qi2iaSmOimqoogR2Pp0Q0YerxMHvn+2pLNa91/tqJljL0Gqq+LW8QXOYkCw+8jnD+w38
+         leCnzIjskRHERnzWJsVE6RpDKi0KN6Mg6QCM8Mk+AVDCipTD6Za6wGzUTDwWP6uvSosW
+         FfHmzkI0j4WNEnJTsXR4SBrZMb8jro0OIDIIL5BxWkVvD4ZUy5DsXgWITA1CqOhHlBKp
+         UWux1AyU5Pls2w8e1nErNL37/ouZIHQkcg84l/4irNl4FyqxyNv9pFZJbFH5H17AbR4f
+         chiw==
+X-Gm-Message-State: AB4q+uE+Ga2nma9Pp6u/e1D1Ds6AxLfXzLB0UcF/zP8bxAKrlNzrrKp+
+	YQJhde+8lekFdP4BC4YDjtGHTjrC2IUqFenAPkP7r2BaIrC9U2E=
+MIME-Version: 1.0
+X-Received: by 2002:a05:6a00:3c88:b0:8e2:a046:66d5 with SMTP id
+ d2e1a72fcca58-8e983a5518fmr5067404b3a.28.1797268738526; Mon, 14 Dec 2026
+ 09:18:58 -0800 (PST)
+Date: Mon, 14 Dec 2026 09:18:58 -0800
+Reply-To: The Google Workspace Team <workspace-noreply@google.com>
+X-Google-Id: 4449277
+Feedback-ID: P-441349030-0:C20423644:M111440757-ko:gamma
+gmsai: true
+X-Google-Notification-Metadata: CgISAA
+X-Notifications: 36d384a731410000
+X-Notifications-Bounce-Info: Ae2BOKVKCeiyAtaDCYAWxwnZqE2967fDKlbLlf4P5JWmLlJfulTtFGgNWTkPCv5_KedWw16JmK1VhgkMeJUoJwi7TmgCzyEM4BEUsSh5tb4OZxx_Xl_9wLTjY7Fqs2mOxX4NZkOuoElufbjYivvANYD_bzHJSljVkXOvvgIK2nelVoSYvl5SiliY6fytztxjvbL-hygDNvojgZjpW-8-YgCQ4hvFfp_XZb7vjkeKLUXf02rPCKce2eB2QUiYmGYGH08IbbN9-tcx5zoqjdrMP_XWNSTkjdylsck76aoUkJpFeaZaWHeO97N87UIcoY5VBNkPLGuSKUoijcZK0UoK9evg5Z9ih0IWlTQVOSmZ2ueNiJmKXqty47JYJ1MUOr91DG51VQrGKC5ginuRUxcewjsaLdV0soX0RWvNR6kKvO59Fo-NUm_e3imW0fuEbwmrZz5PW1EwbZ2DnBpXsyAQzNaWabVxsoD06EN1bVyWHTmZJbfCQuzOpEyRPYGRjRkTTvk2AsW6FQNjAwNjA0MDQxNTM1NTk2OTMzMg
+Message-ID: <e0bcc15d367917c976973ce55c1b3ad37cf1f44a-20423644-111935299@google.com>
+Subject:  [Action Required] Manage Google Meet emoji reaction settings before
+ Jan 4, 2027
+From: The Google Workspace Team <workspace-noreply@google.com>
+To: biz@publikgasan.com
+Content-Type: multipart/alternative; boundary="000000000000b9d15206629b3c40"
+
+--000000000000b9d15206629b3c40
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+R29vZ2xlIFdvcmtzcGFjZSBsb2dvDQoNCg0KDQpGdWxsIGVtb2ppIHJlYWN0aW9ucyB3aWxsIGJl
+IGVuYWJsZWQgYnkgZGVmYXVsdC4NCg0KDQoNCuuyiOyXreydtCDsoJzqs7XrkJjripQg64yA66Gc
+IOqzhOygleydmCDquLDrs7gg7Ja47Ja066GcIOyekeyEseuQnCDsnbQg66mU7Iuc7KeA7J2YIOyC
+rOuzuOydhCAgDQrrs7TrgrTrk5zrpqzqsqDsirXri4jri6QuIOydtCDsoIjssKjripQg7JiB7JeF
+7J28IOq4sOykgCAz7J28IOygleuPhCDshozsmpTrkKnri4jri6QuDQoNCkRlYXIgYWRtaW5pc3Ry
+YXRvciwNCg0KWW91IGFyZSByZWNlaXZpbmcgdGhpcyBjb21tdW5pY2F0aW9uIGJlY2F1c2UgeW91
+IGFyZSBhIEdvb2dsZSBXb3Jrc3BhY2UgIA0KYWRtaW5pc3RyYXRvci4gV2UgYXJlIHdyaXRpbmcg
+dG8gbm90aWZ5IHlvdSB0aGF0IHN0YXJ0aW5nIEphbnVhcnkgNCwgMjAyNywgIA0KdGhlIGZ1bGwg
+ZW1vamkgcmVhY3Rpb24gcGlja2VyIGluIEdvb2dsZSBNZWV0IHdpbGwgYmUgZW5hYmxlZCBieSBk
+ZWZhdWx0ICANCmZvciB5b3VyIG9yZ2FuaXphdGlvbi4NCg0KV2UgaGF2ZSBwcm92aWRlZCBkZXRh
+aWxzIGJlbG93IHNvIHlvdSBjYW4gcHJlcGFyZSB5b3VyIG9yZ2FuaXphdGlvbiBvciAgDQphZGp1
+c3QgeW91ciBzZXR0aW5ncyBhaGVhZCBvZiB0aGUgcm9sbG91dC4NCg0KV2hhdCB0aGlzIG1lYW5z
+IGZvciB5b3VyIG9yZ2FuaXphdGlvbg0KDQpLZXkgY2hhbmdlczoNClRoZSBmdWxsIGVtb2ppIHJl
+YWN0aW9uIHBpY2tlciBpbiBHb29nbGUgTWVldCB3aWxsIGJlIHR1cm5lZCBvbiBieSBkZWZhdWx0
+ICANCmZvciB1c2VycyBpbiB5b3VyIG9yZ2FuaXphdGlvbiBzdGFydGluZyBKYW51YXJ5IDQsIDIw
+MjcsIHVubGVzcyB5b3UgZGlzYWJsZSAgDQp0aGUgc2V0dGluZyBpbiB0aGUgR29vZ2xlIEFkbWlu
+IGNvbnNvbGUgYmVmb3JlIHRoZSByb2xsb3V0IGJlZ2lucy4NCg0KUG90ZW50aWFsIGltcGFjdDoN
+ClRoZSBmdWxsIGVtb2ppIHJlYWN0aW9uIHBpY2tlciBleHBhbmRzIEdvb2dsZSBNZWV0IHJlYWN0
+aW9ucyBmcm9tIHRoZSAgDQpzdGFuZGFyZCBzZXQgdG8gdGhlIGZ1bGwgVW5pY29kZSBlbW9qaSBs
+aWJyYXJ5IG9uIHRoZSB3ZWIgYW5kIEFuZHJvaWQuIFRoaXMgIA0KZmVhdHVyZSB3YXMgcHJldmlv
+dXNseSBsYXVuY2hlZCBpbiBOb3ZlbWJlciAyMDI1IHRvIHRoZSBCdXNpbmVzcyBTdGFuZGFyZCwg
+IA0KQnVzaW5lc3MgUGx1cywgRW50ZXJwcmlzZSBTdGFuZGFyZCwgYW5kIEVudGVycHJpc2UgUGx1
+cyBlZGl0aW9ucy4NCg0KUGxlYXNlIG5vdGUgaG93IHRoZSBmZWF0dXJlIHdvcmtzIGFjcm9zcyBt
+ZWV0aW5ncyBhbmQgZGV2aWNlczoNCg0KDQpNZWV0aW5nLWxldmVsIGF2YWlsYWJpbGl0eTogV2hl
+biBlbmFibGVkIGZvciBhIG1lZXRpbmcgb3JnYW5pemVyJ3MgYWNjb3VudCwgIA0KYWxsIHBhcnRp
+Y2lwYW50cyBhbmQgZXh0ZXJuYWwgZ3Vlc3RzIGluIHRoYXQgbWVldGluZyBjYW4gc2VuZCByZWFj
+dGlvbnMgIA0KZnJvbSB0aGUgZnVsbCBlbW9qaSBzZXQgdW5sZXNzIHRoZSBob3N0IHR1cm5zIHRo
+ZSBvcHRpb24gb2ZmLg0KSG9zdCBjb250cm9sczogTWVldGluZyBob3N0cyBhbmQgY28taG9zdHMg
+Y2FuIHR1cm4gb2ZmIHRoZSBmdWxsIGVtb2ppICANCnBpY2tlciBmb3IgYW4gaW5kaXZpZHVhbCBt
+ZWV0aW5nIHdoaWxlIGtlZXBpbmcgdGhlIHN0YW5kYXJkIGxpbWl0ZWQgIA0KcmVhY3Rpb24gYmFy
+Lg0KRGV2aWNlIGFuZCBmb3JtYXQgbGltaXRhdGlvbnM6IEdvb2dsZSBNZWV0IGhhcmR3YXJlIGRl
+dmljZXMgYW5kIGxpdmUgc3RyZWFtICANCnZpZXdlcnMgY2FuIHZpZXcgZXh0ZW5kZWQgcmVhY3Rp
+b25zIGJ1dCBjb250aW51ZSBzZW5kaW5nIGZyb20gdGhlIHN0YW5kYXJkICANCnNldC4gT3JnYW5p
+emF0aW9uYWwgY3VzdG9tIGVtb2ppcyBhcmUgbm90IHN1cHBvcnRlZC4NCg0KV2hhdCB5b3UgbmVl
+ZCB0byBkbw0KDQpBY3Rpb24gcmVxdWlyZWQgYmVmb3JlIEphbnVhcnkgNCwgMjAyNzoNClJldmll
+dyB5b3VyIG9yZ2FuaXphdGlvbiBzZXR0aW5ncyB0byBlbnN1cmUgeW91ciBwcmVmZXJyZWQgY29u
+ZmlndXJhdGlvbiBpcyAgDQppbiBwbGFjZToNCg0KDQpNYWludGFpbiBkZWZhdWx0IGNvbmZpZ3Vy
+YXRpb246IElmIHlvdSB3YW50IHVzZXJzIHRvIGhhdmUgYWNjZXNzIHRvIHRoZSAgDQpmdWxsIGVt
+b2ppIHJlYWN0aW9uIHBpY2tlciwgeW91IGRvIG5vdCBuZWVkIHRvIHRha2UgYW55IGFjdGlvbi4N
+CkRpc2FibGUgdGhlIGZlYXR1cmU6IElmIHlvdSBwcmVmZXIgdG8gZGlzYWJsZSBmdWxsIGVtb2pp
+IHJlYWN0aW9ucywgc2lnbiBpbiAgDQp0byB0aGUgR29vZ2xlIEFkbWluIGNvbnNvbGUgYW5kIG5h
+dmlnYXRlIHRvIEFwcHMgPiBHb29nbGUgV29ya3NwYWNlID4gIA0KR29vZ2xlIE1lZXQgPiBNZWV0
+IHNldHRpbmdzIHRvIHR1cm4gb2ZmIHRoZSBzZXR0aW5nIGZvciB5b3VyIGRvbWFpbiwgIA0Kb3Jn
+YW5pemF0aW9uYWwgdW5pdCwgb3IgZ3JvdXAuDQoNCkZvciBpbnN0cnVjdGlvbnMsIHJldmlldyB0
+aGUgTWFuYWdlIEdvb2dsZSBNZWV0IHNldHRpbmdzIGZvciB5b3VyIHVzZXJzICANCkhlbHAgQ2Vu
+dGVyIGFydGljbGUuDQoNClBvdGVudGlhbCBpbXBhY3Q6DQpGYWlsdXJlIHRvIGFkanVzdCB5b3Vy
+IHNldHRpbmdzIGJlZm9yZSBKYW51YXJ5IDQsIDIwMjcsIHdpbGwgcmVzdWx0IGluIHRoZSAgDQpm
+dWxsIGVtb2ppIHJlYWN0aW9uIHBpY2tlciBhdXRvbWF0aWNhbGx5IGJlY29taW5nIGF2YWlsYWJs
+ZSB0byBhbGwgdXNlcnMgIA0Kd2l0aGluIHlvdXIgZG9tYWluLg0KDQpUaW1lbGluZXM6DQpLZXkg
+aW1wbGVtZW50YXRpb24gZGF0ZXMgZm9yIHRoaXMgdXBkYXRlOg0KDQoNCkRlY2VtYmVyIDE0LCAy
+MDI2OiBBZG1pbiBjb25zb2xlIHNldHRpbmdzIGJlY29tZSBhdmFpbGFibGUgZm9yICANCmNvbmZp
+Z3VyYXRpb24gYWNyb3NzIGFsbCBkb21haW5zDQpKYW51YXJ5IDQsIDIwMjc6IEVuZC11c2VyIHJv
+bGxvdXQgYmVnaW5zIGFjcm9zcyBSYXBpZCBSZWxlYXNlIGFuZCBTY2hlZHVsZWQgIA0KUmVsZWFz
+ZSBkb21haW5zDQoNCkltcGFjdGVkIGN1c3RvbWVycy9hY2NvdW50czoNCg0KDQpCdXNpbmVzczog
+QnVzaW5lc3MgU3RhcnRlcg0KRW50ZXJwcmlzZTogRW50ZXJwcmlzZSBTdGFydGVyDQpDb25zdW1l
+cjogR29vZ2xlIEFJIFBsdXMsIFBybywgYW5kIFVsdHJhOyB1c2VycyB3aXRoIHBlcnNvbmFsIEdv
+b2dsZSAgDQpBY2NvdW50cw0KT3RoZXIgRWRpdGlvbnM6IEZyb250bGluZSBTdGFydGVyLCBTdGFu
+ZGFyZCwgYW5kIFBsdXM7IEVzc2VudGlhbHMgU3RhcnRlciAgDQphbmQgRW50ZXJwcmlzZSBFc3Nl
+bnRpYWxzOyBJbmRpdmlkdWFsOyBOb25wcm9maXRzDQoNCk5vdGU6IEdvb2dsZSBXb3Jrc3BhY2Ug
+QnVzaW5lc3MgU3RhbmRhcmQsIEJ1c2luZXNzIFBsdXMsIEVudGVycHJpc2UgIA0KU3RhbmRhcmQs
+IGFuZCBFbnRlcnByaXNlIFBsdXMgYWxyZWFkeSBoYXZlIGFjY2VzcyB0byB0aGlzIGZlYXR1cmUu
+DQoNCldlIGFyZSBoZXJlIHRvIGhlbHANCg0KRm9yIGluc3RydWN0aW9ucywgcmVmZXIgdG8gdGhl
+IE1hbmFnZSBHb29nbGUgTWVldCBzZXR0aW5ncyBmb3IgeW91ciB1c2VycyAgDQpIZWxwIENlbnRl
+ciBhcnRpY2xlLg0KDQpUaGFua3MgZm9yIGNob29zaW5nIEdvb2dsZSBXb3Jrc3BhY2UuDQoNCuKA
+kyBUaGUgR29vZ2xlIFdvcmtzcGFjZSBUZWFtDQoNCg0KDQrCqSAyMDI2IEdvb2dsZSBMTEMgMTYw
+MCBBbXBoaXRoZWF0cmUgUGFya3dheSwgTW91bnRhaW4gVmlldywgQ0EgOTQwNDMNCg0KWW91IGhh
+dmUgcmVjZWl2ZWQgdGhpcyBpbXBvcnRhbnQgdXBkYXRlIGFib3V0IHlvdXIgR29vZ2xlIFdvcmtz
+cGFjZSBhY2NvdW50ICANCmJlY2F1c2UgeW91IGRlc2lnbmF0ZWQgdGhpcyBlbWFpbCBhZGRyZXNz
+IGFzIGEgcHJpbWFyeSBvciBzZWNvbmRhcnkgY29udGFjdCAgDQpmb3IgbWFuZGF0b3J5IHNlcnZp
+Y2UgY29tbXVuaWNhdGlvbnMgaW4geW91ciBHb29nbGUgQWRtaW4gY29uc29sZSBwcm9maWxlLg0K
+DQoNClR3aXR0ZXIgRmFjZWJvb2sgTGlua2VkSW4gWW91VHViZQ0KDQoNCg0K
+--000000000000b9d15206629b3c40
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+<!doctype html public "- / / w3c / / dtd html 4.01 transitional / / en" "ht=
+tp: / / www.w3.org / tr / html4 / loose.dtd">
+
+<html>
+<head></head>
+<body bgcolor=3D#f8f9fa style=3D"width: 100%; margin:0; padding:0 !importan=
+t; background-color: #f8f9fa;">
+<center style=3D"width: 100%; table-layout: fixed;">
+
+<!--START OF MAIN CONTAINER-->
+<table align=3Dcenter bgcolor=3D#FFFFFF border=3D0 cellpadding=3D0 cellspac=
+ing=3D0 style=3D"max-width:600px; width:600px; Margin: 0 auto; " width=3D60=
+0>
+<!--START OF CONTENT CONTAINER-->
+<tr>
+<td align=3Dcenter bgcolor=3D#ffffff class=3DmktoContainer id=3Dcontent_con=
+tainer style=3D"background-color: #ffffff; " valign=3Dtop>
+ =20
+<!--LOGO CONTAINER-->
+<table align=3Dcenter border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"m=
+ax-width:600px; width:100%; background: #f8f9fa; " width=3D600>
+<tbody>
+<tr>
+ =20
+<td height=3D80 style=3D"padding:0 24px 0 30px; height: 80px; vertical-alig=
+n: middle; text-align: left" valign=3Dmiddle>
+  <!--Change this logo accordingly baseD on the MSA requirement-->
+<span style=3D"font-family: Roboto, Arial, sans-serif; font-size: 14px; col=
+or: #000000;"> </span>
+<div style=3D"padding-top: 22px; padding-bottom: 6px; border-bottom-style: =
+solid; border-bottom-color: #dcdcdc; border-bottom-width: 1px" width=3D100%=
+><span style=3D"font-family: Roboto, Arial, sans-serif; font-size: 14px; co=
+lor: #000000;"><img alt=3D"Google Workspace logo" border=3D0 src=3Dhttp://s=
+ervices.google.com/fh/files/emails/google_workspace_750x96px_gray_lockup_go=
+ogle_product_624x96px_clr.png style=3D"display: block;" title=3DGoogle widt=
+h=3D250> </span></div>
+<span style=3D"font-family: Roboto, Arial, sans-serif; font-size: 14px; col=
+or: #000000;"> <!-- This is the beginning of the subject --> </span> <!-- G=
+OOGLE WORKSPACE (KEEP/DELETE AS NECESSARY) -->
+
+
+</td>
+</tr>
+</tbody>
+</table>
+<!-- END OF LOGO CONTAINER-->
+<!--START OF PREHEADER-->
+
+<!-- Include the Pre-header snippet, copy HTML from TEMPLATE SNIPPET ID 916=
+0213 and add the pre-header text-->
+<div style=3D"height:0px; font-size:0px; max-height:0px; min-height: 0px; l=
+ine-height:0px; width: 100%; color: #fff; display:none;">Full emoji reactio=
+ns will be enabled by default.</div>
+<!--END OF PREHEADER-->
+
+
+
+<table align=3Dcenter border=3D0 cellpadding=3D0 cellspacing=3D0 class=3Dmk=
+toModule id=3DbodyCopyModule role=3Dpresentation style=3D"max-width:600px; =
+width:100%;" width=3D600>
+<tbody>
+<tr>
+
+<td style=3D"font-family: Roboto,Arial,sans-serif; font-size: 14px; line-he=
+ight: 24px; color: #3C4043; margin: 0; padding: 0; text-align: left; paddin=
+g:8px 50px 8px 50px;" valign=3Dtop>
+
+<!--START OF MSA ADMIN MESSAGE-->
+ =20
+
+<p><em>=EB=B2=88=EC=97=AD=EC=9D=B4 =EC=A0=9C=EA=B3=B5=EB=90=98=EB=8A=94 =EB=
+=8C=80=EB=A1=9C =EA=B3=84=EC=A0=95=EC=9D=98 =EA=B8=B0=EB=B3=B8 =EC=96=B8=EC=
+=96=B4=EB=A1=9C =EC=9E=91=EC=84=B1=EB=90=9C =EC=9D=B4 =EB=A9=94=EC=8B=9C=EC=
+=A7=80=EC=9D=98 =EC=82=AC=EB=B3=B8=EC=9D=84 =EB=B3=B4=EB=82=B4=EB=93=9C=EB=
+=A6=AC=EA=B2=A0=EC=8A=B5=EB=8B=88=EB=8B=A4. =EC=9D=B4 =EC=A0=88=EC=B0=A8=EB=
+=8A=94 =EC=98=81=EC=97=85=EC=9D=BC =EA=B8=B0=EC=A4=80 3=EC=9D=BC =EC=A0=95=
+=EB=8F=84 =EC=86=8C=EC=9A=94=EB=90=A9=EB=8B=88=EB=8B=A4.</em></p>
+ <!-- INCIDENT MSAS ONLY (KEEP/DELETE AS NECESSARY) -->
+
+<p>Dear administrator,</p>
+
+<p>You are receiving this communication because you are a <strong>Google Wo=
+rkspace</strong> administrator. We are writing to notify you that starting =
+<strong>January 4, 2027</strong>, the full emoji reaction picker in <strong=
+>Google Meet</strong> will be enabled by default for your organization.</p>
+
+<p>We have provided details below so you can prepare your organization or a=
+djust your settings ahead of the rollout.</p>
+
+<h3>What this means for your organization</h3>
+
+<p><strong>Key changes:</strong><br>
+  The full emoji reaction picker in Google Meet will be turned on by defaul=
+t for users in your organization starting <strong>January 4, 2027</strong>,=
+ unless you disable the setting in the <strong>Google Admin console</strong=
+> before the rollout begins.</p>
+
+<p><strong>Potential impact:</strong><br>
+  The full emoji reaction picker expands Google Meet reactions from the sta=
+ndard set to the full Unicode emoji library on the web and Android. This fe=
+ature was <a href=3Dhttps://c.gle/AOA7T2UdKntXXdAmBZb9p1uc146MWw5H7pLTYQMTb=
+r-b662Xt86FmQnaxM199t3TbrPbZHf8gXEkkKecWrPQvwRfi1YdjRrN8fjxTjhY-64-r3YcY9r1=
+OnM8yugxEEPUcUwACLN3pPQzb8BZ0FiguwyIZZoib-VozjPfoIufsArErOkUWFV4FO6_r1S4dgO=
+gmKI44ABi target=3D_blank>previously launched in November 2025</a> to the <=
+strong>Business Standard, Business Plus, Enterprise Standard</strong>, and =
+<strong>Enterprise Plus</strong> editions.</p>
+
+<p>Please note how the feature works across meetings and devices:</p>
+
+<ul>
+  <li><strong>Meeting-level availability:</strong> When enabled for a meeti=
+ng organizer=E2=80=99s account, all participants and external guests in tha=
+t meeting can send reactions from the full emoji set unless the host turns =
+the option off.</li>
+  <li><strong>Host controls:</strong> Meeting hosts and co-hosts can <a hre=
+f=3Dhttps://c.gle/AOA7T2UAPLpPHHE201O7NHhc1uiw41SVpNySiN1Yzi-gtCdW6MmwKi1lY=
+viCwe1NYY3swQVKyXr6ZFEye1X3UNLkQRvMhs8NedVbaXh9oc7rQuSEin2x_yAyLDbGFw9OB45p=
+h5a7KIN0hWpDthJA_g target=3D_blank>turn off the full emoji picker</a> for a=
+n individual meeting while keeping the standard limited reaction bar.</li>
+  <li><strong>Device and format limitations:</strong> Google Meet hardware =
+devices and live stream viewers can view extended reactions but continue se=
+nding from the standard set. Organizational custom emojis are not supported=
+.</li>
+</ul>
+
+<h3>What you need to do</h3>
+
+<p><strong>Action required before January 4, 2027:</strong><br>
+  Review your organization settings to ensure your preferred configuration =
+is in place:</p>
+
+<ol>
+  <li><strong>Maintain default configuration:</strong> If you want users to=
+ have access to the full emoji reaction picker, you do not need to take any=
+ action.</li>
+  <li><strong>Disable the feature:</strong> If you prefer to disable full e=
+moji reactions, sign in to the Google Admin console and navigate to <strong=
+><em>Apps &gt; Google Workspace &gt; Google Meet &gt; Meet settings</em></s=
+trong> to turn off the setting for your domain, organizational unit, or gro=
+up.
+    <ul>
+      <li>For instructions, review the <a href=3Dhttps://c.gle/AOA7T2VUTG4a=
+5JJUCigKIKD5Mu9pjfbPR8gDqEXM2kNvsBIMv0bE8PcHmThUkpsHHGM2LtUS0JdgnuSxmjUPS4u=
+vwNSu4_7oli95It3rMt8Fa6p6-j2bbZ_78e5yNGQ_qv1aHu_meZ0ptXxQ target=3D_blank>M=
+anage Google Meet settings for your users</a> Help Center article.</li>
+    </ul>
+  </li>
+</ol>
+<strong>Potential impact:</strong>
+
+<p>Failure to adjust your settings before <strong>January 4, 2027</strong>,=
+ will result in the full emoji reaction picker automatically becoming avail=
+able to all users within your domain.</p>
+
+<p><strong>Timelines:</strong><br>
+  Key implementation dates for this update:</p>
+
+<ul>
+  <li><strong>December 14, 2026:</strong> Admin console settings become ava=
+ilable for configuration across all domains</li>
+  <li><strong>January 4, 2027:</strong> End-user rollout begins across Rapi=
+d Release and Scheduled Release domains</li>
+</ul>
+
+<p><strong>Impacted customers/accounts:</strong></p>
+
+<ul>
+  <li><strong>Business:</strong> Business Starter</li>
+  <li><strong>Enterprise:</strong> Enterprise Starter</li>
+  <li><strong>Consumer:</strong> Google AI Plus, Pro, and Ultra; users with=
+ personal Google Accounts</li>
+  <li><strong>Other Editions:</strong> Frontline Starter, Standard, and Plu=
+s; Essentials Starter and Enterprise Essentials; Individual; Nonprofits</li=
+>
+</ul>
+
+<p><strong>Note:</strong> Google Workspace Business Standard, Business Plus=
+, Enterprise Standard, and Enterprise Plus already have access to this feat=
+ure.</p>
+
+<h3>We are here to help</h3>
+
+<p>For instructions, refer to the <a href=3Dhttps://c.gle/AOA7T2VUTG4a5JJUC=
+igKIKD5Mu9pjfbPR8gDqEXM2kNvsBIMv0bE8PcHmThUkpsHHGM2LtUS0JdgnuSxmjUPS4uvwNSu=
+4_7oli95It3rMt8Fa6p6-j2bbZ_78e5yNGQ_qv1aHu_meZ0ptXxQ target=3D_blank>Manage=
+ Google Meet settings for your users</a> Help Center article.</p>
+
+<p>Thanks for choosing Google Workspace.</p>
+
+<p>=E2=80=93<strong> The Google Workspace Team</strong></p>
+
+
+<!--END OF MSA ADMIN MESSAGE-->
+</td>
+ =20
+</tr>
+</tbody>
+</table>
+
+<!--START OF FEEDBACK FORM-->
+<!-- Include the Customer feedback form snippet, copy HTML from TEMPLATE SN=
+IPPET ID coco/7501725 and add relevant links -->
+<!--END OF FEEDBACK FORM-->
+ =20
+<div>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 class=3Dwidth100 role=3Dp=
+resentation>
+<tbody>
+<tr>
+<th class=3D"width100 mobile-block prefooter-parent" style=3D"text-align: l=
+eft;">
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation>
+<tbody>
+<tr>
+<td dir=3Dltr></td>
+<!--IMPORTANT LINK SECTION || Remove if Necessary-->
+<!--
+<td align=3D"middle" dir=3D"ltr" style=3D"width: 24px;" width=3D"24"></td>
+<td dir=3D"ltr" style=3D"white-space: nowrap; padding-left: 7px;"><a href=
+=3D"" style=3D"font-family: 'Google Sans',Roboto,Arial,sans-serif; font-siz=
+e: 14px; font-weight: 400; line-height: 18px; color: #1a73e8; margin: 0; pa=
+dding: 0; text-align: left; text-decoration: none;">Important Link 1</a></t=
+d>
+</tr>
+</tbody>
+</table> </th>
+<th class=3D"hom" style=3D"width: 37px; min-width: 20px;"> </th>
+<th class=3D"width100 mobile-block prefooter-parent" style=3D"text-align: l=
+eft;">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentatio=
+n">
+<tbody>
+<tr>
+<td align=3D"middle" dir=3D"ltr" style=3D"width: 24px;" width=3D"24"></td>
+<td dir=3D"ltr" style=3D"white-space: nowrap; padding-left: 7px;"><a href=
+=3D"" style=3D"font-family: 'Google Sans',Roboto,Arial,sans-serif; font-siz=
+e: 14px; font-weight: 400; line-height: 18px; color: #1a73e8; margin: 0; pa=
+dding: 0; text-align: left; text-decoration: none;">Important Link 2</a></t=
+d>
+</tr>
+</tbody>
+</table> </th>
+<th class=3D"hom" style=3D"width: 37px; min-width: 20px;"> </th>
+<th class=3D"width100 mobile-block" style=3D"text-align: left;">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentatio=
+n">
+<tbody>
+<tr>
+<td align=3D"middle" dir=3D"ltr" style=3D"width: 24px;" width=3D"24"></td>
+<td dir=3D"ltr" style=3D"white-space: nowrap; padding-left: 7px;"><a href=
+=3D"" style=3D"font-family: 'Google Sans',Roboto,Arial,sans-serif; font-siz=
+e: 14px; font-weight: 400; line-height: 18px; color: #1a73e8; margin: 0; pa=
+dding: 0; text-align: left; text-decoration: none;">Important Link 3</a></t=
+d>-->
+<!--IMPORTANT LINK SECTION-->
+</tr>
+</tbody>
+</table> </th>
+</tr>
+</tbody>
+</table>
+</div> </td>
+</tr>
+</tbody>
+</table>
+<table align=3Dcenter border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"m=
+ax-width:600px; width:100%; background: #f8f9fa;" width=3D600>
+<tbody>
+<tr>
+<td style=3D"padding: 24px 50px 0 50px;" valign=3Dtop>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"max-width:600px; width:100%;" width=3D600>
+<tbody>
+<tr>
+<td>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"width: 100%; ">
+<tbody>
+<tr>
+<td align=3Dleft dir=3Dltr style=3D"padding-bottom: 0px;">
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"width: 100%; pad=
+ding-bottom: 1px;" width=3D100%>
+<tbody>
+<tr>
+<td align=3Dleft dir=3Dltr style=3D"vertical-align: middle;" valign=3Dmiddl=
+e> <img height=3D28 src=3Dhttps://services.google.com/fh/files/emails/googl=
+e_plain_gray.png style=3D"width: 86px; display: block; margin: 0; border: n=
+one; " width=3D86> </td>
+<td align=3Dright dir=3Dltr style=3D"vertical-align: middle; mso-hide: none=
+; " valign=3Dmiddle> <img src=3Dhttps://services.google.com/fh/files/emails=
+/gws_hero_icon.png display: block; margin: 0; border: none; mso-hide: none;=
+;" width=3D137> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+<tr>
+<td dir=3Dltr style=3D"margin: 0; color: #5F6368; font-family: Roboto,Arial=
+,sans-serif; font-size: 12px; font-weight: 400; line-height: 18px; margin: =
+0; padding: 0; text-align: left; padding-bottom: 18px;">
+<div>
+<div style=3D"font-size: 10px; color: #666666; padding-top: 8px; border-top=
+-style: solid; border-top-color: #dcdcdc; border-top-width: 0px">
+  <p>
+    <!--START OF FOOTER-->
+<div style=3D"font-size: 10px; color: #666666; padding-top: 8px; border-top=
+-style: solid; border-top-color: #dcdcdc; border-top-width: 1px">
+  <p>=C2=A9 2026=C2=A0Google LLC 1600 Amphitheatre Parkway, Mountain View, =
+CA 94043</p>
+
+  <p><i>You have received this important update about your Google Workspace=
+ account because you designated this email address as a primary or secondar=
+y contact for mandatory service communications in your <a href=3Dhttps://c.=
+gle/AOA7T2XsffLNBrQ0ZNpAlmy6-cJxR8cmIic5BJrLolMzQXoY7g2OL6q2hl_FUSMuzD3zmR6=
+ywvu1rM3ceuiGIoB4wY-eSKNb0_LVGJSyMoOWgKqrMxOskaA target=3D_blank>Google Adm=
+in console</a> profile.</i></p>
+</div>
+    <!--END OF FOOTER-->
+  </p>
+</div></td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+<tr>
+<td style=3D"padding:0 50px 40px 35px;" valign=3Dtop>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"max-width:600px; width:100%;" width=3D600>
+<tbody>
+<tr>
+<td>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"width: 100%;">
+<tbody>
+<tr>
+<td align=3Dleft>
+<div>
+<table align=3Dleft border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"wid=
+th: auto;">
+<tbody>
+<tr>
+<!--START OF SOCIALS-->
+<td style=3D"width: 48px; font-family: Roboto,Arial,sans-serif;" width=3D48=
+><a href=3Dhttps://c.gle/AOA7T2XxV-nhkUnlsnJEpYJjHFf7TaP4SBtT32e4yww75l4Yxz=
+3INyaijbwi_v6A9IyTWJjpVis_T-t5OABvjEE43qU5qX1j9pfkXWzWh5IskV0jH6EP4rasWoacq=
+-w9fFSh7A><img alt=3DTwitter border=3D0 height=3D48 src=3Dhttps://services.=
+google.com/fh/files/misc/twitter_grey_a11y.png style=3D"height: 48px;"></a>=
+</td>
+<td style=3D"width: 48px; padding-left: 8px; font-family: Roboto,Arial,sans=
+-serif;" width=3D48><a href=3Dhttps://c.gle/AOA7T2VIXYwjmBiA7RncAuHGeZD904n=
+Ewpx5VobyIBu8_XJHspnQG-_0UzCW63IUC-XEV7VniNfVPMG0O5P6SsJGA7rKCRBoKxbUPlrZY8=
+RU-gQSIjT-OrZDWMLkEjwNM5gmxcekcXkomw><img alt=3DFacebook border=3D0 height=
+=3D48 src=3Dhttps://services.google.com/fh/files/misc/facebook_grey_a11y.pn=
+g style=3D"height: 48px;"></a></td>
+<td style=3D"width: 48px; padding-left: 8px; font-family: Roboto,Arial,sans=
+-serif;" width=3D48><a href=3Dhttps://c.gle/AOA7T2WoCNSaBvz_dLArbNEefePIuSm=
+BrLjr8xkS2x1IiixdZhWO2sDLQGa8EgFiWagwusdMBpSxpz_QqjmN3XzTznAU0wPE1Kd047WMpP=
+wwY1dXLAYx2k0HPEMCiPiYosV22pJlA76TauJeXICTtbo><img alt=3DLinkedIn border=3D=
+0 height=3D48 src=3Dhttps://services.google.com/fh/files/misc/linkedin_grey=
+_a11y.png style=3D"height: 48px;"></a></td>
+<td style=3D"width: 48px; padding-left: 8px; font-family: Roboto,Arial,sans=
+-serif;" width=3D48><a href=3Dhttps://c.gle/AOA7T2UZM03LgNUPk-FSDrRW2iy0u-a=
+J8c9mOYQ-BAMf9-t0TkeGTGzknLlHjbssC0DicvN0zwVy5eVorWJuD_necKznIt8VC08rcJhxKB=
+l5oAoK1Xx1su-yGLzIjLilhQxMxfjwefE><img alt=3DYouTube border=3D0 height=3D48=
+ src=3Dhttps://services.google.com/fh/files/misc/youtube_grey_a11y.png styl=
+e=3D"height: 48px;"></a>
+</td>
+<!--END OF SOCIALS-->
+</tr>
+</tbody>
+</table>
+</div> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<!--END OF CONTENT CONTAINER-->
+</table>
+<!--END OF MAIN CONTAINER-->
+</center>
+<img alt=3D"" height=3D1 width=3D3 src=3Dhttps://notifications.google.com/g=
+/img/AOA7T2VUSFsCpoom7iLp1gfc8gLSRz6FJDYutQH89mmjpYfFO7m0Wjr5GtOHsW92xqjsPJ=
+KkCgF84fzkJZAArloN5e1alFCBok_ewAm8twz9xoCuKqZxqx91gv1W6dBtUpuWmw1T-A.gif></=
+body>
+</html>
+
+--000000000000b9d15206629b3c40--

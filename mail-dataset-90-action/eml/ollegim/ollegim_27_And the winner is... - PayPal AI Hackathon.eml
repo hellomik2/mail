@@ -1,0 +1,803 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7108:8d86:b0:68e:eca1:d996 with SMTP id qs6csp875745gdb;
+        Mon, 21 Dec 2026 14:20:07 -0800 (PST)
+X-Received: by 2002:a17:90b:1847:b0:3b9:31dd:333f with SMTP id 98e67ed59e1d1-3bbbb483335mr177501a91.28.1797891607135;
+        Mon, 21 Dec 2026 14:20:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797891607; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pJBYlpnf6s/B1iEePR7IGQwmcQEgUu7+b5+OO8FVJXFq5i83KEHnKChevbokO+haDI
+         jM0goOxlk02H6/h/SUl89x7oKhC7/Z0Yuq8sZVYQQQxvTXC18KXRzzysPMQmAJKKcumR
+         W1FzllSn/BzQORrKBs+2tbg8XX32pFLMOmjatVk8ONAfDpQ1lKITqTvhiah71jvwWu/A
+         ID1Pd36FB4x5VhbsDSpHlGpCC+WwRMtEAUXuW1MPWh1hRcBwz9mJy4G9YylVC3Z5STlF
+         ZuJH8Qro0CTaA4pxi/q9KZN9f+rvSCWj9hZjB/QZvW7dN/Gnx7tcB9rTEcfVkVLWBMrp
+         vsMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=message-id:reply-to:to:from:subject:mime-version:date
+         :dkim-signature:dkim-signature;
+        bh=6weMQ1TPEQrBl60b3kILmFpZf8PYQQBCwCzzK6y2gtg=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=Vmn1mhnzhqY5MzhCzcHKALpl62atmx9i468SXaBR4Y4SovT8N4sy2kKmRAjbAHU+1V
+         ySifmSkNZ/hbi0AKwhKToYRu4b71lZU2xms51130RNGoc5B67b39fjSw5CSPjvFUm/QM
+         mjrsCAOuvSrrCKj2Vkbpft9fFRs+sJEByo1hVHQoHjuZUoguEHEBYkhCDbm1iks23CFV
+         HRG2WVRLvQ1XGRqdBB65wk3tE4FnPD26GqG+QkYouLZv9/wrWPLBdlqXu57cDWtUY0WT
+         nr0zxKlzp+Ky9oXwBkVqKuHJW6neULzSqrmEXIPxq8fqqb/O4ZGQ52xxZU2N5v3E1RwW
+         CM0Q==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@cio8.devpost.com header.s=krs header.b=gcaEDQKI;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=CYHghmwY;
+       spf=pass (google.com: domain of postmaster@cio8.devpost.com designates 69.72.44.6 as permitted sender) smtp.mailfrom=postmaster@cio8.devpost.com;
+       dmarc=pass (p=QUARANTINE sp=REJECT dis=NONE) header.from=devpost.com
+Return-Path: <postmaster@cio8.devpost.com>
+Received: from v56.v5e5d4d68.usw1.send.mailgun.net (v56.v5e5d4d68.usw1.send.mailgun.net. [69.72.44.6])
+        by mx.google.com with UTF8SMTPS id 98e67ed59e1d1-3b9b0e331c4si14601790a91.11.2026.12.21.14.20.06
+        for <ollegim@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 21 Dec 2026 14:20:07 -0800 (PST)
+Received-SPF: pass (google.com: domain of postmaster@cio8.devpost.com designates 69.72.44.6 as permitted sender) client-ip=69.72.44.6;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@cio8.devpost.com header.s=krs header.b=gcaEDQKI;
+       dkim=pass header.i=@mailgun.org header.s=mg header.b=CYHghmwY;
+       spf=pass (google.com: domain of postmaster@cio8.devpost.com designates 69.72.44.6 as permitted sender) smtp.mailfrom=postmaster@cio8.devpost.com;
+       dmarc=pass (p=QUARANTINE sp=REJECT dis=NONE) header.from=devpost.com
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=cio8.devpost.com; q=dns/txt; s=krs; t=1797891606; x=1797898806;
+ h=Message-Id: Reply-To: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=6weMQ1TPEQrBl60b3kILmFpZf8PYQQBCwCzzK6y2gtg=;
+ b=gcaEDQKICHJQ+o4jq1mQGiHzYLG3mvnsCDbjFPFVv2WPeYaWToqQIPIqGjXXUFN/NVOr+mJU8Yv4h5Bevc9gv3mwraKy8VEPHHVu2ACTSNMA+l0WYDnUnHMqHxtFO4q5CR9+ctGYO2M990vn4nKLU984kAVFAT4KL5OMARK+588=
+DKIM-Signature: a=rsa-sha256; v=1; c=relaxed/relaxed; d=mailgun.org; q=dns/txt; s=mg; t=1797891606; x=1797898806;
+ h=Message-Id: Reply-To: To: To: From: From: Subject: Subject: Content-Type: Mime-Version: Date: X-Feedback-Id: Sender;
+ bh=6weMQ1TPEQrBl60b3kILmFpZf8PYQQBCwCzzK6y2gtg=;
+ b=CYHghmwYmoAV+YJaISbKGyfu0aWLkKYZFbFH02fsRoO/8G7yuzIgZomUCTr+ULPNF4DuNG4vPYgRunH+QZbX5IXanuNiNqe/V33rrExvuNsuVjRHkrcbwy9cRI2fhTBep4StQ10gCuOglYO+miiTf9TWlQ6iYGsp6HJb5c1y5J4=
+X-Mailgun-Sid: WyI4YjYyNCIsIm9sbGVnaW1AZ21haWwuY29tIiwiYTNiMzk5Il0=
+X-Feedback-Id: postmaster@cio8.devpost.com::5e1538d704ac33c28233d67c:mailgun
+Received: by 488df2c1f3b4d453bbd9e3edbd20a9139ce0343e584b3384a2f0093fc326fce6 with HTTP
+ id 6b29a6159b1ecba8d30eaf03; Mon, 21 Dec 2026 22:20:05 GMT
+X-Mailgun-Sending-Ip: 69.72.44.6
+Date: Mon, 21 Dec 2026 22:20:05 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="38a8f43245803230f3a16f6b740ea16de89bbee740f66cdcbb49166a69c2"
+Subject: And the winner is... - PayPal AI Hackathon
+From: Devpost <support@devpost.com>
+To: ollegim@gmail.com
+X-Mailgun-Dkim: true
+X-Mailgun-Native-Send: true
+X-Mailgun-Track-Clicks: false
+X-Mailgun-Track-Opens: false
+X-Mailer: Customer.io (dgQIAQCq_pgFqv6YBQGimrDC4W8evHWy8Pbiu6Q=;
+ +https://whatis.customeriomail.com)
+Reply-To: "janet@devpost.com" <janet@devpost.com>
+X-Report-Abuse-To: badactor@customer.io
+X-Mailgun-Variables: {"email_id": "dgQIAQCq_pgFqv6YBQGimrDC4W8evHWy8Pbiu6Q="}
+Message-Id: <20261221222005.61eed5ba632bb169@cio8.devpost.com>
+
+--38a8f43245803230f3a16f6b740ea16de89bbee740f66cdcbb49166a69c2
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+
+( http://devpost.com )
+
+The judges have weighed in, and we're excited to share the news! Go to the
+PayPal AI Hackathon gallery
+( https://paypalaihackathon.devpost.com/project-gallery?ref_content=3Dwinne=
+r_announcement_email&ref_feature=3Dengagement&ref_medium=3Demail&utm_campai=
+gn=3Dwinner_announcement_email&utm_medium=3Demail&utm_source=3Dwinner_annou=
+ncement_email? ) to
+congratulate the winners and check out all of the awesome submissions.
+
+Even though the competition is over, you don't have to stop coding. Update =
+your
+portfolio
+( https://devpost.com/portfolio?ref_content=3Dwinner_announcement_email&ref=
+_feature=3Dportfolio&ref_medium=3Demail&utm_campaign=3Dwinner_announcement_=
+email&utm_medium=3Demail&utm_source=3Dwinner_announcement_email? ) to infor=
+m your followers about new
+projects and get feedback from fellow hackers.
+
+Questions?
+If you have any questions about the hackathon, please post on the discussio=
+n
+forum ( https://paypalaihackathon.devpost.com/forum_topics ).
+
+You received this email because you signed up for PayPal AI Hackathon. If y=
+ou're
+no longer participating, you can unregister here
+( https://paypalaihackathon.devpost.com/ ).
+
+=C2=A9 2026 Devpost, Inc. All rights reserved. Unsubscribe from these notif=
+ications
+( https://devpost.com/notification_subscriptions/tFGwO1_e4gGu27k_1kM9ng )
+--38a8f43245803230f3a16f6b740ea16de89bbee740f66cdcbb49166a69c2
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset="utf-8"
+
+<!DOCTYPE html><html><head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DUTF-8=
+"/>
+
+    <!-- Set iPhone viewport -->
+    <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=
+=3D1.0"/>
+
+    <!--
+    From Email on Acid:
+    http://www.emailonacid.com/blog/details/C13/ensure_that_your_entire_ema=
+il_is_rendered_by_default_in_the_iphone_ipad
+    Two ways to ensure that your entire email is rendered by default in the=
+ iPhone and iPad:
+    1. Make sure that you have a minimum of 1,019 characters before your cl=
+osing head tag
+    including spaces and carriage returns.
+    2. Another option is to remove your tags entirely.
+    Be careful with this solution, some email service providers might place=
+ head tags within your email dynamically.
+
+    Cupcake ipsum dolor sit. Amet sweet roll marzipan. Icing muffin croissa=
+nt chocolate cake topping.
+    Lemon drops powder macaroon caramels chupa chups gingerbread I love.
+    Candy canes croissant muffin I love faworki cake chocolate cake. Puddin=
+g candy canes I love.
+    Sesame snaps I love ice cream brownie sweet sugar plum. Wafer caramels =
+bear claw ice cream jujubes.
+    I love wypas chocolate cake tiramisu. Gingerbread wafer I love marzipan=
+ jelly-o.
+    Cotton candy I love apple pie brownie oat cake powder halvah bear claw =
+tart.
+    Bear claw sesame snaps chocolate I love icing macaroon pudding oat cake=
+ gingerbread.
+    I love donut applicake sugar plum I love cheesecake donut I love.
+    -->
+
+    <style type=3D"text/css">
+      @media only screen and (max-device-width: 480px) {
+        .w600 { width:300px !important; }
+        td img { max-width: 300px !important; }
+        #headerImage { max-width: 300px !important; }
+      }
+
+      /* Client-specific Styles */
+      #outlook a { padding: 0; } /* Force Outlook to provide a "view in bro=
+wser" button. */
+      body { width: 100% !important; } .ReadMsgBody { width: 100%; } .Exter=
+nalClass { width: 100%; } /* Force Hotmail to display emails at full width =
+*/
+      body { -webkit-text-size-adjust: none; } /* Prevent Webkit platforms =
+from changing default text sizes. */
+
+      /* Reset Styles */
+      body { margin: 0; padding: 0; }
+      img { border: 0; height: auto; line-height: 100%; outline: none; text=
+-decoration: none; }
+      table td { border-collapse: collapse; }
+      table td img { max-width: 560px; }
+      #backgroundTable { height: 100% !important; margin: 0; padding: 0; wi=
+dth: 100% !important; }
+
+      /* Template Styles */
+
+      /* /\/\/\/\/\/\/\/\/\/\ STANDARD STYLING: COMMON PAGE ELEMENTS /\/\/\=
+/\/\/\/\/\/\/\ */
+
+      /**
+      * @tab Page
+      * @section background color
+      * @tip Set the background color for your email. You may want to choos=
+e one that matches your company's branding.
+      * @theme page
+      */
+      body, #backgroundTable {
+        background-color: #ffffff;
+        color: #575553;
+        font-family: sans-serif;
+        font-size: 14px;
+        line-height: 150%;
+        text-align: left;
+      }
+
+      /**
+      * @tab Page
+      * @section email border
+      * @tip Set the border for your email.
+      */
+      #templateContainer {
+        border:  none;
+      }
+
+      /**
+      * @tab Page
+      * @section heading 1
+      * @tip Set the styling for all first-level headings in your emails. T=
+hese should be the largest of your headings.
+      * @style heading 1
+      */
+      h1, .h1 {
+        color: #003e54;
+        display: block;
+        font-family: sans-serif;
+        font-size: 26px;
+        font-weight: bold;
+        line-height: 100%;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 12px;
+        margin-left: 0;
+        text-align: left;
+      }
+
+      /**
+      * @tab Page
+      * @section heading 2
+      * @tip Set the styling for all second-level headings in your emails.
+      * @style heading 2
+      */
+      h2, .h2 {
+        color: #003e54;
+        display: block;
+        font-family: sans-serif;
+        font-size: 24px;
+        font-weight: bold;
+        line-height: 100%;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 10px;
+        margin-left: 0;
+        text-align: left;
+      }
+
+      /**
+      * @tab Page
+      * @section heading 3
+      * @tip Set the styling for all third-level headings in your emails.
+      * @style heading 3
+      */
+      h3, .h3 {
+        color: #003e54;
+        display: block;
+        font-family: sans-serif;
+        font-size: 22px;
+        font-weight: bold;
+        line-height: 100%;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 10px;
+        margin-left: 0;
+        text-align: left;
+      }
+
+      /**
+      * @tab Page
+      * @section heading 4
+      * @tip Set the styling for all fourth-level headings in your emails.
+      * @style heading 4
+      */
+      h4, .h4 {
+        color: #003e54;
+        display: block;
+        font-family: sans-serif;
+        font-size: 20px;
+        font-weight: bold;
+        line-height: 100%;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 10px;
+        margin-left: 0;
+        text-align: left;
+      }
+      /**
+      * @tab Page
+      * @section heading 4
+      * @tip Set the styling for all fourth-level headings in your emails.
+      * @style heading 4
+      */
+      h5, .h5 {
+        color: #003e54;
+        display: block;
+        font-family: sans-serif;
+        font-size: 18px;
+        font-weight: bold;
+        line-height: 100%;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 10px;
+        margin-left: 0;
+        text-align: left;
+      }
+
+      /**
+      * @tab Page
+      * @section heading 4
+      * @tip Set the styling for all sixth-level headings in your emails. T=
+hese should be the smallest of your headings.
+      * @style heading 4
+      */
+      h6, .h6 {
+        color: #003e54;
+        display: block;
+        font-family: sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        line-height: 100%;
+        margin-top: 0;
+        margin-right: 0;
+        margin-bottom: 10px;
+        margin-left: 0;
+        text-align: left;
+      }
+
+      ul {
+        margin-top: 0;
+        margin-bottom: 0;
+      }
+
+      /* /\/\/\/\/\/\/\/\/\/\ STANDARD STYLING: HEADER /\/\/\/\/\/\/\/\/\/\=
+ */
+
+      /**
+      * @tab Header
+      * @section header style
+      * @tip Set the background color and border for your email's header ar=
+ea.
+      * @theme header
+      */
+      #templateHeader {
+        background-color: #ffffff;
+        border-bottom: 0;
+      }
+
+      /**
+      * @tab Header
+      * @section header text
+      * @tip Set the styling for your email's header text. Choose a size an=
+d color that is easy to read.
+      */
+      .headerContent {
+        color: #202020;
+        font-family: sans-serif;
+        font-size: 34px;
+        font-weight: bold;
+        line-height: 100%;
+        padding: 18px 0 20px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      /**
+      * @tab Header
+      * @section header link
+      * @tip Set the styling for your email's header links. Choose a color =
+that helps them stand out from your text.
+      */
+      .headerContent a:link, .headerContent a:visited, /* Yahoo! Mail Overr=
+ide */ .headerContent a .yshortcuts /* Yahoo! Mail Override */ {
+        color: #2d9eb2;
+        display: block;
+        font-weight: normal;
+        margin-right: 20px;
+        text-decoration: underline;
+      }
+
+      #headerImage {
+        height: auto;
+        max-width: 600px;
+      }
+
+      #templateHeader.withChallengeLogo .headerContent {
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      #challengeLogo {
+        background: white;
+        padding: 10px;
+      }
+
+      #challengeLogo img {
+        max-width: 600px;
+        max-height: 100px;
+      }
+
+      /* /\/\/\/\/\/\/\/\/\/\ STANDARD STYLING: MAIN BODY /\/\/\/\/\/\/\/\/=
+\/\ */
+
+      /**
+      * @tab Body
+      * @section body style
+      * @tip Set the background color for your email's body area.
+      */
+      #templateBody {
+        background-color: #FFFFFF;
+      }
+
+      /**
+      * @tab Body
+      * @section body text
+      * @tip Set the styling for your email's main content text. Choose a s=
+ize and color that is easy to read.
+      * @theme main
+      */
+
+      td.bodyContent {
+        padding: 20px 0;
+      }
+
+      .bodyContent div {
+        color: #575553;
+        font-family: sans-serif;
+        font-size: 14px;
+        line-height: 150%;
+        text-align: left;
+      }
+
+      /**
+      * @tab Body
+      * @section body link
+      * @tip Set the styling for your email's main content links. Choose a =
+color that helps them stand out from your text.
+      */
+      .bodyContent div a:link, .bodyContent div a:visited, /* Yahoo! Mail O=
+verride */ .bodyContent div a .yshortcuts /* Yahoo! Mail Override */ {
+        color: #2d9eb2 !important;
+        font-weight: normal;
+        text-decoration: none;
+      }
+
+      .bodyContent div a b,
+      .bodyContent div a strong {
+        color: #2d9eb2 !important;
+      }
+
+      /**
+      * @tab Body
+      * @section body strong text
+      * @tip Set the styling for your email's main content strong text. Cho=
+ose a color that helps them stand out from your text.
+      * @theme strong body text
+      */
+      .bodyContent div strong,
+      .bodyContent div b {
+        color: #575553;
+      }
+
+      /**
+      * @tab Body
+      * @section body small text
+      * @tip Set the styling for your email's main content small text.
+      * @theme small body text
+      */
+      .bodyContent.small div {
+        font-size: 11px;
+      }
+
+      .bodyContent div p.disclaimer {
+        color: #999794;
+        font-size: 12px;
+        line-height: 18px;
+      }
+
+      .bodyContent img {
+        display: inline;
+        height: auto;
+      }
+
+      /**
+      * @tab Body
+      * @section body separator style
+      * @tip Set the style for body separators.
+      */
+      .bodySeparator {
+        background-color: #ffffff;
+        color: #003e54;
+        display: block;
+        font-family: sans-serif;
+        font-size: 16px;
+        font-weight: bold;
+        line-height: 100%;
+        margin: 0;
+        text-align: left;
+      }
+
+      .bodySeparator td {
+        padding-left: 0;
+        padding-right: 0;
+      }
+
+      /* /\/\/\/\/\/\/\/\/\/\ STANDARD STYLING: FOOTER /\/\/\/\/\/\/\/\/\/\=
+ */
+
+      /**
+      * @tab Footer
+      * @section footer style
+      * @tip Set the background color and top border for your email's foote=
+r area.
+      * @theme footer
+      */
+      #templateFooter {
+        background-color: #ffffff;
+        border-top: 0;
+      }
+
+      td.footerContent {
+        border-top: 2px solid #e6e6e6;
+        padding: 20px 0;
+      }
+
+      .footerContent td {
+        padding: 0;
+
+      }
+
+      /**
+      * @tab Footer
+      * @section footer text
+      * @tip Set the styling for your email's footer text. Choose a size an=
+d color that is easy to read.
+      * @theme footer
+      */
+      .footerContent,
+      .footerContent td {
+        color: #999794;
+        font-family: sans-serif;
+        font-size: 12px;
+        line-height: 18px;
+        text-align: left;
+      }
+
+      /**
+      * @tab Footer
+      * @section footer link
+      * @tip Set the styling for your email's footer links. Choose a color =
+that helps them stand out from your text.
+      */
+      .footerContent a:link, .footerContent a:visited, /* Yahoo! Mail Overr=
+ide */ .footerContent a .yshortcuts /* Yahoo! Mail Override */ {
+        color: #999794;
+        font-weight: normal;
+        text-decoration: underline;
+      }
+
+      .footerContent img {
+        display: inline;
+      }
+
+      /**
+      * @tab Footer
+      * @section utility bar style
+      * @tip Set the background color and border for your email's footer ut=
+ility bar.
+      * @theme footer
+      */
+      #utility {
+        background-color: #FFFFFF;
+        border: 0;
+      }
+
+      /**
+      * @tab Footer
+      * @section utility bar style
+      * @tip Set the background color and border for your email's footer ut=
+ility bar.
+      */
+      #utility div {
+        text-align: center;
+      }
+
+      /* /\/\/\/\/\/\/\/\/\/\ STANDARD STYLING: CONVERSATION HISTORY /\/\/\=
+/\/\/\/\/\/\/\ */
+
+      .message {
+        font-size: 12px;
+        text-align:  left;
+      }
+
+      .message .info {
+        color: #999794;
+        font-style: italic;
+        text-align: left;
+      }
+
+      .message .info.right {
+        text-align: right;
+      }
+
+      .message a:link, .message a:visited, /* Yahoo! Mail Override */ .mess=
+age a .yshortcuts /* Yahoo! Mail Override */ {
+        color: #2d9eb2;
+        font-weight: bold;
+        text-decoration: none;
+      }
+
+      .message .top {
+        line-height:  100%;
+        vertical-align:  top;
+        padding-bottom:  8px;
+      }
+
+      .messageSeparator td {
+        background-color: #ffffff;
+      }
+
+      /* -------------------------------------------
+          PHONE
+      -------------------------------------------- */
+      @media only screen and (max-width: 600px) {
+
+        #backgroundTable {
+          padding: 0 10px;
+        }
+
+      }
+    </style>
+  </head>
+  <body leftmargin=3D"0" marginwidth=3D"0" topmargin=3D"0" marginheight=3D"=
+0" offset=3D"0" style=3D"-webkit-text-size-adjust: none; margin: 0; padding=
+: 0; background-color: #ffffff; color: #575553; font-family: sans-serif; fo=
+nt-size: 14px; line-height: 150%; text-align: left; width: 100% !important;=
+" bgcolor=3D"#ffffff">
+    <center>
+      <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" height=3D"100=
+%" width=3D"100%" id=3D"backgroundTable" style=3D"margin: 0; padding: 0; ba=
+ckground-color: #ffffff; color: #575553; font-family: sans-serif; font-size=
+: 14px; line-height: 150%; text-align: left; height: 100% !important; width=
+: 100% !important;" bgcolor=3D"#ffffff">
+        <tbody><tr>
+          <td align=3D"center" valign=3D"top" style=3D"border-collapse: col=
+lapse;">
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"600" id=3D"templateContainer" class=3D"w600" style=3D"border: none;">
+              <tbody><tr>
+                <td valign=3D"top" style=3D"border-collapse: collapse;">
+
+                  <!-- // Begin Template Header \\ -->
+                  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"600" id=3D"templateHeader" class=3D"w600" style=3D"background-color=
+: #ffffff; border-bottom: 0;" bgcolor=3D"#ffffff">
+                    <tbody><tr>
+                      <td class=3D"headerContent" style=3D"border-collapse:=
+ collapse; color: #202020; font-family: sans-serif; font-size: 34px; font-w=
+eight: bold; line-height: 100%; padding: 18px 0 20px; text-align: left; ver=
+tical-align: top;" align=3D"left" valign=3D"top">
+                        <a href=3D"https://e.customeriomail.com/e/c/eyJlbWF=
+pbF9pZCI6ImRnUUlBUUNxX3BnRnF2NllCUUdpbXJEQzRXOGV2SFd5OFBiaXU2UT0iLCJocmVmIj=
+oiaHR0cDovL2RldnBvc3QuY29tIiwiaW50ZXJuYWwiOiIwOGViMDI5YTI4YWFmZTk4MDUiLCJsa=
+W5rX2lkIjo2NTUxNTg3fQ/0c381c2ec2cb69614f8306fdb5d07d35ab18bd039ca93d9d874e0=
+02a2c325d8c" style=3D"border: none;" target=3D"_blank"><img src=3D"https://=
+challengepost-assets.s3.amazonaws.com/emails/devpost-email-logo.png" height=
+=3D"30" style=3D"line-height: 100%; outline: none; text-decoration: none; m=
+ax-width: 560px; margin: 0; padding: 0; border: none; height: 30px;"/></a>
+                      </td>
+                    </tr>
+                  </tbody></table>
+                  <!-- // End Template Header \\ -->
+
+                </td>
+              </tr>
+              <tr>
+                <td align=3D"center" valign=3D"top" style=3D"border-collaps=
+e: collapse;">
+
+                  <!-- // Begin Template Body \\ -->
+                  <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" w=
+idth=3D"600" id=3D"templateBody" class=3D"w600" style=3D"background-color: =
+#FFFFFF;" bgcolor=3D"#FFFFFF">
+                    <tbody><tr>
+                      <td valign=3D"top" style=3D"border-collapse: collapse=
+;">
+
+                        <!-- // Begin Module: Standard Content \\ -->
+                        <table border=3D"0" cellpadding=3D"0" cellspacing=
+=3D"0" width=3D"100%">
+                          <tbody><tr>
+                            <td valign=3D"top" class=3D"bodyContent" style=
+=3D"border-collapse: collapse; padding: 20px 0;">
+                              <div style=3D"color: #575553; font-family: sa=
+ns-serif; font-size: 14px; line-height: 150%; text-align: left;" align=3D"l=
+eft">
+                               =20
+
+<!--<h1><a target=3D"_blank" href=3D"https://paypalaihackathon.devpost.com/=
+updates/46743-and-the-winner-is" data-cio-tag-base64=3D"e3tldmVudC51cGRhdGV=
+fdXJsfX0=3D">And the winner is...</a></h1>-->
+
+<p>The judges have weighed in, and we're excited to share the news! Go to t=
+he PayPal AI Hackathon <a href=3D"https://e.customeriomail.com/e/c/eyJlbWFp=
+bF9pZCI6ImRnUUlBUUNxX3BnRnF2NllCUUdpbXJEQzRXOGV2SFd5OFBiaXU2UT0iLCJocmVmIjo=
+iaHR0cHM6Ly9wYXlwYWxhaWhhY2thdGhvbi5kZXZwb3N0LmNvbS9wcm9qZWN0LWdhbGxlcnk_cm=
+VmX2NvbnRlbnQ9d2lubmVyX2Fubm91bmNlbWVudF9lbWFpbFx1MDAyNnJlZl9mZWF0dXJlPWVuZ=
+2FnZW1lbnRcdTAwMjZyZWZfbWVkaXVtPWVtYWlsXHUwMDI2dXRtX2NhbXBhaWduPXdpbm5lcl9h=
+bm5vdW5jZW1lbnRfZW1haWxcdTAwMjZ1dG1fbWVkaXVtPWVtYWlsXHUwMDI2dXRtX3NvdXJjZT1=
+3aW5uZXJfYW5ub3VuY2VtZW50X2VtYWlsPyIsImludGVybmFsIjoiMDhlYjAyOWEyOGFhZmU5OD=
+A1In0/60b8f7d54764461e86a58e4900900fa94a013438af32d794d68afb891aadcb64">gal=
+lery</a> to congratulate the winners and check out all of the awesome submi=
+ssions.</p>
+<p>Even though the competition is over, you don't have to stop coding. <a h=
+ref=3D"https://e.customeriomail.com/e/c/eyJlbWFpbF9pZCI6ImRnUUlBUUNxX3BnRnF=
+2NllCUUdpbXJEQzRXOGV2SFd5OFBiaXU2UT0iLCJocmVmIjoiaHR0cHM6Ly9kZXZwb3N0LmNvbS=
+9wb3J0Zm9saW8_cmVmX2NvbnRlbnQ9d2lubmVyX2Fubm91bmNlbWVudF9lbWFpbFx1MDAyNnJlZ=
+l9mZWF0dXJlPXBvcnRmb2xpb1x1MDAyNnJlZl9tZWRpdW09ZW1haWxcdTAwMjZ1dG1fY2FtcGFp=
+Z249d2lubmVyX2Fubm91bmNlbWVudF9lbWFpbFx1MDAyNnV0bV9tZWRpdW09ZW1haWxcdTAwMjZ=
+1dG1fc291cmNlPXdpbm5lcl9hbm5vdW5jZW1lbnRfZW1haWw_IiwiaW50ZXJuYWwiOiIwOGViMD=
+I5YTI4YWFmZTk4MDUifQ/1b452b7d83ba6964a562c687e31e9f07952bad6e253771a73ab5b6=
+5cd793292e" target=3D"_blank">Update your portfolio</a> to inform your foll=
+owers about new projects and get feedback from fellow hackers.</p>
+<strong style=3D"color: #575553;">Questions?</strong> <p>If you have any qu=
+estions about the hackathon, please post on the <a href=3D"https://e.custom=
+eriomail.com/e/c/eyJlbWFpbF9pZCI6ImRnUUlBUUNxX3BnRnF2NllCUUdpbXJEQzRXOGV2SF=
+d5OFBiaXU2UT0iLCJocmVmIjoiaHR0cHM6Ly9wYXlwYWxhaWhhY2thdGhvbi5kZXZwb3N0LmNvb=
+S9mb3J1bV90b3BpY3MiLCJpbnRlcm5hbCI6IjA4ZWIwMjlhMjhhYWZlOTgwNSJ9/209a88f697b=
+2807ad5f5c97c582274207c0edec2d53a6be5f1db91cfe0be3829">discussion forum</a>=
+=2E</p>
+                              </div>
+                            </td>
+                          </tr>
+
+                          <!-- // Call To Action \\ -->
+                         =20
+                          <!-- // End Call To Action \\ -->
+
+                        </tbody></table>
+                        <!-- // End Module: Standard Content \\ -->
+
+                      </td>
+                    </tr>
+                  </tbody></table>
+                  <!-- // End Template Body \\ -->
+                </td>
+              </tr>
+            </tbody></table>
+
+            <!-- // Begin Template Footer \\ -->
+            <table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" width=
+=3D"600" id=3D"templateFooter" class=3D"w600" style=3D"background-color: #f=
+fffff; border-top: 0;" bgcolor=3D"#ffffff">
+              <tbody><tr>
+                <td valign=3D"top" class=3D"footerContent" style=3D"border-=
+collapse: collapse; color: #999794; font-family: sans-serif; font-size: 12p=
+x; line-height: 18px; text-align: left; border-top: 2px solid #e6e6e6; padd=
+ing: 20px 0;" align=3D"left">
+
+                  <!-- // Begin Module: Transactional Footer \\ -->
+                  <table border=3D"0" cellpadding=3D"10" cellspacing=3D"0" =
+width=3D"100%">
+                    <tbody><tr>
+                      <td valign=3D"top" style=3D"border-collapse: collapse=
+; padding: 0; color: #999794; font-family: sans-serif; font-size: 12px; lin=
+e-height: 18px; text-align: left;" align=3D"left">
+
+                        <p>You received this email because you signed up fo=
+r PayPal AI Hackathon. If you're no longer participating, you can <a href=
+=3D"https://e.customeriomail.com/e/c/eyJlbWFpbF9pZCI6ImRnUUlBUUNxX3BnRnF2Nl=
+lCUUdpbXJEQzRXOGV2SFd5OFBiaXU2UT0iLCJocmVmIjoiaHR0cHM6Ly9wYXlwYWxhaWhhY2thd=
+Ghvbi5kZXZwb3N0LmNvbS8iLCJpbnRlcm5hbCI6IjA4ZWIwMjlhMjhhYWZlOTgwNSIsImxpbmtf=
+aWQiOjI5NjE1NH0/6b28604ecd4d2882e4ed26a25578838bddbf0bf0a93c71959a732b5445d=
+a0c12">unregister here</a>.</p>
+
+  		                            <p>=C2=A9 2026 Devpost, Inc. All rights res=
+erved. <a href=3D"https://e.customeriomail.com/e/c/eyJlbWFpbF9pZCI6ImRnUUlB=
+UUNxX3BnRnF2NllCUUdpbXJEQzRXOGV2SFd5OFBiaXU2UT0iLCJocmVmIjoiaHR0cHM6Ly9kZXZ=
+wb3N0LmNvbS9ub3RpZmljYXRpb25fc3Vic2NyaXB0aW9ucy90Rkd3TzFfZTRnR3UyN2tfMWtNOW=
+5nIiwiaW50ZXJuYWwiOiIwOGViMDI5YTI4YWFmZTk4MDUiLCJsaW5rX2lkIjozNTIwNTk2NX0/1=
+26a738fcc14c2ece6a84e09c2929023aa0b28ac8d0eef6ca65994cfd6f730ae">Unsubscrib=
+e from these notifications</a></p>
+	                        	</td>
+	                       </tr>
+                     =20
+                   =20
+                  </tbody></table>
+                  <!-- // End Module: Transactional Footer \\ -->
+
+                </td>
+              </tr>
+            </tbody></table>
+            <!-- // End Template Footer \\ -->
+
+          </td>
+        </tr>
+      </tbody></table>
+    </center>
+ =20
+
+<img src=3D"https://e.customeriomail.com/e/o/eyJlbWFpbF9pZCI6ImRnUUlBUUNxX3=
+BnRnF2NllCUUdpbXJEQzRXOGV2SFd5OFBiaXU2UT0ifQ=3D=3D" style=3D"height: 1px !i=
+mportant; max-height: 1px !important; max-width: 1px !important; width: 1px=
+ !important; display: none !important;" alt=3D""/></body></html>
+--38a8f43245803230f3a16f6b740ea16de89bbee740f66cdcbb49166a69c2--

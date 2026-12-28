@@ -1,0 +1,977 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7108:3904:b0:640:61c7:9158 with SMTP id q4csp4954341gds;
+        Sun, 20 Dec 2026 22:05:44 -0800 (PST)
+X-Received: by 2002:a05:690e:1341:b0:681:d666:b1e6 with SMTP id 956f58d0204a3-681d9edbc40mr1738261d50.38.1797833144561;
+        Sun, 20 Dec 2026 22:05:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797833144; cv=none;
+        d=google.com; s=arc-20260327;
+        b=AKieIV1yfa2hQzTklD6EDkMosvBnkKt5cEtvJvsiCNIqAUlRxMrZVGbR/IgjB+oHAm
+         Hp80Ln6TRnxphu4w0S/DqTw0x3Jp6dxDC43dadvxPP1kgIPeisK1PJKYTd5IsiVrKo/O
+         +KzSaEKvGjzIvvhPDuH+WLykRwNfAzE95rzUHmQ8bIV2yDEtzB1M71Uu35jba3s89ovH
+         +dBgkaHSA35kSvp/TiGmzsZCDfV/LT39KR85to3chTL7PWTnqd61MU9XENzaXrSLr0kB
+         Eacotbyrd5hOE2SCPhHUtVk6BFw0nZ6iXTZvjI5Zb8EZKwDalcBfHozKywMPK22G6UMV
+         55pw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:subject:message-id:to:from:date:dkim-signature;
+        bh=OzCKtSYASPnQXt0YEmJffpv6v/Fj7KENHevxn/Xcj9M=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=cO9FHP+rjTlwC/KVhyRpa9pahLJBUHeJQKrEdISxiPaFQ8dHidWAT0tT1VCLwbKS+d
+         gUat5Ato9680crnrvme3aQwZY5vdO/k0X6dlL3upAkPGHnhFAdD7xl22wlTRZF8cdBwQ
+         ZtYswb6ZfjhUZay/2779ermbANRbYlQEajr65yRB7n0MNz9+DaZ7To6mbbPga5/bHNds
+         6GQEOkDns6YkrgB/WQnk5bMCCEV9Z5NClj0kLrtQsT7qSVni0Cr7GDa381Jh5mFRB/OO
+         FgOF3S/shkzsNwA3LU3Oq6hA17F+uJg82Z5W5PRONm2ERyLx0vJlz+kjYykJo6nEjEEd
+         Ix+g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@email.apple.com header.s=email0517 header.b=ZbDpjBms;
+       spf=pass (google.com: domain of noreply@email.apple.com designates 17.23.6.10 as permitted sender) smtp.mailfrom=noreply@email.apple.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=email.apple.com
+Return-Path: <noreply@email.apple.com>
+Received: from st57p01nt-txnmsbadger002103.apple.com (st57p01nt-txnmsbadger002103.apple.com. [17.23.6.10])
+        by mx.google.com with ESMTPS id 956f58d0204a3-681ee367d94si1169140d50.270.2026.12.20.22.05.44
+        for <ollegim@gmail.com>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Sun, 20 Dec 2026 22:05:44 -0800 (PST)
+Received-SPF: pass (google.com: domain of noreply@email.apple.com designates 17.23.6.10 as permitted sender) client-ip=17.23.6.10;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@email.apple.com header.s=email0517 header.b=ZbDpjBms;
+       spf=pass (google.com: domain of noreply@email.apple.com designates 17.23.6.10 as permitted sender) smtp.mailfrom=noreply@email.apple.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=email.apple.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=email.apple.com;
+	s=email0517; t=1797833144;
+	bh=OzCKtSYASPnQXt0YEmJffpv6v/Fj7KENHevxn/Xcj9M=;
+	h=Date:From:To:Message-ID:Subject:Content-Type;
+	b=ZbDpjBms5ho4xCm3x8GmizCm5MWdhidpNoiR+NqhMpsKMH91sIess24NujxCxfGn9
+	 1225Mr72iI5JVNbT2V0KF8wh8gfoU/cx/aI5Xt1M91vbEaUdMbHkWLY5vb231loVCa
+	 0cLixU05PmLNju+89LDz2xMJJLAbwZdmWUR7Ie/JUDlP71MlmiUqtW20aju92Y59RW
+	 AXKLBMrt78OTRe2dc7b5U/MLkGBv4UGJ5yijdzwK+Ng0AC+l4z0nVsepYLECgGVYdq
+	 0TBj999WRFEB1Hb4G3xg77/6yshecAjs8BGNYcChb7Wt05HgcKWFAhBZWPWlJYA/Se
+	 +NN4U73FMLQ+g==
+Date: Mon, 21 Dec 2026 06:05:44 +0000 (GMT)
+From: iCloud <noreply@email.apple.com>
+To: ollegim@gmail.com
+Message-ID: <301838670.52806604.1797833144383@email.apple.com>
+Subject: =?euc-kr?B?aUNsb3VkIMD6wOUgsPiwo8DMILChteYgw6G9wLTPtNku?=
+MIME-Version: 1.0
+Content-Type: multipart/alternative; 
+	boundary="----=_Part_52806602_421745572.1797833144383"
+X-Broadcast-Id: 1000104171
+X-Attach-Flag: N
+X-COMMS-C: false
+X-Sent-To: ollegim@gmail.com,2,Tdo6cO3vAm8ZY6FBQ9nErE2ibW%2B%2B8tqicZ%2B%2B7IiYhTuaxS9BCYd3KRofu6KzrTLSpkSwJcC2tHdZZdzH765YHsepqyHdEBzby0e8ZrgETcAx5pG5BjOiI2T4SKytS3Y6mIUbp3mF6Ei%2FgCMTifNKPMBmuu%2FD9%2B710NVc2DnibZ%2Fb1o4sUq785BFDbLRkQQyryrLa6hExKQkSZ5k8BmtEGbow0mx6cSH5ImXUWtjMkzFXRludXwQSlkpl1lHCpnorVfhQL7Dpt2w0EzyknQkSKUroMUYm138rbL9zOTNC3%2By5RuMxzpI8v0GDf3I3aHTXDGJdoKHmS3wvp1%2BEO8%2FTlTadnQFdoAP76myiznNpiDSb3bktSxdvFdqp%2BBoMozTfeydaVgmYp4g4jIxIv%2BH3KW4OxTcREuj%2B9NLV2XseTi2HYOSK4CZfGVYwxZuBz5njmO7CSSaUdeDH3ocaGOSHMbLeJgQu4J%2BQb5J2AqT5RR36P1fEM67qYq%2BxcmBHCns2cmuY67DtF1gnNWEWFdHoixMoRJxU44P%2FmSCTiq3Ndyc%3D
+X-TXN_ID: 569063a9-f094-444c-beab-90a6ccccb569
+X-DKIM_SIGN_REQUIRED: YES
+X-EmailType-Id: 1000104171
+X-Business-Group: iCloud
+X-Request-UUID: b0fa1a40-781a-cb66-e3ba-a50f19233e85-QuotaEvent
+X-Country: US
+
+------=_Part_52806602_421745572.1797833144383
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Disposition: inline
+
+=EA=B9=80=EC=9E=AC=EA=B2=B8 =EB=8B=98=EA=BB=98,
+
+iCloud =EC=A0=80=EC=9E=A5 =EA=B3=B5=EA=B0=84=EC=9D=B4 =EA=B0=80=EB=93=9D =
+=EC=B0=BC=EC=8A=B5=EB=8B=88=EB=8B=A4. =EC=A0=80=EC=9E=A5 =EA=B3=B5=EA=B0=84=
+ =EC=9A=94=EA=B8=88=EC=A0=9C=EC=9D=98 =EC=9A=A9=EB=9F=89=EC=9D=84 =EC=B4=88=
+=EA=B3=BC=ED=96=88=EA=B8=B0 =EB=95=8C=EB=AC=B8=EC=97=90 =EB=AC=B8=EC=84=9C,=
+ =EC=97=B0=EB=9D=BD=EC=B2=98, =EA=B8=B0=EA=B8=B0 =EB=8D=B0=EC=9D=B4=ED=84=
+=B0=EA=B0=80 =EB=8D=94 =EC=9D=B4=EC=83=81 iCloud=EB=A1=9C =EB=B0=B1=EC=97=
+=85=EB=90=98=EC=A7=80 =EC=95=8A=EA=B3=A0 =EC=82=AC=EC=A7=84=EA=B3=BC =EB=B9=
+=84=EB=94=94=EC=98=A4=EA=B0=80 iCloud =EC=82=AC=EC=A7=84=EC=9C=BC=EB=A1=9C =
+=EC=97=85=EB=A1=9C=EB=93=9C=EB=90=98=EC=A7=80 =EC=95=8A=EC=8A=B5=EB=8B=88=
+=EB=8B=A4. iCloud=C2=A0Drive=EC=99=80 iCloud=EA=B0=80 =ED=99=9C=EC=84=B1=ED=
+=99=94=EB=90=9C =EC=95=B1=EC=9D=80 =EA=B8=B0=EA=B8=B0 =EA=B0=84 =EC=97=85=
+=EB=8D=B0=EC=9D=B4=ED=8A=B8=EB=90=98=EC=A7=80 =EC=95=8A=EC=8A=B5=EB=8B=88=
+=EB=8B=A4.
+
+iCloud =EC=84=9C=EB=B9=84=EC=8A=A4=EB=A5=BC =EA=B3=84=EC=86=8D =EC=9D=B4=EC=
+=9A=A9=ED=95=98=EB=A0=A4=EB=A9=B4 https://setup.icloud.com/email/prefs/stor=
+age?path=3DSTORAGE_AND_BACKUP/CHANGE_STORAGE_PLAN=EC=97=90=EC=84=9C iCloud+=
+=EB=A1=9C =EC=97=85=EA=B7=B8=EB=A0=88=EC=9D=B4=EB=93=9C=ED=95=98=EA=B1=B0=
+=EB=82=98 =EC=82=AC=EC=9A=A9 =EC=A4=91=EC=9D=B8 =EC=A0=80=EC=9E=A5 =EA=B3=
+=B5=EA=B0=84=EC=9D=84 =EC=A4=84=EC=97=AC=EC=95=BC =ED=95=A9=EB=8B=88=EB=8B=
+=A4.
+
+
+https://setup.icloud.com/email/prefs/storage?path=3DSTORAGE_AND_BACKUP/CHAN=
+GE_STORAGE_PLAN=EC=97=90=EC=84=9C =EC=9B=94 =E2=82=A91,100=EC=97=90 50GB=EC=
+=9D=98 =EC=A0=80=EC=9E=A5 =EA=B3=B5=EA=B0=84=EC=9D=B4 =ED=8F=AC=ED=95=A8=EB=
+=90=9C iCloud+=EB=A1=9C =EC=97=85=EA=B7=B8=EB=A0=88=EC=9D=B4=EB=93=9C=ED=95=
+=98=EC=8B=AD=EC=8B=9C=EC=98=A4.
+
+
+   =20
+
+
+=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.
+
+
+iCloud =ED=8C=80
+
+iCloud=EB=8A=94 Apple=EC=97=90=EC=84=9C =EC=A0=9C=EA=B3=B5=ED=95=98=EB=8A=
+=94 =EC=84=9C=EB=B9=84=EC=8A=A4=EC=9E=85=EB=8B=88=EB=8B=A4.
+
+Apple =EA=B3=84=EC=A0=95: https://account.apple.com/choose-your-country/
+=EC=A7=80=EC=9B=90: https://www.apple.com/support/icloud/ww
+=EC=9D=B4=EC=9A=A9 =EC=95=BD=EA=B4=80: https://www.apple.com/legal/internet=
+-services/icloud/ww/
+=EA=B0=9C=EC=9D=B8=EC=A0=95=EB=B3=B4 =EC=B2=98=EB=A6=AC=EB=B0=A9=EC=B9=A8: =
+https://www.apple.com/legal/privacy/kr/
+Copyright 2026 Apple Distribution International Ltd. Hollyhill Industrial E=
+state, Hollyhill, Cork, Ireland.
+=EB=AA=A8=EB=93=A0 =EA=B6=8C=EB=A6=AC =EB=B3=B4=EC=9C=A0.
+------=_Part_52806602_421745572.1797833144383
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-Disposition: inline
+
+<html>
+ <head>=20
+  <meta charset=3D"UTF-8">=20
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0">=20
+  <style type=3D"text/css">
+    table.footer-table {
+        width: 100%;
+        font-size: inherit;
+        line-height: 18px;
+        text-align: center;
+    }
+
+    table.footer-table .footer-background {
+        width: 685px;
+        font-size: 11px;
+        line-height: 22px;
+        color: #888;
+        text-align: center;
+        background-repeat: no-repeat;
+        background-position: center top;
+        padding: 15px 0 7px;
+        background-image: url(https://statici.icloud.com/emailimages/v4/com=
+mon/footer_gradient_web.png);
+    }
+   =20
+   .grey-footer-background {
+        width: 685px;
+        font-size: 11px;
+        line-height: 22px;
+        color: #888;
+        text-align: center;
+        background-repeat: no-repeat;
+        background-position: center top;
+        padding: 29px 0 7px;
+        overflow: hidden;
+        background: #f5f5f5 no-repeat;
+    }
+
+    table.footer-table .icloud-logo {
+        display: inline-block;
+    }
+
+    table.footer-table .footer-cell {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        font-size: 12px;
+        line-height: 15px;
+        color: #666;
+        text-align: center;
+        padding: 0 18px 18px 18px;
+    }
+
+    table.footer-table .nobr {
+        white-space: nowrap;
+    }
+
+    table.footer-table .footer-cell a {
+        color: #0070c9;
+        text-decoration: none;
+    }
+
+    footer-color {
+        color: #666 !important;
+    }
+
+    table.footer-table .footer-cell a.apple-address {
+        color: #666;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    table.footer-table1 {
+        width: 100%;
+        font-size: inherit;
+        background-color: #f2f2f2;
+        margin-top: auto;
+    }
+
+    table.footer-table1 .nobr {
+        white-space: nowrap;
+    }
+
+    table.footer-table1 .footer-background1 {
+        font-size: 11px;
+        line-height: 22px;
+        color: #888;
+        background-image: url(https://statici.icloud.com/emailimages/v4/com=
+mon/footer_gradient_web.png);
+    }
+
+    table.footer-table1 .footer-cell1 {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        font-size: 12px;
+        line-height: 18px;
+       =20
+            padding: 20px 36px 1px 40px;
+            margin-left:10px;
+       =20
+    }
+
+        table.footer-table1 .footer-cell1-smallsize {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        font-size: 11px;
+        line-height: 18px;
+        color: #666 !important;
+       =20
+            padding: 20px 36px 1px 40px;
+            margin-left:10px;
+       =20
+    }
+
+    table.footer-table1 .footer-cell2 {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        font-size: 12px;
+        line-height: 18px;
+        color: #666;
+       =20
+            padding: 1px 36px 20px 40px;
+            margin-left:10px;
+       =20
+    }
+
+    table.footer-table1 .footer-cell1 a {
+        color: #555;
+        text-decoration: none;
+    }
+
+    table.footer-table1 .footer-cell2 a.apple-address {
+        color: #666;
+        white-space: nowrap;
+        text-decoration: none;
+    }
+
+    table.footer-table .footer-link {
+        color: #555;
+        text-decoration: none;
+    }
+    table.footer-table .footer-text{
+        color: #888;
+        text-decoration: none;
+    }
+    table.footer-table .footer-text a{
+        color: #888;
+        text-decoration: none;
+    }
+
+</style>=20
+  <style type=3D"text/css">
+
+    body {
+        padding: 0;
+        margin: 0;
+    }
+
+    body * {
+        margin: 0;
+    }
+
+    img {
+        border: 0;
+    }
+
+    hr.horizontal-divider {
+        height: 1px;
+        background-color: #f6f6f6;
+        border: 0;
+    }
+
+    a {
+        color: #0070c9;
+        text-decoration: none;
+    }
+
+    a.big-button {
+        color: #0070c9;
+        text-decoration: none;
+        display: inline-block;
+        text-align: center;
+        height: 43px;
+        line-height: 43px;
+        font-size: 17px;
+        padding: 0;
+    }
+
+    a.big-button > table {
+        text-align: center;
+        background-color: rgb(70,162,255);
+        font-size: inherit;
+        line-height: inherit;
+        padding: 0;
+        border: 0;
+    }
+
+    a.big-button > table td.btn-padding {
+        width: 18px;
+        font-family: inherit;
+        font-size: inherit;
+        line-height: inherit;
+        background-size: 18px 43px !important;
+        background-repeat: no-repeat;
+        background-color: rgb(70,162,255);
+    }
+
+    a.big-button > table td.btn-left {
+        background-image: url(https://statici.icloud.com/emailimages/v4/fam=
+ilysharing/button_left.png);
+    }
+
+    a.big-button > table td.btn-right {
+        background-image: url(https://statici.icloud.com/emailimages/v4/fam=
+ilysharing/button_right.png);
+    }
+
+    a.big-button > table td.btn-middle {
+        min-width: 60px;
+        text-align: center;
+        background: url('https://statici.icloud.com/emailimages/v4/familysh=
+aring/button_middle.png') repeat-x;
+        background-position:left bottom !important;
+        background-color: rgb(70,162,255);
+        zoom: 1;
+        font-family: inherit;
+        line-height: inherit;
+        font-size: inherit;
+    }
+
+    a.big-button > table td.btn-middle > a {
+        color: #ffffff;
+        text-decoration: none;
+    }
+
+    body, td, p, ul, ol {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        font-size: 13px;
+        -webkit-font-smoothing: antialiased;
+        line-height: 18px;
+        color: #333333;
+    }
+
+    table {
+        border-spacing: 0;
+        border-collapse: collapse;
+        border: 0;
+    }
+
+    table td {
+        padding: 0;
+    }
+
+    table td.align-left {
+        text-align: left;
+    }
+
+    table td.align-center {
+        text-align: center;
+    }
+
+    table td.align-right {
+        text-align: right;
+    }
+
+    h1 {
+        font-size: 19px;
+        line-height: 22px;
+        color: #333333;
+        font-weight: bold;
+    }
+
+    h2 {
+        font-size: 16px;
+        line-height: 18px;
+        color: #333333;
+        font-weight: bold;
+    }
+
+    .hr {
+        height:1px;
+        background-color:#ccc;
+    }
+
+    .mail-wrapper {
+        background-color: #ffffff;
+    }
+
+    table.list-items {
+       =20
+        table-layout: fixed;
+        line-height: inherit;
+        font-size: inherit;
+    }
+
+    table.list-items .list-item-prefix {
+        padding-right: 4px;
+        text-align: left;
+        vertical-align: top;
+    }
+
+    table.list-items .list-item {
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .show-on-mobile {
+        display: none;
+        mso-hide: all; /* Outlook */
+        max-height: 0; /* Gmail */
+        overflow: hidden; /* Gmail */
+    }
+
+    @media (max-width: 414px) {
+        .show-on-mobile {
+            display: table !important;
+            mso-hide: none !important; /* Outlook */
+            max-height: none !important; /* Gmail */
+        }
+        .hide-on-mobile {
+            display: none !important;
+            mso-hide: all !important;
+            max-height: 0 !important;
+            overflow: hidden;
+        }
+    }
+
+</style>=20
+  <style type=3D"text/css">
+    .main-table-1 {
+        width: 685px;
+        padding: 0px 20px;
+    }
+
+    .main-table-2 {
+        width: 685px;
+       =20
+            padding: 0px 36px 0px 40px;
+       =20
+    }
+
+    .content-table-1 {
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .content-table-2 {
+        margin: 0 auto;
+       =20
+            text-align: left;
+       =20
+    }
+
+    .header-1 {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        -webkit-font-smoothing: antialiased;
+        color: #333;
+        font-smooth: always;
+        font-size: 34px;
+        line-height: 37px;
+        text-align: center;
+       =20
+    }
+
+    .text-1 {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        -webkit-font-smoothing: antialiased;
+        color: #333;
+        font-smooth: always;
+        font-size: 17px;
+        line-height: 26px;
+        text-align: center;
+       =20
+    }
+
+    .button-text {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        -webkit-font-smoothing: antialiased;
+        color: #333;
+        font-smooth: always;
+        font-size: 17px;
+        line-height: 26px;
+        text-align: center;
+       =20
+    }
+
+    .padding-1{
+        padding-top: 16px;
+    }
+
+    .padding-2{
+        padding-bottom: 14px;
+    }
+
+    .padding-3{
+        padding-bottom: 16px;
+    }
+
+    .padding-4{
+        padding-top: 24px;
+    }
+
+    .padding-5{
+        padding-bottom: 26px;
+    }
+
+    .padding-6{
+        padding-bottom: 30px;
+    }
+
+    .padding-7{
+        padding-bottom: 12px;
+    }
+
+    .padding-8{
+        padding-top: 38px;
+    }
+   =20
+    .padding-9{
+        padding-top: 32px;
+    }
+
+
+    @media screen and (max-width: 750px) {
+        .content-table-1 {
+            padding: 0px 20px;
+            text-align: center;
+        }
+
+        .content-table-2 {
+            padding: 0px 20px;
+          =20
+        }
+    }
+
+</style>=20
+  <style type=3D"text/css">
+    .mail-wrapper {
+        margin-top: 0px;
+        font-weight: 300;
+        color: #333;
+        text-align: center;
+    }
+
+    .main-table {
+        margin: 0 auto;
+        position: relative;
+        font-size: inherit;
+        line-height: inherit;
+        border-spacing: 0;
+        border-collapse: collapse;
+        -premailer-cellpadding: 0;
+        -premailer-cellspacing: 0;
+        padding: 0px;
+        border: 0px;
+    }   =20
+
+    .main-table.layout-width {
+        width: 685px;
+    }
+
+    .center-col {
+       =20
+              padding-right: 36px;padding-left: 40px;
+       =20
+    }
+
+    .content-table {
+       =20
+    }
+
+    .content-col {
+       font-family: SF Pro KR, system, -apple-system, -webkit-system-font, =
+SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans-=
+serif;
+       font-smooth: always;
+       -webkit-font-smoothing: antialiased;
+       color: #333;
+       font-size: 15px;
+       font-weight:300;
+      =20
+           text-align: left;
+      =20
+    }
+
+    .content-col.content-1{
+        word-break: break-word;
+        width: 100%;
+    }
+
+    .content-col.content-2{
+        padding-left: 40px;
+    }
+
+    .content-col.content-3{
+        word-break: break-word;
+        text-align: center;
+    }
+
+    .content-padding-1 {
+        padding-bottom: 15px;
+    }
+
+    .content-padding-2 {
+        padding-bottom: 34px;
+    }   =20
+    .content-padding-3{
+       =20
+           padding-bottom: 15px;
+       =20
+    }
+
+    .content-padding-4 {
+        padding-bottom: 0px;
+    }
+
+    .content-sf {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        color: #333;
+        font-smooth: always;
+        font-size: 17px;
+        line-height: 1.3;
+       =20
+            text-align: left;
+       =20
+    }
+   =20
+    .center-content-sf {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        color: #333;
+        font-smooth: always;
+        font-size: 17px;
+        line-height: 1.3;
+        text-align: center;
+    }
+
+    .note-sf {
+        font-family: SF Pro KR, system, -apple-system, -webkit-system-font,=
+ SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans=
+-serif;
+        color: #333;
+        font-smooth: always;
+        font-size: 11px;
+        line-height: 1.3;
+       =20
+            text-align: left;
+       =20
+    }
+
+    .bullet-text-main-col {
+      =20
+           padding-left: 40px;
+      =20
+    }
+
+    .bullet-text-table {
+      =20
+    }
+
+    .bullet-text-col {
+       font-family: SF Pro KR, system, -apple-system, -webkit-system-font, =
+SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans-=
+serif;
+       font-smooth: always;=20
+       -webkit-font-smoothing: antialiased;=20
+       font-size: 15px;
+       font-weight:300;
+       color: #333333;
+      =20
+           text-align: left;
+      =20
+    }
+
+    .bullet-text-col.bullet-text-content {
+        display: inline-block;
+        word-break:break-word;
+        width: 100%;
+    }
+
+    .bullet-text-num {
+       =20
+            padding-right: 4px !important;
+       =20
+    }
+
+    .bullet-col-padding{
+       =20
+           padding-bottom: 15px;
+       =20
+    }
+
+    .content-left-padding-1{
+        padding-left: 40px;
+    }
+
+    .link-attr-1{
+        color: rgb(0, 138, 205);
+        text-decoration: none;
+    }
+
+    .link-attr-2{
+        color: rgb(57, 57, 57);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .link-attr-3{
+        color: rgb(57, 57, 57);
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .link-attr-4{
+        color: rgb(0, 0, 0);
+        text-decoration: none;
+    }
+   =20
+    .link-attr-5{
+        color: rgb(57, 57, 57);
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+    .link-attr-6{
+        color: rgb(0, 0, 0);
+        text-decoration: underline;
+    }
+
+    .link-attr-7{
+        color: rgb(0, 138, 205);
+        text-decoration: underline;
+    }
+
+    .link-attr-8{
+        color: rgb(0, 138, 205);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .link-attr-9{
+        color: rgb(0, 138, 205);
+        text-decoration: underline;
+        font-weight: 600;
+    }
+
+    .link-attr-10{
+        color: rgb(51, 51, 51);
+        text-decoration: underline;
+    }
+   =20
+    .link-attr-11{
+        color: rgb(0, 138, 205);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    .font-1{
+        font-weight: 600;
+    }
+
+    .font-wt-2{
+        font-weight: 500;
+    }
+   =20
+    .preheader{
+         display:none !important;
+    }
+
+</style>=20
+ </head>=20
+ <body style=3D"padding:0;margin:0;color:rgb(51, 51, 51);font-size:13px;fon=
+t-family:SF Pro KR, system, -apple-system, -webkit-system-font, SFNSText, S=
+egoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans-serif;line-=
+height:18px;-webkit-font-smoothing:antialiased;">=20
+  <div class=3D"mail-wrapper" style=3D"background-color:rgb(255, 255, 255);=
+margin:0;color:rgb(51, 51, 51);font-weight:300;margin-top:0px;text-align:ce=
+nter;">=20
+   <table style=3D"border:0;margin:0;border-spacing:0;table-layout:auto;wid=
+th:100%;border-collapse:collapse;">=20
+   </table>
+   <img style=3D"border:0;margin:0;display:none !important;" width=3D"" hei=
+ght=3D"" alt=3D"" src=3D"https://quota.icloud.com/quotaservice/report/email=
+/spacer?trace=3DAbWyWD9YB9m7LxJO72D8CLfZ7u_IaiiFRwAN7OkbEV3Zcid2Mm7i0bCfRg0=
+8NNtIU5Uiv_Y1wnAN41C7jpcokSKsczqtlFThlm-KaulCSDJ3jRtxnN5JF1LsHu3aAWitwV8EGS=
+aniiVb0KJNilQ">
+   <table style=3D"border:0;margin:0 auto;border-spacing:0;border-collapse:=
+collapse;" align=3D"center">=20
+    <tbody style=3D"margin:0;">
+     <tr style=3D"margin:0;">
+      <td class=3D"main-table-2" align=3D"center" style=3D"padding:0px 36px=
+ 0px 40px;margin:0;color:rgb(51, 51, 51);width:685px;font-size:13px;font-fa=
+mily:SF Pro KR, system, -apple-system, -webkit-system-font, SFNSText, Segoe=
+ UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans-serif;line-heig=
+ht:18px;-webkit-font-smoothing:antialiased;">=20
+       <table class=3D"content-table-2" style=3D"border:0;margin:0 auto;bor=
+der-spacing:0;border-collapse:collapse;text-align:left;">=20
+        <tbody style=3D"margin:0;">
+         <tr style=3D"margin:0;">
+          <td class=3D"content-sf padding-7 padding-8" style=3D"padding:0;p=
+adding-top:38px;margin:0;color:rgb(51, 51, 51);font-size:17px;padding-botto=
+m:12px;font-family:SF Pro KR, system, -apple-system, -webkit-system-font, S=
+FNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sans-s=
+erif;line-height:1.3;font-smooth:always;-webkit-font-smoothing:antialiased;=
+text-align:left;"> =EA=B9=80=EC=9E=AC=EA=B2=B8 =EB=8B=98=EA=BB=98, </td>
+         </tr>=20
+         <tr style=3D"margin:0;">
+          <td class=3D"content-sf padding-7" style=3D"padding:0;margin:0;co=
+lor:rgb(51, 51, 51);font-size:17px;padding-bottom:12px;font-family:SF Pro K=
+R, system, -apple-system, -webkit-system-font, SFNSText, Segoe UI, Segoe UI=
+ Light, Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.3;font-s=
+mooth:always;-webkit-font-smoothing:antialiased;text-align:left;"> <span cl=
+ass=3D"font-1" style=3D"margin:0;font-weight:600;">iCloud =EC=A0=80=EC=9E=
+=A5 =EA=B3=B5=EA=B0=84=EC=9D=B4 =EA=B0=80=EB=93=9D =EC=B0=BC=EC=8A=B5=EB=8B=
+=88=EB=8B=A4.</span> =EC=A0=80=EC=9E=A5 =EA=B3=B5=EA=B0=84 =EC=9A=94=EA=B8=
+=88=EC=A0=9C=EC=9D=98 =EC=9A=A9=EB=9F=89=EC=9D=84 =EC=B4=88=EA=B3=BC=ED=96=
+=88=EA=B8=B0 =EB=95=8C=EB=AC=B8=EC=97=90 =EB=AC=B8=EC=84=9C, =EC=97=B0=EB=
+=9D=BD=EC=B2=98, =EB=A9=94=EC=9D=BC, =EA=B8=B0=EA=B8=B0 =EB=8D=B0=EC=9D=B4=
+=ED=84=B0=EA=B0=80 =EB=8D=94 =EC=9D=B4=EC=83=81 iCloud=EB=A1=9C =EB=B0=B1=
+=EC=97=85=EB=90=98=EC=A7=80 =EC=95=8A=EA=B3=A0 =EC=82=AC=EC=A7=84=EA=B3=BC =
+=EB=B9=84=EB=94=94=EC=98=A4=EA=B0=80 iCloud =EC=82=AC=EC=A7=84=EC=9C=BC=EB=
+=A1=9C =EC=97=85=EB=A1=9C=EB=93=9C=EB=90=98=EC=A7=80 =EC=95=8A=EC=8A=B5=EB=
+=8B=88=EB=8B=A4. iCloud=C2=A0Drive=EC=99=80 iCloud=EA=B0=80 =ED=99=9C=EC=84=
+=B1=ED=99=94=EB=90=9C =EC=95=B1=EC=9D=80 =EA=B8=B0=EA=B8=B0 =EA=B0=84 =EC=
+=97=85=EB=8D=B0=EC=9D=B4=ED=8A=B8=EB=90=98=EC=A7=80 =EC=95=8A=EC=8A=B5=EB=
+=8B=88=EB=8B=A4. </td>
+         </tr>=20
+         <tr style=3D"margin:0;">
+          <td class=3D"content-sf padding-7" style=3D"padding:0;margin:0;co=
+lor:rgb(51, 51, 51);font-size:17px;padding-bottom:12px;font-family:SF Pro K=
+R, system, -apple-system, -webkit-system-font, SFNSText, Segoe UI, Segoe UI=
+ Light, Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.3;font-s=
+mooth:always;-webkit-font-smoothing:antialiased;text-align:left;"> iCloud =
+=EC=84=9C=EB=B9=84=EC=8A=A4=EB=A5=BC =EA=B3=84=EC=86=8D =EC=9D=B4=EC=9A=A9=
+=ED=95=98=EB=A0=A4=EB=A9=B4 <a class=3D"link-attr-9" href=3D"https://setup.=
+icloud.com/email/prefs/storage?path=3DSTORAGE_AND_BACKUP/CHANGE_STORAGE_PLA=
+N" style=3D"margin:0;color:rgb(0, 138, 205);font-weight:600;text-decoration=
+:underline;">iCloud+=EB=A1=9C =EC=97=85=EA=B7=B8=EB=A0=88=EC=9D=B4=EB=93=9C=
+</a>=ED=95=98=EA=B1=B0=EB=82=98 =EC=82=AC=EC=9A=A9 =EC=A4=91=EC=9D=B8 =EC=
+=A0=80=EC=9E=A5 =EA=B3=B5=EA=B0=84=EC=9D=84 =EC=A4=84=EC=97=AC=EC=95=BC =ED=
+=95=A9=EB=8B=88=EB=8B=A4. </td>
+         </tr>=20
+         <tr style=3D"margin:0;">
+          <td class=3D"center-content-sf padding-7" style=3D"padding:0;marg=
+in:0;color:rgb(51, 51, 51);font-size:17px;padding-bottom:12px;font-family:S=
+F Pro KR, system, -apple-system, -webkit-system-font, SFNSText, Segoe UI, S=
+egoe UI Light, Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.3=
+;font-smooth:always;-webkit-font-smoothing:antialiased;text-align:center;">=
+ <u style=3D"margin:0;"><a class=3D"link-attr-1 font-1" href=3D"https://set=
+up.icloud.com/email/prefs/storage?path=3DSTORAGE_AND_BACKUP/CHANGE_STORAGE_=
+PLAN" style=3D"margin:0;color:rgb(0, 138, 205);font-weight:600;text-decorat=
+ion:none;">=EC=9B=94 =E2=82=A91,100=EC=97=90 50GB=EC=9D=98 =EC=A0=80=EC=9E=
+=A5 =EA=B3=B5=EA=B0=84=EC=9D=B4 =ED=8F=AC=ED=95=A8=EB=90=9C iCloud+=EB=A1=
+=9C =EC=97=85=EA=B7=B8=EB=A0=88=EC=9D=B4=EB=93=9C</a></u> </td>
+         </tr>=20
+         <tr style=3D"margin:0;">
+          <td class=3D"content-sf padding-7" style=3D"padding:0;margin:0;co=
+lor:rgb(51, 51, 51);font-size:17px;padding-bottom:12px;font-family:SF Pro K=
+R, system, -apple-system, -webkit-system-font, SFNSText, Segoe UI, Segoe UI=
+ Light, Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.3;font-s=
+mooth:always;-webkit-font-smoothing:antialiased;text-align:left;"> =EA=B0=
+=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4. </td>
+         </tr>=20
+         <tr style=3D"margin:0;">
+          <td class=3D"content-sf padding-5" style=3D"padding:0;margin:0;co=
+lor:rgb(51, 51, 51);font-size:17px;padding-bottom:26px;font-family:SF Pro K=
+R, system, -apple-system, -webkit-system-font, SFNSText, Segoe UI, Segoe UI=
+ Light, Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.3;font-s=
+mooth:always;-webkit-font-smoothing:antialiased;text-align:left;"> iCloud =
+=ED=8C=80 </td>
+         </tr>=20
+        </tbody>
+       </table> </td>
+     </tr>=20
+     <tr style=3D"margin:0;">
+      <td style=3D"padding:0;margin:0;color:rgb(51, 51, 51);width:100%;font=
+-size:13px;font-family:SF Pro KR, system, -apple-system, -webkit-system-fon=
+t, SFNSText, Segoe UI, Segoe UI Light, Helvetica Neue, Helvetica, Arial, sa=
+ns-serif;line-height:18px;-webkit-font-smoothing:antialiased;" align=3D"cen=
+ter">=20
+       <table class=3D"footer-table" style=3D"border:0;margin:0;border-spac=
+ing:0;width:100%;font-size:inherit;line-height:18px;border-collapse:collaps=
+e;text-align:center;">=20
+        <tbody style=3D"margin:0;">
+         <tr style=3D"margin:0;">
+          <td class=3D"footer-background" colspan=3D"3" style=3D"padding:15=
+px 0 7px;background-repeat:no-repeat;margin:0;color:rgb(136, 136, 136);widt=
+h:685px;font-size:11px;line-height:22px;font-family:SF Pro KR, system, -app=
+le-system, -webkit-system-font, SFNSText, Segoe UI, Segoe UI Light, Helveti=
+ca Neue, Helvetica, Arial, sans-serif;background-position:center top;backgr=
+ound-image:url(https://statici.icloud.com/emailimages/v4/common/footer_grad=
+ient_web.png);-webkit-font-smoothing:antialiased;text-align:center;"> <img =
+width=3D"81" height=3D"22" src=3D"https://statici.icloud.com/emailimages/v4=
+/common/icloud_footer_signoff@2x.png" class=3D"icloud-logo" style=3D"border=
+:0;margin:0;display:inline-block;"> </td>
+         </tr>=20
+         <tr style=3D"margin:0;">
+          <td class=3D"footer-cell" style=3D"padding:0 18px 18px 18px;margi=
+n:0;color:rgb(102, 102, 102);font-size:12px;font-family:SF Pro KR, system, =
+-apple-system, -webkit-system-font, SFNSText, Segoe UI, Segoe UI Light, Hel=
+vetica Neue, Helvetica, Arial, sans-serif;line-height:15px;-webkit-font-smo=
+othing:antialiased;text-align:center;"> <span class=3D"nobr" style=3D"margi=
+n:0;white-space:nowrap;"> iCloud=EB=8A=94 Apple=EC=97=90=EC=84=9C =EC=A0=9C=
+=EA=B3=B5=ED=95=98=EB=8A=94 =EC=84=9C=EB=B9=84=EC=8A=A4=EC=9E=85=EB=8B=88=
+=EB=8B=A4. </span> <br style=3D"margin:0;"> <span style=3D"margin:0;"> <a c=
+lass=3D"nobr" href=3D"https://account.apple.com/choose-your-country/" style=
+=3D"margin:0;color:rgb(0, 112, 201);white-space:nowrap;text-decoration:none=
+;"> Apple =EA=B3=84=EC=A0=95 </a> | <a class=3D"nobr" href=3D"https://www.a=
+pple.com/support/icloud/ww" style=3D"margin:0;color:rgb(0, 112, 201);white-=
+space:nowrap;text-decoration:none;"> =EC=A7=80=EC=9B=90 </a> | <a class=3D"=
+nobr" href=3D"https://www.apple.com/legal/internet-services/icloud/ww/" sty=
+le=3D"margin:0;color:rgb(0, 112, 201);white-space:nowrap;text-decoration:no=
+ne;"> =EC=9D=B4=EC=9A=A9 =EC=95=BD=EA=B4=80 </a> | <a class=3D"nobr" href=
+=3D"https://www.apple.com/legal/privacy/kr/" style=3D"margin:0;color:rgb(0,=
+ 112, 201);white-space:nowrap;text-decoration:none;"> =EA=B0=9C=EC=9D=B8=EC=
+=A0=95=EB=B3=B4 =EC=B2=98=EB=A6=AC=EB=B0=A9=EC=B9=A8 </a> </span> <br style=
+=3D"margin:0;"> <span class=3D"nobr" style=3D"margin:0;white-space:nowrap;"=
+>Copyright =C2=A9 2026</span> Apple Distribution International Ltd. <a clas=
+s=3D"apple-address" href=3D"#address" style=3D"margin:0;color:rgb(102, 102,=
+ 102);white-space:nowrap;text-decoration:none;">Hollyhill Industrial Estate=
+, Hollyhill, Cork, Ireland.</a> <span class=3D"nobr" style=3D"margin:0;whit=
+e-space:nowrap;">=EB=AA=A8=EB=93=A0 =EA=B6=8C=EB=A6=AC =EB=B3=B4=EC=9C=A0.<=
+/span> </td>
+         </tr>=20
+        </tbody>
+       </table> </td>
+     </tr> =20
+    </tbody>
+   </table> =20
+  </div> =20
+ </body>
+</html>
+------=_Part_52806602_421745572.1797833144383--

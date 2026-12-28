@@ -1,0 +1,391 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:57c2:b0:8e3:c53d:4a1b with SMTP id v2csp4671137mau;
+        Mon, 16 Nov 2026 22:19:14 -0800 (PST)
+X-Received: by 2002:a17:90a:f318:b0:3b3:ae0b:4e01 with SMTP id 98e67ed59e1d1-3b3ae0b598emr1062986a91.13.1794896354163;
+        Mon, 16 Nov 2026 22:19:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1794896354; cv=none;
+        d=google.com; s=arc-20260327;
+        b=nblW/qS5Jc/TxEhYipae+w4Wm83F0rMSlsoqgNgtfdn39QrSl2JeOdAyfe292SuUqn
+         eWNkHENKP+wQvjQgML7raTBtkw7G7r8sEN2RBlFM9UU1ctH9PZnu4C9jWC4Ml5snHQeX
+         jEOJHXuB3nk+8xWzioLAguE0/p1jBUNnV1N+BDr+JJFzBzovLl1TnLEYE7IoD3bWDW2F
+         tH3lAiv4+hsjHpKG3G+SQAuBzVplDXZ/v//cB0l64V5XHA4SOQ98OdnN3MX6xGaszerN
+         R2Nijhoog/bi8/xOkkWEj40vRolX+ZDeFUi91mfo6QuFrPJu42xmEe3PZMCKY9HJJ2Ap
+         2yow==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:message-id:thread-topic:thread-index:references
+         :mime-version:date:to:from:subject:dkim-signature:dkim-signature;
+        bh=6Yz4E/s2NxHshgXBJajJEvPprtxmm/HgiMtMKMlYuv8=;
+        fh=ERUIimqX61FqHT09jdM3zZpxOe1e1cHcIuoHKiX+j4Y=;
+        b=WYoApLC/4raO39cOAnxR3MZasxbXCRLQCQ44b0GQn2bmFHaOyJTb4MJHi1KtgpwbT6
+         uS5vf1sLJSltmZsSURj27O0dSFDdSRne8+HhPGkFFPdkiFsih5oh/+10UPB1ggsA5Shf
+         xXVszzPVxkSi7XU3JKl55D8zcbDZYQ63+irCYqebOuc+B+sax9Y7Q2VlREChmElPV2wX
+         Z/hv6/aet9hgqNa6xj3JJhedAWe3DxFykvdjXttHEXSf1jlFbtd9QVmPSs88zAfOL9vG
+         No6LRkjMsX4FBp/UhkjoDel+eHvAxuSWqwf2fCmIJ48QfRF8prP5h9wHqOa9xbL9MIYo
+         XXSA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@tripo3d.ai header.s=6hyjcwdsyviyvdepkgw5y2ljxk2b6yba header.b=AiFYNxaR;
+       dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=mUcMOtvl;
+       spf=pass (google.com: domain of 010101a1e828d9bc-b35cbfed-cf07-48bc-9d05-f483619a09ff-000000@us-west-2.amazonses.com designates 54.240.27.237 as permitted sender) smtp.mailfrom=010101a1e828d9bc-b35cbfed-cf07-48bc-9d05-f483619a09ff-000000@us-west-2.amazonses.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=tripo3d.ai
+Return-Path: <010101a1e828d9bc-b35cbfed-cf07-48bc-9d05-f483619a09ff-000000@us-west-2.amazonses.com>
+Received: from a27-237.smtp-out.us-west-2.amazonses.com (a27-237.smtp-out.us-west-2.amazonses.com. [54.240.27.237])
+        by mx.google.com with ESMTPS id 41be03b00d2f7-cddc18c3201si18292605a12.325.2026.11.16.22.19.13
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 16 Nov 2026 22:19:14 -0800 (PST)
+Received-SPF: pass (google.com: domain of 010101a1e828d9bc-b35cbfed-cf07-48bc-9d05-f483619a09ff-000000@us-west-2.amazonses.com designates 54.240.27.237 as permitted sender) client-ip=54.240.27.237;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@tripo3d.ai header.s=6hyjcwdsyviyvdepkgw5y2ljxk2b6yba header.b=AiFYNxaR;
+       dkim=pass header.i=@amazonses.com header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=mUcMOtvl;
+       spf=pass (google.com: domain of 010101a1e828d9bc-b35cbfed-cf07-48bc-9d05-f483619a09ff-000000@us-west-2.amazonses.com designates 54.240.27.237 as permitted sender) smtp.mailfrom=010101a1e828d9bc-b35cbfed-cf07-48bc-9d05-f483619a09ff-000000@us-west-2.amazonses.com;
+       dmarc=pass (p=QUARANTINE sp=QUARANTINE dis=NONE) header.from=tripo3d.ai
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=6hyjcwdsyviyvdepkgw5y2ljxk2b6yba; d=tripo3d.ai; t=1794896353;
+	h=Subject:From:To:Date:Mime-Version:Content-Type:References:Message-Id;
+	bh=ljQ3CpS1SfKeY09HyNqevgpRDAlhnukt+B3J8s+/kXE=;
+	b=AiFYNxaROghNmsc7uo8tqxUdyZo2yBljxHL/ma7LGc1prhZ9sJw15YS/s21AruAa
+	sOhcVSHBV7vd6x3oCBKr2E6pEfdH08BfCdHW8FN5SnBZpMA1T2aFRSy9HD3nOzsNDGj
+	fb2JMvI+tpLzjSRuiJwkhFsZAQ7wF5pDX7DbYOVbzvVN0g8+MuIr37sg/Ic7OXCNyUs
+	r4V5gS3X3fPT/ncPfUV+9L90Vygdpy+mzlEadsIfB4pV+7QINTwP4DkUqp6G9IEndP9
+	19eqW23nuvVYR5VLIvGj2COFExG84D0ML2QKk09sVoQ7vlH9vfXYa8J936D1/EMonIx
+	l3Inmh4ztg==
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1794896353;
+	h=Subject:From:To:Date:Mime-Version:Content-Type:References:Message-Id:Feedback-ID;
+	bh=ljQ3CpS1SfKeY09HyNqevgpRDAlhnukt+B3J8s+/kXE=;
+	b=mUcMOtvl4nFRvmFud5o/3suDasViZBGSVdN9DwcFoev2v7K6Kvg92ntw5hBiux+V
+	ow0WJZywmhlvz2JnYTVd1x8YLp7z6J7feSeBbjhsRInOD53u7M6pOAsFTBH2QF6LiQH
+	z96pEXlHhWJFQq7gexZKuB4Ow8J/AWrHfhtFZz2g=
+Subject: =?UTF-8?B?Q2hlcnJ5IFJlcGx5OiDqsrDsoJwg7Leo7IaM7JmAIO2ZmOu2iCDrtoDtg4E=?=
+ =?UTF-8?B?65Oc66a964uI64ukLg==?=
+From: =?UTF-8?Q?support?= <support@tripo3d.ai>
+To: =?UTF-8?Q?ollegim=40gmail=2Ecom?= <ollegim@gmail.com>
+Date: Tue, 17 Nov 2026 06:19:13 +0000
+Mime-Version: 1.0
+Content-Type: multipart/alternative; 
+ boundary="=_w7+-xAaN7mXei8H2-KbcOrrtuDsfjT0ACuVuadh87ZluhVyn"
+References: <29cd8f79367748f3a3f591a5d1984f5e@tripo3d.ai>
+X-Mailer: Amazon WorkMail
+Thread-Index: AQHddluQC7DOiOyuQ/iHueM5023frA==
+Thread-Topic: =?UTF-8?B?Q2hlcnJ5IFJlcGx5OiDqsrDsoJwg7Leo7IaM7JmAIO2ZmOu2iCA=?=
+ =?UTF-8?B?67aA7YOB65Oc66a964uI64ukLg==?=
+X-Wm-Sent-Timestamp: 1794896352
+X-Sobot-Msgid: <29cd8f79367748f3a3f591a5d1984f5e@tripo3d.ai>
+Message-ID: <010101a1e828d9bc-b35cbfed-cf07-48bc-9d05-f483619a09ff-000000@us-west-2.amazonses.com>
+Feedback-ID: ::1.us-west-2.An468LAV0jCjQDrDLvlZjeAthld7qrhZr+vow8irkvU=:AmazonSES
+X-SES-Outgoing: 2026.11.17-54.240.27.237
+
+This is a multi-part message in MIME format. Your mail reader does not
+understand MIME message format.
+--=_w7+-xAaN7mXei8H2-KbcOrrtuDsfjT0ACuVuadh87ZluhVyn
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+
+Please reply above this line
+=20
+
+------##########------
+
+=20
+=20
+=20
+=20
+=20
+
+Hi there,
+
+=20
+
+Your ticket #20261116000143 =EA=B2=B0=EC=A0=9C =EC=B7=A8=EC=86=8C=EC=99=80=
+ =ED=99=98=EB=B6=88 =EB=B6=80=ED=83=81=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4=
+=2E , There is a new reply, you can reply directly to this Email for feed=
+back.
+
+=20
+=20
+=20
+ New Reply=20
+=20
+=20
+ Cherry 2026-11-17 14:19:08=20
+=20
+=20
+=20
+
+We=E2=80=99ve received your refund request.
+
+Before we process the refund, we=E2=80=99d like to offer you an alternati=
+ve option. Please choose one of the following:
+
+1.=09Keep your subscription and receive one complimentary month. You=E2=80=
+=99ll be able to continue using the service for an additional month at no=
+ cost.
+2.=09Proceed with the refund.
+
+Please let us know which option you would prefer.
+
+=20
+=20
+=20
+=20
+=20
+=20
+=20
+=20
+ Historical Reply=20
+=20
+=20
+=20
+ Tripo Support Team 2026-11-16 08:15:30=20
+=20
+=20
+
+Thank you for contacting Tripo Support. We have received your request and=
+ will review it within 7 business days.To help us investigate and resolve=
+ the issue more efficiently, please provide the following information if =
+applicable:
+
+*=09Your Tripo account email
+*=09The public model link(if applicable)=20
+*=09The Trace ID from the error popup (please copy the full ID)
+*=09(Optional)Issue/Payment Screenshots or screen recordings
+
+Once we receive the information above, we=E2=80=99ll investigate the issu=
+e further.Thank you for your patience and support.
+
+=20
+=20
+=20
+=20
+=20
+=20
+ Ticket Creation Info=20
+=20
+=20
+ =EA=B2=B0=EC=A0=9C =EC=B7=A8=EC=86=8C=EC=99=80 =ED=99=98=EB=B6=88 =EB=B6=
+=80=ED=83=81=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.=20
+=20
+=20
+=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=EC=9A=94.
+=EA=B2=B0=EC=A0=9C=EA=B0=80 =EB=90=9C =EC=A7=80 24=EC=8B=9C=EA=B0=84 =EB=82=
+=B4=EB=A1=9C =EA=B2=B0=EC=A0=9C =EC=B7=A8=EC=86=8C=EB=A5=BC =EC=9A=94=EC=B2=
+=AD=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.
+
+=EA=B8=B0=EC=A1=B4=EC=97=90 =EC=9A=94=EA=B8=88=EC=A0=9C=EB=A5=BC =EC=82=AC=
+=EC=9A=A9=ED=95=B4=EC=84=9C =EA=B2=8C=EC=9E=84 =EC=A0=9C=EC=9E=91=EC=9D=84=
+ =ED=95=98=EB=A0=A4 =ED=96=88=EC=A7=80=EB=A7=8C, =ED=95=9C=EA=B3=84=EB=A5=
+=BC =EB=8A=90=EB=81=BC=EA=B3=A0 =EC=9D=BC=EB=8B=A8 =EC=A4=91=EB=8B=A8=ED=95=
+=B4=EB=91=94 =EC=83=81=ED=83=9C=EC=98=80=EC=8A=B5=EB=8B=88=EB=8B=A4.
+=EA=B5=AC=EB=8F=85 =EA=B0=B1=EC=8B=A0=EC=97=90 =EB=8C=80=ED=95=9C =EC=82=AC=
+=EC=A0=84 =EC=97=B0=EB=9D=BD=EC=9D=B4 =EC=97=86=EC=96=B4=EC=84=9C =EC=B7=A8=
+=EC=86=8C=EB=A5=BC =ED=95=98=EC=A7=80 =EB=AA=BB=ED=96=88=EC=8A=B5=EB=8B=88=
+=EB=8B=A4.
+
+=EA=B5=AC=EB=8F=85 =EC=B7=A8=EC=86=8C=EC=99=80 =ED=99=98=EB=B6=88=EC=9D=84=
+ =EC=9A=94=EC=B2=AD=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.
+=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4.
+=20
+=20
+=20
+=20
+Cherry 2026-11-16 08:15:30=20
+=20
+=20
+=20
+=20
+=20
+=20
+
+Welcome to join our Reddit <https://www.reddit.com/r/Tripo_ai/> | Discord=
+ <https://discord.com/invite/tripoai> | X <https://x.com/tripoai> | Insta=
+gram <https://www.instagram.com/tripo.ai/> | Facebook <https://www.facebo=
+ok.com/people/Tripoai/61570035931253/>=20
+
+=20
+
+
+Best,
+Tripo Team
+
+=20
+=20
+=20
+=20
+=20
+
+------#####end#####------
+
+=20
+[s3U60gmQm9HkjVz9fpyUM9/9EWmxicZShnqsf1xeGCkrDwV06/QjA6k/kNUlw4L3rYdjTcQ+=
+zDtkUlQDw9av0uLFwrMSMh8g]=20
+
+--=_w7+-xAaN7mXei8H2-KbcOrrtuDsfjT0ACuVuadh87ZluhVyn
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<!-- sobot_delimiter_start -->
+<div class=3D"sobot_delimiter" style=3D"border-top:1px solid #ccc; paddin=
+g:8px 0; margin:16px 0; color:#999; font-size:12px; text-align:center;">
+=
+
+  Please reply above this line
+</div>
+<!-- sobot_delimiter_end -->
+<html>
+ <head></head>
+ <body>
+  <p style=3D"display:none">------##########------</p>
+  <div style=3D"background-color: #F9F9F9;padding: 40px 0;">
+   <div style=3D"width: 720px; margin: 0 auto;padding-bottom: 44px;backgr=
+ound: #FFFFFF">
+    <div style=3D"padding: 44px 60px 0;"><!-- =E6=AD=A3=E6=96=87 -->
+     <div id=3D"mailBody" style=3D"margin-bottom: 48px;"><!-- =E8=BF=99=E9=
+=87=8C=E6=98=AF=E8=87=AA=E5=AE=9A=E4=B9=89=E6=AD=A3=E6=96=87 -->
+      <p><span style=3D"font-size:18px"><strong>Hi there,</strong></span>=
+</p>
+      <p>Your ticket #20261116000143 =EA=B2=B0=EC=A0=9C =EC=B7=A8=EC=86=8C=
+=EC=99=80 =ED=99=98=EB=B6=88 =EB=B6=80=ED=83=81=EB=93=9C=EB=A6=BD=EB=8B=88=
+=EB=8B=A4. , There is a new reply, you can reply directly to this Email f=
+or feedback.</p><!-- =E8=BF=99=E9=87=8C=E6=98=AF=E8=87=AA=E5=AE=9A=E4=B9=89=
+=E6=AD=A3=E6=96=87 -->
+     </div><!-- =E6=9C=80=E6=96=B0=E5=9B=9E=E5=A4=8D -->
+     <div style=3D"margin-bottom: 48px;">
+      <div id=3D"latestReplyTitle" style=3D"font-size: 16px;font-weight: =
+600;line-height: 24px;color: #161616;">
+       New Reply
+      </div>
+      <div id=3D"reply" style=3D"margin-top: 20px;">
+       <div style=3D"display: flex;align-items: center;margin-bottom: 10p=
+x;"><img width=3D"22" height=3D"22" style=3D"border-radius: 50%;" src=3D"=
+https://img-sg.sobot.io/static-resource/account/image/admin.png"> <span i=
+d=3D"replyName" title=3D"Cherry" style=3D"white-space: nowrap;overflow: h=
+idden;text-overflow: ellipsis;color: #161616;font-weight: 600;margin-left=
+: 6px;">Cherry</span> <span id=3D"replyTime" style=3D"white-space: nowrap=
+;color: #A3A5A8;margin-left: 8px;">2026-11-17 14:19:08</span>
+       </div>
+       <div style=3D"border-left: 1px solid #EDEDED;margin-left: 2px;padd=
+ing-left: 24px;">
+        <div id=3D"replyContent">
+         <p>We=E2=80=99ve received your refund request.</p><p>Before we p=
+rocess the refund, we=E2=80=99d like to offer you an alternative option. =
+Please choose one of the following:</p><ol><li style=3D"text-align: left;=
+"><strong>Keep your subscription and receive one complimentary month.</st=
+rong> You=E2=80=99ll be able to continue using the service for an additio=
+nal month at no cost.</li><li style=3D"text-align: left;"><strong>Proceed=
+ with the refund.</strong></li></ol><p style=3D"text-align: left;">Please=
+ let us know which option you would prefer.</p>
+        </div><!-- =E5=9B=BE=E7=89=87=E3=80=81=E9=99=84=E4=BB=B6 -->
+        <div id=3D"replyAttachmentList">
+        =20
+        </div><!-- =E6=BB=A1=E6=84=8F=E5=BA=A6=E8=AF=84=E4=BB=B7 -->=20
+       </div>
+      </div>
+     </div><!-- =E5=8E=86=E5=8F=B2=E5=9B=9E=E5=A4=8D -->
+     <div style=3D"margin-bottom: 48px;">
+      <div id=3D"historyReplyTitle" style=3D"font-size: 16px;font-weight:=
+ 600;line-height: 24px;color: #161616;">
+       Historical Reply
+      </div>
+      <div id=3D"historyReply" style=3D"padding: 0 24px;background: #ffff=
+ff;border-radius: 4px;border: 1px solid #EDEDED;margin-top: 14px;">
+       =20
+       <div id=3D"historyReplyItem" style=3D"padding: 20px 0 18px;border-=
+bottom: 1px dashed #E1E4E6;">
+        <div style=3D"display: flex;align-items: center;margin-bottom: 4p=
+x;"><img width=3D"22" height=3D"22" style=3D"border-radius: 50%;" src=3D"=
+https://img.sobot.com/console/common/face/user.png"> <span id=3D"historyR=
+eplyName" title=3D"Tripo Support Team" style=3D"white-space: nowrap;overf=
+low: hidden;text-overflow: ellipsis;color: #161616;font-weight: 600;margi=
+n-left: 6px;">Tripo Support Team</span> <span id=3D"historyReplyTime" sty=
+le=3D"white-space: nowrap;color: #A3A5A8;margin-left: 8px;">2026-11-16 08=
+:15:30</span>
+        </div>
+        <div id=3D"historyReplyContent">
+         <p>Thank you for contacting Tripo Support. We have received your=
+ request and will review it within 7 business days.<br/>To help us invest=
+igate and resolve the issue more efficiently, please provide the followin=
+g information if applicable:</p><ul><li>Your Tripo account email</li><li>=
+The public model link(if applicable) </li><li>The Trace ID from the error=
+ popup (please copy the full ID)</li><li>(Optional)Issue/Payment Screensh=
+ots or screen recordings</li></ul><p>Once we receive the information abov=
+e, we=E2=80=99ll investigate the issue further.<br/><br/>Thank you for yo=
+ur patience and support.</p>
+        </div>
+       </div>=20
+      </div>
+     </div><!-- =E5=B7=A5=E5=8D=95=E5=88=9B=E5=BB=BA=E4=BF=A1=E6=81=AF --=
+>
+     <div style=3D"margin-bottom: 48px;">
+      <div id=3D"createTitle" style=3D"font-size: 16px;font-weight: 600;l=
+ine-height: 24px;color: #161616;">
+       Ticket Creation Info
+      </div>
+      <div id=3D"create" style=3D"border-left: 1px solid #EDEDED;margin: =
+20px 0 0 2px;padding-left: 24px;">
+       <div id=3D"ticketTitle" style=3D"font-weight: 600;color: #161616;m=
+argin-bottom: 6px;">
+        =EA=B2=B0=EC=A0=9C =EC=B7=A8=EC=86=8C=EC=99=80 =ED=99=98=EB=B6=88=
+ =EB=B6=80=ED=83=81=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.
+       </div>
+       <div id=3D"ticketContent" style=3D"color: #363636;">
+        <div dir=3D"ltr">=EC=95=88=EB=85=95=ED=95=98=EC=84=B8=EC=9A=94.<d=
+iv>=EA=B2=B0=EC=A0=9C=EA=B0=80 =EB=90=9C =EC=A7=80 24=EC=8B=9C=EA=B0=84 =EB=
+=82=B4=EB=A1=9C =EA=B2=B0=EC=A0=9C =EC=B7=A8=EC=86=8C=EB=A5=BC =EC=9A=94=EC=
+=B2=AD=EB=93=9C=EB=A6=BD=EB=8B=88=EB=8B=A4.</div><div><br></div><div>=EA=B8=
+=B0=EC=A1=B4=EC=97=90 =EC=9A=94=EA=B8=88=EC=A0=9C=EB=A5=BC =EC=82=AC=EC=9A=
+=A9=ED=95=B4=EC=84=9C =EA=B2=8C=EC=9E=84 =EC=A0=9C=EC=9E=91=EC=9D=84 =ED=95=
+=98=EB=A0=A4 =ED=96=88=EC=A7=80=EB=A7=8C, =ED=95=9C=EA=B3=84=EB=A5=BC =EB=
+=8A=90=EB=81=BC=EA=B3=A0 =EC=9D=BC=EB=8B=A8 =EC=A4=91=EB=8B=A8=ED=95=B4=EB=
+=91=94 =EC=83=81=ED=83=9C=EC=98=80=EC=8A=B5=EB=8B=88=EB=8B=A4.</div><div>=
+=EA=B5=AC=EB=8F=85 =EA=B0=B1=EC=8B=A0=EC=97=90 =EB=8C=80=ED=95=9C =EC=82=AC=
+=EC=A0=84 =EC=97=B0=EB=9D=BD=EC=9D=B4 =EC=97=86=EC=96=B4=EC=84=9C =EC=B7=A8=
+=EC=86=8C=EB=A5=BC =ED=95=98=EC=A7=80 =EB=AA=BB=ED=96=88=EC=8A=B5=EB=8B=88=
+=EB=8B=A4.</div><div><br></div><div>=EA=B5=AC=EB=8F=85 =EC=B7=A8=EC=86=8C=
+=EC=99=80 =ED=99=98=EB=B6=88=EC=9D=84 =EC=9A=94=EC=B2=AD=EB=93=9C=EB=A6=BD=
+=EB=8B=88=EB=8B=A4.</div><div>=EA=B0=90=EC=82=AC=ED=95=A9=EB=8B=88=EB=8B=A4=
+=2E</div></div>
+       </div><!-- =E5=9B=BE=E7=89=87=E3=80=81=E9=99=84=E4=BB=B6 -->
+       <div id=3D"ticketAttachMentList">
+       =20
+       </div>
+       <div style=3D"color: #A3A5A8;margin-top: 20px;"><span id=3D"create=
+Name">Cherry</span> <span id=3D"createTime">2026-11-16 08:15:30</span>
+       </div>
+      </div>
+     </div>
+    </div><!-- =E9=82=AE=E4=BB=B6=E5=BA=95=E9=83=A8=E5=86=85=E5=AE=B9 -->=
+
+    <div style=3D"background-color: #FFFFFF;margin: 0 24px;padding: 20px =
+26px;">
+     <div id=3D"buttomSlogan" style=3D"margin-top: 10px; overflow: auto;"=
+><!-- =E8=BF=99=E9=87=8C=E6=98=AF=E8=87=AA=E5=AE=9A=E4=B9=89=E4=BC=81=E4=B8=
+=9A=E6=A0=87=E8=AF=AD -->
+      <p style=3D"text-align:start;" size=3D"0" _root=3D"undefined" __own=
+erid=3D"undefined" __hash=3D"undefined" __altered=3D"false"><span style=3D=
+"font-size:14px">Welcome to join our</span> <a href=3D"https://www.reddit=
+=2Ecom/r/Tripo_ai/" target=3D"_blank">Reddit</a> <span style=3D"font-size=
+:14px">|</span> <span style=3D"font-size:14px"><a href=3D"https://discord=
+=2Ecom/invite/tripoai" target=3D"_blank">Discord</a></span> <span style=3D=
+"font-size:14px">|</span> <span style=3D"font-size:14px"><a href=3D"https=
+://x.com/tripoai" target=3D"_blank">X</a></span> <span style=3D"font-size=
+:14px">|</span> <span style=3D"font-size:14px"><a href=3D"https://www.ins=
+tagram.com/tripo.ai/" target=3D"_blank">Instagram</a></span> <span style=3D=
+"font-size:14px">|</span> <span style=3D"font-size:14px"><a href=3D"https=
+://www.facebook.com/people/Tripoai/61570035931253/" target=3D"_blank">Fac=
+ebook</a></span></p>
+      <p style=3D"text-align:start;text-indent:2em;"><br><strong>Best,</s=
+trong><br><strong>Tripo Team</strong></p><!-- =E8=BF=99=E9=87=8C=E6=98=AF=
+=E8=87=AA=E5=AE=9A=E4=B9=89=E4=BC=81=E4=B8=9A=E6=A0=87=E8=AF=AD -->
+     </div>
+    </div>
+   </div>
+  </div>
+  <p style=3D"display:none">------#####end#####------</p>
+ </body>
+</html><br><span style=3D"color:white;">[s3U60gmQm9HkjVz9fpyUM9/9EWmxicZS=
+hnqsf1xeGCkrDwV06/QjA6k/kNUlw4L3rYdjTcQ+zDtkUlQDw9av0uLFwrMSMh8g]</span>
+=
+
+  <br>
+--=_w7+-xAaN7mXei8H2-KbcOrrtuDsfjT0ACuVuadh87ZluhVyn--

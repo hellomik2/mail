@@ -1,0 +1,97 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:c817:b0:8a7:4ff8:43ee with SMTP id lz23csp1686900mab;
+        Wed, 30 Sep 2026 23:00:26 -0700 (PDT)
+X-Received: by 2002:a05:6a00:c48f:b0:888:add:a07d with SMTP id d2e1a72fcca58-8880adda0femr1134991b3a.29.1790834425823;
+        Wed, 30 Sep 2026 23:00:25 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1790834425; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HaEx21cxndEATkmSNkYOomTCweNeR/G1zrudanR+CznJiM+XP4kscwjw6/TL6XKMPa
+         HgVm18gvJy8Eo8OI/ydOhqNmiMUeveZNnZEPcbQLbvv0Lw5ObEq9psUm1aMxE87AjsHB
+         a71ap1rw2WqnItC8t+0PM9cv8DOE7JIHvoB/Bm/G0YxDNdiuK2/V3L09gkgPQrfniM3o
+         TTGOI/1k+cDPsORgTPa/qQz1YQyTzg0GHtKai53TREY0XnhDFcQuFASxbqpT9dJl8pd3
+         +QW6ZSzhd+HFA9i7HBVMZvDxEkOHbqEJ1xZ1IMSj/3yPSfdlNR5tE1t20kca3Xxu8nod
+         qojw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=feedback-id:mime-version:date:message-id:subject:to:from
+         :dkim-signature:dkim-signature;
+        bh=mcG1JKOwcGHJMR3qsevY+qHlBusRcFYZcCDtLJf6dyU=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=j+8DC+/Hd1aH0RherMtwNpew7A+TfyP/lgUhYaKNmHyR+PyNdGCLIEHUMGxNaud2q7
+         JacQNUoI0rk7cGY7NQ9epRubinp3hYAFOhueObUBc4DALDXcXRunmA6jKEZ2jg5b00ij
+         PFAp216BEtd3ChRr5d0EODU/JuU1Rj8Fwx/jsxkQRIOxZYwJycmqpxCsQdWWrhtra611
+         mi2lg1wa1WAbxoRen6CAUbJDrEUz5uN4RnpXZqkh1DP7tgO20AVdLfMWU5rhz6z7XoY9
+         OuP5XMOq16TYWKk1nvGQlSjP++/Rqx0OL6EHUXE8AXHPoh8YlsyO9cexoJKO8PWkD0yY
+         4HpQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@inhwabiz.co.kr header.s=resend header.b=Bk98UiPO;
+       dkim=pass header.i=@amazonses.com header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=jPSrTFDz;
+       spf=pass (google.com: domain of 010601a0f60cb9a1-8c192b57-9061-4f23-9dae-8ec121e21ab7-000000@rsend.inhwabiz.co.kr designates 23.251.234.61 as permitted sender) smtp.mailfrom=010601a0f60cb9a1-8c192b57-9061-4f23-9dae-8ec121e21ab7-000000@rsend.inhwabiz.co.kr;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=inhwabiz.co.kr
+Return-Path: <010601a0f60cb9a1-8c192b57-9061-4f23-9dae-8ec121e21ab7-000000@rsend.inhwabiz.co.kr>
+Received: from e234-61.smtp-out.ap-northeast-1.amazonses.com (e234-61.smtp-out.ap-northeast-1.amazonses.com. [23.251.234.61])
+        by mx.google.com with ESMTPS id d2e1a72fcca58-8882da9ddb3si2055928b3a.114.2026.09.30.23.00.24
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 30 Sep 2026 23:00:24 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 010601a0f60cb9a1-8c192b57-9061-4f23-9dae-8ec121e21ab7-000000@rsend.inhwabiz.co.kr designates 23.251.234.61 as permitted sender) client-ip=23.251.234.61;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@inhwabiz.co.kr header.s=resend header.b=Bk98UiPO;
+       dkim=pass header.i=@amazonses.com header.s=zh4gjftm6etwoq6afzugpky45synznly header.b=jPSrTFDz;
+       spf=pass (google.com: domain of 010601a0f60cb9a1-8c192b57-9061-4f23-9dae-8ec121e21ab7-000000@rsend.inhwabiz.co.kr designates 23.251.234.61 as permitted sender) smtp.mailfrom=010601a0f60cb9a1-8c192b57-9061-4f23-9dae-8ec121e21ab7-000000@rsend.inhwabiz.co.kr;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=inhwabiz.co.kr
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple; s=resend;
+	d=inhwabiz.co.kr; t=1790834424;
+	h=From:To:Subject:Message-ID:Date:MIME-Version:Content-Type;
+	bh=mcG1JKOwcGHJMR3qsevY+qHlBusRcFYZcCDtLJf6dyU=;
+	b=Bk98UiPOB+++FJ5y+lc3YiljrMHqFs+tb6eQkMnQZkh2GZns+OwVF2B2cS0iEaan
+	hGLJr8Guom/eMOuloBqDVc1jGQOZawBy7DIsN//GbHkOQWK0X7I7BsSbXAGwAlpbCAJ
+	piNtu+apHXjL19sjV4I21xyZfEsEth2wqLxmQgKc=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=zh4gjftm6etwoq6afzugpky45synznly; d=amazonses.com; t=1790834424;
+	h=From:To:Subject:Message-ID:Date:MIME-Version:Content-Type:Feedback-ID;
+	bh=mcG1JKOwcGHJMR3qsevY+qHlBusRcFYZcCDtLJf6dyU=;
+	b=jPSrTFDzlMM9BVLX9jyTdfKhJogf4t0JRltKnTn4KekEGbaNT5f4LQIaavB5neDl
+	yMLGv7Qz6naLOsE0PpArEc3ZWTQ+JkQOiWYby372G2gbsEnCezE1grB6vr1fV7Vt1Ju
+	9k9ozJjSa2YdrOg36XwKsry5JOuZZvNf8dwja1Ho=
+From: =?UTF-8?B?7J247ZmU67mE7KaI7YyM7Yq464SI7IqkIOyVjA==?= =?UTF-8?B?66a8?= <notify@inhwabiz.co.kr>
+To: ollegim@gmail.com
+Subject: =?UTF-8?B?W+yduO2ZlOu5hOymiO2MjO2KuOuEiOyKpF0g7IOI?=
+ =?UTF-8?B?IOqyrOyggSDrrLjsnZgg7KCR7IiYIChJTkgtMjAy?=
+ =?UTF-8?B?NjEwMDEtQzM3MDdFRUYp?=
+Message-ID: <010601a0f60cb9a1-8c192b57-9061-4f23-9dae-8ec121e21ab7-000000@ap-northeast-1.amazonses.com>
+Date: Thu, 1 Oct 2026 06:00:24 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--_NmP-345497cac318093a-Part_1"
+Feedback-ID: :1.ap-northeast-1.JMqs50jikMJKsp1S71/yA7za4JLaL4tgcTseCIq6MHbrQ1jgoWmbTwtJEEc1LoMyTG4H6gCJriDLqr2OWnzujhO2+wYX/eJvvaRNvVva2FvDL2nsVVkj+jeTPPSKzJVu5vUOVA1zEYduEe7HALw4meHn3GPPgZ8zsqktpfPAYwNjV9yF6Y0Q4MwbTRaKStTY:1.ap-northeast-1.DTXDV/V9GPBWozcllKo8innbNB2qs2O/3F8XZSzd9ZM=:AmazonSES
+X-SES-Outgoing: 2026.10.01-23.251.234.61
+
+----_NmP-345497cac318093a-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+7IOIIOqyrOyggSDrrLjsnZjqsIAg7KCR7IiY65CY7JeI7Iq164uI64ukLgoK7KCR7IiY67KI7Zi4
+OiBJTkgtMjAyNjEwMDEtQzM3MDdFRUYK7KCR7IiYIOyLnOqwgTogMjAyNi4gMTAuIDEuIOyYpO2b
+hCAxMjoyMjowOCAo7ZWc6rWtIOyLnOqwhCkKCu2ZleyduO2VmOq4sCjroZzqt7jsnbgg7ZWE7JqU
+KTogaHR0cHM6Ly9pbmh3YWJpei5jby5rci9hZG1pbi9xdW90ZXMKCuyXsOudveyymOyZgCDrrLjs
+nZgg64K07Jqp7J2AIOuztOyViOydhCDsnITtlbQg66mU7J287JeQIO2PrO2VqO2VmOyngCDslYrs
+irXri4jri6Qu
+----_NmP-345497cac318093a-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+
+<p>=EC=83=88 =EA=B2=AC=EC=A0=81 =EB=AC=B8=EC=9D=98=EA=B0=80 =
+=EC=A0=91=EC=88=98=EB=90=98=EC=97=88=EC=8A=B5=EB=8B=88=EB=8B=A4.=
+</p><p>=EC=A0=91=EC=88=98=EB=B2=88=ED=98=B8: <strong>INH-20261001-C3707EEF<=
+/strong><br>=EC=A0=91=EC=88=98 =EC=8B=9C=EA=B0=81: 2026. 10. 1. =
+=EC=98=A4=ED=9B=84 12:22:08 (=ED=95=9C=EA=B5=AD =EC=8B=9C=EA=B0=84)</p><p><=
+a href=3D"https://inhwabiz.co.kr/admin/quotes">=EC=A0=91=EC=88=98 =
+=EA=B4=80=EB=A6=AC=EC=97=90=EC=84=9C =ED=99=95=EC=9D=B8=ED=95=98=EA=B8=B0</=
+a> (=EB=A1=9C=EA=B7=B8=EC=9D=B8 =ED=95=84=EC=9A=94)</p><p =
+style=3D"color:#666">=EC=97=B0=EB=9D=BD=EC=B2=98=EC=99=80 =
+=EB=AC=B8=EC=9D=98 =EB=82=B4=EC=9A=A9=EC=9D=80 =EB=B3=B4=EC=95=88=EC=9D=84 =
+=EC=9C=84=ED=95=B4 =EB=A9=94=EC=9D=BC=EC=97=90 =ED=8F=AC=ED=95=A8=
+=ED=95=98=EC=A7=80 =EC=95=8A=EC=8A=B5=EB=8B=88=EB=8B=A4.=
+</p>
+----_NmP-345497cac318093a-Part_1--

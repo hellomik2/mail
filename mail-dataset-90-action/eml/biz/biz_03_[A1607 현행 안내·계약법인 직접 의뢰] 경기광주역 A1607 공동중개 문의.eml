@@ -1,0 +1,139 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:e0c2:20b0:314:5285:da7b with SMTP id p2-n2csp2963675ltd;
+        Sun, 27 Sep 2026 21:24:38 -0700 (PDT)
+X-Received: by 2002:a05:690e:1487:b0:674:162f:da25 with SMTP id 956f58d0204a3-674162fe137mr2622544d50.39.1790569478727;
+        Sun, 27 Sep 2026 21:24:38 -0700 (PDT)
+ARC-Seal: i=2; a=rsa-sha256; t=1790569478; cv=pass;
+        d=google.com; s=arc-20260327;
+        b=aK6kl3j/sm+cBUocOdWGj+KobesTfPq8RRWb5j0tkYGWsK4Hso0SqQrJdTa/WYKEWL
+         YQg1ZqQypQbKBY7fECTAH6Mz8UIZ1trh+R5qzybFqfEjRlncYpfX9EAcxQYtYvqXNk8H
+         PlIQ02NjV3tOxPboc8fm/vkBLpgJUzlQRXCAlCsHKZo43lDELnVy4Ys57NuwNR7LJVN7
+         He7RttdPgONc+Dmm+I9EXDWDlm6vwkoy0Z+BXqUGKo1mKv0m/F34yY7YFVn0s5n2Xw+l
+         zIW8hzA9PqINLX69bYsvsmktEV8DNVuHWpYcV5G2XetywVmWsWtG9Pzj4MS4CD5fak9J
+         isRw==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=rZxD4L2Pztly4g9nhgcmfJvS5RCKj6NeSV+RB3AiEo4=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=WQxGEaBfiY7ADBWyEO/a0h1+lmArVOyPcC3gl8xSSymYlvwbEgXLMsEPJfcIlVJj4Z
+         Hsdz/FvugT35ZPx8HX0nqg1LyziwllNsnKTJWAe5CrPLaRvmzwep7gxDibFFs4an8xHD
+         e95y83SDKa5A+6Ea/RsuiMsjLHy4Mt706PkpZzzHrL6aeZEcSMNClMJ4N4D9tN/rjxzh
+         LTZIjyWwOK7g+cqm8Rfo2kpJB/WZjFrRyhymr1dxzxov4cPxnGBWrXLs6CTnVaz2Pkx9
+         qmIbx6cnv1Lxyjm4DNVX0eGurxyLASDZ5QVVNrZZ1osAmWwinEzBN5OtcT6gBKJS0yFT
+         mC3Q==;
+        dara=google.com
+ARC-Authentication-Results: i=2; mx.google.com;
+       dkim=pass header.i=@atodiyz-com.20251104.gappssmtp.com header.s=20251104 header.b=LlOFLf1q;
+       arc=pass (i=1);
+       spf=none (google.com: master@atodiyz.com does not designate permitted sender hosts) smtp.mailfrom=master@atodiyz.com;
+       dara=neutral header.i=@publikgasan.com
+Return-Path: <master@atodiyz.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id 956f58d0204a3-67489c3b032sor2132272d50.11.2026.09.27.21.24.38
+        for <biz@publikgasan.com>
+        (Google Transport Security);
+        Sun, 27 Sep 2026 21:24:38 -0700 (PDT)
+Received-SPF: none (google.com: master@atodiyz.com does not designate permitted sender hosts) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@atodiyz-com.20251104.gappssmtp.com header.s=20251104 header.b=LlOFLf1q;
+       arc=pass (i=1);
+       spf=none (google.com: master@atodiyz.com does not designate permitted sender hosts) smtp.mailfrom=master@atodiyz.com;
+       dara=neutral header.i=@publikgasan.com
+ARC-Seal: i=1; a=rsa-sha256; t=1790569478; cv=none;
+        d=google.com; s=arc-20260327;
+        b=NO8PpmUhoG/rLvumKnsUo+84ggiUGe5lVUIRpHn+V/SFQQxHQWAKNSQOz9V9Kbyq1L
+         DzuR3R9OrORbT9TLgGXdvlddAMsF4hP4bUFlalL9fuVOwI8dS7pa7HsqmeszrZj5yX4G
+         eQ/QY4FUJatTrhwqfUg7c8AHodivvP7WowBuCcHRwcSs82kiCNksGdJiR9ZdOBejfFwM
+         A3MsMhml58D0pRHlmcJ5WfkUpwNl3NnHRVrngC5yFpWsF84HX9r4DLJrx+87HXxH141o
+         BiJyKPZ/AcW4yYosfdHeZOOLW3em8maJ7xN5jNux5r1uQif8NsZnSXWoK4GQD0bzzBQT
+         VZlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:to:subject:message-id:date:from
+         :mime-version:dkim-signature;
+        bh=rZxD4L2Pztly4g9nhgcmfJvS5RCKj6NeSV+RB3AiEo4=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=nIVRkH1+R0Pt+Z2yuxd6Q1YX1+BpJNCCxuKDWX+CF08wBXqgra7PxVhH9gm9ME8Gz2
+         wX9v2r8tqYntImZme3ad1mUjUwEt1iLfHFA5xQQ3xZtmStzKH3AH5fcFmzdOJHKNl5v6
+         bG2MADpt26tRZibP+pUyZDkWB3u2kX/w58l3Ty1ygZIzQI7GF9mxGyROyqpkE0Mh+Ga6
+         kOLU+4NO8mHD5eWVnHELtqGBGMxP/F0UpEo/qcWTI1nayY5M1u+uWvcQt702QsUykunj
+         KhfB0xemvBPsePg5A2aRB/rKsbjNOpPEkx6QiPn9cinFTjMs+Y9+Hxyn9ioryi9NUyid
+         v24g==;
+        darn=publikgasan.com
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=atodiyz-com.20251104.gappssmtp.com; s=20251104; t=1790569478; x=1791174278; darn=publikgasan.com;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rZxD4L2Pztly4g9nhgcmfJvS5RCKj6NeSV+RB3AiEo4=;
+        b=LlOFLf1qudBNJphTmyTb6hcb9e26bg0vzVsJ2DlMY/bwcnzN9lj8c9fU3pCLNBVRcA
+         S/UVQg84DCtbBA5MB9/q2uBWLqVLeDYzjIc3CMTy30Lior9JAFUBQm6gKfb2YgoG9XNK
+         yvu6hNRcgJn96A0QbRicqLumtI/QYHXm3g1YcYYz9g7s9zey4DLWTTYu5vZYJg/wBzI0
+         vs3zb1FTDurF0cg0HQKgATaqeqIKfdxtah87hZHzCerbvNvOBt3Y26cghK6FaOoIAGdN
+         2kgsjFAGNLoYRyaaAHHSWls8keoJl1/pSh5kwUk5sw7V6AW5AecIMiGGAXIIzb5ZsxNz
+         +g2A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1790569478; x=1791174278;
+        h=content-transfer-encoding:content-type:to:subject:message-id:date
+         :from:mime-version:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=rZxD4L2Pztly4g9nhgcmfJvS5RCKj6NeSV+RB3AiEo4=;
+        b=jq+lqXVJw1ZwaXGBMauIcsTLYu6hxmrxShnJaY8TqWRK7kh8Tv4pQQpFBMnJ5YicI6
+         KtPyzwf4VVPnQ68/r+Zhu+SlWcMNlNcaNxmpcMXNrxIPkTW9aUXpQnz/hGgn8StnZse2
+         2Ai7p9mSwdBZWLrWnKnWJ6w57nz0CtU72vuKYDaT9RxNbYCr2eiSyx6Ug8ZNK6TFLKNm
+         V8ao/FyBNWOQ2j7KoBhWLp9+FVWBDww8MhqAVB/tPQKgMj/FaVjW6oU2yv2RhiD0xQb1
+         QSBJmxDHLSd2ECleKodErVkp5sJluU2EaAaeJ+Bq+cbJHt7sxjYaKojjfmr5bvNzs14w
+         BrVA==
+X-Gm-Message-State: AFq9FYL6zBLCXBX5UrNUsfC4e4l0yC1aMskgq/vyBHHEM6VkuoZikCG6
+	tW4VaA+/15ltR0c30QgEGIZlIMlAHRVZ3F94MV05MW+ajj6jwN4FwEJ0PxIru5E1K7NSsEX+yY0
+	PSBnYjUMm84aLdLCVn6d+zUpOsDC6vQyb5pFIpAwrCQtKqRZJR7t1muXj
+X-Gm-Gg: AYBFou2h1e8ql46KnVZepOLB/Ie6kVJzhQ+rn6RKN5Jcp9AYfip2QA3UrkL2P79oKWj
+	LzChXcQXpREVcWAh2sxrsHU3dbFNGq2YT+lOOTYgl+d7tqmFDvAItaz8Cz82+w3M9E3BrVFYU5C
+	YBuh/ufI/21mUiSwu0ok8H3SB0VMmBt4EBkwamqiBQv2xl1IVXB1FN617IOG2pqikixKqWgjaWj
+	WUiCsVYj/jvkuwNk0A7tgnOmPogo/ciXqEdMvr5+x8k8QbjQB9vwZ1jEMd7r6Pxi2Q7pI+gw4ID
+	6HLjVge9gH6xM7UyqksgEGPeNo7pQbECq0D2pNk3E2j4/IsndA/p
+X-Received: by 2002:a05:690e:2141:b0:672:a067:99e5 with SMTP id
+ 956f58d0204a3-672ed434ef1mr3136812d50.90.1790569477942; Sun, 27 Sep 2026
+ 21:24:37 -0700 (PDT)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 27 Sep 2026 21:24:37 -0700
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Sun, 27 Sep 2026 21:24:37 -0700
+MIME-Version: 1.0
+From: Minki Park <master@atodiyz.com>
+Date: Sun, 27 Sep 2026 21:24:37 -0700
+X-Gm-Features: AclHuK_f1zo00f1P5bIiB74AeykK7vUygAuZoe7vq09UCncyz4E-6de4ugf-L1I
+Message-ID: <CAE18QcFCdZfRPusFhN=HvGW+ioAd+EmWEyE8xpcoVE018Q6CSg@mail.gmail.com>
+Subject: =?UTF-8?B?W0ExNjA3IO2YhO2WiSDslYjrgrTCt+qzhOyVveuyleyduCDsp4HsoJEg7J2Y66KwXSA=?=
+	=?UTF-8?B?6rK96riw6rSR7KO87JetIEExNjA3IOqzteuPmeykkeqwnCDrrLjsnZg=?=
+To: biz@publikgasan.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: base64
+
+7JWI64WV7ZWY7IS47JqULiAo7KO8KeyVhO2GoOuLpOydtOymiCDrjIDtkZwg67CV66+86riw7J6F
+64uI64ukLg0KDQrsp4DrgpzrsoggQTE2MDcg6rG07J2EIOyViOuCtOuTnOumsCDrkqQg7ZiE7ZaJ
+IOyDgeyEuO2OmOydtOyngOyZgCDtmZXsnbjsoJXrs7Trpbwg7KCV66as7ZW0IOuLpOyLnCDsoITr
+i6zrk5zrpr3ri4jri6QuDQoNCuyggO2drCDrspXsnbjsnbQg7KeB7KCRIOqzhOyVvSDspJHsnbgg
+44CMR0ggYml6Juqyveq4sOq0keyjvOyXrSDqs7Xqs7Xsp4Dsi53sgrDsl4XshLzthLDjgI0g7L2U
+7JeF7Iqk7YCY7Ja064+ZIDE27Li1IEExNjA37Zi47J2YIOu2hOyWkeqzhOyVvSDqtozrpqzCt+yd
+mOustOulvA0K7Iq56rOE7ZWgIOyLpOyImOyalCDquLDsl4XsnYQg7LC+6rOgIOyeiOyWtCDspJHq
+sJwg7ZiR7KGw66W8IOyalOyyreuTnOumveuLiOuLpC4g7ZW17IusIOyhsOqxtOydgCDslYTrnpjs
+mYAg6rCZ7Iq164uI64ukLiAtIOqzhOyVveuyleyduOydmCDsp4HsoJEg7J2Y66KwIC0g7JuQ67aE
+7JaR6rCADQoyNzg2NTAwMDDsm5AoVkFUIO2PrO2VqCkgLSDrs4Trj4Qg7ZSE66as66+47JeEDQoN
+CkdIIGJpeibqsr3quLDqtJHso7zsl60g7L2U7JeF7Iqk7YCY7Ja064+ZIDE27Li1IEExNjA3DQot
+IOy0nSDrtoTslpHqsIAgMjc4LDY1MCwwMDDsm5AoVkFUIO2PrO2VqCkNCi0g7KCE7JqpIDQ3LjY3
+446hIC8g6rOE7JW966m07KCBIDEwMy44NOOOoQ0KLSDsnoXso7zsp4DsoJXquLDqsIQgMjAyNi4x
+MC4yOX4xMi4yOCjrs4Drj5kg6rCA64qlKQ0KLSDsnbzrsJgg7KSA6rO1IOu2gOuPmeyCsCDrp6Tr
+p6TqsIAg7JWE64uMIOq4sOyhtCDrtoTslpHqs4Tslb3snZgg6raM66aswrfsnZjrrLTsirnqs4QN
+Ci0gR0gg7IKs7KCE7Iq57J24IOuwjyDsirnqs4TquLDsl4Ug7J6Q6rKp7ZmV7J24IO2VhOyalA0K
+LSDsnoXso7zsl4XsooXsnYAgR0gg7LWc7KKF7ZmV7J24IO2VhOyalA0KDQrsg4HshLg6IGh0dHBz
+Oi8vYTE2MDctdHJhbnNmZXIucGFnZXMuZGV2Lz9zcmM9YnJva2VyJmNhbXBhaWduPWExNjA3X2Jy
+b2tlcg0KDQrtmITsnqwg7Jew6rKwIOqwgOuKpe2VnCDsi6TsiJjsmpTquLDsl4XsnbQg7J6I6rGw
+64KYIOqzteuPmeykkeqwnCDqsIDriqXtlZjsi5zrqbQg7ZqM7IugIOu2gO2DgeuTnOumveuLiOuL
+pC4NCg0K6rO17J247KSR6rCc7IKswrfspJHqsJzrspXsnbjsl5Ag7ZWc7ZW0IOyEseyCrCDsi5wg
+6rSA66CoIOuyleuguSDrsI8g7KSR6rCc6rOE7JW9IOuylOychCDrgrTsl5DshJwg7KSR6rCc67O0
+7IiYIDAuOSXquYzsp4Ag7ZiR7J2YIOqwgOuKpe2VqeuLiOuLpC4NCg0K7IiY7Iug7J2EIOybkOy5
+mCDslYrsnLzsi5zrqbQg7ZqM7IugIOyjvOyLnOuptCDstpTqsIAg7Jew652965Oc66as7KeAIOyV
+iuqyoOyKteuLiOuLpC4NCg0K6rCQ7IKs7ZWp64uI64ukLg0K67CV66+86riwDQoo7KO8KeyVhO2G
+oOuLpOydtOymiA0KMDEwLTkxOTEtOTEzMQ0K

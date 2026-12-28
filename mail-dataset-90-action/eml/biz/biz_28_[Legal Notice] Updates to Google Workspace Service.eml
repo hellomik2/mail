@@ -1,0 +1,514 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:242b:b0:319:23b7:9eca with SMTP id pn11csp4579315ltc;
+        Mon, 19 Oct 2026 12:30:08 -0700 (PDT)
+X-Received: by 2002:a05:690e:1448:b0:676:8641:27d2 with SMTP id 956f58d0204a3-679ca77c58fmr3400474d50.40.1792438208567;
+        Mon, 19 Oct 2026 12:30:08 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1792438208; cv=none;
+        d=google.com; s=arc-20260327;
+        b=SYijhigGN8xdpCI604yR2dA5k9SXBfnw5h4A2pbW0e4bodOSGfpIiSk1XghXdHU3F2
+         4nkRSxw2B2DYduPmzRS0osieeFqWc2OA6seNELgLs8iKlgqoVljqqjhsn0lbpNsScZZU
+         1d63Rt8c26hFjFfeKiyRMP//FsHUJgz0Rdo1GwXtuSc0s7zkhYDxAle4vedt/E0At8tI
+         Oc354jpWgNKEatKR3ZJVn5MYfzH5sxNN1K6sc/yS64ysNYIUb/PZLPBF8NUp3TagZrS+
+         yRKosTSmAw81CoIuQhFZv9em3eZY4hEhuHQZTQExyF90GRJT1Rh52Be0sx4o4/T8/yG9
+         x2WA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:message-id:gmsai:feedback-id:reply-to:date
+         :mime-version:dkim-signature;
+        bh=lBbZTs0O/EEQGLCCkDGAnB6d/44td65iN9XvIY9uz4o=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=Sy/L5xfCMHIC2pQTwNbzMCjfwtdQPFvlZV8SRUNn2L0VZoSQCicntSpQ4dJ9lAbwM1
+         ew++5rxwZOCd0n6hqbz3eec1RxGlCI9Nwulr9HcAXHhZ8wm11DWI8XPIjSW2+Gk8eZHG
+         IrrHRNpBrv9+cHgw/0oT3pbsv+ZfxgfQq2wH/VHD+i+sZuE4QxQRXPVp/wrwyorFREcu
+         mDmZIijIZB7lQLDvNEL+oUGYDQeiTB483SWK+HEqtdAJDA5374+4iT+eTqW8/bLKGU8Q
+         2AlAaGyWLZQP4ynH64uOpCXmLxUqzX3G8ppG7MhxFqJstwrMa9hQdq+RcwIOOj7vwkAF
+         Rt4g==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@google.com header.s=20251104 header.b=FROsoZyw;
+       spf=pass (google.com: domain of 3v2_waheka1ykcf8gdy02-bcf2d9m4cc492.0caz6ndiz9684ygyb.0ca@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3v2_WahEKA1YKCF8GDy02-BCF2D9M4CC492.0CAz6NDIz9684yGyB.0CA@scoutcamp.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=neutral header.i=@publikgasan.com
+Return-Path: <3v2_WahEKA1YKCF8GDy02-BCF2D9M4CC492.0CAz6NDIz9684yGyB.0CA@scoutcamp.bounces.google.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id 956f58d0204a3-679b1ff7f9esor7893472d50.10.2026.10.19.12.30.07
+        for <biz@publikgasan.com>
+        (Google Transport Security);
+        Mon, 19 Oct 2026 12:30:08 -0700 (PDT)
+Received-SPF: pass (google.com: domain of 3v2_waheka1ykcf8gdy02-bcf2d9m4cc492.0caz6ndiz9684ygyb.0ca@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@google.com header.s=20251104 header.b=FROsoZyw;
+       spf=pass (google.com: domain of 3v2_waheka1ykcf8gdy02-bcf2d9m4cc492.0caz6ndiz9684ygyb.0ca@scoutcamp.bounces.google.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=3v2_WahEKA1YKCF8GDy02-BCF2D9M4CC492.0CAz6NDIz9684yGyB.0CA@scoutcamp.bounces.google.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=google.com;
+       dara=neutral header.i=@publikgasan.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20251104; t=1792438207; x=1793043007; darn=publikgasan.com;
+        h=content-type:to:from:subject:message-id:gmsai:feedback-id:reply-to
+         :date:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lBbZTs0O/EEQGLCCkDGAnB6d/44td65iN9XvIY9uz4o=;
+        b=FROsoZywlzj2KvCVKFUJ17RBngZjm8KNjWQ+g6nfny5lNofYpiupgpBwZYXsZKvCKM
+         V9w7qcGAcpo5tBY5MZGgreYvQL2jwn8pY/dnyJaipEGkqnXc8ghjr8c0YqtxcAyzbznf
+         TF6kkvtaKQF13S59p6KlCaGhYBJDrY5/nteuULrSLslPw+4ORGQcfuNO6g08xp9lAytB
+         YtqYNLsufj/oCv8LMOsPe8JTR3ni2WkeRKd0mMaXS9uhllAz2InTLUviS9L8SmbxxtDn
+         thKYaiwYLmArl1/Dy5dISze3baaYrVrLelzF6dV9T6Kcc9SwiNU7ZiyOmomTBB5IUh5v
+         V+wQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1792438207; x=1793043007;
+        h=content-type:to:from:subject:message-id:gmsai:feedback-id:reply-to
+         :date:mime-version:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lBbZTs0O/EEQGLCCkDGAnB6d/44td65iN9XvIY9uz4o=;
+        b=N4kfSitALa7kt+gz4R1G+/+j5xidHAGadd+/ktaYIay2Jsj4t2chGsDMUt1uOjSXZt
+         /1GQkebqi5tgzFeH30LiBKyNuwIFbA+WaUYINTjcpmpSd2pB5/nzVJW9pxXQKOhiY8Wh
+         Q2d45paTnO6jJpwmn39oVSJ+NyZWUALYPtoh58Gb8bZ1RIqpChiiZiUR8FWErdKSRAvD
+         F6nqsTB2dyl4Klli0pUAS/SQWVrsqvRjsJ+yy2aIqOIImEv+uEv9x3XtvhuU4SCIe1PD
+         THjnA4ixUJpMFF2drc0iD2Rxhl8m/TlvTptxlLQvZUhKefQwhnzr14PUBzJ63AXtsP1f
+         sdHw==
+X-Gm-Message-State: AFq9FYJursPwi+phUs46K8xIV+n/vknILNNs5HH4rtSf5myhYcNfUfpm
+	sFO2cOCUisOBWJ95gPYS+6m2RxdTo5t8cy08VYngCqZy/k7HoI0=
+MIME-Version: 1.0
+X-Received: by 2002:a05:690e:1382:b0:671:70d2:5284 with SMTP id
+ 956f58d0204a3-679ca891c60mr3466392d50.71.1792438207851; Mon, 19 Oct 2026
+ 12:30:07 -0700 (PDT)
+Date: Mon, 19 Oct 2026 12:30:07 -0700
+Reply-To: The Google Workspace Team <workspace-noreply@google.com>
+X-Google-Id: 4449277
+Feedback-ID: P-441349030-0:C20415176:M111335659-ko:gamma
+gmsai: true
+X-Google-Notification-Metadata: CgISAA
+X-Notifications: 958cde474fbe0000
+X-Notifications-Bounce-Info: AUIOTas64Qvdih2XZzQ6g-rAGUrdrfrrJLY97hUDDejsYpq_-X30KmlCfsRGmzMad8GK6Hy45lXIcL2oZHW0OkRCKi3S4Yny9PwqthKPygLfTvUG5bvhNQkuE1eLvAdvWRfJv8h4jFxMZnjuJneTCJdPXK9_SfKp3rSFEGCac67yRsNhzh2UkqH2c3xzAk6K63Q_lLwluBbm4zG2m1RIEG09mRMu5kh4RRkGU7UZCwiBLcwPn_zeoOaOZhlGhfTR9Dr02zQ1YwM5-E0CY6GvuP2XFs8LNe3oi0VxLkNikaC4q-siBgGKP5AjdH3r3kRJ8LpEihKHiO7oFZh_gcKg64_Dgt1UHfUxrxJmzBqnjvHJhgAXfz2k0iK30CP7tfysEJkhdPUDPky5apHENYeWTbPcqs9nh_qG99kLb9YUexctwSKoDrfEVLcazzmWO0gODeg0z2Ac6BZIil5oddz86D3QFMZ_syqnmEX0wYSSeXNp9piKm2dgGZoJgSPu576hd5tDaXxcLgNjAwNjA0MDQxNTM1NTk2OTMzMg
+Message-ID: <6ad22210460b85c2e0dca9250de978ddbfc31bab-20415176-111914664@google.com>
+Subject:  [Legal Notice] Updates to Google Workspace Service Specific Terms
+ and Agentic AI guidelines
+From: The Google Workspace Team <workspace-noreply@google.com>
+To: biz@publikgasan.com
+Content-Type: multipart/alternative; boundary="000000000000a93295065e368a55"
+
+--000000000000a93295065e368a55
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+R29vZ2xlIFdvcmtzcGFjZSBsb2dvDQoNCg0KDQpSZXZpZXcgdGhlIHVwZGF0ZWQgdGVybXMgYW5k
+IGd1aWRlbGluZXMgZWZmZWN0aXZlIE9jdCAxMiwgMjAyNi4NCg0KDQoNCuuyiOyXreydtCDsoJzq
+s7XrkJjrqbQg67CU66GcIOqzhOygleydmCDquLDrs7gg7Ja47Ja066GcIOydtCDrqZTsi5zsp4Ds
+nZgg7IKs67O47J2EICANCuuztOuCtOuTnOumrOqyoOyKteuLiOuLpC4g7J20IOqzvOygleydgCAx
+fjLso7wg7KCV64+EIOyGjOyalOuQqeuLiOuLpC4NCg0KRGVhciBhZG1pbmlzdHJhdG9yLA0KDQpX
+ZSBoYXZlIHVwZGF0ZWQgdGhlIEdvb2dsZSBDbG91ZCBUZXJtcyBvZiBTZXJ2aWNlIGFuZCBHb29n
+bGUgV29ya3NwYWNlICANClNlcnZpY2UgU3BlY2lmaWMgVGVybXMgKFNTVCkgYW5kIGludHJvZHVj
+ZWQgdGhlIEdvb2dsZSBDbG91ZCBBZ2VudGljIEFJICANClJlc3BvbnNpYmxlIFVzZSBHdWlkZWxp
+bmVzLCBlZmZlY3RpdmUgT2N0b2JlciAxMiwgMjAyNi4NCg0KVGhlc2UgY2hhbmdlcyBjbGFyaWZ5
+IHlvdXIgYW5kIG91ciByZXNwb25zaWJpbGl0aWVzIHJlZ2FyZGluZyB0aGUgIA0KZGVwbG95bWVu
+dCBhbmQgbWFuYWdlbWVudCBvZiBBSSBhZ2VudHMgYnkgYW5kIHdpdGhpbiB5b3VyIG9yZ2FuaXph
+dGlvbi4NCg0KV2UgaGF2ZSBwcm92aWRlZCBhZGRpdGlvbmFsIGRldGFpbHMgYmVsb3cgdG8gZ3Vp
+ZGUgeW91IHRocm91Z2ggdGhlc2UgIA0KdXBkYXRlcy4NCg0KV2hhdCB0aGlzIG1lYW5zIGZvciB5
+b3VyIG9yZ2FuaXphdGlvbg0KDQpLZXkgY2hhbmdlczoNCg0KDQpBZ2VudGljIEFJIFNlcnZpY2Ut
+U3BlY2lmaWMgVGVybXM6IEluIGxpZ2h0IG9mIG91ciBpbnRyb2R1Y3Rpb24gb2YgIA0KbG9uZy1y
+dW5uaW5nIGFnZW50cyBhbmQgb3RoZXIgbmV3IGFnZW50aWMgb2ZmZXJpbmdzLCB3ZSBoYXZlIHVw
+ZGF0ZWQgIA0KU2VjdGlvbnMgMTIgYW5kIDEzIG9mIHRoZSBHb29nbGUgV29ya3NwYWNlIFNlcnZp
+Y2UgU3BlY2lmaWMgVGVybXMgdG8gIA0KY2xhcmlmeSBwb3NpdGlvbnMgb24gaW50ZWxsZWN0dWFs
+IHByb3BlcnR5IG93bmVyc2hpcCBhbmQgbGlhYmlsaXR5IHdoZW4gIA0KaW50ZXJhY3Rpbmcgd2l0
+aCBkaWZmZXJlbnQgdHlwZXMgb2YgQUkgYWdlbnRzLg0KR29vZ2xlIENsb3VkIEFnZW50aWMgQUkg
+UmVzcG9uc2libGUgVXNlIEd1aWRlbGluZXM6IFRoZXNlIG5ldyBndWlkZWxpbmVzICANCnN1cHBs
+ZW1lbnQgb3VyIEFjY2VwdGFibGUgVXNlIFBvbGljeSBhbmQgR2VuZXJhdGl2ZSBBSSBQcm9oaWJp
+dGVkIFVzZSAgDQpQb2xpY3kuIFRoZXkgcHJvdmlkZSBndWFyZHJhaWxzLCByZXN0cmljdGlvbnMs
+IGFuZCByZWNvbW1lbmRhdGlvbnMgdG8gaGVscCAgDQp5b3UgbWl0aWdhdGUgZW1lcmdpbmcgYWdl
+bnRpYyByaXNrcywgcHJvdGVjdCB1c2VyIHByaXZhY3ksIGFuZCBmYWNpbGl0YXRlICANCnRoZSBz
+YWZlIGRlcGxveW1lbnQgb2YgQUkgYWdlbnRzIGFzIHRoZSB0ZWNobm9sb2d5IGNvbnRpbnVlcyB0
+byBldm9sdmUuDQpHb29nbGUgQ2xvdWQgVGVybXMgb2YgU2VydmljZTogV2UgaGF2ZSB1cGRhdGVk
+IFNlY3Rpb25zIDMuMyBhbmQgMTMuMiBvZiB0aGUgIA0Kb25saW5lIEdvb2dsZSBDbG91ZCBUZXJt
+cyBvZiBTZXJ2aWNlIHRvIGNsYXJpZnkgdGhhdCBvdXIgdXNlIHJlc3RyaWN0aW9ucyAgDQphcHBs
+eSB0byB5b3VyIEFJIGFnZW50cyBhbmQgdG8gaW5jbHVkZSBpbmRlbW5pdHkgZm9yIEdvb2dsZSBp
+ZiB5b3VyIEFJICANCmFnZW50cyB2aW9sYXRlIG91ciBBY2NlcHRhYmxlIFVzZSBQb2xpY3kuDQpB
+ZGRpdGlvbmFsIHVwZGF0ZXM6IE9uIFNlcHRlbWJlciAyLCAyMDI2LCB3ZSBhZGRlZCBsYW5ndWFn
+ZSB0byB0aGUgIA0KZm9sbG93aW5nOg0KDQpTZWN0aW9uIDguMzogV2UgY2FuIHRlcm1pbmF0ZSB0
+aGUgYWdyZWVtZW50IGltbWVkaWF0ZWx5IGlmIHlvdSBicmVhY2ggdGhlICANCmFncmVlbWVudCBp
+biBhIG1hbm5lciB3ZSBkZXRlcm1pbmUgaXMgaW5jYXBhYmxlIG9mIGJlaW5nIGN1cmVkLg0KTm90
+ZTogVGhlc2UgY2hhbmdlcyB3aWxsIG5vdCBpbXBhY3QgYW55IGN1c3RvbWVycyB3aXRoIG9mZmxp
+bmUgYWdyZWVtZW50cyAgDQpmb3IgR29vZ2xlIFdvcmtzcGFjZS4NCg0KDQpXaGF0IHlvdSBuZWVk
+IHRvIGRvDQoNCkFjdGlvbiByZXF1aXJlZDoNCg0KDQpSZXZpZXcgdXBkYXRlZCB0ZXJtczogUmVh
+ZCB0aGUgcmV2aXNlZCBHb29nbGUgV29ya3NwYWNlIFNlcnZpY2UgU3BlY2lmaWMgIA0KVGVybXMg
+YW5kIEdvb2dsZSBDbG91ZCBUZXJtcyBvZiBTZXJ2aWNlLg0KUmV2aWV3IGd1aWRlbGluZXM6IFJl
+YWQgdGhlIEdvb2dsZSBDbG91ZCBBZ2VudGljIEFJIFJlc3BvbnNpYmxlIFVzZSAgDQpHdWlkZWxp
+bmVzLg0KQWxpZ24gaW50ZXJuYWwgcG9saWNpZXM6IEFsaWduIHlvdXIgY3VycmVudCBpbnRlcm5h
+bCBwb2xpY2llcyB0byB0aGVzZSAgDQp1cGRhdGVkIHRlcm1zIGFuZCBkZXBsb3ltZW50IGd1YXJk
+cmFpbHMuDQoNCk5vdGU6IFlvdXIgY29udGludWVkIHVzZSBvZiBBSSBmZWF0dXJlcyBpcyBzdWJq
+ZWN0IHRvIHRoZXNlIHVwZGF0ZWQgdGVybXMuDQoNClRoYW5rIHlvdSBmb3IgY2hvb3NpbmcgR29v
+Z2xlIFdvcmtzcGFjZS4NCg0K4oCTIFRoZSBHb29nbGUgV29ya3NwYWNlIFRlYW0NCg0KDQoNCsKp
+IDIwMjYgR29vZ2xlIExMQyAxNjAwIEFtcGhpdGhlYXRyZSBQYXJrd2F5LCBNb3VudGFpbiBWaWV3
+LCBDQSA5NDA0Mw0KDQpZb3UgaGF2ZSByZWNlaXZlZCB0aGlzIGltcG9ydGFudCB1cGRhdGUgYWJv
+dXQgeW91ciBHb29nbGUgV29ya3NwYWNlIGFjY291bnQgIA0KYmVjYXVzZSB5b3UgZGVzaWduYXRl
+ZCB0aGlzIGVtYWlsIGFkZHJlc3MgYXMgYSBwcmltYXJ5IG9yIHNlY29uZGFyeSBjb250YWN0ICAN
+CmZvciBtYW5kYXRvcnkgc2VydmljZSBjb21tdW5pY2F0aW9ucyBpbiB5b3VyIEdvb2dsZSBBZG1p
+biBjb25zb2xlIHByb2ZpbGUuDQoNCg0KVHdpdHRlciBGYWNlYm9vayBMaW5rZWRJbiBZb3VUdWJl
+DQoNCg0KDQo=
+--000000000000a93295065e368a55
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+
+<!doctype html public "- / / w3c / / dtd html 4.01 transitional / / en" "ht=
+tp: / / www.w3.org / tr / html4 / loose.dtd">
+
+<html>
+<head></head>
+<body bgcolor=3D#f8f9fa style=3D"width: 100%; margin:0; padding:0 !importan=
+t; background-color: #f8f9fa;">
+<center style=3D"width: 100%; table-layout: fixed;">
+
+<!--START OF MAIN CONTAINER-->
+<table align=3Dcenter bgcolor=3D#FFFFFF border=3D0 cellpadding=3D0 cellspac=
+ing=3D0 style=3D"max-width:600px; width:600px; Margin: 0 auto; " width=3D60=
+0>
+<!--START OF CONTENT CONTAINER-->
+<tr>
+<td align=3Dcenter bgcolor=3D#ffffff class=3DmktoContainer id=3Dcontent_con=
+tainer style=3D"background-color: #ffffff; " valign=3Dtop>
+ =20
+<!--LOGO CONTAINER-->
+<table align=3Dcenter border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"m=
+ax-width:600px; width:100%; background: #f8f9fa; " width=3D600>
+<tbody>
+<tr>
+ =20
+<td height=3D80 style=3D"padding:0 24px 0 30px; height: 80px; vertical-alig=
+n: middle; text-align: left" valign=3Dmiddle>
+  <!--Change this logo accordingly baseD on the MSA requirement-->
+<span style=3D"font-family: Roboto, Arial, sans-serif; font-size: 14px; col=
+or: #000000;"> </span>
+<div style=3D"padding-top: 22px; padding-bottom: 6px; border-bottom-style: =
+solid; border-bottom-color: #dcdcdc; border-bottom-width: 1px" width=3D100%=
+><span style=3D"font-family: Roboto, Arial, sans-serif; font-size: 14px; co=
+lor: #000000;"><img alt=3D"Google Workspace logo" border=3D0 src=3Dhttp://s=
+ervices.google.com/fh/files/emails/google_workspace_750x96px_gray_lockup_go=
+ogle_product_624x96px_clr.png style=3D"display: block;" title=3DGoogle widt=
+h=3D250> </span></div>
+<span style=3D"font-family: Roboto, Arial, sans-serif; font-size: 14px; col=
+or: #000000;"> <!-- This is the beginning of the subject --> </span> <!-- G=
+OOGLE WORKSPACE (KEEP/DELETE AS NECESSARY) -->
+
+</td>
+</tr>
+</tbody>
+</table>
+<!-- END OF LOGO CONTAINER-->
+<!--START OF PREHEADER-->
+
+<!-- Include the Pre-header snippet, copy HTML from TEMPLATE SNIPPET ID 916=
+0213 and add the pre-header text-->
+<div style=3D"height:0px; font-size:0px; max-height:0px; min-height: 0px; l=
+ine-height:0px; width: 100%; color: #fff; display:none;">Review the updated=
+ terms and guidelines effective Oct 12, 2026.</div>
+<!--END OF PREHEADER-->
+
+
+
+<table align=3Dcenter border=3D0 cellpadding=3D0 cellspacing=3D0 class=3Dmk=
+toModule id=3DbodyCopyModule role=3Dpresentation style=3D"max-width:600px; =
+width:100%;" width=3D600>
+<tbody>
+<tr>
+
+<td style=3D"font-family: Roboto,Arial,sans-serif; font-size: 14px; line-he=
+ight: 24px; color: #3C4043; margin: 0; padding: 0; text-align: left; paddin=
+g:8px 50px 8px 50px;" valign=3Dtop>
+
+<!--START OF MSA ADMIN MESSAGE-->
+ =20
+ <p><em>=EB=B2=88=EC=97=AD=EC=9D=B4 =EC=A0=9C=EA=B3=B5=EB=90=98=EB=A9=B4 =
+=EB=B0=94=EB=A1=9C =EA=B3=84=EC=A0=95=EC=9D=98 =EA=B8=B0=EB=B3=B8 =EC=96=B8=
+=EC=96=B4=EB=A1=9C =EC=9D=B4 =EB=A9=94=EC=8B=9C=EC=A7=80=EC=9D=98 =EC=82=AC=
+=EB=B3=B8=EC=9D=84 =EB=B3=B4=EB=82=B4=EB=93=9C=EB=A6=AC=EA=B2=A0=EC=8A=B5=
+=EB=8B=88=EB=8B=A4. =EC=9D=B4 =EA=B3=BC=EC=A0=95=EC=9D=80 1~2=EC=A3=BC =EC=
+=A0=95=EB=8F=84 =EC=86=8C=EC=9A=94=EB=90=A9=EB=8B=88=EB=8B=A4.</em></p>
+ <!-- NON-INCIDENT MSAS (KEEP/DELETE AS NECESSARY) -->
+
+<p>Dear administrator,</p>
+
+<p>We have updated the <strong>Google Cloud Terms of Service and Google Wor=
+kspace Service Specific Terms (SST)</strong> and introduced the <strong>Goo=
+gle Cloud Agentic AI Responsible Use Guidelines</strong>, effective <strong=
+>October 12, 2026</strong>.</p>
+
+<p>These changes clarify your and our responsibilities regarding the deploy=
+ment and management of AI agents by and within your organization.</p>
+
+<p>We have provided additional details below to guide you through these upd=
+ates.</p>
+
+<h3>What this means for your organization</h3>
+
+<p><strong>Key changes:</strong></p>
+
+<ul>
+  <li><strong>Agentic AI Service-Specific Terms:</strong> In light of our i=
+ntroduction of long-running agents and other new agentic offerings, we have=
+ updated <strong>Sections 12 and 13</strong> of the <a target=3D_blank href=
+=3Dhttps://c.gle/AAuDWvkMU2-m-4NIh1HZPhvCi-DuavvdYZaehQSLZhYa1G7QqE3hF6FhLj=
+xW-tQ3BMKP-tHFhTMYx_tvXcR8SmHYlw77IUsSB3H0xGcR66Dm8JZI0s8db1Na1UnAxl6QSyPNC=
+HQ6dNWPBLwNcriNP7R3>Google Workspace Service Specific Terms</a> to clarify =
+positions on intellectual property ownership and liability when interacting=
+ with different types of AI agents.</li>
+  <li><strong>Google Cloud Agentic AI Responsible Use Guidelines:</strong> =
+These new guidelines supplement our <a target=3D_blank href=3Dhttps://c.gle=
+/AAuDWvnLyIp9TdNCpC7FdL6pZ-3wnFS1eTzq1cjznMCKBT0EV_fo6E4xSTmn5SAIwdBXPjpTST=
+ej40Sft_6wfghve_MzIIxZL5-GEJ6Zen5e6Lz0EGfQd2_WRV_X1urA8ohi><strong>Acceptab=
+le Use Policy</strong></a> and <a target=3D_blank href=3Dhttps://c.gle/AAuD=
+Wvk5G7idhRO6D4Dgjoajoz2DPfM5PIrpYWxWCz-VKC_PbMx0qcF_M1it8FAeFAvThCyLHYGxv9V=
+G_AwOZQ2EoGt76Zz6-QUtMeC2J6Jl5QGpC36mq7-JimDjcOyW3oDMIttFxaBwGshgJ0q60v5Q1e=
+VYE8Ml9tr5><strong>Generative AI Prohibited Use Policy</strong></a>. They p=
+rovide guardrails, restrictions, and recommendations to help you mitigate e=
+merging agentic risks, protect user privacy, and facilitate the safe deploy=
+ment of AI agents as the technology continues to evolve.</li>
+  <li><strong>Google Cloud Terms of Service:</strong> We have updated <stro=
+ng>Sections 3.3 and 13.2</strong> of the online <a target=3D_blank href=3Dh=
+ttps://c.gle/AAuDWvm8FMqrwewwQiN2pgOSqG6cIQWJGTw472quaDP1jIAmcgszYbEDQKFXGJ=
+qU-KSaXinCzzzQFZi5PH3OM8bs9ctrJ6cvvYc_tORrjmqYFE8mVb2M8PbkVqzQcw>Google Clo=
+ud Terms of Service</a> to clarify that our use restrictions apply to your =
+AI agents and to include indemnity for Google if your AI agents violate our=
+ Acceptable Use Policy.</li>
+  <li><strong>Additional updates:</strong> On <strong>September 2, 2026</st=
+rong>, we added language to the following:
+    <ul>
+      <li><strong>Section 8.3:</strong> We can terminate the agreement imme=
+diately if you breach the agreement in a manner we determine is incapable o=
+f being cured.</li>
+      <li><strong>Note:</strong> These changes will not impact any customer=
+s with offline agreements for Google Workspace.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>What you need to do</h3>
+
+<p><strong>Action required:</strong></p>
+
+<ul>
+  <li><strong>Review updated terms:</strong> Read the revised <a target=3D_=
+blank href=3Dhttps://c.gle/AAuDWvkMU2-m-4NIh1HZPhvCi-DuavvdYZaehQSLZhYa1G7Q=
+qE3hF6FhLjxW-tQ3BMKP-tHFhTMYx_tvXcR8SmHYlw77IUsSB3H0xGcR66Dm8JZI0s8db1Na1Un=
+Axl6QSyPNCHQ6dNWPBLwNcriNP7R3>Google Workspace Service Specific Terms</a> a=
+nd <a target=3D_blank href=3Dhttps://c.gle/AAuDWvm8FMqrwewwQiN2pgOSqG6cIQWJ=
+GTw472quaDP1jIAmcgszYbEDQKFXGJqU-KSaXinCzzzQFZi5PH3OM8bs9ctrJ6cvvYc_tORrjmq=
+YFE8mVb2M8PbkVqzQcw>Google Cloud Terms of Service</a>.</li>
+  <li><strong>Review guidelines:</strong> Read the <a target=3D_blank href=
+=3Dhttps://c.gle/AAuDWvmpU7UduNEReiwaVhKk6WMk5yp3dv2kQKmqdBoy4BYoMyW43d_uoG=
+u8BZ1UnqViAQmBjKTXZjhlHHsBaRN4_P4ljKICwZzbq5R7yxeVc-OeOqtnOgTroM78KDi-122ud=
+su9mTs1mvMqQ_iiKtyVi7gUTYfDjw><strong>Google Cloud Agentic AI Responsible U=
+se Guidelines</strong></a>.</li>
+  <li><strong>Align internal policies:</strong> Align your current internal=
+ policies to these updated terms and deployment guardrails.</li>
+</ul>
+
+<p><strong>Note:</strong> Your continued use of AI features is subject to t=
+hese updated terms.</p>
+
+<p>Thank you for choosing Google Workspace.</p>
+
+<p><strong>=E2=80=93 The Google Workspace Team</strong></p>
+
+
+<!--END OF MSA ADMIN MESSAGE-->
+</td>
+ =20
+</tr>
+</tbody>
+</table>
+
+<!--START OF FEEDBACK FORM-->
+<!-- Include the Customer feedback form snippet, copy HTML from TEMPLATE SN=
+IPPET ID coco/7501725 and add relevant links -->
+<!--END OF FEEDBACK FORM-->
+ =20
+<div>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 class=3Dwidth100 role=3Dp=
+resentation>
+<tbody>
+<tr>
+<th class=3D"width100 mobile-block prefooter-parent" style=3D"text-align: l=
+eft;">
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation>
+<tbody>
+<tr>
+<td dir=3Dltr></td>
+<!--IMPORTANT LINK SECTION || Remove if Necessary-->
+<!--
+<td align=3D"middle" dir=3D"ltr" style=3D"width: 24px;" width=3D"24"></td>
+<td dir=3D"ltr" style=3D"white-space: nowrap; padding-left: 7px;"><a href=
+=3D"" style=3D"font-family: 'Google Sans',Roboto,Arial,sans-serif; font-siz=
+e: 14px; font-weight: 400; line-height: 18px; color: #1a73e8; margin: 0; pa=
+dding: 0; text-align: left; text-decoration: none;">Important Link 1</a></t=
+d>
+</tr>
+</tbody>
+</table> </th>
+<th class=3D"hom" style=3D"width: 37px; min-width: 20px;"> </th>
+<th class=3D"width100 mobile-block prefooter-parent" style=3D"text-align: l=
+eft;">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentatio=
+n">
+<tbody>
+<tr>
+<td align=3D"middle" dir=3D"ltr" style=3D"width: 24px;" width=3D"24"></td>
+<td dir=3D"ltr" style=3D"white-space: nowrap; padding-left: 7px;"><a href=
+=3D"" style=3D"font-family: 'Google Sans',Roboto,Arial,sans-serif; font-siz=
+e: 14px; font-weight: 400; line-height: 18px; color: #1a73e8; margin: 0; pa=
+dding: 0; text-align: left; text-decoration: none;">Important Link 2</a></t=
+d>
+</tr>
+</tbody>
+</table> </th>
+<th class=3D"hom" style=3D"width: 37px; min-width: 20px;"> </th>
+<th class=3D"width100 mobile-block" style=3D"text-align: left;">
+<table border=3D"0" cellpadding=3D"0" cellspacing=3D"0" role=3D"presentatio=
+n">
+<tbody>
+<tr>
+<td align=3D"middle" dir=3D"ltr" style=3D"width: 24px;" width=3D"24"></td>
+<td dir=3D"ltr" style=3D"white-space: nowrap; padding-left: 7px;"><a href=
+=3D"" style=3D"font-family: 'Google Sans',Roboto,Arial,sans-serif; font-siz=
+e: 14px; font-weight: 400; line-height: 18px; color: #1a73e8; margin: 0; pa=
+dding: 0; text-align: left; text-decoration: none;">Important Link 3</a></t=
+d>-->
+<!--IMPORTANT LINK SECTION-->
+</tr>
+</tbody>
+</table> </th>
+</tr>
+</tbody>
+</table>
+</div> </td>
+</tr>
+</tbody>
+</table>
+<table align=3Dcenter border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"m=
+ax-width:600px; width:100%; background: #f8f9fa;" width=3D600>
+<tbody>
+<tr>
+<td style=3D"padding: 24px 50px 0 50px;" valign=3Dtop>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"max-width:600px; width:100%;" width=3D600>
+<tbody>
+<tr>
+<td>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"width: 100%; ">
+<tbody>
+<tr>
+<td align=3Dleft dir=3Dltr style=3D"padding-bottom: 0px;">
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"width: 100%; pad=
+ding-bottom: 1px;" width=3D100%>
+<tbody>
+<tr>
+<td align=3Dleft dir=3Dltr style=3D"vertical-align: middle;" valign=3Dmiddl=
+e> <img height=3D28 src=3Dhttps://services.google.com/fh/files/emails/googl=
+e_plain_gray.png style=3D"width: 86px; display: block; margin: 0; border: n=
+one; " width=3D86> </td>
+<td align=3Dright dir=3Dltr style=3D"vertical-align: middle; mso-hide: none=
+; " valign=3Dmiddle> <img src=3Dhttps://services.google.com/fh/files/emails=
+/gws_hero_icon.png display: block; margin: 0; border: none; mso-hide: none;=
+;" width=3D137> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+<tr>
+<td dir=3Dltr style=3D"margin: 0; color: #5F6368; font-family: Roboto,Arial=
+,sans-serif; font-size: 12px; font-weight: 400; line-height: 18px; margin: =
+0; padding: 0; text-align: left; padding-bottom: 18px;">
+<div>
+<div style=3D"font-size: 10px; color: #666666; padding-top: 8px; border-top=
+-style: solid; border-top-color: #dcdcdc; border-top-width: 0px">
+  <p>
+    <!--START OF FOOTER-->
+<div style=3D"font-size: 10px; color: #666666; padding-top: 8px; border-top=
+-style: solid; border-top-color: #dcdcdc; border-top-width: 1px">
+  <p>=C2=A9 2026=C2=A0Google LLC 1600 Amphitheatre Parkway, Mountain View, =
+CA 94043</p>
+
+  <p><i>You have received this important update about your Google Workspace=
+ account because you designated this email address as a primary or secondar=
+y contact for mandatory service communications in your <a href=3Dhttps://c.=
+gle/AAuDWvkqR9d_bXwsWBZ_Y4xivWiPoF-HrWiwEXudwoZp5Gke7LoF48ZCmdG9ZlQOQeYz2ym=
+hztPIJjqlkg8BH74d8fHSN13Z0qUL0ixGY-_SIPMTuqRl_D0 target=3D_blank>Google Adm=
+in console</a> profile.</i></p>
+</div>
+    <!--END OF FOOTER-->
+  </p>
+</div></td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+<tr>
+<td style=3D"padding:0 50px 40px 35px;" valign=3Dtop>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"max-width:600px; width:100%;" width=3D600>
+<tbody>
+<tr>
+<td>
+<table border=3D0 cellpadding=3D0 cellspacing=3D0 role=3Dpresentation style=
+=3D"width: 100%;">
+<tbody>
+<tr>
+<td align=3Dleft>
+<div>
+<table align=3Dleft border=3D0 cellpadding=3D0 cellspacing=3D0 style=3D"wid=
+th: auto;">
+<tbody>
+<tr>
+<!--START OF SOCIALS-->
+<td style=3D"width: 48px; font-family: Roboto,Arial,sans-serif;" width=3D48=
+><a href=3Dhttps://c.gle/AAuDWvmNQR9BTuXouDJ93DK1QGZ3h6PdLtxJr04QLkMBzYQ4nJ=
+MirD_hU6V97a-E5LR1SPb8cV8r8-z0T9gFeZO91qZpLEQFCjnJVYs0sBJxDiqUd_zwI3eZfJLBW=
+8Acw5aYHg><img alt=3DTwitter border=3D0 height=3D48 src=3Dhttps://services.=
+google.com/fh/files/misc/twitter_grey_a11y.png style=3D"height: 48px;"></a>=
+</td>
+<td style=3D"width: 48px; padding-left: 8px; font-family: Roboto,Arial,sans=
+-serif;" width=3D48><a href=3Dhttps://c.gle/AAuDWvmuGoOFlM2eV2vUzRJtT-5oKXl=
+-skgkaF3YUpE99Bx_q-dDfpvT0PmtOFq3jddAOGPpNytVDpZMXXrde--_L74Ao2qyf3iDD5MEsK=
+xdE297tANLPRXHVgGhikU2-zbgqrKlrwE0yQ><img alt=3DFacebook border=3D0 height=
+=3D48 src=3Dhttps://services.google.com/fh/files/misc/facebook_grey_a11y.pn=
+g style=3D"height: 48px;"></a></td>
+<td style=3D"width: 48px; padding-left: 8px; font-family: Roboto,Arial,sans=
+-serif;" width=3D48><a href=3Dhttps://c.gle/AAuDWvn4zf_kMMGKSQ_DNHLrlPD2DM8=
+pAOYaeusMeiBp3reF3KBuewf5Z-X93RsGrK-puyo06wueyYad-qTGWntSvJegf_ctM9ScIJuXTf=
+S6UFSvr86SZRPC-s0n2mcxPMz8Rw77rs2Y_fBXqn9c-lo><img alt=3DLinkedIn border=3D=
+0 height=3D48 src=3Dhttps://services.google.com/fh/files/misc/linkedin_grey=
+_a11y.png style=3D"height: 48px;"></a></td>
+<td style=3D"width: 48px; padding-left: 8px; font-family: Roboto,Arial,sans=
+-serif;" width=3D48><a href=3Dhttps://c.gle/AAuDWvlIVKp10VwUZG7tqU5ZWNXMs1N=
+MmEYZMUeiFhgULwxMQWocfwhn-7OJxq4MKiUBZxbM7v9ExW5prJhrjPWCxdl4HnSTNxBdJ_EDqG=
+sTCfSUu9rk3wh3yDOWw6CLHAac1rfD4nY><img alt=3DYouTube border=3D0 height=3D48=
+ src=3Dhttps://services.google.com/fh/files/misc/youtube_grey_a11y.png styl=
+e=3D"height: 48px;"></a>
+</td>
+<!--END OF SOCIALS-->
+</tr>
+</tbody>
+</table>
+</div> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+</tbody>
+</table> </td>
+</tr>
+</tbody>
+</table></td>
+</tr>
+<!--END OF CONTENT CONTAINER-->
+</table>
+<!--END OF MAIN CONTAINER-->
+</center>
+<img alt=3D"" height=3D1 width=3D3 src=3Dhttps://notifications.google.com/g=
+/img/AAuDWvlKjW34CCs5jKerD8RGrVE64FEK987VZ2qvpLZB-vxhVt4vfhXoGtk3iqC7prl7uq=
+oJf2Cf2Gy031t56kGrJLhwUqZK2p6vBYrL4luKNphGZBVY3vpfTFx70VAw9fbCxQY_Ag.gif></=
+body>
+</html>
+
+--000000000000a93295065e368a55--

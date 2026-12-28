@@ -1,0 +1,254 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:6504:307c:b0:323:5b72:1ff5 with SMTP id o28csp6321714lth;
+        Tue, 8 Dec 2026 05:19:02 -0800 (PST)
+X-Forwarded-Encrypted: i=2; AL+hErEQW/7Q++dH0TcPaOCJu2nTWg8SwATsi4qTmcL4gUYqsoDKuy6vyYDTS7+sRDn5GSmSdPJU9Kc6@gmail.com
+X-Received: by 2002:a05:620a:6a04:b0:949:3ba5:15d1 with SMTP id af79cd13be357-94a8268f861mr2083110485a.4.1796735942731;
+        Tue, 08 Dec 2026 05:19:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796735942; cv=none;
+        d=google.com; s=arc-20260327;
+        b=afQGkatBNpGBJOLkcv35XDSEPyxnmnx5GYMxTrCTopNgkzruK0rVWOP62XN6/yeb+q
+         rC4HIlIrZfDNi1EB5lIqHPbA1JUpcBUxzSgImPAvEU6ravQsHKepjtZM6ux6/JP0Gemn
+         woZ9BlqQZVPf7si2Us9TAt3r5yVSWPWBTteY3aemJGrO/mbxdrBMtFI9KgCi8LktKtus
+         usM9RHhcqthWXADishdj7EyXrPi3MsiKK9s/gWHhXoE5maU/4HrAvjoALAd9ol8uzNdQ
+         5l9z7PuaLWlK9fQN5bO5Aw2DOfPKcvJaoks+2rvjeejM5iGi1H4qQEGldaQsaWuNekm2
+         EUGg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:from:to:cc:reply-to:subject:precedence:list-id
+         :references:message-id:list-archive:list-post:date:in-reply-to
+         :list-unsubscribe:list-unsubscribe-post:dkim-signature;
+        bh=XfeiM2LmUB5xcNCTXt9ljdgGcdOTdW5qO+LZtevfuCk=;
+        fh=EiRHEDJ31ZvcwzYlUvVir4DOx2s47GXX+Xq/grfzUoc=;
+        b=SY+snUm0TbbhUpQd/uCjMgtt7klzKkJ+fshbeM5cpy68H1oK1E4xRZ/kYpAHS/a527
+         KLqJnKi/eqq7LtR/4EG6yFYmY5zVCn04jpFfz+sk7XIMzieDZDNhpTMwDw+rLuqj27Et
+         IVxKmaW84YYkQz3iIId5OVw3prSM3+h5/Ge8DgVSOsQoqTq0ESEZQS2TJoo++j1AEEl3
+         YTmsXxSoXNOf3xfrRFm3jz0NOHQ7i4hu/nsdifCRryKFHzQkO7p8pzlNC5AIAglmydck
+         lF8mpE6QdLTT1/YuaqykOxZI9kup5XcjkyXsyMFCUn2O3HxBqnhseEWWjJFJ6x5e5SGb
+         y1hw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@github.com header.s=pf2026 header.b=XUbhUaYw;
+       spf=pass (google.com: domain of notifications@github.com designates 192.30.252.193 as permitted sender) smtp.mailfrom=notifications@github.com;
+       dmarc=pass (p=QUARANTINE sp=REJECT dis=NONE) header.from=github.com
+Return-Path: <notifications@github.com>
+Received: from out-2.smtp.github.com (out-2.smtp.github.com. [192.30.252.193])
+        by mx.google.com with UTF8SMTPS id af79cd13be357-94a7f52e9d9si1019989785a.162.2026.12.08.05.19.02
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 08 Dec 2026 05:19:02 -0800 (PST)
+Received-SPF: pass (google.com: domain of notifications@github.com designates 192.30.252.193 as permitted sender) client-ip=192.30.252.193;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@github.com header.s=pf2026 header.b=XUbhUaYw;
+       spf=pass (google.com: domain of notifications@github.com designates 192.30.252.193 as permitted sender) smtp.mailfrom=notifications@github.com;
+       dmarc=pass (p=QUARANTINE sp=REJECT dis=NONE) header.from=github.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=github.com;
+	s=pf2026; t=1796735942;
+	bh=XfeiM2LmUB5xcNCTXt9ljdgGcdOTdW5qO+LZtevfuCk=;
+	h=List-Unsubscribe-Post:List-Unsubscribe:In-Reply-To:Date:List-Post:
+	 List-Archive:References:List-Id:Subject:Reply-To:Cc:To:From:From;
+	b=XUbhUaYwIcbWzHy2Nefzace4PRzjg9BLCk9wtLznNISji2xnxcstlR9JAjv98iW4q
+	 iv78Xchg3Xs6KNrZkJ3ed3EXG03pEusG6p64EdUvN3wRbPGzMz/dEwWvxgh/+RKjvV
+	 nkwXFwUu6AatYxectNarlsQlFIgDp5y6/Ru6+fuCrRMlCzFpMfLHW6w/6qLT5lB+E3
+	 w4ObdeoVs8/EyGCH7HV5mIpBCcMsM4oRQVZrWhlb+1H+DrPgaD1TShAQNLVQlCnj5d
+	 lriltEOdkq0mdQfp9aTiWq6yLO7jkbtYWk/yD6N64Bj2HOQOFgEE8Z28mIGwRwaWqR
+	 ZQED5gHGyTI7Q==
+Received: from localhost (hubbernetes-node-9216663.gc-cus-02.github.net [10.154.20.191])
+	by smtp.github.com (Postfix) with UTF8SMTPSA id 55A203206A4
+	for <ollegim@gmail.com>; Tue,  8 Dec 2026 05:19:02 -0800 (PST)
+Content-Type: multipart/alternative;
+ boundary="part_438ec7ea71ca388ff3ba7b0950eb4acaed875e5e8e9700a8e2b571952d19cd52"; charset=UTF-8
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+List-Unsubscribe: <mailto:unsub+BPA3KHU4YOPSSLDASLCTOEDLR2VMNEVBNHHQAAAAAGMZORGH@reply.github.com>, <https://github.com/notifications/unsubscribe/one-click/BPA3KHWS5PLW4353IGDPMKL5475UNBFGORXXA2LDOOJYFJLWMFWHKZNKGEZDANBUHE4DENJXUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRWHA3TCNZZGQ4DQN5EOR4XAZNFNFZXG5LFQKSXMYLMOVS2UNJXGEZTGOJUGA4DTJDUPFYGLLDQOVWGYX3SMVYXKZLTOSVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFUR2HE5LFURXGC3LFVZ3WC5DDNBPWCY3UNF3GS5DZQKSXMYLMOVS2Y4DVNRWF64TFOF2WK43UURXGC3LFVN2GQ4TFMFSF65DZOBSYFJLWMFWHKZNIGM2TMMJTHAZDLJDOMFWWLKDBMN2G64S7NFSKO5DSNFTWOZLSUZRXEZLBORS2Y43VMJVGKY3UL52HS4DFVREXG43VMVBW63LNMVXHI>
+X-Github-Pullrequeststatus: open
+In-Reply-To: <hellomik2/my-site/pull/4@github.com>
+X-Github-Sender: vercel[bot]
+Date: Tue, 08 Dec 2026 05:19:01 -0800
+List-Post: noreply@github.com
+List-Archive: https://github.com/hellomik2/my-site
+Message-Id: <hellomik2/my-site/pull/4/c7518205900@github.com>
+References: <hellomik2/my-site/pull/4@github.com>
+List-Id: hellomik2/my-site <my-site.hellomik2.github.com>
+Precedence: list
+X-Github-Recipient: hellomik2
+X-Github-Reason: author
+X-Github-Notify-Platform: notifyd
+Subject: =?utf-8?q?Re:_[hellomik2/my-site]_feat(ad-guard):_=EB=84=A4=EC=9D=B4?= =?utf-8?q?=EB=B2=84_=EA=B2=80=EC=83=89=EA=B4=91=EA=B3=A0_=EB=B6=80?= =?utf-8?q?=EC=A0=95=ED=81=B4=EB=A6=AD_=ED=83=90=EC=A7=80=C2=B7=EC=9E=90?= =?utf-8?q?=EB=8F=99_=EC=B0=A8=EB=8B=A8=C2=B7=ED=81=B4=EB=A6=B0=EC=84=BC?= =?utf-8?q?=ED=84=B0_CSV_=EB=B0=A9=EC=96=B4_=EC=B6=94=EA=B0=80_(PR_#4)?=
+Reply-To: <reply+BPA3KHU4YOPSSLDASLCTOEDLR2VMNEVBNHHQAAAAAGMZORGH@reply.github.com>
+Cc: "Author" <author@noreply.github.com>
+To: "hellomik2/my-site" <my-site@noreply.github.com>
+From: "vercel[bot]" <notifications@github.com>
+Mime-Version: 1.0
+
+--part_438ec7ea71ca388ff3ba7b0950eb4acaed875e5e8e9700a8e2b571952d19cd52
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+
+vercel[bot] left a comment (hellomik2/my-site#4)
+
+[vc]: #GIZRnZGVZrdjwbvfSO+nNmHOWbmwpjZUvJc7Fyme5z8=3D:eyJpc01vbm9yZXBvIjp0c=
+nVlLCJ0eXBlIjoiZ2l0aHViIiwicHJvamVjdHMiOlt7Im5hbWUiOiJwdWJsaWstc2l0ZSIsInBy=
+b2plY3RJZCI6InByal9ENVNGTEMzdUJNaEdqNU9xcTNOM0t5ZFZBMnVEIiwiaW5zcGVjdG9yVXJ=
+sIjoiaHR0cHM6Ly92ZXJjZWwuY29tL29sbGVnaW0tMjAzNnMtcHJvamVjdHMvcHVibGlrLXNpdG=
+UvQ2pDQXlmV3pHeFgxSjQ0RFRCMnVHR1k4U3pUUSIsInByZXZpZXdVcmwiOiJwdWJsaWstc2l0Z=
+S1naXQtZmVhdC1hZC1jbGljay1ndWFyZC1vbGxlZ2ltLTIwMzZzLXByb2plY3RzLnZlcmNlbC5h=
+cHAiLCJuZXh0Q29tbWl0U3RhdHVzIjoiREVQTE9ZRUQiLCJsaXZlRmVlZGJhY2siOnsicmVzb2x=
+2ZWQiOjAsInVucmVzb2x2ZWQiOjAsInRvdGFsIjowLCJsaW5rIjoicHVibGlrLXNpdGUtZ2l0LW=
+ZlYXQtYWQtY2xpY2stZ3VhcmQtb2xsZWdpbS0yMDM2cy1wcm9qZWN0cy52ZXJjZWwuYXBwIn0sI=
+nJvb3REaXJlY3RvcnkiOm51bGx9XSwicmVxdWVzdFJldmlld1VybCI6Imh0dHBzOi8vdmVyY2Vs=
+LmNvbS92ZXJjZWwtYWdlbnQvcmVxdWVzdC1yZXZpZXc/b3duZXI9aGVsbG9taWsyJnJlcG89bXk=
+tc2l0ZSZwcj00In0=3D
+The latest updates on your projects. Learn more about [Vercel for GitHub](h=
+ttps://vercel.link/github-learn-more).
+
+| Project | Deployment | Actions | Updated |
+| :--- | :----- | :------ | :------ |
+| <a href=3D"https://vercel.com/ollegim-2036s-projects/publik-site"><sup><i=
+mg src=3D"https://vercel.com/api/www/avatar?projectId=3Dprj_D5SFLC3uBMhGj5O=
+qq3N3KydVA2uD&teamId=3Dteam_1rDdeoVjBLp1Mwe9lmqi3D0k&s=3D32" width=3D"16" h=
+eight=3D"16" align=3D"middle" alt=3D"" /></sup></a> [publik-site](https://v=
+ercel.com/ollegim-2036s-projects/publik-site) | ![Ready](https://vercel.com=
+/static/status/ready.svg) [Ready](https://vercel.com/ollegim-2036s-projects=
+/publik-site/CjCAyfWzGxX1J44DTB2uGGY8SzTQ) | [Preview](https://publik-site-=
+git-feat-ad-click-guard-ollegim-2036s-projects.vercel.app) | <relative-time=
+ datetime=3D"2026-12-08T13:19:00.928Z">Dec 8, 2026 1:19pm UTC</relative-tim=
+e> |
+
+<a href=3D"https://vercel.com/vercel-agent/request-review?owner=3Dhellomik2=
+&repo=3Dmy-site&pr=3D4" rel=3D"noreferrer"><picture><source media=3D"(prefe=
+rs-color-scheme: dark)" srcset=3D"https://agents-vade-review.vercel.sh/requ=
+est-review-dark.svg"><source media=3D"(prefers-color-scheme: light)" srcset=
+=3D"https://agents-vade-review.vercel.sh/request-review-light.svg"><img src=
+=3D"https://agents-vade-review.vercel.sh/request-review-light.svg" alt=3D"R=
+equest Review"></picture></a>
+
+
+
+--=20
+Reply to this email directly or view it on GitHub: https://github.com/hello=
+mik2/my-site/pull/4#issuecomment-7518205900
+Unsubscribe from this thread: https://github.com/notifications/unsubscribe-=
+auth/BPA3KHVJS47YTODB42VJYXL5475UNBFGORXXA2LDOOJYFJLWMFWHKZNKGEZDANBUHE4DEN=
+JXUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKRWHA3TCNZZGQ4DQN5EOR4XAZNFNFZXG5LFQ=
+KSXMYLMOVS2UNJXGEZTGOJUGA4DTJDUPFYGLLDQOVWGYX3SMVYXKZLTOSVGC5DUOJUWE5LUMVZZ=
+JAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAV=
+FOZQWY5LFUR2HE5LFURXGC3LFVZ3WC5DDNBPWCY3UNF3GS5DZQKSXMYLMOVS2Y4DVNRWF64TFOF=
+2WK43UURXGC3LFVN2GQ4TFMFSF65DZOBSYFJLWMFWHKZNIGM2TMMJTHAZDLJDOMFWWLKDBMN2G6=
+4S7NFSKO5DSNFTWOZLSUZRXEZLBORS2Y43VMJVGKY3UL52HS4DFVREXG43VMVBW63LNMVXHI
+You are receiving this because you authored the thread
+
+Message ID: <hellomik2/my-site/pull/4/c7518205900@github.com>
+
+--part_438ec7ea71ca388ff3ba7b0950eb4acaed875e5e8e9700a8e2b571952d19cd52
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/html; charset=utf-8
+
+<!doctype html><html lang=3D"en"><head><meta charset=3D"utf-8"><meta name=
+=3D"viewport" content=3D"width=3Ddevice-width"><title>Re: [hellomik2/my-sit=
+e] feat(ad-guard): =EB=84=A4=EC=9D=B4=EB=B2=84 =EA=B2=80=EC=83=89=EA=B4=91=
+=EA=B3=A0 =EB=B6=80=EC=A0=95=ED=81=B4=EB=A6=AD =ED=83=90=EC=A7=80=C2=B7=EC=
+=9E=90=EB=8F=99 =EC=B0=A8=EB=8B=A8=C2=B7=ED=81=B4=EB=A6=B0=EC=84=BC=ED=84=
+=B0 CSV =EB=B0=A9=EC=96=B4 =EC=B6=94=EA=B0=80 (PR #4)</title></head><body><=
+div style=3D"display: flex; flex-wrap: wrap; white-space: pre-wrap; align-i=
+tems: center;"><img src=3D"https://avatars.githubusercontent.com/in/8329?s=
+=3D20&amp;v=3D4" alt height=3D"20" width=3D"20" style=3D"border-radius:50%;=
+ margin-right: 4px;" decoding=3D"async"><strong>vercel[bot]</strong> left a=
+ comment <a href=3D"https://github.com/hellomik2/my-site/pull/4#issuecommen=
+t-7518205900">(hellomik2/my-site#4)</a></div><p dir=3D"auto">The latest upd=
+ates on your projects. Learn more about <a href=3D"https://vercel.link/gith=
+ub-learn-more" rel=3D"nofollow">Vercel for GitHub</a>.</p><markdown-accessi=
+blity-table><table role=3D"table"><thead><tr><th align=3D"left">Project</th=
+><th align=3D"left">Deployment</th><th align=3D"left">Actions</th><th align=
+=3D"left">Updated</th></tr></thead><tbody><tr><td align=3D"left"><a href=3D=
+"https://vercel.com/ollegim-2036s-projects/publik-site" rel=3D"nofollow"><s=
+up><img src=3D"https://camo.githubusercontent.com/f9405e8d23cfc3602a862a56e=
+ab8fac77a52d6225dd408247cdbf3854052ec70/68747470733a2f2f76657263656c2e636f6=
+d2f6170692f7777772f6176617461723f70726f6a65637449643d70726a5f443553464c4333=
+75424d68476a354f7171334e334b79645641327544267465616d49643d7465616d5f3172446=
+4656f566a424c70314d7765396c6d71693344306b26733d3332" width=3D"16" height=3D=
+"16" align=3D"middle" alt data-canonical-src=3D"https://vercel.com/api/www/=
+avatar?projectId=3Dprj_D5SFLC3uBMhGj5Oqq3N3KydVA2uD&amp;teamId=3Dteam_1rDde=
+oVjBLp1Mwe9lmqi3D0k&amp;s=3D32" style=3D"max-width: 100%; height: auto; max=
+-height: 16px;; aspect-ratio: 16 / 16; background-color: var(--bgColor-mute=
+d); border-radius: 6px" class=3D"js-gh-image-fallback"></sup></a> <a href=
+=3D"https://vercel.com/ollegim-2036s-projects/publik-site" rel=3D"nofollow"=
+>publik-site</a></td><td align=3D"left"><a target=3D"_blank" rel=3D"noopene=
+r noreferrer nofollow" href=3D"https://camo.githubusercontent.com/833ba9564=
+2364322d56bfc6cc95692affdd7a5a6ca7b50fdcc44aa7e47372d3b/68747470733a2f2f766=
+57263656c2e636f6d2f7374617469632f7374617475732f72656164792e737667"><img src=
+=3D"https://camo.githubusercontent.com/833ba95642364322d56bfc6cc95692affdd7=
+a5a6ca7b50fdcc44aa7e47372d3b/68747470733a2f2f76657263656c2e636f6d2f73746174=
+69632f7374617475732f72656164792e737667" alt=3D"Ready" data-canonical-src=3D=
+"https://vercel.com/static/status/ready.svg" style=3D"max-width: 100%;"></a=
+> <a href=3D"https://vercel.com/ollegim-2036s-projects/publik-site/CjCAyfWz=
+GxX1J44DTB2uGGY8SzTQ" rel=3D"nofollow">Ready</a></td><td align=3D"left"><a =
+href=3D"https://publik-site-git-feat-ad-click-guard-ollegim-2036s-projects.=
+vercel.app" rel=3D"nofollow">Preview</a></td><td align=3D"left"><relative-t=
+ime datetime=3D"2026-12-08T13:19:00.928Z">Dec 8, 2026 1:19pm UTC</relative-=
+time></td></tr></tbody></table></markdown-accessiblity-table><p dir=3D"auto=
+"><a href=3D"https://vercel.com/vercel-agent/request-review?owner=3Dhellomi=
+k2&amp;repo=3Dmy-site&amp;pr=3D4" rel=3D"nofollow"><themed-picture data-cat=
+alyst-inline=3D"true"><picture><source media=3D"(prefers-color-scheme: dark=
+)" srcset=3D"https://camo.githubusercontent.com/b2d58851f65aae327888ecca3c8=
+e723d9aac11a36274c4bf813a508731cafa55/68747470733a2f2f6167656e74732d7661646=
+52d7265766965772e76657263656c2e73682f726571756573742d7265766965772d6461726b=
+2e737667" data-canonical-src=3D"https://agents-vade-review.vercel.sh/reques=
+t-review-dark.svg"><source media=3D"(prefers-color-scheme: light)" srcset=
+=3D"https://camo.githubusercontent.com/6620d23c72fbee03d5c1679b7498ef77d858=
+a5513dd96b78a2dc26299c6f84ee/68747470733a2f2f6167656e74732d766164652d726576=
+6965772e76657263656c2e73682f726571756573742d7265766965772d6c696768742e73766=
+7" data-canonical-src=3D"https://agents-vade-review.vercel.sh/request-revie=
+w-light.svg"><img src=3D"https://camo.githubusercontent.com/6620d23c72fbee0=
+3d5c1679b7498ef77d858a5513dd96b78a2dc26299c6f84ee/68747470733a2f2f6167656e7=
+4732d766164652d7265766965772e76657263656c2e73682f726571756573742d7265766965=
+772d6c696768742e737667" alt=3D"Request Review" data-canonical-src=3D"https:=
+//agents-vade-review.vercel.sh/request-review-light.svg"></picture></themed=
+-picture></a></p><p style=3D"font-size:small;-webkit-text-size-adjust:none;=
+color:#666;">&mdash;<br>Reply to this email directly, <a href=3D"https://gi=
+thub.com/hellomik2/my-site/pull/4#issuecomment-7518205900">view it on GitHu=
+b</a> or <a href=3D"https://github.com/notifications/unsubscribe-auth/BPA3K=
+HVJS47YTODB42VJYXL5475UNBFGORXXA2LDOOJYFJLWMFWHKZNKGEZDANBUHE4DENJXUR2HS4DF=
+VJZGK4DPONUXI33SPGBKK5TBNR2WLKRWHA3TCNZZGQ4DQN5EOR4XAZNFNFZXG5LFQKSXMYLMOVS=
+2UNJXGEZTGOJUGA4DTJDUPFYGLLDQOVWGYX3SMVYXKZLTOSVGC5DUOJUWE5LUMVZZJAVFOZQWY5=
+LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF64DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFU=
+R2HE5LFURXGC3LFVZ3WC5DDNBPWCY3UNF3GS5DZQKSXMYLMOVS2Y4DVNRWF64TFOF2WK43UURXG=
+C3LFVN2GQ4TFMFSF65DZOBSYFJLWMFWHKZNIGM2TMMJTHAZDLJDOMFWWLKDBMN2G64S7NFSKO5D=
+SNFTWOZLSUZRXEZLBORS2Y43VMJVGKY3UL52HS4DFVREXG43VMVBW63LNMVXHI">unsubscribe=
+</a>.<br>You are receiving this email because you authored the thread.</p><=
+p style=3D"font-size:small;-webkit-text-size-adjust:none;color:#666;">Triag=
+e notifications on the go with GitHub Mobile for <a href=3D"https://apps.ap=
+ple.com/app/apple-store/id1477376905?ct=3Dnotification-email&amp;mt=3D8&amp=
+;pt=3D524675">iOS</a> or <a href=3D"https://play.google.com/store/apps/deta=
+ils?id=3Dcom.github.android&amp;referrer=3Dutm_campaign%3Dnotification-emai=
+l%26utm_medium%3Demail%26utm_source%3Dgithub">Android</a>.</p><img src=3D"h=
+ttps://github.com/notifications/beacon/BPA3KHV5IREKHY5QTEOW5KD5475UNBFGORXX=
+A2LDOOJYFJLWMFWHKZNKGEZDANBUHE4DENJXUR2HS4DFVJZGK4DPONUXI33SPGBKK5TBNR2WLKR=
+WHA3TCNZZGQ4DQN5EOR4XAZNFNFZXG5LFQKSXMYLMOVS2UNJXGEZTGOJUGA4DTJDUPFYGLLDQOV=
+WGYX3SMVYXKZLTOSVGC5DUOJUWE5LUMVZZJAVFOZQWY5LFUR2HE5LFURXGC3LFXN2GQ4TFMFSF6=
+4DBOJ2GSY3JOBQW45C7MFRXI2LWNF2HTAVFOZQWY5LFUR2HE5LFURXGC3LFVZ3WC5DDNBPWCY3U=
+NF3GS5DZQKSXMYLMOVS2Y4DVNRWF64TFOF2WK43UURXGC3LFVN2GQ4TFMFSF65DZOBSYFJLWMFW=
+HKZNIGM2TMMJTHAZDLJDOMFWWLKDBMN2G64S7NFSKY43VMJVGKY3UL52HS4DFVREXG43VMVBW63=
+LNMVXHJJ3UOJUWOZ3FOKTGG4TFMF2GK.gif" height=3D"1" width=3D"1" alt style=3D"=
+display:none;"><div style=3D"display:none; white-space:nowrap; font:15px co=
+urier; line-height:0;">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nb=
+sp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &=
+nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;=
+ &nbsp;</div><script type=3D"application/ld+json">
+        [{
+            "@context": "http://schema.org",
+            "@type": "EmailMessage",
+            "potentialAction": {
+                "@type": "ViewAction",
+                "target": "https://github.com/hellomik2/my-site/pull/4#issu=
+ecomment-7518205900",
+                "url": "https://github.com/hellomik2/my-site/pull/4#issueco=
+mment-7518205900",
+                "name": "View on GitHub"
+            },
+            "description": "View on GitHub",
+            "publisher": {
+            "@type": "Organization",
+            "name": "GitHub",
+            "url": "https://github.com"
+        }
+            }]
+    </script></body></html>
+--part_438ec7ea71ca388ff3ba7b0950eb4acaed875e5e8e9700a8e2b571952d19cd52--

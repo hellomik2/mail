@@ -1,0 +1,190 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7000:57c2:b0:8e3:c53d:4a1b with SMTP id v2csp3840324mau;
+        Mon, 16 Nov 2026 07:51:03 -0800 (PST)
+X-Received: by 2002:a05:690c:18:b0:8b0:e619:7047 with SMTP id 00721157ae682-8b4aa2f32cfmr57396897b3.50.1794844263182;
+        Mon, 16 Nov 2026 07:51:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1794844263; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BBebuv8mQIVbENqfZLZCmx0/30hJ8n5PhcXBpt+rk1ThrYiwnuertXvBa0Lj3cr9Kb
+         PW9t+o0HUh57he2V+NVqwdqAIib0SRFGOLdWRHTY2UVqpb2m3Uqhgif7X4dB7QikVpz8
+         87/9RZJrZIy8loT5IKl2gIHTk/V3dxXYHiTBygWiZepjmd0q28BIyM8w3CainYLFcFDX
+         cq+ZVlYweltYAzCfDeXs9bd0nxiUCPJvNhEAEb8f2rFloHPq5zdahZhDrOuh5CMPRsG0
+         7HF6YzqVQilUc4WujWVqkYD+hBhdQpTsbmW9RG7cj7tUIiQIEpbKD2zyqFptBY80PqZO
+         yUXA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=to:from:subject:date:message-id:reply-to:mime-version
+         :dkim-signature;
+        bh=nC2lCbifo8KoArbrZsGEdBlKOGK+TL+f709dJT6T9Kg=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=ktzWI2Ut/Uc7u/NomFRnj4IVL0AXQirZQ2lmEySEc3ekOKOgJpILSKFWx2xRpELf2P
+         /kGflHUllJrfSbBCotNDFiodNt42KnpfkvJeEXCpie7xVeBLIkzw44whs8EPYKiJNckS
+         2BCvP67G5gu5LQpJ+5Rb75LdhHPbyZXdvEz/eg+QOGCE+DJLRXNhaR3RlBEu7LZ347l8
+         gslUpGsFCHwN/kijaNkgYzOCNyX5WmCfO86C1WB0Vl3m4k4Bpzn4DX85omfp5WDNzIMK
+         TWj9bWy/1XVuWXI+c/aMxivPQhfw8p7Kz6pkEkMITu9mzwnMSBO9A8PqAo5rn0qNPNvA
+         jPOA==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@devpost.com header.s=google header.b=QqZT4UDC;
+       spf=pass (google.com: domain of laurel@devpost.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=laurel@devpost.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=devpost.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <laurel@devpost.com>
+Received: from mail-sor-f69.google.com (mail-sor-f69.google.com. [209.85.220.69])
+        by mx.google.com with SMTPS id 00721157ae682-8b4d587ddefsor31410887b3.5.2026.11.16.07.51.03
+        for <ollegim@gmail.com>
+        (Google Transport Security);
+        Mon, 16 Nov 2026 07:51:03 -0800 (PST)
+Received-SPF: pass (google.com: domain of laurel@devpost.com designates 209.85.220.69 as permitted sender) client-ip=209.85.220.69;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@devpost.com header.s=google header.b=QqZT4UDC;
+       spf=pass (google.com: domain of laurel@devpost.com designates 209.85.220.69 as permitted sender) smtp.mailfrom=laurel@devpost.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=devpost.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=devpost.com; s=google; t=1794844263; x=1795449063; dara=google.com;
+        h=content-type:to:from:subject:date:message-id:reply-to:mime-version
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=nC2lCbifo8KoArbrZsGEdBlKOGK+TL+f709dJT6T9Kg=;
+        b=QqZT4UDCCeM5oZmRQvU9o9Ko/ca+379LiRy5qzcELf8q0aoMyzL2vFA6shNbj++hvy
+         sQtqC9gElvlBs3gPUHZqcB5fr/EEi5i1dQTANWl4f5WbgsL+M4NvhEI4Hp3+RpyNqO4u
+         n1J1GUsw90+KrGcoiPZ534LKyYTCPmRKJb4ip67IxdJ9AZbl1D4aHW+9zrjwEqPbfwWO
+         agLJEOH7Gr8X5KyMkrBJseW3rJ90Fktx2TiS0nessaFJ6WhYt2T1opIZs9qbE/tCrQOx
+         fr3Me9hFbqzOXD/d5ALiyF4HD55gC9r7L0wLKI1t3cuARhEOTOgr7qixnFJBlVYFhXDW
+         dECw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1794844263; x=1795449063;
+        h=content-type:to:from:subject:date:message-id:reply-to:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=nC2lCbifo8KoArbrZsGEdBlKOGK+TL+f709dJT6T9Kg=;
+        b=1kXFFXS6SgvP+OK3lxkdoiYeQ4TUmEZQUgycQawMiprd3rmHNRsPz6Q03p2zyCiG3P
+         vTVlslQ3RS8zKEbLmczpVggx7rL/1qQmIqd+8SLWx02HxRr1l3lDIOSxfE6w5AXr182U
+         D46AoBJQ3KPyhgQ3AXKE1s0cQljxXBT1aHCXgSECw8E+lyDpxr+KLXedgPbT9bgAOuD1
+         7lnUrcHuOMO2yjkFhCG306VE9zn2AsQcFuc2cBhiMv59qCG3JiinZX5C8tgj8RlF1A6o
+         cKdztx9aXFQK36yQsPLBTOZyhUpxa8Bt9PC9KBTl/TpbzzeMSgECQRRRU5/CzEB+OLD0
+         twHQ==
+X-Gm-Message-State: APuU4Z9BME/K+UWsIwU+uTFBtG31437CkFyvc+fZSi2MW/xtqQnMamJN
+	df8owptJamZWyFPHYhZy/eFMzEqzzE9lbDVlg214M5fdf/RBWHIkQyIP1cXrRUd4K11SYshu267
+	/nsSiEbJRC0m57eEqQWzwrA==
+MIME-Version: 1.0
+X-Received: by 2002:a05:690c:e204:20b0:8b0:ee4a:326c with SMTP id
+ 00721157ae682-8b4aa3c8ce3mr34530237b3.111.1794844262718; Mon, 16 Nov 2026
+ 07:51:02 -0800 (PST)
+Reply-To: credits@devpost.com
+Message-ID: <autogen-java-ad70e8cd-0977-43fe-8257-62ae8fe3535c@google.com>
+Date: Mon, 16 Nov 2026 15:51:02 +0000
+Subject: Next step for your Kiroween 2026 credit request, identity verification
+From: Devpost Credits <laurel@devpost.com>
+To: ollegim@gmail.com
+Content-Type: multipart/alternative; boundary="000000000000b4f4f9066066be56"
+
+--000000000000b4f4f9066066be56
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
+Content-Transfer-Encoding: base64
+
+SGVsbG8gSmFlS3llb20sDQoNClRoYW5rIHlvdSBmb3IgeW91ciBjcmVkaXQgcmVxdWVzdCBmb3Ig
+S2lyb3dlZW4gMjAyNi4gWW91ciByZXF1ZXN0IGhhcyBtZXQgIA0Kb3VyIGVsaWdpYmlsaXR5IHJl
+cXVpcmVtZW50cy4gVGhlIG5leHQgc3RlcCBpcyBhbiBpZGVudGl0eSBjaGVjaywgZG9uZSBieSAg
+DQpEaWRpdCBvbiBEZXZwb3N0J3MgYmVoYWxmIHRvIHByZXZlbnQgZnJhdWQuIEEgY3JlZGl0IGNv
+ZGUgY2FuIG9ubHkgYmUgIA0KaXNzdWVkIG9uY2UgeW91IHBhc3MgaXQuDQoNCuKaoO+4jyBQbGVh
+c2UgcmVhZCBiZWZvcmUgeW91IHN0YXJ0LiBNb3N0IGZhaWxlZCBjaGVja3MgaGFwcGVuIGJlY2F1
+c2UgdGhlIG5hbWUgIA0Kb24geW91ciBEZXZwb3N0IHByb2ZpbGUgZG9lc24ndCBtYXRjaCB5b3Vy
+IElELg0KDQoNCllvdXIgRGV2cG9zdCBwcm9maWxlIG5hbWUgbXVzdCBtYXRjaCB0aGUgbmFtZSBv
+biB5b3VyIElELiBUeXBlIHlvdXIgbmFtZSAgDQpleGFjdGx5IGFzIGl0J3MgcHJpbnRlZCBvbiB5
+b3VyIElELCBpbmNsdWRpbmcgYW55IGluaXRpYWxzIG9yICANCmFiYnJldmlhdGlvbnMuIERvbid0
+IHVzZSBhIG5pY2tuYW1lLCBhIHVzZXJuYW1lLCBvciBhbnkgbmFtZSB0aGF0IGlzbid0IG9uICAN
+CnlvdXIgSUQsIGluY2x1ZGluZyBhbiBFbmdsaXNoIG5hbWUgeW91IGdvIGJ5LiBJZiB5b3VyIElE
+IGhhcyBhIG1pZGRsZSBuYW1lLCAgDQppbmNsdWRlIGl0IGluIHRoZSBmaXJzdC1uYW1lIGZpZWxk
+IGFmdGVyIHlvdXIgZmlyc3QgbmFtZSAoZm9yIGV4YW1wbGUsICANCk9saXZlciBKYW1lcyksIHNp
+bmNlIGxlYXZpbmcgaXQgb3V0IG9mdGVuIGNhdXNlcyB0aGUgY2hlY2sgdG8gZmFpbC4NCklmIHlv
+dXIgSUQgaXNuJ3Qgd3JpdHRlbiBpbiBFbmdsaXNoIGxldHRlcnMgKGZvciBleGFtcGxlLCBDaGlu
+ZXNlLCBLb3JlYW4gIA0Kb3IgQXJhYmljKSwgdXNlIHlvdXIgcGFzc3BvcnQgaWYgeW91IGhhdmUg
+b25lLCBhbmQgY29weSB0aGUgRW5nbGlzaCAgDQpzcGVsbGluZyBleGFjdGx5IGFzIHByaW50ZWQg
+b24gaXQuIElmIHlvdSBkb24ndCBoYXZlIGEgcGFzc3BvcnQsIHNwZWxsIHRoZSAgDQpuYW1lIG9u
+IHlvdXIgSUQgaW4gRW5nbGlzaCBsZXR0ZXJzLCBzdWNoIGFzIHBpbnlpbiBmb3IgQ2hpbmVzZSBu
+YW1lcy4gUHV0ICANCnlvdXIgZmFtaWx5IG5hbWUgaW4gdGhlIGxhc3QtbmFtZSBmaWVsZCBhbmQg
+eW91ciBnaXZlbiBuYW1lIGluIHRoZSAgDQpmaXJzdC1uYW1lIGZpZWxkLg0KSWYgeW91ciBwcm9m
+aWxlIG5hbWUgZG9lc24ndCBmb2xsb3cgdGhlc2Ugc3RlcHMsIHVwZGF0ZSB5b3VyIHByb2ZpbGUg
+bmFtZSAgDQpiZWZvcmUgeW91IGJlZ2luLg0KVXNlIGEgdmFsaWQsIHVuZXhwaXJlZCBnb3Zlcm5t
+ZW50IHBob3RvIElELg0KVGFrZSB5b3VyIHNlbGZpZSBpbiBnb29kIGxpZ2h0LCB3aXRoIHlvdXIg
+d2hvbGUgZmFjZSB2aXNpYmxlLg0KWW91IGhhdmUgMyBhdHRlbXB0cy4gSWYgb25lIGZhaWxzLCBm
+aXggdGhlIHByb2JsZW0gKGZvciBleGFtcGxlLCB1cGRhdGUgIA0KeW91ciBwcm9maWxlIG5hbWUp
+IGJlZm9yZSB0cnlpbmcgYWdhaW4uDQoNCkNvbXBsZXRlIHlvdXIgaWRlbnRpdHkgdmVyaWZpY2F0
+aW9uIGhlcmUNCg0KQ3JlZGl0cyBhcmUgbGltaXRlZCBhbmQgZ2l2ZW4gb3V0IGZpcnN0IGNvbWUs
+IGZpcnN0IHNlcnZlZCwgc28gcGxlYXNlICANCmNvbXBsZXRlIHlvdXIgdmVyaWZpY2F0aW9uIGFz
+IHNvb24gYXMgeW91IGNhbi4gUGFzc2luZyB2ZXJpZmljYXRpb24gZG9lc24ndCAgDQpndWFyYW50
+ZWUgYSBjb2RlLiBJZiBjcmVkaXRzIHJ1biBvdXQgYmVmb3JlIHlvdXIgY29kZSBpcyBzZW50LCB3
+ZSdsbCBsZXQgIA0KeW91IGtub3cgYnkgZW1haWwuDQoNClF1ZXN0aW9ucz8gUmVwbHkgdG8gdGhp
+cyBlbWFpbC4NCg0K
+--000000000000b4f4f9066066be56
+Content-Type: text/html; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+
+<!DOCTYPE html>
+
+<html>
+<head>
+  <meta charset=3D"UTF-8">
+  <meta name=3D"viewport" content=3D"width=3Ddevice-width, initial-scale=3D=
+1.0">
+  <title>Next step for your Kiroween 2026 credit request, identity verifica=
+tion</title>
+</head>
+<body style=3D"margin:0; padding:0; font-family: -apple-system, BlinkMacSys=
+temFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; color:#1f=
+1f1f; font-size:15px; line-height:1.55;">
+
+  <div style=3D"max-width:640px; margin:0 auto; padding:20px;">
+
+    <p>Hello JaeKyeom,</p>
+
+    <p>Thank you for your credit request for <a href=3D"https://kiroween.de=
+vpost.com/">Kiroween 2026</a>. Your request has met our eligibility require=
+ments. The next step is an identity check, done by Didit on Devpost&rsquo;s=
+ behalf to prevent fraud. A credit code can only be issued once you pass it=
+.</p>
+
+    <p style=3D"margin-top:24px;"><strong>&#9888;&#65039; Please read befor=
+e you start. Most failed checks happen because the name on your Devpost pro=
+file doesn&rsquo;t match your ID.</strong></p>
+    <ul>
+      <li><strong>Your Devpost profile name must match the name on your ID.=
+</strong> Type your name exactly as it&rsquo;s printed on your ID, includin=
+g any initials or abbreviations. Don&rsquo;t use a nickname, a username, or=
+ any name that isn&rsquo;t on your ID, including an English name you go by.=
+ If your ID has a middle name, include it in the first-name field after you=
+r first name (for example, Oliver James), since leaving it out often causes=
+ the check to fail.</li>
+      <li><strong>If your ID isn&rsquo;t written in English letters (for ex=
+ample, Chinese, Korean or Arabic), use your passport if you have one,</stro=
+ng> and copy the English spelling exactly as printed on it. If you don&rsqu=
+o;t have a passport, spell the name on your ID in English letters, such as =
+pinyin for Chinese names. Put your family name in the last-name field and y=
+our given name in the first-name field.</li>
+      <li>If your profile name doesn&rsquo;t follow these steps, <a href=3D=
+"https://devpost.com/settings">update your profile name</a> before you begi=
+n.</li>
+      <li>Use a valid, unexpired government photo ID.</li>
+      <li>Take your selfie in good light, with your whole face visible.</li=
+>
+      <li><strong>You have 3 attempts. If one fails, fix the problem (for e=
+xample, <a href=3D"https://devpost.com/settings">update your profile name</=
+a>) before trying again.</strong></li>
+    </ul>
+
+    <p style=3D"margin-top:24px;"><strong><a href=3D"https://kiroween.devpo=
+st.com/code_request/10847167/4304bda65f510729a3c5148b6571aa32">Complete you=
+r identity verification here</a></strong></p>
+
+    <p style=3D"margin-top:24px;">Credits are limited and given out first c=
+ome, first served, so please complete your verification as soon as you can.=
+ Passing verification doesn&rsquo;t guarantee a code. If credits run out be=
+fore your code is sent, we&rsquo;ll let you know by email.</p>
+
+    <p style=3D"margin-top:24px;">Questions? Reply to this email.</p>
+
+  </div>
+
+</body>
+</html>
+--000000000000b4f4f9066066be56--

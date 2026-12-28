@@ -1,0 +1,71 @@
+Delivered-To: biz@publikgasan.com
+Received: by 2002:a05:6504:9c1:b0:2bc:2bf:386 with SMTP id j1csp847682lts;
+        Tue, 26 Aug 2025 19:11:00 -0700 (PDT)
+X-Google-Smtp-Source: AGHT+IHk2EY+BNO1fD62IxpRIhCmEZZOvIEg131UZLEzl7BP6CZCxC8YneXsNs3ANTyh/r7JftbI
+X-Received: by 2002:a05:6a20:2443:b0:243:78a:827d with SMTP id adf61e73a8af0-24340dc46b2mr24941996637.53.1756260659692;
+        Tue, 26 Aug 2025 19:10:59 -0700 (PDT)
+ARC-Seal: i=1; a=rsa-sha256; t=1756260659; cv=none;
+        d=google.com; s=arc-20240605;
+        b=lGFtRfan6oUtfeE+RhlMSKUdLAVI2JhZ/SvdMX1NV4kdLkjZdheTVNRM2avqjWHlbg
+         5LV1i8ndS27RKTRf2lLsG+xaaV5Em6FsNs7YBqqTfYNzeT7AKYMi5sQjVJ80TlFuH+Uo
+         Na3ZI51p/bKtTKIeHiPsjScoPgpQKNXnESDJCb4j7U3N+NwIhRu/ALI3GrLPKfhnzdnm
+         sZswAXXNOMxLf/8yxun5cxJFAiS2mYqRaTH4kS15e3lKgqdlPyKlsakpvOE3BxsMGQSt
+         gnWCK3RNqSRHYS2Lxkg9FU5li3a1yXo2d7sj9M6OrDesaUMoUtONstYW+Hf4JvDa5UEe
+         CUNQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20240605;
+        h=to:message-id:subject:date:mime-version:from
+         :content-transfer-encoding:dkim-signature;
+        bh=DOH3FC1lesJpMtbabe/auPsElAQ1Ukie8aFbP1Oz/OY=;
+        fh=fSOlDER5wlelm9uxhaqKAL3L8LjLL9maB+n9lq4SGVY=;
+        b=G8EMnvaOBqUfLOnvyBg+QTat/Cm37/RYFiD39Dc1wIDNI1zDEZbnr0iXD9XijZd0zj
+         zNUDKLx+yCWjjvMXEF813uZywH9KcphJBUWEeQYZz3Pk1vwQ5yUR1X3nWapZjB8QbpuN
+         +ePn9kQtHsltxkT3fPWSOjIKA91xW+Vtp8DsgVGwa21sc0UCjB1YPPkFKuffD30Qzuqy
+         Cnw5blL6G2X6hItCZwUJUBFoQGtNSHqcYXFbiEh6X3zZeWcUSTazL8ZK28V7yrGTcRd9
+         u02L53/mB8RW0/Zyz1AJ30v8B0qnKR1W1LFjLHz5ra8KGYMqBt4lmu5kTTV0GeNVV613
+         IZCw==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@163.com header.s=s110527 header.b=eHRVAExE;
+       spf=pass (google.com: domain of pointyanming@163.com designates 117.135.210.5 as permitted sender) smtp.mailfrom=pointyanming@163.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=163.com
+Return-Path: <pointyanming@163.com>
+Received: from m16.mail.163.com (m16.mail.163.com. [117.135.210.5])
+        by mx.google.com with ESMTP id 41be03b00d2f7-b4c3c3c07c3si1062437a12.1532.2025.08.26.19.10.58
+        for <biz@publikgasan.com>;
+        Tue, 26 Aug 2025 19:10:59 -0700 (PDT)
+Received-SPF: pass (google.com: domain of pointyanming@163.com designates 117.135.210.5 as permitted sender) client-ip=117.135.210.5;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@163.com header.s=s110527 header.b=eHRVAExE;
+       spf=pass (google.com: domain of pointyanming@163.com designates 117.135.210.5 as permitted sender) smtp.mailfrom=pointyanming@163.com;
+       dmarc=pass (p=NONE sp=NONE dis=NONE) header.from=163.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Content-Type:From:Mime-Version:Date:Subject:
+	Message-Id:To; bh=DOH3FC1lesJpMtbabe/auPsElAQ1Ukie8aFbP1Oz/OY=;
+	b=eHRVAExE6+iiG6sISQkmv2ahmohtEbbGtuMzVGmyCxrYvTVqKYqL+SLwiH2xlB
+	apakhFeK2BTzIU2GIE5Da8uZibOBOp6OSc1UqeOA3RhTHZnwUDk4MCbsNeTvT8ao
+	NidWsID1EhXt4AvkIL7XyxKHrPxITJ9Q5rPaV1VGRJi1U=
+Received: from smtpclient.apple (unknown [])
+	by gzsmtp1 (Coremail) with SMTP id PCgvCgBHPcItaa5on0e2Ag--.43504S2;
+	Wed, 27 Aug 2025 10:10:55 +0800 (CST)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+From: =?utf-8?B?572X5bu26ZOt?= <pointyanming@163.com>
+Mime-Version: 1.0 (1.0)
+Date: Wed, 27 Aug 2025 11:10:43 +0900
+Subject: =?utf-8?B?7KO87LCo66m0IOyehOuMgOq0gOugqA==?=
+Message-Id: <14775E54-3F61-484A-8ED8-66A820E82047@163.com>
+To: biz@publikgasan.com
+X-Mailer: iPhone Mail (22F76)
+X-CM-TRANSID:PCgvCgBHPcItaa5on0e2Ag--.43504S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvj4RG89MDUUUU
+X-Originating-IP: [210.223.56.153]
+X-CM-SenderInfo: hsrl0351dqzxlqj6il2tof0z/1tbiUQC2A2iuZWJmtgAAs1
+
+DQog7JWI64WV7ZWY7Iut64uI6rmMLiANCiBB64+ZMjUxN+2YuCDtmZjsmrDqta3soJzrrLTsl63s
+noXri4jri6QuIA0KIOq0gOumrOyCrOustOyGjCDsl7Drnb3snbTslYjrj7zsl6wg66ek7J2866Gc
+IOyXrOytpOu0heuLiOuLpC4gDQrsp4DtlZjso7zssKjsnqUg7J6E64yAIO2VhOyalOyEnOulmCDr
+sI8g7KCR7IaN7Iuc6rCE7J2EIOyVjOugpOyjvOyLnOuptCDsnKDqtIDshJzrpZjrpbzssZnqsqgg
+7KO87LCo66m0IOyehOuMgOulvCDtlaAg7JiI7KCV7J207Jik64uIIOyhsOyGje2eiCDtmozsi6Dr
+sJTrno3ri4jri6QuIA0KIOqwkOyCrO2VqeuLiOuLpC4g
+

@@ -1,0 +1,11 @@
+﻿id,file,sample_type,account,label_category,label_subtype,label_draft_eligible,is_core,status,note,label_detail
+6,real/biz_01.eml,real_api,biz,확인 필요,첨부 확인 필요,false,true,ready,dataset2-90 biz_01,
+7,real/biz_02.eml,real_api,biz,답장 필요,답변 필요(초안 대상),true,true,ready,dataset2-90 biz_02,
+8,real/biz_03.eml,real_api,biz,답장 필요,답변 필요(초안 대상),false,true,ready,dataset2-90 biz_03,
+9,real/biz_05.eml,real_api,biz,확인 필요,정보 공유(확인만),false,true,ready,dataset2-90 biz_05,
+10,real/biz_06.eml,real_api,biz,확인 필요,애매한 확인 필요,false,true,ready,dataset2-90 biz_06,
+11,real/biz_08.eml,real_api,biz,광고성·스팸,,false,true,ready,dataset2-90 biz_08,광고성
+12,real/biz_09.eml,real_api,biz,보통,정보 공유(확인만),false,true,ready,dataset2-90 biz_09,
+13,real/worua19_01.eml,real_api,worua19,답장 필요,답변 필요(초안 대상),true,true,ready,dataset2-90 worua19_01,
+14,real/worua19_03.eml,real_api,worua19,작업 필요,답변 필요(초안 대상),false,true,ready,dataset2-90 worua19_03,
+15,real/worua19_04.eml,real_api,worua19,확인 필요,애매한 확인 필요,false,true,ready,dataset2-90 worua19_04,

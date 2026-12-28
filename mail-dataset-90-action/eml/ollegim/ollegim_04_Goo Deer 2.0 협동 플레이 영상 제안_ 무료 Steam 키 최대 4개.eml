@@ -1,0 +1,191 @@
+Delivered-To: ollegim@gmail.com
+Received: by 2002:a05:7108:8d86:b0:68e:eca1:d996 with SMTP id qs6csp247957gdb;
+        Mon, 21 Dec 2026 05:22:58 -0800 (PST)
+X-Received: by 2002:a05:6a00:4649:b0:8e2:5619:fda3 with SMTP id d2e1a72fcca58-8f2460f9a5fmr5603674b3a.26.1797859378014;
+        Mon, 21 Dec 2026 05:22:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797859378; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HLLLUmR8oCCYW4E9QCKO6G3mdEc6x6alz1ZKYM6ffe9reUBuTtpBKPIFmTmSzJyhzG
+         sOWNjeWOnEP9GkqLIikOuDWLeNxMFV+GPMuWSHCkxmDo6SOEy56AZtdEEVWmoCKTmIMw
+         9PVsoK8FzfJQTo4LStAzjHd/3+WIwBPtBjxbs0rNdLgg6FbZEDZOHvuYitC0jvTNBoNW
+         HSqm4a+ToTSjrXdNb/4HGGZzTgZl8D4QQ9s418HZaPju5ix8tnu1XfXhrDB0xTzUfuHl
+         K4SW5BEtzG60w+2WHZN310GHDsWGmXlywsqT0SOrgzp12fJH7EgV4fc/XqdK7o/xGeyL
+         Ppfw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=mime-version:date:message-id:subject:to:from:dkim-signature;
+        bh=L2MNaH2zaJGhv0XAsIKii/68tfLyRObM9/OAV4ttYW4=;
+        fh=2cVwh+F3Bw533Wx3n3mAUfx4q7+Ke7GrbIX3GefCwQw=;
+        b=RQwfok/G/SliMPvw+TgELjgYH1TFw4ZkG50llbHPYilEJJtE8oA13Gy0Y6L/m+Pdl9
+         b/NDzR/fOpsS9SPXXKzwC5tl0Xq9lyu7YIqc1FozNN+bZZ1bms7tM9vC1HnGOWdbZ1Ws
+         RfCJpZkR3cJsP4WkwrELz0QoJsksbFga5FdAa/KebrR8mKWPQDWV8TQTzRtz4Vw1xj+6
+         4I8pwQjXquFgDevkqs6PNCRIo16hAZF49F2549VajnpiLpQtojq7pOhwgy/ULMSeQAMe
+         efBxXA3aLql1goCuBB1aMbHTRko0aWDxX+GMPnSrGhb6NHz+//AgrJ4MHEVq+TbiT0mO
+         veDQ==;
+        dara=google.com
+ARC-Authentication-Results: i=1; mx.google.com;
+       dkim=pass header.i=@vmlstudiosvector.com header.s=google header.b="fNiuG/hw";
+       spf=pass (google.com: domain of mickeypo@vmlstudiosvector.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=mickeypo@vmlstudiosvector.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=vmlstudiosvector.com;
+       dara=pass header.i=@gmail.com
+Return-Path: <mickeypo@vmlstudiosvector.com>
+Received: from mail-sor-f41.google.com (mail-sor-f41.google.com. [209.85.220.41])
+        by mx.google.com with SMTPS id d2e1a72fcca58-8f2462caff6sor4378064b3a.7.2026.12.21.05.22.57
+        for <ollegim@gmail.com>
+        (Google Transport Security);
+        Mon, 21 Dec 2026 05:22:58 -0800 (PST)
+Received-SPF: pass (google.com: domain of mickeypo@vmlstudiosvector.com designates 209.85.220.41 as permitted sender) client-ip=209.85.220.41;
+Authentication-Results: mx.google.com;
+       dkim=pass header.i=@vmlstudiosvector.com header.s=google header.b="fNiuG/hw";
+       spf=pass (google.com: domain of mickeypo@vmlstudiosvector.com designates 209.85.220.41 as permitted sender) smtp.mailfrom=mickeypo@vmlstudiosvector.com;
+       dmarc=pass (p=REJECT sp=REJECT dis=NONE) header.from=vmlstudiosvector.com;
+       dara=pass header.i=@gmail.com
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=vmlstudiosvector.com; s=google; t=1797859377; x=1798464177; dara=google.com;
+        h=content-type:mime-version:date:message-id:subject:to:from:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=L2MNaH2zaJGhv0XAsIKii/68tfLyRObM9/OAV4ttYW4=;
+        b=fNiuG/hwfMydJSCAZorOCo+Hi8xSFz2UIKn3JEx3IVoKw5JQ7cUN5JBgXX13DpBI4f
+         cDfpuWnMBRAs/Es6oEQdvsaSzhtOxZC/ovTwjaESwBuQBN3Rj/YxZEbvr78eeJHZC7iO
+         pM9l+nUrYw98ycofMn8AUhMzyfj7iyNk/shb+g3uQbgxoTA977uqygogx2H1c5Cmq6c2
+         RYo590X4TSxwKtRlrHPvRkhjH2CuVT0xJOfPBn4yuL61mg1fqTHN6uJaqiEdams3Bbzm
+         faNjRvD87xzWYT7nhuHeQTkfA4XD5KnAkqHaru49y3VOJYY8treItKldGB4xcfOg0EKX
+         wRWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797859377; x=1798464177;
+        h=content-type:mime-version:date:message-id:subject:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L2MNaH2zaJGhv0XAsIKii/68tfLyRObM9/OAV4ttYW4=;
+        b=MgVvi63dyDA85HtE5A+cMcvIF20Mt1+UQBSy86P31t/IlKql7wtp45gOFzg/ilCoC1
+         JoPpj0lQ1IORG2BehrG+5o6UwuPVq3VAtH63YONsOn25yEDx3faUH4mXZ7ndfBN9nK6b
+         Q355U3UeP2wP8f8Yl041yyjyw0yp4RcQ6aJl8jHFaw1sRDc4gs/uFwavbDWg61iAp42L
+         jsq23uZcihv1FUL7VYIengHIdWCXb0EfNgyTjDBVhNpUFevbhUyKOijGymq1jD2xX+qA
+         tWtEMiG6glqt1LGZinbHUtmqD7O0qfYuxnp8jVsDzlQMR4cQLB6ADGEQOrL+1haEpgK2
+         h25w==
+X-Gm-Message-State: AB4q+uFlyhubR1/tl+/EIWG0qXQXF1PgfklYIhvHRYAlPP971h4W30ye
+	qJb09gVp0uv4CC6OTQiH2UeGdHQiZaZwqkQXvx/deCwvcSKqSS9kGJ/9Xei7A6puF8KKcEfdm9V
+	T01ujBA==
+X-Gm-Gg: AZFdTZfb/0dWGs3LpZAPN/cb7+X9Ky08UeQMLnreem7rjTxMLAOcvzf83EkzaMkL3Rj
+	lCITUJ3S0vffT7rCDHX3Vi8U0o1833HMdB2+dvPXKxza1+V1zOSh6GSIbW1UNRqbum9AkC3Vlt4
+	SgCfw7j6gLcOTkyoKWn6NMjZyF1wK888auXixDO2Zl54xdNblhhaoktF+QDkQTMqAGbRsqHxhD8
+	AtPfh7CjTPRBzMjxENVROyCxVWyrMndetBX6a2CJPcfegXKYIDWsMRoRGRrSTbPpl/hvJbxr/pI
+	gSM0dKWwSzj4ZohyLdacrNvVaCxXce0lNGzqePMVFNG1lOLaVbaA84drsJYU9niLK19KiRHwA9z
+	lOmUPCw1220k8n70gLB8VdNbLqdk4PXDnmpN6Pq7ttqxtXp5nVFDOOCUfOc1vP2smyA/AUmepU6
+	UeFhDcylc/yXvxngUFNeNhsYKONXG+L8x9o7/HTvyr24gXLC7rXE/OxmcjUlSuzfHYJ6ZqFefTf
+	a8C5kSa0qX6tV7N+tKKij42bpzrXCBjtJMVFfZAuuoBk3r0kISzuQotgTTmvfeMs4eaRV5bwZRX
+	zjcNdOf6fpejDGEX+ScpUf8cJDmBlZEQ7hFAevs+JtJfzO1MgatsqX84pOeFDwHwloS4VG8Z6da
+	QOx3e7MRKqG0Ab7C4V6I4Jq/G6gpNeE5Q4PSh5EEnhEU+U5H8DYzdE7GFAFLeGgS+FA==
+X-Received: by 2002:a05:6a00:430b:b0:8f2:37e6:29cf with SMTP id d2e1a72fcca58-8f24612e00bmr5853808b3a.49.1797859377287;
+        Mon, 21 Dec 2026 05:22:57 -0800 (PST)
+Return-Path: <mickeypo@vmlstudiosvector.com>
+Received: from vmlstudiosvector.com (ec2-15-152-212-9.ap-northeast-3.compute.amazonaws.com. [15.152.212.9])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f2462529c6sm5584338b3a.24.2026.12.21.05.22.56
+        for <ollegim@gmail.com>
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 21 Dec 2026 05:22:56 -0800 (PST)
+From: Mickey Portilla <mickeypo@vmlstudiosvector.com>
+To: ollegim@gmail.com
+Subject: =?UTF-8?B?R29vIERlZXIgMi4wIO2YkeuPmSDtlIzroIjsnbQg?=
+ =?UTF-8?B?7JiB7IOBIOygnOyViDog66y066OMIFN0ZWFtIA==?=
+ =?UTF-8?B?7YKkIOy1nOuMgCA06rCc?=
+Message-ID: <d557d165-302f-4be5-9322-fcff2ea574be@vmlstudiosvector.com>
+Date: Mon, 21 Dec 2026 13:22:55 +0000
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="--_NmP-25f9b781e7313971-Part_1"
+
+----_NmP-25f9b781e7313971-Part_1
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: base64
+
+7Jis66CIX+uLmCwg7JWI64WV7ZWY7IS47JqULgoKVk1MIFN0dWRpb3PsnZggTWlja2V57J6F64uI
+64ukLiDstZzqt7wgUnVzdCDtlIzroIjsnbQg7JiB7IOB7J2EIOuztOqzoCBHb28gRGVlcuqwgCDs
+sYTrhJDsl5Ag7J6YIOyWtOyauOumtCDqsoMg6rCZ7JWEIOyXsOudveuTnOumveuLiOuLpC4KCkdv
+byBEZWVyIDIuMOydgCDso7zsnKDshowg6rK97JiB6rO8IDHsnbjsua0g6rO17Y+s66W8IOqysO2V
+qe2VnCDqsozsnoTsnLzroZwsIDF+NOyduCDsmKjrnbzsnbgg7ZiR64+ZIO2UjOugiOydtOulvCDs
+p4Dsm5Dtlanri4jri6QuIOyjvOycoOyGjOulvCDsmrTsmIHtlZjqs6AsIOynhOyXtOuMgOulvCDs
+sYTsmrDqs6AsIOuPhOuRkeydhCDsnqHqs6AsIOyViOqwnCDsho3sl5DshJwg7IKs7Iq07J2EIOyC
+rOuDpe2VmOyEuOyalC4g6re464+Z7JWIIOyWtOuWpCDsobTsnqzqsIAg7Jes65+s67aE7J2EIOuS
+pOyrk+yKteuLiOuLpC4KCuqyjOyehOydtCDsoJXsg4HsoIHsnLzroZwg7Iuk7ZaJ65CY6rOgIOyx
+hOuEkOyXkCDsnpgg66ee64qU64uk66m0LCDrs7jsnbjqs7wg7ZWo6ruY7ZWgIOu2hOuTpOydhCDs
+nITtlZwg66y066OMIFN0ZWFtIO2CpOulvCDstJ0g7LWc64yAIDTqsJwg67Cb64qUIOuMgOyLoCDs
+hpTsp4HtlZwg6rCQ7IOB7J2EIOuLtOydgCDqs7XqsJwg7ZiR64+ZIO2UjOugiOydtCDsmIHsg4Hs
+nbTrgpgg6rO16rCcIOuLpOyLnOuztOq4sOulvCDqs4Tsho0g64Ko6riw64qUIO2YkeuPmSDsg53r
+sKnshqHsnYQg7KeE7ZaJ7ZWY7IukIOydmO2WpeydtCDsnojsnLzsi6DqsIDsmpQ/IO2PieqwgOuK
+lCDsoITsoIHsnLzroZwg7J6Q7Jyg66Gt6rKMIO2VmOyLpCDsiJgg7J6I7Iq164uI64ukLgoK7JiB
+7IOBIOuYkOuKlCDri6Tsi5zrs7TquLDrpbwg6rOE7IaNIOqzteqwnO2VmOqzoCDshKTrqoXrnoDs
+l5AgU3RlYW0g7Y6Y7J207KeA7J2YIOyngeygkSDrp4Htgazrpbwg64Sj7J2AIOuSpCwg6rO16rCc
+65CcIOuqqOuToCDsmIHsg4Eg66eB7YGs66W8IOydtCDrqZTsnbzsl5Ag7ZqM7Iug7ZW0IOyjvOyL
+nOuptCDrkKnri4jri6QuIO2PieyGjCDtlZjsnbTrnbzsnbTtirjroZwg67Cp7Iah7J2EIOuztOq0
+gO2VmOyLoOuLpOuptCDqs7XqsJwg7ZWY7J2065287J207Yq464+EIOq0nOywruyKteuLiOuLpC4K
+Cu2YkeuPmSDtlIzroIjsnbQg7J287KCV7J2EIOyeoeydhCDsiJgg7J6I64qUIOyEoO2DnSDsgqzt
+la3snbgg67mE6rO16rCcIO2BrOumrOyXkOydtO2EsCDsnbzsoJUg7Ju57Y6Y7J207KeA64+EIOye
+iOyKteuLiOuLpC4g6rCB7J6Q7J2YIO2YhOyngCDsi5zqsITsnLzroZwg7J287KCV7J2EIO2RnOyL
+nO2VmOupsCwg7ZWcIOyEuOyFmOyXkCDstZzrjIAgNOuqheydtCDssLjsl6ztlaAg7IiYIOyeiOyK
+teuLiOuLpC4g7J207Jqp7J2EIOybkO2VmOyLnOuptCDslYzroKQg7KO87IS47JqULiDtjpjsnbTs
+p4DsmYAg7J2066mU7J287J2AIOyYgeyWtOuhnCDsoJzqs7XrkKnri4jri6QuCgpTdGVhbTogaHR0
+cHM6Ly9zdG9yZS5zdGVhbXBvd2VyZWQuY29tL2FwcC80MzQ5MjEwL0dvb19EZWVyLwpUcmFpbGVy
+OiBodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PV85SVRmcTh2QzNZCk1lZGlhIGtpdDog
+aHR0cHM6Ly9kcml2ZS5nb29nbGUuY29tL2ZpbGUvZC8xajBySGlHcmctc2VBenZtTEpmLVdjWmp5
+X2EwZmZQNXgvdmlldz91c3A9c2hhcmluZwoK7ZSM656r7Y+8OiBXaW5kb3dzIFBDIChuYXRpdmUp
+LCBMaW51eCAobmF0aXZlKSwgYW5kIFN0ZWFtIERlY2suCgrtlZzqta3slrQg7J247YSw7Y6Y7J20
+7IqkIOuwjyDsnpDrp4ksIOyYgeyWtCDsnYzshLHsnYQg7KeA7JuQ7ZWp64uI64ukLgoK6rSA7Ius
+IOyeiOycvOyLnOuptCDsnbztlonsl5Dqsowg7ZWE7JqU7ZWcIOqyjOyehCDsiJjrn4nsnYQg7LSd
+IDTqsJwg7J2064K066GcIOyVjOugpCDso7zsi5zqs6AsIOyWtOuWpCDsi5zsiqTthZzsl5DshJwg
+7ZSM66CI7J207ZWY7Iuk7KeA64+EIOyVjOugpCDso7zshLjsmpQuCgrqsJDsgqztlanri4jri6Qu
+Ck1pY2tleQpWTUwgU3R1ZGlvcwptcEB2bWxzdHVkaW9zLmlvCgrslZ7snLzroZwg7LGE64SQIOq0
+gOugqCDsoJzslYjsnYQg67Cb6rOgIOyLtuyngCDslYrsnLzsi5zrqbQg7J20IOuplOydvOyXkCDr
+i7XsnqXtlbQg7KO87IS47JqULiDsl7Drnb0g66qp66Gd7JeQ7IScIOygnOyZuO2VmOqyoOyKteuL
+iOuLpC4=
+----_NmP-25f9b781e7313971-Part_1
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: base64
+
+PCFET0NUWVBFIGh0bWw+CiAgPGh0bWw+CiAgPGhlYWQ+CiAgICA8dGl0bGU+R29vIERlZXIgMi4w
+IO2YkeuPmSDtlIzroIjsnbQg7JiB7IOBIOygnOyViDog66y066OMIFN0ZWFtIO2CpCDstZzrjIAg
+NOqwnDwvdGl0bGU+CiAgICA8bWV0YSBjaGFyc2V0PSJ1dGYtOCI+PC9tZXRhPgogICAgIDxtZXRh
+IGh0dHAtZXF1aXY9IkNvbnRlbnQtVHlwZSIgY29udGVudD0idGV4dC9odG1sOyBjaGFyc2V0PXV0
+Zi04Ij4KICAgICAgPC9tZXRhPgogICAgPG1ldGEgbmFtZT0idmlld3BvcnQiIGNvbnRlbnQ9Indp
+ZHRoPWRldmljZS13aWR0aCwgaW5pdGlhbC1zY2FsZT0xIj48L21ldGE+CiAgPC9oZWFkPgogIAog
+IDxib2R5PgogIOyYrOugiF/ri5gsIOyViOuFle2VmOyEuOyalC48YnI+PGJyPlZNTCBTdHVkaW9z
+7J2YIE1pY2tleeyeheuLiOuLpC4g7LWc6re8IFJ1c3Qg7ZSM66CI7J20IOyYgeyDgeydhCDrs7Tq
+s6AgR29vIERlZXLqsIAg7LGE64SQ7JeQIOyemCDslrTsmrjrprQg6rKDIOqwmeyVhCDsl7Drnb3r
+k5zrpr3ri4jri6QuPGJyPjxicj5Hb28gRGVlciAyLjDsnYAg7KO87Jyg7IaMIOqyveyYgeqzvCAx
+7J247LmtIOqzte2PrOulvCDqsrDtlantlZwg6rKM7J6E7Jy866GcLCAxfjTsnbgg7Jio65287J24
+IO2YkeuPmSDtlIzroIjsnbTrpbwg7KeA7JuQ7ZWp64uI64ukLiDso7zsnKDshozrpbwg7Jq07JiB
+7ZWY6rOgLCDsp4Tsl7TrjIDrpbwg7LGE7Jqw6rOgLCDrj4TrkZHsnYQg7J6h6rOgLCDslYjqsJwg
+7IaN7JeQ7IScIOyCrOyKtOydhCDsgqzrg6XtlZjshLjsmpQuIOq3uOuPmeyViCDslrTrlqQg7KG0
+7J6s6rCAIOyXrOufrOu2hOydhCDrkqTsq5PsirXri4jri6QuPGJyPjxicj7qsozsnoTsnbQg7KCV
+7IOB7KCB7Jy866GcIOyLpO2WieuQmOqzoCDssYTrhJDsl5Ag7J6YIOunnuuKlOuLpOuptCwg67O4
+7J246rO8IO2VqOq7mO2VoCDrtoTrk6TsnYQg7JyE7ZWcIOustOujjCBTdGVhbSDtgqTrpbwg7LSd
+IOy1nOuMgCA06rCcIOuwm+uKlCDrjIDsi6Ag7IaU7KeB7ZWcIOqwkOyDgeydhCDri7TsnYAg6rO1
+6rCcIO2YkeuPmSDtlIzroIjsnbQg7JiB7IOB7J2064KYIOqzteqwnCDri6Tsi5zrs7TquLDrpbwg
+6rOE7IaNIOuCqOq4sOuKlCDtmJHrj5kg7IOd67Cp7Iah7J2EIOynhO2Wie2VmOyLpCDsnZjtlqXs
+nbQg7J6I7Jy87Iug6rCA7JqUPyDtj4nqsIDripQg7KCE7KCB7Jy866GcIOyekOycoOuhreqyjCDt
+lZjsi6Qg7IiYIOyeiOyKteuLiOuLpC48YnI+PGJyPuyYgeyDgSDrmJDripQg64uk7Iuc67O06riw
+66W8IOqzhOyGjSDqs7XqsJztlZjqs6Ag7ISk66qF656A7JeQIFN0ZWFtIO2OmOydtOyngOydmCDs
+p4HsoJEg66eB7YGs66W8IOuEo+ydgCDrkqQsIOqzteqwnOuQnCDrqqjrk6Ag7JiB7IOBIOunge2B
+rOulvCDsnbQg66mU7J287JeQIO2ajOyLoO2VtCDso7zsi5zrqbQg65Cp64uI64ukLiDtj4nshowg
+7ZWY7J2065287J207Yq466GcIOuwqeyGoeydhCDrs7TqtIDtlZjsi6Dri6TrqbQg6rO16rCcIO2V
+mOydtOudvOydtO2KuOuPhCDqtJzssK7sirXri4jri6QuPGJyPjxicj7tmJHrj5kg7ZSM66CI7J20
+IOydvOygleydhCDsnqHsnYQg7IiYIOyeiOuKlCDshKDtg50g7IKs7ZWt7J24IOu5hOqzteqwnCDt
+gazrpqzsl5DsnbTthLAg7J287KCVIOybue2OmOydtOyngOuPhCDsnojsirXri4jri6QuIOqwgeye
+kOydmCDtmITsp4Ag7Iuc6rCE7Jy866GcIOydvOygleydhCDtkZzsi5ztlZjrqbAsIO2VnCDshLjs
+hZjsl5Ag7LWc64yAIDTrqoXsnbQg7LC47Jes7ZWgIOyImCDsnojsirXri4jri6QuIOydtOyaqeyd
+hCDsm5DtlZjsi5zrqbQg7JWM66CkIOyjvOyEuOyalC4g7Y6Y7J207KeA7JmAIOydtOuplOydvOyd
+gCDsmIHslrTroZwg7KCc6rO165Cp64uI64ukLjxicj48YnI+U3RlYW06IGh0dHBzOi8vc3RvcmUu
+c3RlYW1wb3dlcmVkLmNvbS9hcHAvNDM0OTIxMC9Hb29fRGVlci88YnI+VHJhaWxlcjogaHR0cHM6
+Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1fOUlUZnE4dkMzWTxicj5NZWRpYSBraXQ6IGh0dHBz
+Oi8vZHJpdmUuZ29vZ2xlLmNvbS9maWxlL2QvMWowckhpR3JnLXNlQXp2bUxKZi1XY1pqeV9hMGZm
+UDV4L3ZpZXc/dXNwPXNoYXJpbmc8YnI+PGJyPu2UjOueq+2PvDogV2luZG93cyBQQyAobmF0aXZl
+KSwgTGludXggKG5hdGl2ZSksIGFuZCBTdGVhbSBEZWNrLjxicj48YnI+7ZWc6rWt7Ja0IOyduO2E
+sO2OmOydtOyKpCDrsI8g7J6Q66eJLCDsmIHslrQg7J2M7ISx7J2EIOyngOybkO2VqeuLiOuLpC48
+YnI+PGJyPuq0gOyLrCDsnojsnLzsi5zrqbQg7J287ZaJ7JeQ6rKMIO2VhOyalO2VnCDqsozsnoQg
+7IiY65+J7J2EIOy0nSA06rCcIOydtOuCtOuhnCDslYzroKQg7KO87Iuc6rOgLCDslrTrlqQg7Iuc
+7Iqk7YWc7JeQ7IScIO2UjOugiOydtO2VmOyLpOyngOuPhCDslYzroKQg7KO87IS47JqULjxicj48
+YnI+6rCQ7IKs7ZWp64uI64ukLjxicj5NaWNrZXk8YnI+Vk1MIFN0dWRpb3M8YnI+bXBAdm1sc3R1
+ZGlvcy5pbzxicj48YnI+7JWe7Jy866GcIOyxhOuEkCDqtIDroKgg7KCc7JWI7J2EIOuwm+qzoCDs
+i7bsp4Ag7JWK7Jy87Iuc66m0IOydtCDrqZTsnbzsl5Ag64u17J6l7ZW0IOyjvOyEuOyalC4g7Jew
+6529IOuqqeuhneyXkOyEnCDsoJzsmbjtlZjqsqDsirXri4jri6QuCiAgPC9ib2R5PgogIAogIDwv
+aHRtbD4=
+----_NmP-25f9b781e7313971-Part_1--
