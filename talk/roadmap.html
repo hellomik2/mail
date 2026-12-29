@@ -470,6 +470,59 @@
       font-weight: 800;
       letter-spacing: -0.02em;
     }
+
+    /* 3번째 시각화: 일주일 뒤 · 한 달 뒤 · 세 달 뒤 */
+    .timeline-slide .slide-headline {
+      margin: 18px 0 22px;
+    }
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .timeline-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px 22px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      background: #ffffff;
+    }
+    .timeline-card.now {
+      border-color: #0f1d30;
+      background: var(--lime-soft);
+    }
+    .timeline-when {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 3px 11px;
+      border-radius: 999px;
+      background: #0f1d30;
+      color: #d6f54d;
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .timeline-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .timeline-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #526071;
+      line-height: 1.3;
+    }
+    .timeline-text {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 400;
+      color: #0f1d30;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
     .col-1 { grid-column: 1; }
     .col-a1 { grid-column: 2; }
     .col-2 { grid-column: 3; }
@@ -486,7 +539,7 @@
 
     @media (max-width: 1000px) {
       header, main { padding-left: 22px; padding-right: 22px; }
-      .kpis, .laya-flow, .roadmap, .roadmap.steps-5, .grid-3, .slide-summary { grid-template-columns: 1fr 1fr; }
+      .kpis, .laya-flow, .roadmap, .roadmap.steps-5, .grid-3, .slide-summary, .timeline-grid { grid-template-columns: 1fr 1fr; }
       .laya-arrow, .arrow { display: none; }
       .visual-slide { padding: 24px 20px; }
       .slide-headline { font-size: 22px; }
@@ -501,7 +554,7 @@
       .slide-arrow { display: none; }
     }
     @media (max-width: 620px) {
-      .kpis, .laya-flow, .roadmap, .grid-3, .slide-summary { grid-template-columns: 1fr; }
+      .kpis, .laya-flow, .roadmap, .grid-3, .slide-summary, .timeline-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -699,6 +752,50 @@
           <div class="slide-callout">
             <span>속도·비용 균형과 안전한 확장</span>
             <strong>확실한 메일은 글자 기준으로 바로 끝내고, 검증된 기준만 반영해 남은 부동산 메일함까지 넓힙니다</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- 시각화 3: 3시점 로드맵 -->
+      <article class="visual-slide timeline-slide" aria-label="일주일 뒤, 한 달 뒤, 세 달 뒤 로드맵">
+        <span class="slide-tag">로드맵</span>
+        <h2 class="slide-headline">일주일 뒤, 한 달 뒤, 세 달 뒤에 <mark>한 가지씩</mark> 바꿉니다.</h2>
+
+        <div class="timeline-grid">
+          <div class="timeline-card now">
+            <span class="timeline-when">일주일 뒤</span>
+            <div class="timeline-item">
+              <span class="timeline-label">할 일</span>
+              <p class="timeline-text">텔레그램 버튼으로 입력 오분류 사례를 모아 정답셋을 쌓습니다.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-label">달라지는 점</span>
+              <p class="timeline-text">자동 안내와 단순 공유가 잘못 분류되는 일을 실사용 기준으로 줄여 나갑니다. (실측: 아직)</p>
+            </div>
+          </div>
+
+          <div class="timeline-card">
+            <span class="timeline-when">한 달 뒤</span>
+            <div class="timeline-item">
+              <span class="timeline-label">할 일</span>
+              <p class="timeline-text">애매한 메일에 Laya를 연결하고, 확인된 기준을 다시 반영합니다.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-label">달라지는 점</span>
+              <p class="timeline-text">메일 한 통을 3분 안에 처리할 수 있는지 확인합니다. (실측: 아직)</p>
+            </div>
+          </div>
+
+          <div class="timeline-card">
+            <span class="timeline-when">세 달 뒤</span>
+            <div class="timeline-item">
+              <span class="timeline-label">할 일</span>
+              <p class="timeline-text">남은 부동산과 업무 메일함까지 적용 범위를 넓힙니다.</p>
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-label">달라지는 점</span>
+              <p class="timeline-text">하루 메일 확인 시간을 약 1시간에서 40분 이하로 줄입니다. (실측: 아직)</p>
+            </div>
           </div>
         </div>
       </article>
