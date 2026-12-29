@@ -6,15 +6,16 @@
   <title>메일 분류·알림 비서 · 과제 소개</title>
   <style>
     :root {
-      --ink: #1b1f27;
-      --muted: #5b6472;
-      --line: #d7dbe2;
-      --soft: #f1f3f6;
-      --accent: #2456a6;
-      --ok: #14532d;
-      --ok-bg: #dcfce7;
-      --warn: #7c2d12;
-      --warn-bg: #ffedd5;
+      --ink: #0f1d30;
+      --muted: #526071;
+      --line: #d6dde6;
+      --soft: #f4f6f9;
+      --accent: #0f1d30;
+      --lime: #d6f54d;
+      --lime-soft: #f3fad0;
+      --lime-line: #9ab818;
+      --ok: #0f1d30;
+      --warn: #0f1d30;
     }
     * { box-sizing: border-box; }
     body {
@@ -88,9 +89,14 @@
     .demo {
       margin-top: 18px;
       padding: 22px;
-      border: 1.5px solid var(--accent);
-      border-radius: 16px;
-      background: #eef3fd;
+      border: 1.5px solid var(--ink);
+      border-radius: 14px;
+      background: var(--soft);
+    }
+    .demo.demo-sub {
+      margin-top: 16px;
+      border-color: var(--line);
+      background: #ffffff;
     }
     .demo-top {
       display: flex;
@@ -106,7 +112,7 @@
       align-items: center;
     }
     button {
-      border: 1px solid var(--ink);
+      border: 1.5px solid var(--ink);
       background: var(--ink);
       color: #fff;
       padding: 12px 22px;
@@ -115,19 +121,19 @@
       font-weight: 700;
       cursor: pointer;
     }
-    button:hover { background: var(--accent); border-color: var(--accent); }
+    button:hover { background: var(--lime); color: var(--ink); border-color: var(--ink); }
     button:disabled { opacity: 0.55; cursor: wait; }
     .btn-link {
       display: inline-block;
-      border: 1px solid var(--accent);
+      border: 1.5px solid var(--ink);
       background: #fff;
-      color: var(--accent);
+      color: var(--ink);
       padding: 11px 18px;
       border-radius: 999px;
       font-weight: 700;
       text-decoration: none;
     }
-    .btn-link:hover { background: var(--accent); color: #fff; }
+    .btn-link:hover { background: var(--lime-soft); color: var(--ink); }
     .result {
       margin-top: 16px;
       display: grid;
@@ -141,16 +147,31 @@
     }
     .item strong { display: block; margin-bottom: 4px; }
     .item p { margin: 3px 0; font-size: 14px; }
-    .ok { color: var(--ok); font-weight: 700; }
-    .warn { color: var(--warn); font-weight: 700; }
+    .ok {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--lime-soft);
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .warn {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--soft);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-weight: 800;
+    }
     .muted { color: var(--muted); font-size: 14px; }
     table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { background: var(--soft); }
     .note {
       padding: 14px 16px;
-      border-left: 4px solid var(--accent);
-      background: #eef3fd;
+      border-left: 4px solid var(--ink);
+      background: var(--lime-soft);
       margin: 16px 0;
     }
     .devline {
@@ -318,34 +339,31 @@
       text-overflow: ellipsis;
     }
     .mini-row.muted-row {
-      color: #475569;
-      background: #f8fafc;
-      border-color: #e2e8f0;
+      color: #526071;
+      background: #ffffff;
+      border-style: dashed;
+      border-color: #cbd5e1;
       font-weight: 500;
     }
-    .mini-row.hl-yellow {
-      background: #fef9c3;
-      border-color: #ca8a04;
-      color: #0f1d30;
-      font-weight: 800;
-    }
+    .mini-row.hl-yellow,
     .mini-row.hl-green {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
+      background: var(--lime-soft);
+      border-color: var(--lime-line);
+      color: var(--ink);
       font-weight: 800;
     }
     .mini-row.hl-blue {
-      background: #eef3fd;
-      border-color: #2456a6;
-      color: #1e3a8a;
-      font-weight: 800;
+      background: var(--soft);
+      border-color: #94a3b8;
+      color: var(--ink);
+      font-weight: 700;
     }
     .mini-row.hl-amber {
-      background: #ffedd5;
-      border-color: #ea580c;
-      color: #7c2d12;
-      font-weight: 800;
+      background: #ffffff;
+      border-style: dashed;
+      border-color: #cbd5e1;
+      color: #526071;
+      font-weight: 600;
     }
     .mini-tag {
       display: inline-block;
@@ -357,8 +375,8 @@
       flex-shrink: 0;
     }
     .mini-tag.navy { background: #0f1d30; }
-    .mini-tag.blue { background: #2456a6; }
-    .mini-tag.green { background: #15803d; }
+    .mini-tag.blue { background: #475569; }
+    .mini-tag.green { background: #e2e8f0; color: #0f1d30; }
     .mini-pill {
       display: inline-block;
       padding: 2px 7px;
@@ -367,17 +385,17 @@
       font-weight: 800;
       flex-shrink: 0;
     }
-    .mini-pill.red { background: #dc2626; color: #ffffff; }
-    .mini-pill.slate { background: #e2e8f0; color: #0f1d30; }
+    .mini-pill.red { background: #0f1d30; color: #d6f54d; }
+    .mini-pill.slate { background: #e2e8f0; color: #334155; }
     .mini-tg-card {
       padding: 7px 9px;
       border-radius: 5px;
       border: 1px solid #cbd5e1;
-      background: #f4f7fa;
+      background: #f4f6f9;
     }
     .mini-tg-card.urgent {
-      border-color: #16a34a;
-      background: #f0fdf4;
+      border-color: #9ab818;
+      background: #f3fad0;
     }
     .mini-tg-title {
       font-size: 12px;
@@ -385,7 +403,7 @@
       color: #0f1d30;
       line-height: 1.3;
     }
-    .mini-tg-card.urgent .mini-tg-title { color: #14532d; }
+    .mini-tg-card.urgent .mini-tg-title { color: #0f1d30; }
     .mini-tg-sub {
       margin-top: 2px;
       font-size: 11.5px;
@@ -740,7 +758,7 @@
       </div>
       <p class="muted">내 PC에서 <code>MailAssistant.exe</code>가 실행 중이면 이 페이지(<code>https://hellomik2.github.io/mail/talk/intro.html</code> 또는 <code>http://127.0.0.1:8765/talk/intro.html</code>)의 버튼이 내 PC(<code>http://127.0.0.1:8765</code>)를 호출해 <code>SendDemoMails.exe</code>로 실제 메일 3통을 보냅니다. 대시보드는 개인 메일 보호를 위해 내 PC에서만 열립니다.</p>
 
-      <div class="demo" style="margin-top:16px;background:#f7faff;border-color:#93c5fd">
+      <div class="demo demo-sub">
         <div class="demo-top">
           <div>
             <strong>정기 리스트업 텔레그램 테스트 (오전 7시 · 오후 7시 각 10건)</strong>

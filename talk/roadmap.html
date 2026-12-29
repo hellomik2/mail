@@ -6,16 +6,17 @@
   <title>메일 분류·알림 비서 · 검증 결과와 로드맵</title>
   <style>
     :root {
-      --ink: #1b1f27;
-      --muted: #5b6472;
-      --line: #d7dbe2;
-      --soft: #f1f3f6;
-      --accent: #2456a6;
-      --accent-bg: #eef3fd;
-      --ok: #14532d;
-      --ok-bg: #dcfce7;
-      --warn: #7c2d12;
-      --warn-bg: #ffedd5;
+      --ink: #0f1d30;
+      --muted: #526071;
+      --line: #d6dde6;
+      --soft: #f4f6f9;
+      --accent: #0f1d30;
+      --accent-bg: #f3fad0;
+      --lime: #d6f54d;
+      --lime-soft: #f3fad0;
+      --lime-line: #9ab818;
+      --ok: #0f1d30;
+      --warn: #0f1d30;
     }
     * { box-sizing: border-box; }
     body {
@@ -54,8 +55,8 @@
       background: var(--soft);
     }
     .kpi.highlight {
-      border-color: var(--accent);
-      background: var(--accent-bg);
+      border-color: var(--ink);
+      background: var(--lime-soft);
     }
     .kpi strong { display: block; font-size: 28px; line-height: 1.2; }
     .kpi span { color: var(--muted); font-size: 14px; }
@@ -64,9 +65,9 @@
     .laya-box {
       margin: 18px 0;
       padding: 24px;
-      border: 2px solid var(--accent);
-      border-radius: 16px;
-      background: linear-gradient(180deg, #f7faff 0%, #ffffff 100%);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: #ffffff;
     }
     .laya-head {
       display: flex;
@@ -81,10 +82,10 @@
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
+      background: var(--ink);
+      color: var(--lime);
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 800;
     }
     .laya-flow {
       display: grid;
@@ -100,21 +101,21 @@
       background: #fff;
     }
     .laya-node.core {
-      border-color: var(--accent);
-      background: var(--accent-bg);
+      border-color: var(--ink);
+      background: var(--lime-soft);
     }
     .laya-node.loop {
-      border-color: var(--ok);
-      background: #f0fdf4;
+      border-color: var(--ink);
+      background: var(--soft);
     }
     .laya-node .step-num {
       display: inline-block;
       font-size: 11px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--ink);
       margin-bottom: 6px;
     }
-    .laya-node.loop .step-num { color: var(--ok); }
+    .laya-node.loop .step-num { color: var(--ink); }
     .laya-node strong { display: block; font-size: 15px; margin-bottom: 6px; }
     .laya-node p { margin: 0; font-size: 13px; color: var(--muted); }
     .laya-arrow {
@@ -124,17 +125,17 @@
       transform: translateY(-50%);
       font-size: 18px;
       font-weight: 800;
-      color: var(--accent);
+      color: var(--ink);
       z-index: 2;
     }
     .laya-node:last-child .laya-arrow { display: none; }
     .feedback-bar {
       margin-top: 14px;
       padding: 12px 16px;
-      border: 1.5px dashed var(--ok);
+      border: 1.5px solid var(--ink);
       border-radius: 10px;
-      background: #f0fdf4;
-      color: var(--ok);
+      background: var(--ink);
+      color: #ffffff;
       font-size: 14px;
       font-weight: 700;
     }
@@ -176,7 +177,7 @@
     }
     .road strong { display: block; margin-bottom: 6px; }
     .road p { margin: 0; color: var(--muted); font-size: 13px; }
-    .road.next { border-color: var(--accent); background: var(--accent-bg); }
+    .road.next { border-color: var(--ink); background: var(--lime-soft); }
     .arrow {
       position: absolute;
       top: 50%;
@@ -190,8 +191,23 @@
     table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14px; }
     th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
     th { background: var(--soft); }
-    .ok { color: var(--ok); font-weight: 700; }
-    .warn { color: var(--warn); font-weight: 700; }
+    .ok {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--lime-soft);
+      color: var(--ink);
+      font-weight: 800;
+    }
+    .warn {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 4px;
+      background: var(--soft);
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-weight: 800;
+    }
     .muted { color: var(--muted); font-size: 14px; }
 
     .demo {
@@ -209,7 +225,7 @@
       justify-content: space-between;
     }
     button {
-      border: 1px solid var(--ink);
+      border: 1.5px solid var(--ink);
       background: var(--ink);
       color: #fff;
       padding: 10px 16px;
@@ -218,12 +234,13 @@
       font-weight: 700;
       cursor: pointer;
     }
+    button:hover { background: var(--lime); color: var(--ink); }
     button:disabled { opacity: 0.55; cursor: wait; }
     #demo-result { margin-top: 14px; font-size: 14px; }
     .note {
       padding: 14px 16px;
-      border-left: 4px solid var(--accent);
-      background: var(--accent-bg);
+      border-left: 4px solid var(--ink);
+      background: var(--lime-soft);
       margin: 16px 0;
     }
     .footer {
@@ -364,29 +381,24 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .mini-row.hl-yellow {
-      background: #fef9c3;
-      border-color: #ca8a04;
-      color: #0f1d30;
+    .mini-row.hl-yellow,
+    .mini-row.hl-amber {
+      background: var(--lime-soft);
+      border-color: var(--lime-line);
+      color: var(--ink);
       font-weight: 800;
     }
     .mini-row.hl-green {
-      background: #dcfce7;
-      border-color: #16a34a;
-      color: #14532d;
+      background: var(--lime-soft);
+      border-color: var(--lime-line);
+      color: var(--ink);
       font-weight: 800;
     }
     .mini-row.hl-blue {
-      background: #eef3fd;
-      border-color: #2456a6;
-      color: #1e3a8a;
-      font-weight: 800;
-    }
-    .mini-row.hl-amber {
-      background: #ffedd5;
-      border-color: #ea580c;
-      color: #7c2d12;
-      font-weight: 800;
+      background: var(--soft);
+      border-color: #94a3b8;
+      color: var(--ink);
+      font-weight: 700;
     }
     .mini-tag {
       display: inline-block;
@@ -398,8 +410,8 @@
       flex-shrink: 0;
     }
     .mini-tag.navy { background: #0f1d30; }
-    .mini-tag.blue { background: #2456a6; }
-    .mini-tag.green { background: #15803d; }
+    .mini-tag.blue { background: #475569; }
+    .mini-tag.green { background: #e2e8f0; color: #0f1d30; }
     .mini-pill {
       display: inline-block;
       padding: 2px 7px;
@@ -408,8 +420,8 @@
       font-weight: 800;
       flex-shrink: 0;
     }
-    .mini-pill.red { background: #dc2626; color: #ffffff; }
-    .mini-pill.slate { background: #e2e8f0; color: #0f1d30; }
+    .mini-pill.red { background: #0f1d30; color: #d6f54d; }
+    .mini-pill.slate { background: #e2e8f0; color: #334155; }
     .slide-bar {
       padding: 9px 14px;
       background: #0f1d30;
@@ -566,7 +578,7 @@
               <line x1="34" y1="34" x2="74" y2="34" stroke="#0f1d30" stroke-width="2.4" stroke-linecap="round"/>
               <line x1="34" y1="50" x2="68" y2="50" stroke="#0f1d30" stroke-width="2.4" stroke-linecap="round"/>
               <line x1="34" y1="66" x2="62" y2="66" stroke="#64748b" stroke-width="2.4" stroke-linecap="round"/>
-              <circle cx="78" cy="72" r="14" fill="#fef9c3" stroke="#0f1d30" stroke-width="2.4"/>
+              <circle cx="78" cy="72" r="14" fill="#d6f54d" stroke="#0f1d30" stroke-width="2.4"/>
               <path d="M78 65V73M78 78V79" stroke="#0f1d30" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
           </div>
